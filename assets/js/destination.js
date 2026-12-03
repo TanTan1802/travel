@@ -528,6 +528,7 @@ if (dest) {
             a.href = `${SITE_ROOT}${langPrefix(a.hreflang)}diem-den/${dest.id}/index.html`
         })
     }
+    pruneExpiredBadges(destRoot)
     initLightbox([{ file: dest.hero, caption: dest.name }, ...dest.gallery])
     balanceGallery()
     let galleryFrame = 0

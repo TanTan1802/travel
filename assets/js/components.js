@@ -63,13 +63,25 @@ function activeCertifications(list = [], today = new Date()) {
 
 const monthYear = ym => { const [y, m] = ym.split('-'); return `${Number(m)}/${y}` }
 
-function ecoBadge({ icon, label, title = '', self = false, href = '' }) {
+function ecoBadge({ icon, label, title = '', self = false, href = '', until = '' }) {
     const cls = `eco-badge${self ? ' eco-badge--self' : ''}`
     const inner = `<i class="${icon}" aria-hidden="true"></i> ${label}`
-    const tip = title ? ` title="${title}"` : ''
+    const tip = `${title ? ` title="${title}"` : ''}${until ? ` data-until="${until}"` : ''}`
     return href
         ? `<a class="${cls}" href="${href}" target="_blank" rel="noopener"${tip}>${inner}</a>`
         : `<span class="${cls}"${tip}>${inner}</span>`
+}
+
+/* Tháng cuối cùng chứng nhận còn được hiện (YYYY-MM): sớm hơn giữa "xác minh + 11 tháng" và "hết hạn" */
+function certUntil(c) {
+    const last = Math.min(monthNumber(c.verifiedAt) + CERT_MAX_AGE_MONTHS - 1, c.expires ? monthNumber(c.expires) : Infinity)
+    return `${Math.floor(last / 12)}-${String(last % 12 + 1).padStart(2, '0')}`
+}
+
+/* Trang tĩnh build từ trước: ẩn phần tử có data-until đã qua (badge hết hạn khi chưa kịp build lại) */
+function pruneExpiredBadges(root = document, today = new Date()) {
+    const now = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`
+    root.querySelectorAll('[data-until]').forEach(el => { if (el.dataset.until < now) el.remove() })
 }
 
 /* Badge cho danh sách chứng nhận (chỗ ở, trải nghiệm): link tới trang tra cứu của tổ chức cấp */
@@ -79,7 +91,7 @@ const certBadges = (list, today) => activeCertifications(list, today).map(c => {
     const title = scheme.third
         ? t('{name} · Việt Travel xác minh {date}', { name, date: monthYear(c.verifiedAt) })
         : t('{name} · Việt Travel đánh giá {date}', { name, date: monthYear(c.verifiedAt) })
-    return ecoBadge({ icon: scheme.icon, label: name, title, self: !scheme.third, href: c.proof })
+    return ecoBadge({ icon: scheme.icon, label: name, title, self: !scheme.third, href: c.proof, until: certUntil(c) })
 })
 
 /* Ga tàu hỏa gần điểm đến: DEST_RAIL (sinh khi build cho trang không nạp PLACES) hoặc PLACES */

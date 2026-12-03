@@ -62,3 +62,33 @@ jobs:
           for NUM in $(gh issue list --label site-loi --state open --json number --jq '.[].number'); do
             gh issue close "$NUM" --comment "✅ Lần kiểm tra mới không còn lỗi: $RUN_URL"
           done
+
+      # Badge xanh sẽ tự ẩn trong tháng này / tháng sau → mở Issue nhãn "badge-het-han" để kịp xác minh lại;
+      # hết badge sắp hết hạn → tự đóng Issue.
+      - name: Badge xanh sắp hết hạn
+        id: badges
+        if: always()
+        continue-on-error: true
+        run: node tools/check-badges.js --strict > badges.md
+
+      - name: Báo badge sắp hết hạn qua Issue
+        if: always() && steps.badges.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create badge-het-han --color FBCA04 --description "Badge xanh sắp tự ẩn – cần xác minh lại (tools/check-badges.js)" --force
+          NUM=$(gh issue list --label badge-het-han --state open --json number --jq '.[0].number')
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --body-file badges.md
+          else
+            gh issue create --title "Badge xanh sắp hết hạn" --label badge-het-han --body-file badges.md
+          fi
+
+      - name: Không còn badge sắp hết hạn – đóng Issue
+        if: always() && steps.badges.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for NUM in $(gh issue list --label badge-het-han --state open --json number --jq '.[].number'); do
+            gh issue close "$NUM" --comment "✅ Không còn badge sắp hết hạn."
+          done

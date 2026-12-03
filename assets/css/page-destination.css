@@ -504,3 +504,52 @@ body.no-scroll {
     scroll-margin-top: calc(var(--header-height) + 5rem);
   }
 }
+
+/*=============== ĐI CÓ TRÁCH NHIỆM ===============*/
+.responsible {
+  border-left-color: var(--eco-color);
+  background-color: var(--eco-bg);
+}
+
+.responsible .tips__title i,
+.responsible__item > i {
+  color: var(--eco-color);
+}
+
+.responsible__item {
+  display: flex;
+  gap: .6rem;
+  padding-left: 0;
+}
+
+.responsible__item::before {
+  display: none;
+}
+
+.responsible__item > i {
+  flex: none;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.responsible__item a,
+.responsible__more a {
+  color: var(--first-color-text);
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.responsible__more {
+  margin-top: .75rem;
+  font-size: var(--small-font-size);
+}
+
+.stay-card__where {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  margin-top: -.25rem;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}

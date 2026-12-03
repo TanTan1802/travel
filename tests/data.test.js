@@ -988,7 +988,7 @@ test('chứng nhận xanh: chỉ hiện khi xác minh trong 12 tháng và chưa 
     const ctx = { PLACES: site.PLACES, LANG: 'vi', t: (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) }
     vm.createContext(ctx)
     vm.runInContext(`const placesOf = id => PLACES[id] || null; const pickLang = p => (Array.isArray(p) ? p[0] : p);
-        ${code}; Object.assign(this, { activeCertifications, certBadges, destinationBadges, badgeRow })`, ctx)
+        ${code}; Object.assign(this, { activeCertifications, certBadges, destinationBadges, badgeRow, certUntil, pruneExpiredBadges })`, ctx)
     const today = new Date(2026, 11, 3)
     const cert = (scheme, verifiedAt, expires) => ({ scheme, verifiedAt, expires, proof: 'https://example.org/x', verifiedBy: 'Việt Travel' })
     const list = [
@@ -1007,6 +1007,50 @@ test('chứng nhận xanh: chỉ hiện khi xác minh trong 12 tháng và chưa 
     assert.equal(ctx.destinationBadges({ id: 'vinh-ha-long' }).length, 0)
     assert.match(ctx.badgeRow(['a', 'b', 'c'], 'row'), /\+1/)
     assert.equal(ctx.badgeRow([], 'row'), '')
+
+    /* Trang tĩnh: badge mang tháng cuối còn hiện, JS ẩn badge đã quá tháng đó khi chưa kịp build lại */
+    assert.equal(ctx.certUntil(cert('eco', '2026-03')), '2027-02', '12 tháng tính cả tháng xác minh')
+    assert.equal(ctx.certUntil(cert('eco', '2026-03', '2026-08')), '2026-08', 'hết hạn sớm hơn thì lấy tháng hết hạn')
+    assert.equal(ctx.certUntil(cert('eco', '2025-12')), '2026-11')
+    assert.match(badge, /data-until="2027-09"/)
+    const els = ['2026-11', '2026-12', '2027-01'].map(until => ({ dataset: { until }, removed: false, remove() { this.removed = true } }))
+    ctx.pruneExpiredBadges({ querySelectorAll: () => els }, today)
+    assert.deepEqual(els.map(e => e.removed), [true, false, false])
+})
+
+test('khối "Đi có trách nhiệm": theo loại điểm đến, có ga tàu; chứng nhận chỉ gắn với cơ sở có tên', () => {
+    const block = rel => {
+        const html = fs.readFileSync(path.join(ROOT, rel), 'utf8')
+        const i = html.indexOf('id="responsible"')
+        assert.ok(i > 0, `${rel}: thiếu khối Đi có trách nhiệm`)
+        return html.slice(i, html.indexOf('id="packing"', i))
+    }
+    const sapa = block('diem-den/sa-pa/index.html')
+    assert.match(sapa, /ga Lào Cai/)
+    assert.match(sapa, /chụp ảnh người dân/)
+    assert.ok((sapa.match(/<li /g) || []).length <= 5, 'tối đa ga tàu + 4 lời khuyên')
+    assert.match(sapa, /href="\.\.\/\.\.\/cam-ket\/index\.html"/)
+    const halong = block('diem-den/vinh-ha-long/index.html')
+    assert.doesNotMatch(halong, /ri-train-line/, 'Hạ Long không có ga tàu')
+    assert.match(halong, /san hô/)
+    assert.match(halong, /đền, chùa/, 'điểm đến nhiều loại lấy lời khuyên của từng loại')
+    assert.match(block('en/diem-den/phong-nha/index.html'), /Don't touch the formations/)
+
+    const Ajv2020 = require('ajv/dist/2020')
+    const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false })
+    ajv.addSchema(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/common.schema.json'), 'utf8')))
+    const validate = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/places.schema.json'), 'utf8')))
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/places.json'), 'utf8'))
+    const stay = data.places['sa-pa'].stays[0]
+    stay.certifications = [{ scheme: 'cong-dong', verifiedAt: '2026-11', proof: 'https://example.org/x', verifiedBy: 'Việt Travel' }]
+    assert.equal(validate(data), false, 'có chứng nhận mà thiếu tên cơ sở → lỗi')
+    stay.name = 'Homestay Ví Dụ'
+    assert.equal(validate(data), true, JSON.stringify(validate.errors))
+
+    const { badgeStatus } = require('../tools/check-badges')
+    const status = badgeStatus({ 'sa-pa': { stays: [stay, { ...stay, certifications: [{ ...stay.certifications[0], verifiedAt: '2025-12' }] }] } }, '2027-10')
+    assert.deepEqual(status.expiring.map(r => r.until), ['2027-10'])
+    assert.equal(status.hidden.length, 1)
 })
 
 test('trang tin cậy & bản ko/zh/ja chưa dịch: noindex, bỏ khỏi sitemap và hreflang', () => {

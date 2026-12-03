@@ -525,6 +525,14 @@ function buildHome(template, lang, site) {
             url: pageUrl(rel),
             inLanguage: LANGS[lang].html,
             description: (html.match(/<meta name="description" content="([^"]*)">/) || [])[1],
+            publisher: { '@id': `${SITE_URL}#organization` },
+        }, {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}#organization`,
+            name: 'Việt Travel',
+            url: SITE_URL,
+            logo: `${SITE_URL}assets/img/icons/icon-512.png`,
+            description: 'Cẩm nang du lịch Việt Nam: lịch trình, chi phí minh bạch và gợi ý đi có trách nhiệm.',
         }])}\n    </head>`)
 
     html = prioritizeImages(html, site)
