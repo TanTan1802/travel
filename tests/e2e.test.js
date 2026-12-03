@@ -114,6 +114,16 @@ test('trang chủ: tìm kiếm, lọc vùng miền, lọc tháng, yêu thích', 
     assert.equal(await page.$eval('#budget-filter', s => s.value), 'all')
     assert.equal(await count(), total)
 
+    /* "Đi tàu được": chỉ còn điểm có ga tàu (DEST_RAIL), mỗi thẻ có badge */
+    await page.click('#rail-filter')
+    const rail = await page.evaluate(() => Object.keys(DEST_RAIL).length)
+    assert.ok(rail > 0 && rail < total)
+    assert.equal(await count(), rail, 'lọc đi tàu sai số điểm đến')
+    assert.ok(await page.$$eval('#dest-grid .dest-card', cards => cards.every(c => c.querySelector('.eco-badge'))))
+    await page.click('#filter-reset')
+    assert.equal(await page.getAttribute('#rail-filter', 'aria-pressed'), 'false')
+    assert.equal(await count(), total)
+
     await page.fill('#explore-search', 'Hội An')
     await page.click('#dest-grid .fav-btn[data-favorite="hoi-an"]')
     await page.fill('#explore-search', '')
@@ -134,6 +144,9 @@ test('trang điểm đến: chọn tour, chuyển ngày, xem tất cả, chọn 
     assert.ok(await page.$$eval('.eat', a => a.length) >= 3, 'cần danh sách quán nên ghé')
     assert.equal(await page.$$eval('#stay .stay-card', a => a.length), 3, 'cần 3 gợi ý khu lưu trú')
     assert.match(await page.getAttribute('#stay .book-link', 'href'), /booking\.com.*Hoi\+An/)
+    /* Mục lục cố định: có link tới phần lưu trú; badge "Đi tàu được" (ga Đà Nẵng) trên ảnh bìa */
+    assert.ok(await page.$('#dest-nav a[href="#stay"]'))
+    assert.match(await page.textContent('.dest-hero__badges'), /Đi tàu được/)
 
     /* Chi phí: mặc định hiện chi tiết mức tiết kiệm, bấm để xem mức thoải mái */
     const budget = '.tour:not([hidden]) .budget:not([hidden])'

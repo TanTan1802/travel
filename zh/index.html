@@ -13,7 +13,7 @@
         <link rel="preload" href="../assets/fonts/open-sans-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/open-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/remixicon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../assets/css/site-cf40fea974.css">
+        <link rel="stylesheet" href="../assets/css/site-6f3a822a39.css">
 
         <link rel="canonical" href="https://viet-travel.congtan5918.workers.dev/zh/">
         <!-- build:alternate -->
@@ -279,6 +279,9 @@
                                 <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
                                     <i class="ri-heart-3-fill"></i> 收藏 <span class="chip__count" id="fav-count">0</span>
                                 </button>
+                                <button type="button" class="chip chip--eco" id="rail-filter" aria-pressed="false" title="有火车站的目的地">
+                                    <i class="ri-train-line"></i> 可乘火车
+                                </button>
                                 <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
                                     <i class="ri-focus-3-line"></i> 我附近
                                 </button>
@@ -317,6 +320,7 @@
                     <h3 class="dest-card__title">下龙湾</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 广宁</span>
                     
+                    
                     <p class="dest-card__tagline">北部湾中的世界自然奇观</p>
                     <div class="dest-card__tags">
                         <span class="tag">海滩与海岛</span><span class="tag">文化遗产</span>
@@ -342,6 +346,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">沙坝</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 老街</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Lào Cai站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">雾中小镇与梯田</p>
                     <div class="dest-card__tags">
@@ -368,6 +373,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">河内</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 首都</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Hà Nội站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">还剑湖畔的千年文化</p>
                     <div class="dest-card__tags">
@@ -394,6 +400,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">长安 – 宁平</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 宁平</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Ninh Bình站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">雄伟喀斯特山峰间的“陆上下龙湾”</p>
                     <div class="dest-card__tags">
@@ -421,6 +428,7 @@
                     <h3 class="dest-card__title">河江</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 宣光（原河江）</span>
                     
+                    
                     <p class="dest-card__tagline">越南最壮观的山路</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span>
@@ -446,6 +454,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">板约瀑布</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 高平</span>
+                    
                     
                     <p class="dest-card__tagline">东南亚最美的边境瀑布</p>
                     <div class="dest-card__tags">
@@ -473,6 +482,7 @@
                     <h3 class="dest-card__title">吉婆岛 – 兰夏湾</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 海防</span>
                     
+                    
                     <p class="dest-card__tagline">原始兰夏湾旁的绿色海岛</p>
                     <div class="dest-card__tags">
                         <span class="tag">海滩与海岛</span><span class="tag">山地与森林</span>
@@ -499,6 +509,7 @@
                     <h3 class="dest-card__title">木江界</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 老街（原安沛）</span>
                     
+                    
                     <p class="dest-card__tagline">西北最美的梯田</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span>
@@ -524,6 +535,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">顺化皇城</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 顺化市</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Huế站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">梦幻香江畔的阮朝皇城</p>
                     <div class="dest-card__tags">
@@ -550,6 +562,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">风牙 – 者榜</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 广治（原广平）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Đồng Hới站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">洞穴王国</p>
                     <div class="dest-card__tags">
@@ -576,6 +589,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">岘港</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 岘港</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Đà Nẵng站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">美溪海滩边的宜居城市</p>
                     <div class="dest-card__tags">
@@ -602,6 +616,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">会安古镇</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 岘港（原广南）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Đà Nẵng站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">灯笼闪耀的古老商港</p>
                     <div class="dest-card__tags">
@@ -628,6 +643,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">芽庄</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 庆和</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Nha Trang站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">东海明珠</p>
                     <div class="dest-card__tags">
@@ -655,6 +671,7 @@
                     <h3 class="dest-card__title">大叻</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 林同</span>
                     
+                    
                     <p class="dest-card__tagline">朗边高原上的万花之城</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span><span class="tag">城市</span>
@@ -680,6 +697,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">美奈</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 林同（原平顺）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Phan Thiết站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">越南的“小撒哈拉”</p>
                     <div class="dest-card__tags">
@@ -706,6 +724,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">富贵岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 林同省（原平顺省）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Phan Thiết站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">东海中碧蓝的前哨海岛</p>
                     <div class="dest-card__tags">
@@ -732,6 +751,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">归仁</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 嘉莱（原平定）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Diêu Trì站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">武术之乡的宁静海滨城市</p>
                     <div class="dest-card__tags">
@@ -758,6 +778,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">富安 – 盘石滩</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 多乐（原富安）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Tuy Hòa站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">拥有独特玄武岩海岸的“绿草黄花之地”</p>
                     <div class="dest-card__tags">
@@ -784,6 +805,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">胡志明市</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 西贡</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Sài Gòn站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">不夜的活力之城</p>
                     <div class="dest-card__tags">
@@ -811,6 +833,7 @@
                     <h3 class="dest-card__title">芹苴 – 湄公河三角洲</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 芹苴</span>
                     
+                    
                     <p class="dest-card__tagline">水上市场、果园与河上生活</p>
                     <div class="dest-card__tags">
                         <span class="tag">城市</span>
@@ -836,6 +859,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">富国岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 安江（原坚江）</span>
+                    
                     
                     <p class="dest-card__tagline">拥有越南最美日落的珍珠岛</p>
                     <div class="dest-card__tags">
@@ -863,6 +887,7 @@
                     <h3 class="dest-card__title">头顿</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 胡志明市（原巴地头顿）</span>
                     
+                    
                     <p class="dest-card__tagline">离西贡最近的海滨城市</p>
                     <div class="dest-card__tags">
                         <span class="tag">海滩与海岛</span><span class="tag">城市</span>
@@ -888,6 +913,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">朱笃 – 山姆山</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 安江</span>
+                    
                     
                     <p class="dest-card__tagline">灵地与洪水季的白千层林</p>
                     <div class="dest-card__tags">
@@ -915,6 +941,7 @@
                     <h3 class="dest-card__title">昆岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 胡志明市（原巴地头顿）</span>
                     
+                    
                     <p class="dest-card__tagline">原始自然与动人历史</p>
                     <div class="dest-card__tags">
                         <span class="tag">海滩与海岛</span><span class="tag">文化遗产</span>
@@ -940,6 +967,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">木州高原</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 山罗</span>
+                    
                     
                     <p class="dest-card__tagline">翠绿茶山与白色芥菜花</p>
                     <div class="dest-card__tags">
@@ -967,6 +995,7 @@
                     <h3 class="dest-card__title">普隆</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 清化</span>
                     
+                    
                     <p class="dest-card__tagline">梯田、水车与宁静的泰族村寨</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span>
@@ -992,6 +1021,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">李山岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 广义</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Quảng Ngãi站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">大海中的大蒜王国</p>
                     <div class="dest-card__tags">
@@ -1019,6 +1049,7 @@
                     <h3 class="dest-card__title">邦美蜀</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 多乐</span>
                     
+                    
                     <p class="dest-card__tagline">越南咖啡之都与西原</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span><span class="tag">城市</span>
@@ -1044,6 +1075,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">河仙</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 安江（原坚江）</span>
+                    
                     
                     <p class="dest-card__tagline">泰国湾畔温柔的边境小城</p>
                     <div class="dest-card__tags">
@@ -1071,6 +1103,7 @@
                     <h3 class="dest-card__title">西宁 – 黑婆山</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 西宁</span>
                     
+                    
                     <p class="dest-card__tagline">南部屋脊与高台教圣座</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span><span class="tag">文化遗产</span>
@@ -1096,6 +1129,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">宁顺 – 永熙</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 庆和（原宁顺）</span>
+                    <div class="dest-card__badges"><span class="eco-badge eco-badge--self" title="有火车到达Tháp Chàm站"><i class="ri-train-line" aria-hidden="true"></i> 可乘火车</span></div>
                     
                     <p class="dest-card__tagline">阳光、海风、葡萄园与古占塔</p>
                     <div class="dest-card__tags">
@@ -1123,6 +1157,7 @@
                     <h3 class="dest-card__title">姑苏岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 广宁</span>
                     
+                    
                     <p class="dest-card__tagline">东北边陲未经雕琢的碧海</p>
                     <div class="dest-card__tags">
                         <span class="tag">海滩与海岛</span>
@@ -1148,6 +1183,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">芒登</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 广义（原昆嵩）</span>
+                    
                     
                     <p class="dest-card__tagline">西原林海中的“第二个大叻”</p>
                     <div class="dest-card__tags">
@@ -1175,6 +1211,7 @@
                     <h3 class="dest-card__title">梅州山谷</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 富寿（原和平）</span>
                     
+                    
                     <p class="dest-card__tagline">稻田山谷中宁静的泰族村寨</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span>
@@ -1200,6 +1237,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">金瓯角</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 金瓯</span>
+                    
                     
                     <p class="dest-card__tagline">红树林伸向大海的最南端</p>
                     <div class="dest-card__tags">
@@ -1227,6 +1265,7 @@
                     <h3 class="dest-card__title">三岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 富寿（原永福）</span>
                     
+                    
                     <p class="dest-card__tagline">河内近郊云雾缭绕的山城</p>
                     <div class="dest-card__tags">
                         <span class="tag">山地与森林</span><span class="tag">文化遗产</span>
@@ -1252,6 +1291,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">平辽</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 广宁</span>
+                    
                     
                     <p class="dest-card__tagline">“恐龙脊背”与边境芦花</p>
                     <div class="dest-card__tags">
@@ -1279,6 +1319,7 @@
                     <h3 class="dest-card__title">南游群岛</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 安江（原坚江）</span>
                     
+                    
                     <p class="dest-card__tagline">泰国湾中的原始海岛</p>
                     <div class="dest-card__tags">
                         <span class="tag">海滩与海岛</span>
@@ -1304,6 +1345,7 @@
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">巴贝湖</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> 太原（原北件）</span>
+                    
                     
                     <p class="dest-card__tagline">东北山林中越南最大的天然淡水湖</p>
                     <div class="dest-card__tags">
@@ -1586,7 +1628,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../'; window.SITE_LANG = 'zh'</script>
-        <script defer src="../assets/js/dist/29b8ed4fec.js"></script>
+        <script defer src="../assets/js/dist/0b5844c669.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

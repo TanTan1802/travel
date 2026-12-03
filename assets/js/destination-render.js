@@ -21,6 +21,7 @@ function heroSection(d) {
                 <span class="dest-hero__subtitle"><i class="ri-map-pin-2-fill"></i> ${d.province}</span>
                 <h1 class="dest-hero__title">${d.name}</h1>
                 <p class="dest-hero__tagline">${d.tagline}</p>
+                ${badgeRow(destinationBadges(d), 'dest-hero__badges')}
 
                 <div class="dest-hero__actions">
                     <a href="#gallery" class="button button--flex">${t('Xem hình ảnh')} <i class="ri-image-line"></i></a>
@@ -210,6 +211,7 @@ function stayCard(s, city) {
         <article class="stay-card">
             <span class="stay-card__type stay-card__type--${s.type}">${pickLang(STAY_TYPES[s.type])}</span>
             <h4 class="stay-card__area">${pickLang(s.area)}</h4>
+            ${badgeRow(certBadges(s.certifications || []), 'stay-card__badges')}
             <p class="stay-card__price">${priceRange(s.price)} <small>/ ${t('đêm')}</small></p>
             <p class="stay-card__note">${pickLang(s.note)}</p>
             <div class="book-links">${linkButtons(stayLinks(city, pickLang(s.area)))}</div>
@@ -242,7 +244,9 @@ function staySection(d) {
                     ${typeof compareLinkHtml === 'function' ? compareLinkHtml(d) : ''}
                     <div class="book-links">${linkButtons(travel)}</div>
                 </div>
-                <p class="budget__note">${t('Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần. Việt Travel không nhận hoa hồng từ các trang đặt chỗ.')}</p>
+                ${affiliateActive()
+                    ? `<p class="budget__note">${t('Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.')}</p>${affiliateNote()}`
+                    : `<p class="budget__note">${t('Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần. Việt Travel không nhận hoa hồng từ các trang đặt chỗ.')}</p>`}
             </div>
         </section>
     `
@@ -595,9 +599,31 @@ function notFoundSection() {
 }
 
 /* Toàn bộ nội dung trang của một điểm đến */
+/* Mục lục cố định dưới thanh menu: nhảy nhanh giữa các phần của trang (chỉ các phần có nội dung) */
+function destNav(d) {
+    const items = [
+        ['overview', t('Tổng quan')],
+        ['climate', t('Thời tiết')],
+        ['gallery', t('Hình ảnh')],
+        ['food', t('Ẩm thực')],
+        ['activities', t('Vui chơi')],
+        placesOf(d.id) && ['stay', t('Lưu trú & đi lại')],
+        typeof ITINERARIES !== 'undefined' && ITINERARIES[d.id] && ['itinerary', t('Lịch trình')],
+        ['location', t('Bản đồ')],
+    ].filter(Boolean)
+    return `
+        <nav class="dest-nav" id="dest-nav" aria-label="${t('Mục lục trang')}">
+            <div class="dest-nav__inner container">
+                ${items.map(([id, label]) => `<a href="#${id}" class="dest-nav__link" data-nav="${id}">${label}</a>`).join('')}
+            </div>
+        </nav>
+    `
+}
+
 function renderDestinationPage(d) {
     return [
         heroSection(d),
+        destNav(d),
         overviewSection(d),
         climateSection(d),
         gallerySection(d),

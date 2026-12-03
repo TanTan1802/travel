@@ -610,7 +610,14 @@
     "Trên 5 triệu": "超过500万₫",
     "{n} / {all} điểm đến đi được dưới 5 triệu / người từ ít nhất một trong hai thành phố. Chi phí tại chỗ gồm phòng, ăn uống, vé tham quan, đi lại trong vùng ở mức tiết kiệm; vé chặng đi là giá tiết kiệm ước tính cho phương tiện gợi ý.": "{all}个目的地中有{n}个可从至少一个城市出发、每人500万₫以内成行。当地费用按经济型计算，含住宿、餐饮、门票和当地交通；往返交通为推荐方式的经济型预估票价。",
     "Cài app Việt Travel": "安装 Viet Travel 应用",
-    "Trên iPhone / iPad: bấm nút Chia sẻ của Safari rồi chọn \"Thêm vào MH chính\".": "在 iPhone / iPad 上：点按 Safari 的“共享”按钮，然后选择“添加到主屏幕”。"
+    "Trên iPhone / iPad: bấm nút Chia sẻ của Safari rồi chọn \"Thêm vào MH chính\".": "在 iPhone / iPad 上：点按 Safari 的“共享”按钮，然后选择“添加到主屏幕”。",
+    "Một số link đặt chỗ có mã giới thiệu: Việt Travel có thể nhận hoa hồng, giá bạn trả không đổi.": "部分预订链接带有推荐代码：Viet Travel 可能获得佣金，您支付的价格不变。",
+    "{name} · Việt Travel xác minh {date}": "{name} · Viet Travel 于 {date} 核实",
+    "{name} · Việt Travel đánh giá {date}": "{name} · Viet Travel 于 {date} 评估",
+    "Đi tàu được": "可乘火车",
+    "Có tàu hỏa tới ga {station}": "有火车到达{station}站",
+    "Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.": "参考房价为2人/晚，节假日、春节和周末更高。",
+    "Mục lục trang": "本页目录"
   },
   "html": {
     "Vùng miền": "地区",
@@ -734,7 +741,9 @@
     "So sánh điểm đến": "对比目的地",
     "Lọc theo ngân sách": "按预算筛选",
     "Xóa lịch sử": "清除记录",
-    "Bạn đã xem gần đây": "最近浏览"
+    "Bạn đã xem gần đây": "最近浏览",
+    "Đi tàu được": "可乘火车",
+    "Điểm đến có ga tàu hỏa": "有火车站的目的地"
   },
   "regions": {
     "bac": "越南北部",

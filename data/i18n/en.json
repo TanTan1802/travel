@@ -610,7 +610,14 @@
     "Trên 5 triệu": "Over 5 million",
     "{n} / {all} điểm đến đi được dưới 5 triệu / người từ ít nhất một trong hai thành phố. Chi phí tại chỗ gồm phòng, ăn uống, vé tham quan, đi lại trong vùng ở mức tiết kiệm; vé chặng đi là giá tiết kiệm ước tính cho phương tiện gợi ý.": "{n} of {all} destinations can be done for under 5 million VND per person from at least one of the two cities. On-the-ground costs cover room, food, sights and local transport at budget level; the trip there is an estimated budget fare for the suggested transport.",
     "Cài app Việt Travel": "Install the Viet Travel app",
-    "Trên iPhone / iPad: bấm nút Chia sẻ của Safari rồi chọn \"Thêm vào MH chính\".": "On iPhone / iPad: tap Safari’s Share button, then choose \"Add to Home Screen\"."
+    "Trên iPhone / iPad: bấm nút Chia sẻ của Safari rồi chọn \"Thêm vào MH chính\".": "On iPhone / iPad: tap Safari’s Share button, then choose \"Add to Home Screen\".",
+    "Một số link đặt chỗ có mã giới thiệu: Việt Travel có thể nhận hoa hồng, giá bạn trả không đổi.": "Some booking links carry a referral code: Viet Travel may earn a commission, the price you pay is the same.",
+    "{name} · Việt Travel xác minh {date}": "{name} · verified by Viet Travel {date}",
+    "{name} · Việt Travel đánh giá {date}": "{name} · assessed by Viet Travel {date}",
+    "Đi tàu được": "By train",
+    "Có tàu hỏa tới ga {station}": "Trains run to {station} station",
+    "Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.": "Indicative room prices for 2 people per night, higher on holidays, Tet and weekends.",
+    "Mục lục trang": "On this page"
   },
   "html": {
     "Vùng miền": "Region",
@@ -734,7 +741,9 @@
     "So sánh điểm đến": "Compare destinations",
     "Lọc theo ngân sách": "Filter by budget",
     "Xóa lịch sử": "Clear history",
-    "Bạn đã xem gần đây": "Recently viewed"
+    "Bạn đã xem gần đây": "Recently viewed",
+    "Đi tàu được": "By train",
+    "Điểm đến có ga tàu hỏa": "Destinations with a railway station"
   },
   "regions": {
     "bac": "Northern Vietnam",

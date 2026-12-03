@@ -1,5 +1,5 @@
 /* Sinh tự động bởi tools/build-icons.js (npm run icons) – không sửa tay.
-   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 158 icon site đang dùng. */
+   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 160 icon site đang dùng. */
 @font-face {
   font-family: "remixicon";
   src: url("../fonts/remixicon.woff2") format("woff2");
@@ -27,6 +27,7 @@
 .ri-arrow-left-s-line:before { content: "\ea64"; }
 .ri-arrow-right-line:before { content: "\ea6c"; }
 .ri-arrow-right-s-line:before { content: "\ea6e"; }
+.ri-arrow-right-up-line:before { content: "\ea70"; }
 .ri-arrow-up-line:before { content: "\ea76"; }
 .ri-bank-card-line:before { content: "\ea92"; }
 .ri-bar-chart-line:before { content: "\ea9e"; }
@@ -59,6 +60,7 @@
 .ri-cloud-off-line:before { content: "\eb9f"; }
 .ri-cloudy-line:before { content: "\eba5"; }
 .ri-coins-line:before { content: "\ebb4"; }
+.ri-community-line:before { content: "\ebba"; }
 .ri-compass-3-line:before { content: "\ebbe"; }
 .ri-coupon-3-line:before { content: "\ebe8"; }
 .ri-cup-line:before { content: "\ec06"; }

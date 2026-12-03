@@ -691,6 +691,7 @@ function renderBookings(plan, totals) {
             `).join('')}
         </ul>
         <p class="budget__note">${t('Các link mở trang tìm kiếm của Booking.com, Airbnb, Google Flights, Vexere, Đường sắt Việt Nam – bạn so sánh giá và đặt trực tiếp trên đó.')}</p>
+        ${affiliateNote()}
     `
 }
 

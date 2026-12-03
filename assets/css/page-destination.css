@@ -438,3 +438,69 @@ body.no-scroll {
   width: fit-content;
   margin-bottom: .5rem;
 }
+
+/*=============== MỤC LỤC CỐ ĐỊNH (trang điểm đến) ===============*/
+/* overflow-x: hidden biến <main> thành vùng cuộn riêng khiến sticky không bám; clip cắt tràn mà không tạo vùng cuộn */
+#destination.main {
+  overflow-x: clip;
+}
+
+.dest-nav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: calc(var(--z-fixed) - 1);
+  margin-top: 1rem;
+  background-color: var(--body-color);
+  border-bottom: 1px solid hsla(var(--hue-color), 30%, 50%, .18);
+}
+
+.dest-nav__inner {
+  display: flex;
+  gap: .5rem;
+  padding-block: .5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dest-nav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.dest-nav__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: .25rem .85rem;
+  border-radius: 999px;
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium, 500);
+  white-space: nowrap;
+}
+
+.dest-nav__link:hover {
+  color: var(--first-color-text);
+}
+
+.dest-nav__link--active {
+  background-color: var(--first-color);
+  color: var(--white-color);
+}
+
+.dest-nav__link--active:hover {
+  color: var(--white-color);
+}
+
+#destination section[id] {
+  scroll-margin-top: calc(var(--header-height) + 3.5rem);
+}
+
+@media screen and (min-width: 768px) {
+  .dest-nav {
+    top: calc(var(--header-height) + 1.5rem);
+  }
+  #destination section[id] {
+    scroll-margin-top: calc(var(--header-height) + 5rem);
+  }
+}
