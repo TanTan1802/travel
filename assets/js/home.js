@@ -368,6 +368,7 @@ function renderGrid({ more = false } = {}) {
 
     const reset = document.getElementById('filter-reset')
     if (reset) reset.hidden = !filtersActive()
+    updateFilterSheet(results.length)
 
     const tip = document.getElementById('explore-tip')
     const looseSearch = LANG === 'vi' && tokens.some(token => !hasDiacritics(token)) && results.length > 4
@@ -375,6 +376,59 @@ function renderGrid({ more = false } = {}) {
     if (looseSearch) {
         tip.textContent = `Mẹo: gõ có dấu (ví dụ "phở" thay vì "pho") để kết quả chính xác hơn.`
     }
+}
+
+/*==================== BỘ LỌC: BẢNG TRƯỢT TRÊN ĐIỆN THOẠI ====================*/
+/* Số bộ lọc đang bật (không tính ô tìm kiếm – ô này luôn hiện ngoài bảng) */
+const activeFilterCount = () => [
+    exploreState.region !== 'all', exploreState.category !== 'all', exploreState.beach !== 'all',
+    exploreState.month > 0, exploreState.budget !== 'all', exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
+].filter(Boolean).length
+
+function updateFilterSheet(count) {
+    const badge = document.getElementById('filter-count')
+    if (!badge) return
+    const n = activeFilterCount()
+    badge.textContent = n
+    badge.hidden = !n
+    document.getElementById('filter-toggle').classList.toggle('filter-toggle--active', n > 0)
+    document.getElementById('filter-sheet-apply').textContent = t('Xem {n} điểm đến', { n: count })
+    document.getElementById('filter-sheet-reset').hidden = !n
+}
+
+function initFilterSheet() {
+    const toggle = document.getElementById('filter-toggle')
+    const sheet = document.getElementById('filter-sheet')
+    const backdrop = document.getElementById('filter-sheet-backdrop')
+    if (!toggle || !sheet) return
+    const setOpen = open => {
+        sheet.classList.toggle('filter-sheet--open', open)
+        backdrop.hidden = !open
+        document.body.classList.toggle('sheet-open', open)
+        toggle.setAttribute('aria-expanded', open)
+        if (open) {
+            sheet.setAttribute('role', 'dialog')
+            sheet.setAttribute('aria-modal', 'true')
+            document.getElementById('filter-sheet-close').focus()
+        } else {
+            sheet.removeAttribute('role')
+            sheet.removeAttribute('aria-modal')
+        }
+    }
+    const close = ({ focus = true, scroll = false } = {}) => {
+        if (!sheet.classList.contains('filter-sheet--open')) return
+        setOpen(false)
+        if (scroll) document.getElementById('dest-grid').scrollIntoView({ behavior: 'smooth', block: 'start' })
+        else if (focus) toggle.focus()
+    }
+    toggle.addEventListener('click', () => setOpen(true))
+    document.getElementById('filter-sheet-close').addEventListener('click', () => close())
+    backdrop.addEventListener('click', () => close())
+    document.getElementById('filter-sheet-apply').addEventListener('click', () => close({ scroll: true }))
+    document.getElementById('filter-sheet-reset').addEventListener('click', () => resetFilters())
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close() })
+    /* Xoay ngang / mở rộng cửa sổ sang giao diện máy tính: đóng bảng để không khóa cuộn trang */
+    window.matchMedia('(max-width: 767px)').addEventListener('change', e => { if (!e.matches) close({ focus: false }) })
 }
 
 /* "Đi tàu được": điểm đến có ga tàu hỏa (đi tàu thay máy bay giảm phát thải) */
@@ -502,6 +556,7 @@ function initExplore() {
     initRecent()
     initBudgetFilter()
     initRailFilter()
+    initFilterSheet()
     initNearFilter()
 
     const count = document.getElementById('dest-count')

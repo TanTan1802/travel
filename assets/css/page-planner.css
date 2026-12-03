@@ -170,3 +170,106 @@ body.dark-theme .offline-status {
   padding-left: 1.1rem;
   font-size: var(--small-font-size);
 }
+
+/*=============== THANH TÓM TẮT CỐ ĐỊNH (điện thoại) ===============*/
+.plan-bar {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .plan-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-fixed);
+    display: block;
+    padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom));
+    background-color: var(--container-color);
+    box-shadow: 0 -6px 20px hsla(var(--hue-color), 40%, 15%, .14);
+    transition: transform .25s ease;
+  }
+
+  .plan-bar[hidden] {
+    display: none;
+  }
+
+  .plan-bar--away {
+    transform: translateY(110%);
+  }
+
+  .plan-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .plan-bar__sum {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    color: var(--text-color-light);
+    font-size: var(--smaller-font-size);
+  }
+
+  .plan-bar__sum strong {
+    color: var(--title-color);
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plan-bar__sum small {
+    color: var(--text-color-light);
+    font-weight: normal;
+  }
+
+  .plan-bar__sum span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .plan-bar__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    min-height: 44px;
+    padding: 0 .9rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: var(--small-font-size);
+    font-weight: var(--font-semi-bold);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .plan-bar__btn--main {
+    background-color: var(--accent-color);
+    color: hsl(30, 60%, 12%);
+  }
+
+  .plan-bar__btn--eco {
+    border-color: var(--eco-color);
+    background-color: var(--eco-bg);
+    color: var(--eco-color);
+  }
+
+  /* Chừa chỗ cho thanh: nút lên đầu trang và cuối trang không bị che */
+  body.has-plan-bar .show-scroll {
+    bottom: 5.5rem;
+  }
+
+  body.has-plan-bar .footer {
+    padding-bottom: 5rem;
+  }
+
+  body.has-plan-bar .toast {
+    bottom: 5.5rem;
+  }
+}
+
+@media print {
+  .plan-bar {
+    display: none !important;
+  }
+}

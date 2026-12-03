@@ -815,6 +815,26 @@ function loadDestData(ids) {
 }
 
 /*---------- Cập nhật ----------*/
+/*---------- Thanh tóm tắt cố định (điện thoại) ----------*/
+/* Chặng đi được bằng tàu hỏa nhưng đang chọn phương tiện khác */
+const trainSwitchable = totals => [...totals.legs, totals.outbound, totals.inbound]
+    .filter(leg => leg && leg.mode !== 'train' && leg.options.some(o => o.mode === 'train'))
+
+function renderPlanBar(plan, totals) {
+    if (!plan.stops.length) return ''
+    const swap = trainSwitchable(totals)
+    return `
+        <div class="plan-bar__inner container">
+            <a href="#planner-summary" class="plan-bar__sum">
+                <strong>${formatVnd(totals.total)} <small>/ ${t('người')}</small></strong>
+                <span>${t('{n} ngày', { n: totals.days })} · ${plan.stops.length} ${t('điểm đến')}</span>
+            </a>
+            ${swap.length ? `<button type="button" class="plan-bar__btn plan-bar__btn--eco" data-action="all-train" title="${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}"><i class="ri-train-line"></i><span>${t('Đi tàu')}</span></button>` : ''}
+            <button type="button" class="plan-bar__btn plan-bar__btn--main" data-action="share"><i class="ri-share-line"></i><span>${t('Chia sẻ')}</span></button>
+        </div>
+    `
+}
+
 function renderPlanner() {
     const plan = planner.plan
     const ids = plan.stops.map(s => s.id)
@@ -844,6 +864,12 @@ function renderPlanner() {
     document.getElementById('planner-notes').innerHTML = renderNotes(plan, totals)
     document.getElementById('planner-packing').innerHTML = renderPackingBlock(plan, totals)
     document.getElementById('planner-days').innerHTML = renderDays(plan, totals)
+    const bar = document.getElementById('plan-bar')
+    if (bar) {
+        bar.innerHTML = renderPlanBar(plan, totals)
+        bar.hidden = !plan.stops.length
+        document.body.classList.toggle('has-plan-bar', plan.stops.length > 0)
+    }
     document.getElementById('planner-page').classList.toggle('planner--empty', !plan.stops.length)
     hydrateWikiImages(document.getElementById('planner-stops'))
     document.querySelector('#planner-page .planner')?.classList.add('planner--ready')
@@ -954,6 +980,14 @@ function handlePlannerClick(e) {
         }
         case 'share':
             return sharePlan()
+        case 'all-train': {
+            const swap = trainSwitchable(planTotals(plan))
+            const before = planTotals(plan).total
+            const next = { ...plan, modes: { ...(plan.modes || {}), ...Object.fromEntries(swap.map(leg => [leg.key, 'train'])) } }
+            const diff = planTotals(next).total - before
+            showToast(t('Đã chọn tàu hỏa cho {n} chặng · chi phí {change}', { n: swap.length, change: `${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${formatVnd(Math.abs(diff))}` }))
+            return commit(next)
+        }
         case 'copy-text':
             return copyText(planAsText(plan), t('Đã sao chép lịch trình dạng chữ'))
         case 'print':
@@ -1004,6 +1038,13 @@ function initPlanner() {
         }
     })
     renderPlanner()
+
+    /* Thanh tóm tắt ẩn khi khối chi phí đầy đủ đang hiện trên màn hình (tránh lặp thông tin) */
+    const summary = document.getElementById('planner-summary')
+    const bar = document.getElementById('plan-bar')
+    if (summary && bar && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => bar.classList.toggle('plan-bar--away', entry.isIntersecting)).observe(summary)
+    }
 
     /* Cập nhật mốc "đang diễn ra / tiếp theo" mỗi phút */
     setInterval(() => {

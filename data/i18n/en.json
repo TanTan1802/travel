@@ -620,7 +620,11 @@
     "Mục lục trang": "On this page",
     "Máy bay + tàu cao tốc ~{time}": "Flight + speedboat ~{time}",
     "Bay rồi đi tàu qua {port}": "Fly, then take the boat via {port}",
-    "Xem thêm": "See also"
+    "Xem thêm": "See also",
+    "Xem {n} điểm đến": "Show {n} destinations",
+    "Đổi {n} chặng sang tàu hỏa": "Switch {n} legs to the train",
+    "Đi tàu": "Train",
+    "Đã chọn tàu hỏa cho {n} chặng · chi phí {change}": "Train chosen for {n} legs · cost {change}"
   },
   "html": {
     "Vùng miền": "Region",
@@ -748,7 +752,10 @@
     "Đi tàu được": "By train",
     "Điểm đến có ga tàu hỏa": "Destinations with a railway station",
     "Về chúng tôi": "About us",
-    "Cam kết": "Our commitments"
+    "Cam kết": "Our commitments",
+    "Bộ lọc": "Filters",
+    "Đóng bộ lọc": "Close filters",
+    "Xem kết quả": "Show results"
   },
   "regions": {
     "bac": "Northern Vietnam",

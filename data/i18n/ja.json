@@ -620,7 +620,11 @@
     "Mục lục trang": "このページの目次",
     "Máy bay + tàu cao tốc ~{time}": "飛行機 + 高速船 ~{time}",
     "Bay rồi đi tàu qua {port}": "空路の後、{port}から船",
-    "Xem thêm": "関連ページ"
+    "Xem thêm": "関連ページ",
+    "Xem {n} điểm đến": "{n} か所の旅行先を見る",
+    "Đổi {n} chặng sang tàu hỏa": "{n} 区間を鉄道に変更",
+    "Đi tàu": "鉄道",
+    "Đã chọn tàu hỏa cho {n} chặng · chi phí {change}": "{n} 区間で鉄道を選択 · 費用 {change}"
   },
   "html": {
     "Vùng miền": "地域",
@@ -748,7 +752,10 @@
     "Đi tàu được": "鉄道で行ける",
     "Điểm đến có ga tàu hỏa": "鉄道駅のある目的地",
     "Về chúng tôi": "私たちについて",
-    "Cam kết": "私たちの約束"
+    "Cam kết": "私たちの約束",
+    "Bộ lọc": "絞り込み",
+    "Đóng bộ lọc": "絞り込みを閉じる",
+    "Xem kết quả": "結果を見る"
   },
   "regions": {
     "bac": "北部ベトナム",
