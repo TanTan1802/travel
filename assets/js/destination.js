@@ -444,6 +444,32 @@ function giscusTheme() {
     return document.body.classList.contains('dark-theme') ? 'dark' : 'light'
 }
 
+/* Mục lục cố định: tô đậm phần đang xem, cuộn ngang để link đang chọn luôn hiện trong thanh */
+function initDestNav() {
+    const nav = document.getElementById('dest-nav')
+    if (!nav || !('IntersectionObserver' in window)) return
+    const links = new Map([...nav.querySelectorAll('[data-nav]')].map(a => [a.dataset.nav, a]))
+    const visible = new Set()
+    const setActive = id => links.forEach((a, key) => {
+        const on = key === id
+        a.classList.toggle('dest-nav__link--active', on)
+        if (on) {
+            a.setAttribute('aria-current', 'true')
+            const inner = a.parentElement
+            inner.scrollTo({ left: a.offsetLeft - inner.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' })
+        } else a.removeAttribute('aria-current')
+    })
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)))
+        const first = [...links.keys()].find(id => visible.has(id))
+        if (first) setActive(first)
+    }, { rootMargin: '-35% 0px -55% 0px' })
+    links.forEach((_, id) => {
+        const section = document.getElementById(id)
+        if (section) observer.observe(section)
+    })
+}
+
 function initComments() {
     const el = document.getElementById('giscus')
     if (!el || !giscusEnabled()) return
@@ -517,6 +543,7 @@ if (dest) {
     initLocationMap(dest)
     initWeather(document.getElementById('weather'), dest.lat, dest.lng)
     initComments()
+    initDestNav()
     markCurrentMonth(destRoot)
     initSeasonPicker(dest)
 } else {

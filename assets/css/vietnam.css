@@ -5465,3 +5465,89 @@ body.dark-theme #destination {
 .hero-pic {
   display: contents;
 }
+
+/*=============== ĐI CÓ TRÁCH NHIỆM: MÀU & BADGE ===============*/
+/* Xanh lá rừng chỉ dùng cho nội dung bền vững – thấy màu này là thông tin đã kiểm chứng */
+:root {
+  --eco-color: hsl(145, 55%, 28%);
+  --eco-bg: hsl(145, 45%, 94%);
+  --eco-border: hsl(145, 40%, 70%);
+}
+
+body.dark-theme {
+  --eco-color: hsl(145, 55%, 78%);
+  --eco-bg: hsl(145, 30%, 17%);
+  --eco-border: hsl(145, 30%, 40%);
+}
+
+.eco-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 24px;
+  padding: .1rem .6rem;
+  border: 1px solid var(--eco-color);
+  border-radius: 999px;
+  background-color: var(--eco-bg);
+  color: var(--eco-color);
+  font-size: .8125rem;
+  font-weight: var(--font-semi-bold);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Việt Travel tự đánh giá / lấy từ dữ liệu: viền nét đứt; chứng nhận bên thứ ba: viền đặc */
+.eco-badge--self {
+  border-style: dashed;
+  border-color: var(--eco-border);
+}
+
+.eco-badge--more {
+  border-style: dashed;
+  border-color: var(--eco-border);
+}
+
+a.eco-badge:hover {
+  text-decoration: underline;
+}
+
+.dest-card__badges,
+.stay-card__badges,
+.dest-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+
+.dest-card__badges {
+  margin: -.25rem 0 var(--mb-0-75);
+}
+
+.stay-card__badges {
+  margin-bottom: .5rem;
+}
+
+.dest-hero__badges {
+  margin: -.75rem 0 var(--mb-1-5, 1.5rem);
+}
+
+.chip--eco.chip--active {
+  background-color: var(--eco-color);
+  border-color: var(--eco-color);
+  color: var(--body-color);
+}
+
+/* Link mở trang ngoài (đặt chỗ, bản đồ): mũi tên ↗ */
+.book-link__ext {
+  font-size: .85em;
+  opacity: .75;
+}
+
+.aff-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .35rem;
+  margin-top: .75rem;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}

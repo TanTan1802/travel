@@ -122,7 +122,24 @@
                 "area": { "$ref": "common.schema.json#/$defs/pair" },
                 "type": { "type": "string", "enum": ["homestay", "hotel", "resort", "boat"] },
                 "price": { "$ref": "common.schema.json#/$defs/range" },
-                "note": { "$ref": "common.schema.json#/$defs/pair" }
+                "note": { "$ref": "common.schema.json#/$defs/pair" },
+                "certifications": {
+                  "description": "Chứng nhận xanh (bên thứ ba) hoặc badge Việt Travel tự đánh giá (cong-dong, eco). Chỉ hiện khi verifiedAt trong 12 tháng gần nhất và chưa quá expires. proof: link tra cứu trên trang tổ chức cấp hoặc ảnh giấy chứng nhận.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["scheme", "verifiedAt", "proof", "verifiedBy"],
+                    "properties": {
+                      "scheme": { "type": "string", "enum": ["travelife", "green-key", "bong-sen-xanh", "vita-green", "tinh-da-nang", "cong-dong", "eco"] },
+                      "level": { "type": "string", "maxLength": 30 },
+                      "verifiedAt": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$" },
+                      "expires": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$" },
+                      "proof": { "type": "string", "pattern": "^https://" },
+                      "verifiedBy": { "type": "string", "minLength": 2 }
+                    }
+                  }
+                }
               }
             }
           }

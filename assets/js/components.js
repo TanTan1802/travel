@@ -33,6 +33,68 @@ function favoriteButton(id, { withLabel = false } = {}) {
     `
 }
 
+/*==================== BADGE "ĐI CÓ TRÁCH NHIỆM" ====================*/
+/*
+ * Hai loại badge, phân biệt bằng hình thức (xem trang Phần 5 của kế hoạch):
+ * - Chứng nhận của bên thứ ba (Travelife, Green Key, Bông Sen Xanh, VITA Green, bộ tiêu chí tỉnh): viền đặc.
+ * - Việt Travel tự đánh giá (Cộng đồng, Eco) hoặc lấy từ dữ liệu (Đi tàu được): viền nét đứt.
+ * Chứng nhận chỉ hiện khi còn hạn và được xác minh trong 12 tháng gần nhất – quá hạn thì tự ẩn.
+ */
+const CERT_SCHEMES = {
+    'travelife': { name: 'Travelife', icon: 'ri-shield-check-line', third: true },
+    'green-key': { name: 'Green Key', icon: 'ri-shield-check-line', third: true },
+    'bong-sen-xanh': { name: ['Bông Sen Xanh', 'Green Lotus'], icon: 'ri-shield-check-line', third: true },
+    'vita-green': { name: 'VITA Green', icon: 'ri-shield-check-line', third: true },
+    'tinh-da-nang': { name: ['Lưu trú xanh Đà Nẵng', 'Da Nang green lodging'], icon: 'ri-shield-check-line', third: true },
+    'cong-dong': { name: ['Cộng đồng', 'Community-run'], icon: 'ri-community-line', third: false },
+    'eco': { name: 'Eco', icon: 'ri-leaf-line', third: false },
+}
+const CERT_MAX_AGE_MONTHS = 12
+const monthNumber = ym => { const [y, m] = ym.split('-').map(Number); return y * 12 + m - 1 }
+
+/* Chứng nhận còn hiệu lực tại thời điểm today: đã xác minh, chưa quá 12 tháng, chưa hết hạn */
+function activeCertifications(list = [], today = new Date()) {
+    const now = today.getFullYear() * 12 + today.getMonth()
+    return list.filter(c => CERT_SCHEMES[c.scheme]
+        && monthNumber(c.verifiedAt) <= now
+        && now - monthNumber(c.verifiedAt) < CERT_MAX_AGE_MONTHS
+        && (!c.expires || monthNumber(c.expires) >= now))
+}
+
+const monthYear = ym => { const [y, m] = ym.split('-'); return `${Number(m)}/${y}` }
+
+function ecoBadge({ icon, label, title = '', self = false, href = '' }) {
+    const cls = `eco-badge${self ? ' eco-badge--self' : ''}`
+    const inner = `<i class="${icon}" aria-hidden="true"></i> ${label}`
+    const tip = title ? ` title="${title}"` : ''
+    return href
+        ? `<a class="${cls}" href="${href}" target="_blank" rel="noopener"${tip}>${inner}</a>`
+        : `<span class="${cls}"${tip}>${inner}</span>`
+}
+
+/* Badge cho danh sách chứng nhận (chỗ ở, trải nghiệm): link tới trang tra cứu của tổ chức cấp */
+const certBadges = (list, today) => activeCertifications(list, today).map(c => {
+    const scheme = CERT_SCHEMES[c.scheme]
+    const name = `${pickLang(scheme.name)}${c.level ? ` ${c.level}` : ''}`
+    const title = scheme.third
+        ? t('{name} · Việt Travel xác minh {date}', { name, date: monthYear(c.verifiedAt) })
+        : t('{name} · Việt Travel đánh giá {date}', { name, date: monthYear(c.verifiedAt) })
+    return ecoBadge({ icon: scheme.icon, label: name, title, self: !scheme.third, href: c.proof })
+})
+
+/* Ga tàu hỏa gần điểm đến: DEST_RAIL (sinh khi build cho trang không nạp PLACES) hoặc PLACES */
+const railStationOf = id => (typeof DEST_RAIL !== 'undefined' && DEST_RAIL[id]) || (placesOf(id) || {}).rail || ''
+
+/* Badge của điểm đến (hiện tại lấy từ dữ liệu: có ga tàu hỏa) */
+function destinationBadges(d) {
+    const station = railStationOf(d.id)
+    return station ? [ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), self: true })] : []
+}
+
+/* Thẻ chỉ hiện tối đa 2 badge, phần còn lại gộp thành "+n" */
+const BADGES_ON_CARD = 2
+const badgeRow = (badges, cls) => (badges.length ? `<div class="${cls}">${badges.slice(0, BADGES_ON_CARD).join('')}${badges.length > BADGES_ON_CARD ? `<span class="eco-badge eco-badge--more">+${badges.length - BADGES_ON_CARD}</span>` : ''}</div>` : '')
+
 function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
     return `
         <div class="dest-card-wrap">
@@ -45,6 +107,7 @@ function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">${d.name}</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> ${d.province}</span>
+                    ${badgeRow(destinationBadges(d), 'dest-card__badges')}
                     ${hint ? `<span class="dest-card__hint"><i class="${hintIcon}"></i> ${hint}</span>` : ''}
                     <p class="dest-card__tagline">${d.tagline}</p>
                     <div class="dest-card__tags">
@@ -72,22 +135,42 @@ function shortVnd(n) {
     }
     return `${Math.round(n / 1000)}k`
 }
-/* Link đặt chỗ có mã đối tác (SITE_CONFIG.affiliate) – không có mã thì giữ nguyên link */
-function affiliateUrl(url) {
+/* Quy tắc mã đối tác (SITE_CONFIG.affiliate) khớp với tên miền của link: { wrap } | { params } | null */
+function affiliateRule(url) {
     const aff = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.affiliate
-    if (!aff) return url
+    if (!aff) return null
     let host = ''
-    try { host = new URL(url).hostname.replace(/^www\./, '') } catch { return url }
+    try { host = new URL(url).hostname.replace(/^www\./, '') } catch { return null }
     const match = rules => Object.entries(rules || {}).find(([h, v]) => v && (host === h || host.endsWith(`.${h}`)))
     const wrap = match(aff.wrap)
-    if (wrap) return wrap[1].replace('{url}', encodeURIComponent(url))
+    if (wrap) return { wrap: wrap[1] }
     const params = match(aff.params)
-    return params ? `${url}${url.includes('?') ? '&' : '?'}${params[1].replace(/^[?&]/, '')}` : url
+    return params ? { params: params[1] } : null
+}
+/* Link đặt chỗ có mã đối tác – không có mã thì giữ nguyên link */
+function affiliateUrl(url) {
+    const rule = affiliateRule(url)
+    if (!rule) return url
+    if (rule.wrap) return rule.wrap.replace('{url}', encodeURIComponent(url))
+    return `${url}${url.includes('?') ? '&' : '?'}${rule.params.replace(/^[?&]/, '')}`
 }
 const affiliateActive = () => {
     const aff = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.affiliate
     return Boolean(aff && [...Object.values(aff.params || {}), ...Object.values(aff.wrap || {})].some(Boolean))
 }
+/* Link đã gắn mã đối tác: link bọc (wrap) hoặc có chuỗi params ở cuối */
+function isAffiliateLink(url) {
+    const aff = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.affiliate
+    if (!aff) return false
+    const wraps = Object.values(aff.wrap || {}).filter(Boolean).map(w => w.split('{url}')[0])
+    if (wraps.some(prefix => prefix && url.startsWith(prefix))) return true
+    const rule = affiliateRule(url)
+    return Boolean(rule && rule.params && url.includes(rule.params.replace(/^[?&]/, '')))
+}
+/* Ghi chú minh bạch đặt dưới các khối có link đặt chỗ (chỉ khi đã bật mã đối tác) */
+const affiliateNote = () => (affiliateActive()
+    ? `<p class="aff-note"><i class="ri-information-line"></i> ${t('Một số link đặt chỗ có mã giới thiệu: Việt Travel có thể nhận hoa hồng, giá bạn trả không đổi.')}</p>`
+    : '')
 /* Tìm vé trải nghiệm trên Klook theo tên tiếng Anh của điểm */
 const ticketSearchUrl = name => affiliateUrl(`https://www.klook.com/en-US/search/?query=${encodeURIComponent(name)}`)
 
@@ -310,9 +393,13 @@ function transportLinks(a, b, mode, date = '') {
     return [...links.filter(l => l.mode === mode), ...links.filter(l => l.mode !== mode)]
 }
 
-const linkButtons = links => links.map(l => `
-    <a href="${l.url}" target="_blank" rel="noopener" class="book-link"><i class="${l.icon}"></i> ${l.label}</a>
-`).join('')
+/* Nút link đặt chỗ / ra trang ngoài: icon ↗ cho biết mở trang khác, link có mã đối tác gắn rel="sponsored" */
+const linkButtons = links => links.map(l => {
+    const sponsored = isAffiliateLink(l.url)
+    return `
+    <a href="${l.url}" target="_blank" rel="noopener${sponsored ? ' sponsored' : ''}" class="book-link book-link--ext"><i class="${l.icon}"></i> ${l.label}<i class="ri-arrow-right-up-line book-link__ext" aria-hidden="true"></i></a>
+`
+}).join('')
 
 /*==================== CHI PHÍ CHI TIẾT THEO MỨC CHI TIÊU ====================*/
 /*

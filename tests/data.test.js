@@ -935,12 +935,12 @@ test('chính sách bảo mật: có ở 5 ngôn ngữ, chân trang liên kết t
 test('link đối tác (affiliate): để trống giữ nguyên link, có mã thì thêm tham số hoặc bọc link đúng trang', () => {
     const vm = require('vm')
     const src = fs.readFileSync(path.join(ROOT, 'assets/js/components.js'), 'utf8')
-    const start = src.indexOf('function affiliateUrl(')
+    const start = src.indexOf('function affiliateRule(')
     const code = src.slice(start, src.indexOf('const priceRange', start))
     const run = affiliate => {
         const ctx = { SITE_CONFIG: { affiliate }, URL }
         vm.createContext(ctx)
-        vm.runInContext(`${code}; this.affiliateUrl = affiliateUrl; this.affiliateActive = affiliateActive`, ctx)
+        vm.runInContext(`${code}; this.affiliateUrl = affiliateUrl; this.affiliateActive = affiliateActive; this.isAffiliateLink = isAffiliateLink`, ctx)
         return ctx
     }
     const off = run({ params: { 'booking.com': '' }, wrap: { 'klook.com': '' } })
@@ -951,4 +951,38 @@ test('link đối tác (affiliate): để trống giữ nguyên link, có mã th
     assert.equal(on.affiliateUrl('https://www.klook.com/en-US/search/?query=a b'), `https://aff.example/r?aid=9&k_site=${encodeURIComponent('https://www.klook.com/en-US/search/?query=a b')}`)
     assert.equal(on.affiliateUrl('https://www.airbnb.com/s/x'), 'https://www.airbnb.com/s/x', 'trang không có mã giữ nguyên')
     assert.equal(on.affiliateActive(), true)
+    /* rel="sponsored" chỉ cho link đã gắn mã */
+    assert.equal(on.isAffiliateLink(on.affiliateUrl('https://www.booking.com/searchresults.html?ss=Hue')), true)
+    assert.equal(on.isAffiliateLink(on.affiliateUrl('https://www.klook.com/en-US/search/?query=a')), true)
+    assert.equal(on.isAffiliateLink('https://www.airbnb.com/s/x'), false)
+    assert.equal(off.isAffiliateLink('https://www.booking.com/searchresults.html?ss=Hue'), false)
+})
+
+test('chứng nhận xanh: chỉ hiện khi xác minh trong 12 tháng và chưa hết hạn; badge "Đi tàu được" theo ga tàu', () => {
+    const vm = require('vm')
+    const src = fs.readFileSync(path.join(ROOT, 'assets/js/components.js'), 'utf8')
+    const start = src.indexOf('const CERT_SCHEMES')
+    const code = src.slice(start, src.indexOf('function destinationCard(', start))
+    const ctx = { PLACES: site.PLACES, LANG: 'vi', t: (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) }
+    vm.createContext(ctx)
+    vm.runInContext(`const placesOf = id => PLACES[id] || null; const pickLang = p => (Array.isArray(p) ? p[0] : p);
+        ${code}; Object.assign(this, { activeCertifications, certBadges, destinationBadges, badgeRow })`, ctx)
+    const today = new Date(2026, 11, 3)
+    const cert = (scheme, verifiedAt, expires) => ({ scheme, verifiedAt, expires, proof: 'https://example.org/x', verifiedBy: 'Việt Travel' })
+    const list = [
+        cert('green-key', '2026-06', '2027-06'),
+        cert('travelife', '2025-11'),
+        cert('vita-green', '2026-01', '2026-11'),
+        cert('khong-ro', '2026-10'),
+        cert('eco', '2027-01'),
+    ]
+    assert.deepEqual(ctx.activeCertifications(list, today).map(c => c.scheme), ['green-key'], 'quá 12 tháng, hết hạn, lạ hoặc xác minh ở tương lai đều bị ẩn')
+    const [badge] = ctx.certBadges([cert('cong-dong', '2026-10')], today)
+    assert.match(badge, /eco-badge--self/, 'badge tự đánh giá có viền nét đứt')
+    assert.match(badge, /href="https:\/\/example.org\/x"/)
+    assert.doesNotMatch(ctx.certBadges([cert('green-key', '2026-10')], today)[0], /eco-badge--self/)
+    assert.equal(ctx.destinationBadges({ id: 'sa-pa' }).length, 1)
+    assert.equal(ctx.destinationBadges({ id: 'vinh-ha-long' }).length, 0)
+    assert.match(ctx.badgeRow(['a', 'b', 'c'], 'row'), /\+1/)
+    assert.equal(ctx.badgeRow([], 'row'), '')
 })
