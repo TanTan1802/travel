@@ -3207,6 +3207,11 @@ body.dark-theme .book-link:hover {
   padding-bottom: 1rem;
 }
 
+/* Link dài (địa chỉ GitHub…) xuống dòng thay vì tràn ngang trên điện thoại */
+.guide__body a {
+  overflow-wrap: anywhere;
+}
+
 .guide__toc {
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius);
@@ -3333,6 +3338,14 @@ body.dark-theme {
   .guide {
     grid-template-columns: 260px 1fr;
     align-items: start;
+  }
+
+  /* Trang không có mục lục (chính sách, giới thiệu, cam kết…): bài chiếm cả hàng, giới hạn độ rộng để dễ đọc */
+  .guide > .guide__body:only-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
   }
 
   .guide__toc {

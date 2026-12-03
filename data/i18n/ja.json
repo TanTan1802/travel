@@ -617,7 +617,10 @@
     "Đi tàu được": "鉄道で行ける",
     "Có tàu hỏa tới ga {station}": "{station}駅まで列車あり",
     "Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.": "2名1泊の目安料金です。祝日・テト・週末は高くなります。",
-    "Mục lục trang": "このページの目次"
+    "Mục lục trang": "このページの目次",
+    "Máy bay + tàu cao tốc ~{time}": "飛行機 + 高速船 ~{time}",
+    "Bay rồi đi tàu qua {port}": "空路の後、{port}から船",
+    "Xem thêm": "関連ページ"
   },
   "html": {
     "Vùng miền": "地域",
@@ -743,7 +746,9 @@
     "Xóa lịch sử": "履歴を消去",
     "Bạn đã xem gần đây": "最近見たページ",
     "Đi tàu được": "鉄道で行ける",
-    "Điểm đến có ga tàu hỏa": "鉄道駅のある目的地"
+    "Điểm đến có ga tàu hỏa": "鉄道駅のある目的地",
+    "Về chúng tôi": "私たちについて",
+    "Cam kết": "私たちの約束"
   },
   "regions": {
     "bac": "北部ベトナム",

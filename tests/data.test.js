@@ -14,6 +14,10 @@ const site = loadBrowserScripts(
     ['LOCAL_IMAGES', 'TRANSLATION_EN', 'DESTINATIONS', 'ITINERARIES', 'REGIONS', 'CATEGORIES', 'TOUR_LENGTHS', 'PLACES', 'STAY_TYPES', 'SIGHTS'],
 )
 const { DESTINATIONS, ITINERARIES, TRANSLATION_EN: EN, REGIONS, CATEGORIES } = site
+/* Bản ko / zh / ja của tour, trekking, lễ hội, cẩm nang… chưa dịch: có trang nhưng noindex, không nằm trong sitemap */
+const assertSitemap = (sitemap, p, url, rel) => (['', 'en/'].includes(p)
+    ? assert.ok(sitemap.includes(url), `sitemap thiếu ${rel}`)
+    : assert.ok(!sitemap.includes(url), `${rel} chưa dịch, không được có trong sitemap`))
 /* Tên một quán có thật trong dữ liệu – dùng để kiểm tra gói JS trang kế hoạch không nạp sẵn mọi quán */
 const PLACES_SAMPLE = site.PLACES['hoi-an'].eats[0].name
 
@@ -508,7 +512,7 @@ test('trekking: mỗi cung có trang ở mọi ngôn ngữ, có trong sitemap, l
         for (const tr of treks) {
             const rel = `${p}trekking/${tr.id}/index.html`
             assert.ok(fs.existsSync(path.join(ROOT, rel)), `chưa build ${rel}`)
-            assert.ok(sitemap.includes(`${SITE_URL}${p}trekking/${tr.id}/`), `sitemap thiếu ${rel}`)
+            assertSitemap(sitemap, p, `${SITE_URL}${p}trekking/${tr.id}/`, rel)
         }
     }
     for (const tr of treks) {
@@ -661,7 +665,7 @@ test('bộ lọc biển: mọi điểm đến biển có kiểu biển, tên ki�
 test('lịch lễ hội (le-hoi/): mọi sự kiện xuất hiện đúng một lần, có bộ lọc loại / miền, có trong sitemap', () => {
     const EVENTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/events.json'), 'utf8')).events
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
-    for (const p of LANG_PREFIXES) assert.ok(sitemap.includes(`${SITE_URL}${p}le-hoi/<`), `sitemap thiếu ${p}le-hoi/`)
+    for (const p of LANG_PREFIXES) assertSitemap(sitemap, p, `${SITE_URL}${p}le-hoi/<`, `${p}le-hoi/`)
     const html = fs.readFileSync(path.join(ROOT, 'le-hoi/index.html'), 'utf8')
     const cards = [...html.matchAll(/<li class="event event--(\w+)"[^>]*data-type="(\w+)" data-regions="([a-z ]+)"/g)]
     assert.equal(cards.length, EVENTS.length, 'số thẻ sự kiện khác số sự kiện trong data/events.json')
@@ -691,6 +695,7 @@ test('lập kế hoạch: quãng đường bộ thật (ROUTES), nhiều phươn
         vm.runInNewContext(`const ROUTES = ${JSON.stringify(routes)};\n${files.map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n')}
             ;this.leg = (a, b) => legInfo(getDestination(a), getDestination(b), 'saving')
             ;this.options = (a, b) => transportOptions(getDestination(a), getDestination(b), 'saving')
+            ;this.isIsland = id => isIslandDest(id)
             ;this.totals = plan => planTotals(plan)
             ;this.toQuery = plan => planToQuery(plan)
             ;this.fromQuery = q => planFromQuery(q)
@@ -726,6 +731,23 @@ test('lập kế hoạch: quãng đường bộ thật (ROUTES), nhiều phươn
     assert.ok(!island.options.some(o => o.mode === 'road'), 'không đi đường bộ ra đảo')
     assert.deepEqual([...opts('phu-quoc', 'con-dao').options.map(o => o.mode)], ['flight'], 'đảo – đảo chỉ có máy bay')
     assert.equal(opts('ha-noi', 'cat-ba').recommended, 'boat', 'Cát Bà: xe + tàu cao tốc')
+    /* Đảo không có sân bay, đi từ xa: bay tới sân bay gần đảo rồi ra cảng (không gợi ý 30+ giờ xe + tàu) */
+    const sgCatBa = opts('sai-gon', 'cat-ba')
+    assert.equal(sgCatBa.recommended, 'flight')
+    const flyBoat = sgCatBa.options.find(o => o.mode === 'flight')
+    assert.ok(flyBoat.port && flyBoat.hours < 6, `Sài Gòn – Cát Bà: bay + tàu (${flyBoat.hours} giờ)`)
+    assert.ok(flyBoat.cost > 1300000, 'giá gồm vé bay + xe ra cảng + tàu')
+    assert.equal(opts('cat-ba', 'co-to').recommended, 'boat', 'Cát Bà – Cô Tô: tàu – xe – tàu, không đi đường bộ')
+    assert.ok(!opts('cat-ba', 'co-to').options.some(o => o.mode === 'road'))
+    for (const a of DESTINATIONS) {
+        for (const b of DESTINATIONS) {
+            if (a.id >= b.id) continue
+            const r = opts(a.id, b.id)
+            const best = r.options.find(o => o.mode === r.recommended)
+            assert.ok(best.hours <= 14, `${a.id} → ${b.id}: phương án gợi ý mất ${best.hours} giờ`)
+            if ([a.id, b.id].some(id => measured.isIsland(id))) assert.ok(!r.options.some(o => o.mode === 'road'), `${a.id} → ${b.id}: không có đường bộ ra đảo`)
+        }
+    }
 
     /* Chọn phương tiện cho từng chặng: lưu trong plan.modes, chia sẻ qua URL (t=...) */
     const plan = { stops: [{ id: 'hue', days: 2 }, { id: 'da-nang', days: 2 }], tier: 'saving', origin: 'ha-noi', modes: {} }
@@ -881,7 +903,7 @@ test('tour & combo: mỗi tour có trang ở 5 ngôn ngữ, có trong sitemap, t
         for (const tp of tours) {
             const rel = `${p}tour/${tp.id}/index.html`
             assert.ok(fs.existsSync(path.join(ROOT, rel)), `chưa build ${rel}`)
-            assert.ok(sitemap.includes(`${SITE_URL}${p}tour/${tp.id}/`), `sitemap thiếu ${rel}`)
+            assertSitemap(sitemap, p, `${SITE_URL}${p}tour/${tp.id}/`, rel)
         }
     }
     for (const tp of tours) {
@@ -985,4 +1007,27 @@ test('chứng nhận xanh: chỉ hiện khi xác minh trong 12 tháng và chưa 
     assert.equal(ctx.destinationBadges({ id: 'vinh-ha-long' }).length, 0)
     assert.match(ctx.badgeRow(['a', 'b', 'c'], 'row'), /\+1/)
     assert.equal(ctx.badgeRow([], 'row'), '')
+})
+
+test('trang tin cậy & bản ko/zh/ja chưa dịch: noindex, bỏ khỏi sitemap và hreflang', () => {
+    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+    for (const slug of ['ve-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']) {
+        for (const prefix of ['', 'en/']) {
+            const html = fs.readFileSync(path.join(ROOT, `${prefix}${slug}/index.html`), 'utf8')
+            assert.doesNotMatch(html, /name="robots"/, `${prefix}${slug}: phải được index`)
+            assert.ok(sitemap.includes(`/${prefix}${slug}/</loc>`), `${prefix}${slug}: thiếu trong sitemap`)
+        }
+    }
+    /* Trang cách tính chi phí lấy hằng số thật từ code */
+    assert.match(fs.readFileSync(path.join(ROOT, 'cach-tinh-chi-phi/index.html'), 'utf8'), /60\.000đ\/ngày/)
+    for (const rel of ['ko/cam-nang/index.html', 'zh/tour/index.html', 'ja/le-hoi/index.html', 'ko/cam-ket/index.html', 'ja/thang/1/index.html']) {
+        assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf8'), /<meta name="robots" content="noindex, follow">/, `${rel}: thiếu noindex`)
+        assert.ok(!sitemap.includes(`/${rel.replace('index.html', '')}</loc>`), `${rel}: không được có trong sitemap`)
+    }
+    /* Bản tiếng Việt / Anh không trỏ hreflang tới bản chưa dịch; trang đã dịch (điểm đến) vẫn đủ 5 ngôn ngữ */
+    const guide = fs.readFileSync(path.join(ROOT, 'cam-nang/index.html'), 'utf8')
+    assert.doesNotMatch(guide, /<link rel="alternate" hreflang="(ko|ja|zh-Hans)"/)
+    const dest = fs.readFileSync(path.join(ROOT, 'ko/diem-den/hoi-an/index.html'), 'utf8')
+    assert.doesNotMatch(dest, /name="robots"/)
+    assert.equal((dest.match(/<link rel="alternate" hreflang=/g) || []).length, 6)
 })
