@@ -620,7 +620,11 @@
     "Mục lục trang": "本页目录",
     "Máy bay + tàu cao tốc ~{time}": "飞机 + 快艇 ~{time}",
     "Bay rồi đi tàu qua {port}": "先飞，再经{port}乘船",
-    "Xem thêm": "另见"
+    "Xem thêm": "另见",
+    "Xem {n} điểm đến": "查看 {n} 个目的地",
+    "Đổi {n} chặng sang tàu hỏa": "将 {n} 段改为火车",
+    "Đi tàu": "火车",
+    "Đã chọn tàu hỏa cho {n} chặng · chi phí {change}": "已为 {n} 段选择火车 · 费用 {change}"
   },
   "html": {
     "Vùng miền": "地区",
@@ -748,7 +752,10 @@
     "Đi tàu được": "可乘火车",
     "Điểm đến có ga tàu hỏa": "有火车站的目的地",
     "Về chúng tôi": "关于我们",
-    "Cam kết": "我们的承诺"
+    "Cam kết": "我们的承诺",
+    "Bộ lọc": "筛选",
+    "Đóng bộ lọc": "关闭筛选",
+    "Xem kết quả": "查看结果"
   },
   "regions": {
     "bac": "越南北部",

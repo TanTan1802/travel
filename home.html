@@ -255,39 +255,54 @@
                             <input type="search" id="explore-search" class="explore__input" placeholder="Tìm điểm đến, tỉnh thành, món ăn...">
                         </div>
 
-                        <div class="filter-panel__groups">
-                            <div class="filter-group">
-                                <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> Vùng miền</span>
-                                <div class="segmented" id="region-filters" role="group" aria-label="Lọc theo vùng miền"></div>
+                        <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-sheet">
+                            <i class="ri-equalizer-line"></i> Bộ lọc <span class="filter-toggle__count" id="filter-count" hidden>0</span>
+                        </button>
+
+                        <div class="filter-sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+                            <div class="filter-sheet__head">
+                                <strong class="filter-sheet__title" id="filter-sheet-title">Bộ lọc</strong>
+                                <button type="button" class="filter-sheet__close" id="filter-sheet-close" aria-label="Đóng bộ lọc"><i class="ri-close-line"></i></button>
                             </div>
-                            <div class="filter-group">
-                                <span class="filter-group__label"><i class="ri-compass-3-line"></i> Loại hình</span>
-                                <div class="chip-row" id="category-filters" role="group" aria-label="Lọc theo loại hình"></div>
+                            <div class="filter-panel__groups">
+                                <div class="filter-group">
+                                    <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> Vùng miền</span>
+                                    <div class="segmented" id="region-filters" role="group" aria-label="Lọc theo vùng miền"></div>
+                                </div>
+                                <div class="filter-group">
+                                    <span class="filter-group__label"><i class="ri-compass-3-line"></i> Loại hình</span>
+                                    <div class="chip-row" id="category-filters" role="group" aria-label="Lọc theo loại hình"></div>
+                                </div>
+                                <div class="filter-group filter-group--beach">
+                                    <span class="filter-group__label"><i class="ri-sun-line"></i> Kiểu biển</span>
+                                    <div class="chip-row" id="beach-filters" role="group" aria-label="Lọc theo kiểu biển"></div>
+                                </div>
+                                <div class="filter-group filter-group--inline">
+                                    <label class="month-filter">
+                                        <i class="ri-calendar-event-line"></i>
+                                        <select id="month-filter" aria-label="Lọc theo tháng đi"></select>
+                                    </label>
+                                    <label class="month-filter">
+                                        <i class="ri-wallet-3-line"></i>
+                                        <select id="budget-filter" aria-label="Lọc theo ngân sách"></select>
+                                    </label>
+                                    <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
+                                        <i class="ri-heart-3-fill"></i> Yêu thích <span class="chip__count" id="fav-count">0</span>
+                                    </button>
+                                    <button type="button" class="chip chip--eco" id="rail-filter" aria-pressed="false" title="Điểm đến có ga tàu hỏa">
+                                        <i class="ri-train-line"></i> Đi tàu được
+                                    </button>
+                                    <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
+                                        <i class="ri-focus-3-line"></i> Gần tôi
+                                    </button>
+                                </div>
                             </div>
-                            <div class="filter-group filter-group--beach">
-                                <span class="filter-group__label"><i class="ri-sun-line"></i> Kiểu biển</span>
-                                <div class="chip-row" id="beach-filters" role="group" aria-label="Lọc theo kiểu biển"></div>
-                            </div>
-                            <div class="filter-group filter-group--inline">
-                                <label class="month-filter">
-                                    <i class="ri-calendar-event-line"></i>
-                                    <select id="month-filter" aria-label="Lọc theo tháng đi"></select>
-                                </label>
-                                <label class="month-filter">
-                                    <i class="ri-wallet-3-line"></i>
-                                    <select id="budget-filter" aria-label="Lọc theo ngân sách"></select>
-                                </label>
-                                <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
-                                    <i class="ri-heart-3-fill"></i> Yêu thích <span class="chip__count" id="fav-count">0</span>
-                                </button>
-                                <button type="button" class="chip chip--eco" id="rail-filter" aria-pressed="false" title="Điểm đến có ga tàu hỏa">
-                                    <i class="ri-train-line"></i> Đi tàu được
-                                </button>
-                                <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
-                                    <i class="ri-focus-3-line"></i> Gần tôi
-                                </button>
+                            <div class="filter-sheet__foot">
+                                <button type="button" class="filter-reset filter-sheet__reset" id="filter-sheet-reset"><i class="ri-refresh-line"></i> Xóa bộ lọc</button>
+                                <button type="button" class="button filter-sheet__apply" id="filter-sheet-apply">Xem kết quả</button>
                             </div>
                         </div>
+                        <div class="filter-sheet__backdrop" id="filter-sheet-backdrop" hidden></div>
 
                         <div class="filter-panel__footer">
                             <div class="filter-panel__status">

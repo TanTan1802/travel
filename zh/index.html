@@ -13,7 +13,7 @@
         <link rel="preload" href="../assets/fonts/open-sans-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/open-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/remixicon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../assets/css/site-53ec2a22f5.css">
+        <link rel="stylesheet" href="../assets/css/site-0f7a93edb4.css">
 
         <link rel="canonical" href="https://viet-travel.congtan5918.workers.dev/zh/">
         <!-- build:alternate -->
@@ -254,39 +254,54 @@
                             <input type="search" id="explore-search" class="explore__input" placeholder="搜索目的地、省份、美食...">
                         </div>
 
-                        <div class="filter-panel__groups">
-                            <div class="filter-group">
-                                <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> 地区</span>
-                                <div class="segmented" id="region-filters" role="group" aria-label="按地区筛选"></div>
+                        <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-sheet">
+                            <i class="ri-equalizer-line"></i> 筛选 <span class="filter-toggle__count" id="filter-count" hidden>0</span>
+                        </button>
+
+                        <div class="filter-sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+                            <div class="filter-sheet__head">
+                                <strong class="filter-sheet__title" id="filter-sheet-title">筛选</strong>
+                                <button type="button" class="filter-sheet__close" id="filter-sheet-close" aria-label="关闭筛选"><i class="ri-close-line"></i></button>
                             </div>
-                            <div class="filter-group">
-                                <span class="filter-group__label"><i class="ri-compass-3-line"></i> 类型</span>
-                                <div class="chip-row" id="category-filters" role="group" aria-label="按类型筛选"></div>
+                            <div class="filter-panel__groups">
+                                <div class="filter-group">
+                                    <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> 地区</span>
+                                    <div class="segmented" id="region-filters" role="group" aria-label="按地区筛选"></div>
+                                </div>
+                                <div class="filter-group">
+                                    <span class="filter-group__label"><i class="ri-compass-3-line"></i> 类型</span>
+                                    <div class="chip-row" id="category-filters" role="group" aria-label="按类型筛选"></div>
+                                </div>
+                                <div class="filter-group filter-group--beach">
+                                    <span class="filter-group__label"><i class="ri-sun-line"></i> 海滩类型</span>
+                                    <div class="chip-row" id="beach-filters" role="group" aria-label="按海滩类型筛选"></div>
+                                </div>
+                                <div class="filter-group filter-group--inline">
+                                    <label class="month-filter">
+                                        <i class="ri-calendar-event-line"></i>
+                                        <select id="month-filter" aria-label="按出行月份筛选"></select>
+                                    </label>
+                                    <label class="month-filter">
+                                        <i class="ri-wallet-3-line"></i>
+                                        <select id="budget-filter" aria-label="按预算筛选"></select>
+                                    </label>
+                                    <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
+                                        <i class="ri-heart-3-fill"></i> 收藏 <span class="chip__count" id="fav-count">0</span>
+                                    </button>
+                                    <button type="button" class="chip chip--eco" id="rail-filter" aria-pressed="false" title="有火车站的目的地">
+                                        <i class="ri-train-line"></i> 可乘火车
+                                    </button>
+                                    <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
+                                        <i class="ri-focus-3-line"></i> 我附近
+                                    </button>
+                                </div>
                             </div>
-                            <div class="filter-group filter-group--beach">
-                                <span class="filter-group__label"><i class="ri-sun-line"></i> 海滩类型</span>
-                                <div class="chip-row" id="beach-filters" role="group" aria-label="按海滩类型筛选"></div>
-                            </div>
-                            <div class="filter-group filter-group--inline">
-                                <label class="month-filter">
-                                    <i class="ri-calendar-event-line"></i>
-                                    <select id="month-filter" aria-label="按出行月份筛选"></select>
-                                </label>
-                                <label class="month-filter">
-                                    <i class="ri-wallet-3-line"></i>
-                                    <select id="budget-filter" aria-label="按预算筛选"></select>
-                                </label>
-                                <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
-                                    <i class="ri-heart-3-fill"></i> 收藏 <span class="chip__count" id="fav-count">0</span>
-                                </button>
-                                <button type="button" class="chip chip--eco" id="rail-filter" aria-pressed="false" title="有火车站的目的地">
-                                    <i class="ri-train-line"></i> 可乘火车
-                                </button>
-                                <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
-                                    <i class="ri-focus-3-line"></i> 我附近
-                                </button>
+                            <div class="filter-sheet__foot">
+                                <button type="button" class="filter-reset filter-sheet__reset" id="filter-sheet-reset"><i class="ri-refresh-line"></i> 清除筛选</button>
+                                <button type="button" class="button filter-sheet__apply" id="filter-sheet-apply">查看结果</button>
                             </div>
                         </div>
+                        <div class="filter-sheet__backdrop" id="filter-sheet-backdrop" hidden></div>
 
                         <div class="filter-panel__footer">
                             <div class="filter-panel__status">
@@ -1630,7 +1645,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../'; window.SITE_LANG = 'zh'</script>
-        <script defer src="../assets/js/dist/d44af27a44.js"></script>
+        <script defer src="../assets/js/dist/ac2ec4f43f.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

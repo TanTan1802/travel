@@ -602,6 +602,40 @@ test('giao diện tối và sáng: chữ đủ tương phản với nền (WCAG 
     assert.deepEqual(problems, [], `chữ khó đọc:\n${problems.join('\n')}`)
 })
 
+test('điện thoại: bảng lọc trượt ở Khám phá, thanh tóm tắt ở trang kế hoạch', async () => {
+    const mobile = { viewport: { width: 375, height: 800 } }
+    const home = await openPage('index.html', mobile)
+    const { page } = home
+    const sheetOpen = () => page.$eval('#filter-sheet', el => el.classList.contains('filter-sheet--open'))
+    assert.ok(!(await page.isVisible('#region-filters')), 'bộ lọc ẩn trong bảng trượt cho tới khi bấm "Bộ lọc"')
+    await page.click('#filter-toggle')
+    assert.ok(await sheetOpen())
+    assert.equal(await page.getAttribute('#filter-sheet', 'role'), 'dialog')
+    await page.click('#region-filters .chip[data-value="bac"]')
+    await page.click('#rail-filter')
+    assert.equal(await page.textContent('#filter-count'), '2', 'nút "Bộ lọc" đếm số bộ lọc đang bật')
+    const shown = await page.$$eval('#dest-grid .dest-card', c => c.length)
+    assert.match(await page.textContent('#filter-sheet-apply'), new RegExp(`${shown}`))
+    await page.click('#filter-sheet-apply')
+    assert.ok(!(await sheetOpen()))
+    assert.ok(!(await page.$eval('body', b => b.classList.contains('sheet-open'))), 'đóng bảng thì mở khóa cuộn trang')
+    await page.click('#filter-toggle')
+    await page.keyboard.press('Escape')
+    assert.ok(!(await sheetOpen()), 'Esc đóng bảng lọc')
+    assert.deepEqual(home.errors, [])
+    await home.close()
+
+    const plan = await openPage('ke-hoach/index.html?p=ha-noi.2,hue.2,da-nang.2', mobile)
+    await plan.page.waitForSelector('#plan-bar:not([hidden]) .plan-bar__sum')
+    assert.match(await plan.page.textContent('#plan-bar'), /6 ngày/)
+    /* "Đi tàu": đổi mọi chặng có tàu sang tàu hỏa */
+    await plan.page.click('#plan-bar [data-action="all-train"]')
+    assert.equal(await plan.page.$$eval('.leg__mode--active', a => a.filter(b => b.dataset.mode !== 'train').length), 0)
+    assert.equal(await plan.page.$('#plan-bar [data-action="all-train"]'), null, 'hết chặng đổi được thì ẩn nút')
+    assert.deepEqual(plan.errors, [])
+    await plan.close()
+})
+
 test('giao diện điện thoại không bị tràn ngang', async () => {
     for (const rel of ['index.html', 'diem-den/ha-giang/index.html', 'en/diem-den/phu-quoc/index.html', 'ke-hoach/index.html?p=hue.2,hoi-an.2,da-lat.2&d=2026-11-10']) {
         const { page, close } = await openPage(rel, { viewport: { width: 375, height: 800 } })

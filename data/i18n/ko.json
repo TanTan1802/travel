@@ -620,7 +620,11 @@
     "Mục lục trang": "이 페이지 목차",
     "Máy bay + tàu cao tốc ~{time}": "비행기 + 쾌속선 ~{time}",
     "Bay rồi đi tàu qua {port}": "비행 후 {port}에서 배로 이동",
-    "Xem thêm": "더 보기"
+    "Xem thêm": "더 보기",
+    "Xem {n} điểm đến": "여행지 {n}곳 보기",
+    "Đổi {n} chặng sang tàu hỏa": "{n}개 구간을 기차로 변경",
+    "Đi tàu": "기차",
+    "Đã chọn tàu hỏa cho {n} chặng · chi phí {change}": "{n}개 구간을 기차로 선택 · 비용 {change}"
   },
   "html": {
     "Vùng miền": "지역",
@@ -748,7 +752,10 @@
     "Đi tàu được": "기차로 이동 가능",
     "Điểm đến có ga tàu hỏa": "기차역이 있는 여행지",
     "Về chúng tôi": "소개",
-    "Cam kết": "약속"
+    "Cam kết": "약속",
+    "Bộ lọc": "필터",
+    "Đóng bộ lọc": "필터 닫기",
+    "Xem kết quả": "결과 보기"
   },
   "regions": {
     "bac": "북부 베트남",
