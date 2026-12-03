@@ -1070,3 +1070,31 @@ body.dark-theme .month-nav__prevnext a {
 .compare-table td.is-muted {
   color: var(--text-color-light);
 }
+
+/*=============== TRANG TIN CẬY (giới thiệu, cam kết, tiêu chí badge) ===============*/
+.badge-criteria {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-criteria__item {
+  display: grid;
+  gap: .4rem;
+}
+
+.badge-criteria__item p {
+  margin: 0;
+}
+
+.guide-section__list .eco-badge {
+  margin-right: .35rem;
+}
+
+.trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 2rem;
+}

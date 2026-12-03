@@ -37,6 +37,19 @@ const LANGS = {
     zh: { prefix: 'zh/', html: 'zh-Hans', locale: 'zh_CN', label: '中文（简体）' },
     ja: { prefix: 'ja/', html: 'ja', locale: 'ja_JP', label: '日本語' },
 }
+/*
+ * Bản ko / zh / ja của các mục này phần lớn nội dung vẫn là tiếng Anh (chưa dịch): gắn noindex, bỏ khỏi sitemap
+ * và hreflang để công cụ tìm kiếm không coi là trang trùng lặp mỏng. Dịch xong mục nào thì bỏ khỏi danh sách.
+ */
+const PARTIAL_LANGS = ['ko', 'zh', 'ja']
+const UNTRANSLATED_DIRS = ['cam-nang', 'le-hoi', 'thang', 'tour', 'trekking', 'chinh-sach-bao-mat', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']
+const isUntranslated = rel => {
+    const [lang, dir] = rel.split('/')
+    return PARTIAL_LANGS.includes(lang) && UNTRANSLATED_DIRS.includes(dir)
+}
+const robotsMeta = rel => (isUntranslated(rel) ? `
+        <meta name="robots" content="noindex, follow">` : '')
+
 /* Script dịch nạp trước local-images.js: tiếng Anh làm nền, ko/zh/ja phủ thêm bản dịch riêng */
 const translationScripts = lang => (lang === 'vi' ? [] : lang === 'en' ? ['assets/js/data/en.js'] : ['assets/js/data/en.js', `assets/js/data/i18n/${lang}.js`])
 
@@ -74,7 +87,7 @@ const EXPORTS = ['PLACES', 'SIGHTS', 'STAY_TYPES', 'TRANSPORT', 'ITINERARIES', '
     'festivalPage', 'festivalTitle', 'festivalGroups', 'destinationSeoTitle', 'destinationSeoDescription',
     'routePairs', 'routePage', 'routeTitle', 'routeDescription', 'routeFaq', 'EVENTS', 'EVENT_TYPES',
     'TREKS', 'trekHubPage', 'trekHubTitle', 'trekPage', 'trekTitle', 'trekDescription', 'trekFaq', 'getDestination',
-    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'comparePage', 'compareTitle', 'tripCost']
+    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost']
 
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const write = (rel, content) => {
@@ -233,6 +246,7 @@ const festivalPath = lang => `${LANGS[lang].prefix}${FESTIVAL_DIR}/index.html`
 const routePath = (lang, from, to) => `${LANGS[lang].prefix}${ROUTE_DIR}/${from}-${to}/index.html`
 const comparePath = lang => `${LANGS[lang].prefix}so-sanh/index.html`
 const privacyPath = lang => `${LANGS[lang].prefix}chinh-sach-bao-mat/index.html`
+const trustPath = (lang, slug) => `${LANGS[lang].prefix}${slug}/index.html`
 const tourPath = (lang, id = '') => `${LANGS[lang].prefix}tour/${id ? `${id}/` : ''}index.html`
 const trekPath = (lang, id = '') => `${LANGS[lang].prefix}trekking/${id ? `${id}/` : ''}index.html`
 const pageUrl = rel => SITE_URL + rel.replace(/index\.html$/, '')
@@ -300,7 +314,7 @@ function prioritizeImages(html, site) {
 
 /* relOf(lang) → đường dẫn trang tương ứng ở ngôn ngữ đó */
 function alternateLinks(relOf) {
-    return Object.entries(LANGS).map(([lang, { html }]) => `
+    return Object.entries(LANGS).filter(([lang]) => !isUntranslated(relOf(lang))).map(([lang, { html }]) => `
         <link rel="alternate" hreflang="${html}" href="${pageUrl(relOf(lang))}">`).join('') + `
         <link rel="alternate" hreflang="x-default" href="${pageUrl(relOf('vi'))}">`
 }
@@ -552,7 +566,7 @@ function buildGuidePage(template, lang, slug, site) {
     const title = guide ? `${site.pickLang(guide.title)} – Việt Travel` : (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1]
     const description = guide ? site.pickLang(guide.summary) : (html.match(/<meta name="description" content="([^"]*)">/) || [])[1]
     const head = `
-        <link rel="canonical" href="${pageUrl(rel)}">${alternateLinks(l => guidePath(l, slug))}
+        <link rel="canonical" href="${pageUrl(rel)}">${alternateLinks(l => guidePath(l, slug))}${robotsMeta(rel)}
         <meta property="og:type" content="${guide ? 'article' : 'website'}">
         <meta property="og:site_name" content="Việt Travel">
         <meta property="og:locale" content="${LANGS[lang].locale}">
@@ -588,7 +602,7 @@ function buildContentPage(template, lang, relOf, site, { title, description, mai
         itemListElement: [...crumbs, [title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
     }]
     const head = `
-        <link rel="canonical" href="${url}">${alternateLinks(relOf)}
+        <link rel="canonical" href="${url}">${alternateLinks(relOf)}${robotsMeta(rel)}
         <meta property="og:type" content="article">
         <meta property="og:site_name" content="Việt Travel">
         <meta property="og:locale" content="${LANGS[lang].locale}">
@@ -740,6 +754,19 @@ function explorePages(template, lang) {
         jsonLd: [],
         crumbs: [home],
     }), privacySite])
+    /* Trang tin cậy: giới thiệu, cam kết, tiêu chí badge, cách tính chi phí */
+    const trustSite = loadSite(lang, rootFor(trustPath(lang, 'x')))
+    for (const { slug } of trustSite.TRUST_PAGES) {
+        pages.push([trustPath(lang, slug), () => buildContentPage(template.replace(' class="nav__link active-link"', ' class="nav__link"'), lang, l => trustPath(l, slug), trustSite, {
+            title: trustSite.trustTitle(slug),
+            description: trustSite.trustDescription(slug),
+            main: trustSite.trustPage(slug),
+            image: `${SITE_URL}assets/img/og/hoi-an.jpg`,
+            jsonLd: slug === 've-chung-toi' ? [{ '@type': 'AboutPage', name: trustSite.trustTitle(slug), url: pageUrl(trustPath(lang, slug)),
+                about: { '@type': 'Organization', name: 'Việt Travel', url: SITE_URL, logo: `${SITE_URL}assets/img/icons/icon-512.png` } }] : [],
+            crumbs: [home],
+        }), trustSite])
+    }
     const festSite = loadSite(lang, rootFor(festivalPath(lang)))
     const festPicks = festSite.festivalGroups().flatMap(([, list]) => list)
     /* Menu: đánh dấu "Lễ hội" thay cho "Cẩm nang" (mẫu guide.html) */
@@ -774,7 +801,7 @@ function buildSitemap(site, today = new Date().toISOString().slice(0, 10)) {
     }
     const rels = Object.keys(LANGS).flatMap(lang =>
         [homePath(lang), plannerPath(lang), guidePath(lang), ...site.GUIDES.map(g => guidePath(lang, g.slug)),
-            ...site.DESTINATIONS.map(d => destPath(lang, d.id)), ...exploreRels(lang)])
+            ...site.DESTINATIONS.map(d => destPath(lang, d.id)), ...exploreRels(lang)]).filter(rel => !isUntranslated(rel))
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${rels.map(rel => {
@@ -1052,7 +1079,7 @@ function main() {
     fs.rmSync(path.join(ROOT, THEME_DIR), { recursive: true, force: true })
     fs.rmSync(path.join(ROOT, FESTIVAL_DIR), { recursive: true, force: true })
     /* Trang trekking / tour đã xóa khỏi dữ liệu không còn sót lại trên site */
-    for (const dir of ['trekking', 'tour', 'chinh-sach-bao-mat', 'so-sanh']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true })
+    for (const dir of ['trekking', 'tour', 'chinh-sach-bao-mat', 'so-sanh', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true })
     fs.rmSync(path.join(ROOT, DEST_DATA_DIR), { recursive: true, force: true })
     /* Bundle JS / CSS cũ không xóa ở đây: pruneBundles() giữ lại vài thế hệ gần nhất (xem dưới) */
 

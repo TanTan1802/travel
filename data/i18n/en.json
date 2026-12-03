@@ -617,7 +617,10 @@
     "Đi tàu được": "By train",
     "Có tàu hỏa tới ga {station}": "Trains run to {station} station",
     "Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.": "Indicative room prices for 2 people per night, higher on holidays, Tet and weekends.",
-    "Mục lục trang": "On this page"
+    "Mục lục trang": "On this page",
+    "Máy bay + tàu cao tốc ~{time}": "Flight + speedboat ~{time}",
+    "Bay rồi đi tàu qua {port}": "Fly, then take the boat via {port}",
+    "Xem thêm": "See also"
   },
   "html": {
     "Vùng miền": "Region",
@@ -743,7 +746,9 @@
     "Xóa lịch sử": "Clear history",
     "Bạn đã xem gần đây": "Recently viewed",
     "Đi tàu được": "By train",
-    "Điểm đến có ga tàu hỏa": "Destinations with a railway station"
+    "Điểm đến có ga tàu hỏa": "Destinations with a railway station",
+    "Về chúng tôi": "About us",
+    "Cam kết": "Our commitments"
   },
   "regions": {
     "bac": "Northern Vietnam",

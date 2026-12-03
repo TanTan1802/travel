@@ -275,19 +275,60 @@ function boatRoute(from, island) {
     }).sort((x, y) => x.hours - y.hours)[0] || null
 }
 
+/*
+ * Tọa độ sân bay gần các đảo không có sân bay riêng (data/places.json → airport): đi xa thì bay tới đây,
+ * đi đường bộ ra cảng rồi lên tàu cao tốc.
+ */
+const AIRPORT_COORDS = {
+    HPH: { lat: 20.819, lng: 106.725 }, // Cát Bi (Hải Phòng) – Cát Bà
+    VDO: { lat: 21.118, lng: 107.414 }, // Vân Đồn – Cô Tô
+    VCL: { lat: 15.403, lng: 108.706 }, // Chu Lai – Lý Sơn
+    SGN: { lat: 10.819, lng: 106.652 }, // Tân Sơn Nhất – Phú Quý
+    VKG: { lat: 9.958, lng: 105.132 }, // Rạch Giá – Nam Du
+}
+const isIslandDest = id => AIRPORT_ISLANDS.includes(id) || transportData().ports.some(p => p.dest === id)
+/* Đảo không có sân bay: tới / rời đảo luôn qua cảng */
+const needsBoat = id => isIslandDest(id) && !AIRPORT_ISLANDS.includes(id)
+const boatLegCost = (boat, tier) => (boat.road.km ? roadCost(boat.road.km, tier) : 0) + boat.port.price[tier === 'comfort' ? 1 : 0]
+
+/* Từ sân bay gần đảo ra đảo: đường bộ tới cảng + tàu cao tốc (null nếu thiếu dữ liệu) */
+function airportAccess(id, tier) {
+    if (!needsBoat(id)) return { hours: 0, cost: 0, port: null }
+    const airport = AIRPORT_COORDS[stationOf(id).airport]
+    const boat = airport && boatRoute(airport, getDestination(id))
+    return boat ? { hours: boat.hours, cost: boatLegCost(boat, tier), port: boat.port } : null
+}
+
+/* Giữa hai đảo không bay được: tàu về một cảng của đảo đi, đi tiếp đường bộ tới cảng của đảo đến rồi lên tàu */
+function islandHop(a, b) {
+    return transportData().ports.filter(p => p.dest === a.id).map(portA => {
+        const next = boatRoute(portA, b)
+        return next && { portA, next, hours: portA.hours + next.hours, km: next.km }
+    }).filter(Boolean).sort((x, y) => x.hours - y.hours)[0] || null
+}
+
 function transportOptions(a, b, tier = 'saving') {
     const road = roadRoute(a, b)
     const crow = distanceKm(a, b)
     const pa = stationOf(a.id)
     const pb = stationOf(b.id)
-    const isIsland = id => AIRPORT_ISLANDS.includes(id) || transportData().ports.some(p => p.dest === id)
-    const islands = [a.id, b.id].filter(isIsland)
+    const islands = [a.id, b.id].filter(isIslandDest)
     const islandId = islands[0]
     const options = []
 
+    /* Máy bay: đảo có sân bay riêng bay thẳng; đảo không có sân bay thì bay tới sân bay gần đó rồi đi tàu ra đảo */
     const airIsland = islands.every(id => AIRPORT_ISLANDS.includes(id))
-    if (pa.airport && pb.airport && pa.airport !== pb.airport && airIsland && (crow >= FLIGHT_MIN_KM || islandId)) {
-        options.push({ mode: 'flight', km: road.km, hours: roundTo(0.5 + crow / 750, 1 / 6), cost: TRANSPORT_COST.flight[tier] })
+    if (pa.airport && pb.airport && pa.airport !== pb.airport && (crow >= FLIGHT_MIN_KM || (islandId && airIsland))) {
+        const ends = [airportAccess(a.id, tier), airportAccess(b.id, tier)]
+        if (ends.every(Boolean)) {
+            const port = (ends.find(e => e.port) || {}).port
+            options.push({
+                mode: 'flight', km: road.km,
+                hours: roundTo(0.5 + crow / 750 + ends[0].hours + ends[1].hours, port ? 0.5 : 1 / 6),
+                cost: TRANSPORT_COST.flight[tier] + ends[0].cost + ends[1].cost,
+                ...(port ? { port } : {}),
+            })
+        }
     }
     const rail = !islandId && railRoute(a, b)
     if (rail) {
@@ -300,8 +341,17 @@ function transportOptions(a, b, tier = 'saving') {
         if (boat) {
             options.push({
                 mode: 'boat', km: boat.km, hours: roundTo(boat.hours, 0.5), port: boat.port,
-                cost: (boat.road.km ? roadCost(boat.road.km, tier) : 0) + boat.port.price[tier === 'comfort' ? 1 : 0],
+                cost: boatLegCost(boat, tier),
                 direct: boat.road.km === 0,
+            })
+        }
+    } else if (islands.length === 2 && !options.length) {
+        /* Hai đảo không bay được: tàu – xe – tàu (đảo nào cũng có cảng trong dữ liệu) */
+        const hop = islandHop(a, b)
+        if (hop) {
+            options.push({
+                mode: 'boat', km: hop.km, hours: roundTo(hop.hours, 0.5), port: hop.next.port,
+                cost: hop.portA.price[tier === 'comfort' ? 1 : 0] + boatLegCost(hop.next, tier),
             })
         }
     } else if (!islands.length) {
@@ -327,7 +377,7 @@ function formatHours(hours) {
 /* Tên phương tiện + thời gian, vd. "Tàu hỏa ~16 giờ 30 phút" */
 function modeLabel(option) {
     const time = formatHours(option.hours)
-    if (option.mode === 'flight') return t('Máy bay ~{time}', { time })
+    if (option.mode === 'flight') return option.port ? t('Máy bay + tàu cao tốc ~{time}', { time }) : t('Máy bay ~{time}', { time })
     if (option.mode === 'train') return t('Tàu hỏa ~{time}', { time })
     if (option.mode === 'boat') return option.direct ? t('Tàu cao tốc ~{time}', { time }) : t('Xe + tàu cao tốc ~{time}', { time })
     return t('Xe khách / ô tô ~{time}', { time })
@@ -337,7 +387,7 @@ function modeLabel(option) {
 function modeNote(option) {
     if (option.mode === 'train') return t('Ga {from} → {to}', { from: option.stations[0], to: option.stations[1] })
     if (option.mode === 'boat') return t('Qua {port}', { port: pickLang(option.port.name) })
-    if (option.mode === 'flight') return t('Chưa gồm thời gian ra sân bay')
+    if (option.mode === 'flight') return option.port ? t('Bay rồi đi tàu qua {port}', { port: pickLang(option.port.name) }) : t('Chưa gồm thời gian ra sân bay')
     return ''
 }
 
@@ -386,7 +436,7 @@ function transportLinks(a, b, mode, date = '') {
     }
     const rail = railRoute(a, b)
     if (rail) links.push({ mode: 'train', label: t('Vé tàu {from} – {to}', { from: rail.from, to: rail.to }), icon: MODE_ICONS.train, url: 'https://dsvn.vn/' })
-    if (mode === 'boat') links.push({ mode: 'boat', label: t('Vé tàu cao tốc'), icon: MODE_ICONS.boat, url: affiliateUrl('https://vexere.com/') })
+    if (mode === 'boat' || (mode === 'flight' && [a.id, b.id].some(needsBoat))) links.push({ mode: 'boat', label: t('Vé tàu cao tốc'), icon: MODE_ICONS.boat, url: affiliateUrl('https://vexere.com/') })
     links.push({ mode: 'road', label: t('Vé xe khách / limousine'), icon: MODE_ICONS.road, url: affiliateUrl('https://vexere.com/') })
     links.push({ label: t('Chỉ đường'), icon: 'ri-route-line', url: mapsDirectionsUrl(a, b) })
     /* Phương tiện đang chọn lên đầu */

@@ -617,7 +617,10 @@
     "Đi tàu được": "기차로 이동 가능",
     "Có tàu hỏa tới ga {station}": "{station}역까지 기차 운행",
     "Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.": "2인 1박 기준 참고 객실 요금이며, 명절·뗏·주말에는 더 높습니다.",
-    "Mục lục trang": "이 페이지 목차"
+    "Mục lục trang": "이 페이지 목차",
+    "Máy bay + tàu cao tốc ~{time}": "비행기 + 쾌속선 ~{time}",
+    "Bay rồi đi tàu qua {port}": "비행 후 {port}에서 배로 이동",
+    "Xem thêm": "더 보기"
   },
   "html": {
     "Vùng miền": "지역",
@@ -743,7 +746,9 @@
     "Xóa lịch sử": "기록 삭제",
     "Bạn đã xem gần đây": "최근 본 항목",
     "Đi tàu được": "기차로 이동 가능",
-    "Điểm đến có ga tàu hỏa": "기차역이 있는 여행지"
+    "Điểm đến có ga tàu hỏa": "기차역이 있는 여행지",
+    "Về chúng tôi": "소개",
+    "Cam kết": "약속"
   },
   "regions": {
     "bac": "북부 베트남",

@@ -617,7 +617,10 @@
     "Đi tàu được": "可乘火车",
     "Có tàu hỏa tới ga {station}": "有火车到达{station}站",
     "Giá phòng tham khảo cho 2 người/đêm, cao hơn vào lễ Tết và cuối tuần.": "参考房价为2人/晚，节假日、春节和周末更高。",
-    "Mục lục trang": "本页目录"
+    "Mục lục trang": "本页目录",
+    "Máy bay + tàu cao tốc ~{time}": "飞机 + 快艇 ~{time}",
+    "Bay rồi đi tàu qua {port}": "先飞，再经{port}乘船",
+    "Xem thêm": "另见"
   },
   "html": {
     "Vùng miền": "地区",
@@ -743,7 +746,9 @@
     "Xóa lịch sử": "清除记录",
     "Bạn đã xem gần đây": "最近浏览",
     "Đi tàu được": "可乘火车",
-    "Điểm đến có ga tàu hỏa": "有火车站的目的地"
+    "Điểm đến có ga tàu hỏa": "有火车站的目的地",
+    "Về chúng tôi": "关于我们",
+    "Cam kết": "我们的承诺"
   },
   "regions": {
     "bac": "越南北部",

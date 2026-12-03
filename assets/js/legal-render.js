@@ -81,3 +81,211 @@ function privacyPage(opts = {}) {
         </div>
     `
 }
+
+/*==================== TRANG TIN CẬY: ve-chung-toi/, cam-ket/, tieu-chi-badge/, cach-tinh-chi-phi/ ====================*/
+/*
+ * Chỉ dùng khi build. Nội dung chỉ nêu điều ĐÚNG với site lúc build: số liệu đếm từ dữ liệu, hằng số lấy thẳng từ code
+ * tính chi phí / phương tiện (components.js) nên trang tự cập nhật khi công thức đổi. Chuỗi [tiếng Việt, English].
+ */
+const TRUST_UPDATED = '2026-12'
+const TRUST_PAGES = [
+    { slug: 've-chung-toi', icon: 'ri-information-line', title: ['Về Việt Travel', 'About Viet Travel'],
+        description: ['Việt Travel là gì, dữ liệu lấy từ đâu, cách site kiếm tiền và cách liên hệ.', 'What Viet Travel is, where its data comes from, how the site makes money and how to get in touch.'] },
+    { slug: 'cam-ket', icon: 'ri-leaf-line', title: ['Cam kết của Việt Travel', 'Our commitments'],
+        description: ['Những điều Việt Travel cam kết: không theo dõi, badge không bán được, link thương mại luôn ghi rõ, ưu tiên cách đi ít phát thải.', 'What Viet Travel commits to: no tracking, badges that cannot be bought, clearly labelled commercial links, lower-emission travel first.'] },
+    { slug: 'tieu-chi-badge', icon: 'ri-shield-check-line', title: ['Tiêu chí badge bền vững', 'Sustainability badge criteria'],
+        description: ['Ý nghĩa từng badge trên Việt Travel, ai cấp, cách xác minh và khi nào badge bị ẩn.', 'What each badge on Viet Travel means, who issues it, how it is verified and when it is hidden.'] },
+    { slug: 'cach-tinh-chi-phi', icon: 'ri-calculator-line', title: ['Cách tính chi phí', 'How costs are estimated'],
+        description: ['Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan và đi lại giữa các điểm đến.', 'The formulas Viet Travel uses to estimate accommodation, food, tickets and travel between destinations.'] },
+]
+const trustInfo = slug => TRUST_PAGES.find(p => p.slug === slug)
+const trustUrl = slug => `${SITE_ROOT}${LANG_PREFIX}${slug}/index.html`
+const trustTitle = slug => pickLang(trustInfo(slug).title)
+const trustDescription = slug => pickLang(trustInfo(slug).description)
+
+/* 45000 → "45.000đ" (vi) / "45,000 VND" */
+const numText = n => (LANG === 'vi' ? String(n).replace('.', ',') : String(n))
+const vndText = n => (LANG === 'vi' ? `${n.toLocaleString('vi-VN')}đ` : `${n.toLocaleString('en-US')} VND`)
+const issuesUrl = () => {
+    const cfg = typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG : {}
+    return `https://github.com/${(cfg.giscus && cfg.giscus.repo) || 'TanTan1802/travel'}/issues`
+}
+const extLink = (url, text = url) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`
+const pageLink = (slug) => `<a href="${trustUrl(slug)}">${trustTitle(slug)}</a>`
+
+function aboutSections() {
+    const P = (vi, en) => [vi, en]
+    const counts = {
+        dest: DESTINATIONS.length,
+        tours: typeof TOUR_PACKAGES !== 'undefined' ? TOUR_PACKAGES.length : 0,
+        treks: typeof TREKS !== 'undefined' ? TREKS.length : 0,
+        guides: typeof GUIDES !== 'undefined' ? GUIDES.length : 0,
+        events: typeof EVENTS !== 'undefined' ? EVENTS.length : 0,
+    }
+    const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => counts[k])
+    return [
+        [P('Việt Travel là gì', 'What Viet Travel is'), [
+            P(fill('Việt Travel là trang thông tin du lịch Việt Nam miễn phí, độc lập, với định hướng "Du lịch Việt Nam bền vững & có chiều sâu". Site hiện có {dest} điểm đến ở cả ba miền, {tours} tour gợi ý, {treks} cung trekking, {guides} cẩm nang và lịch {events} lễ hội, mùa hoa, mùa lúa.'),
+                fill('Viet Travel is a free, independent Vietnam travel guide built around "sustainable, in-depth travel in Vietnam". It currently covers {dest} destinations across the north, centre and south, {tours} suggested tours, {treks} trekking routes, {guides} guides and a calendar of {events} festivals and seasons.')),
+            P('Bạn không cần tài khoản: yêu thích, kế hoạch chuyến đi và danh sách đồ đều lưu ngay trên máy bạn.', 'No account needed: favourites, trip plans and packing lists are stored on your own device.'),
+        ]],
+        [P('Dữ liệu lấy từ đâu', 'Where the data comes from'), [
+            P('Ảnh: phần lớn từ Wikimedia Commons theo giấy phép mở (CC BY / CC BY-SA); ảnh minh họa được ghi rõ "Ảnh minh họa".', 'Photos: mostly from Wikimedia Commons under open licences (CC BY / CC BY-SA); illustrative photos are labelled as such.'),
+            P('Bản đồ: OpenStreetMap. Quãng đường và thời gian lái xe giữa các điểm: tính bằng OSRM trên dữ liệu đường của OpenStreetMap. Thời tiết: Open-Meteo.', 'Maps: OpenStreetMap. Driving distances and times between destinations: OSRM on OpenStreetMap road data. Weather: Open-Meteo.'),
+            P('Giá quán ăn, chỗ ở, vé tham quan là giá tham khảo do Việt Travel tổng hợp; mỗi quán ghi tháng cập nhật. Giá thực tế thay đổi theo mùa, lễ Tết và cuối tuần.', 'Prices for food, accommodation and tickets are indicative figures compiled by Viet Travel; each eatery shows the month it was last updated. Real prices vary with season, holidays and weekends.'),
+            P(`Cách ước tính chi phí được công khai tại trang ${pageLink('cach-tinh-chi-phi')}.`, `How costs are estimated is explained on ${pageLink('cach-tinh-chi-phi')}.`),
+        ]],
+        [P('Việt Travel kiếm tiền thế nào', 'How Viet Travel makes money'), [
+            typeof affiliateActive === 'function' && affiliateActive()
+                ? P('Một số link đặt phòng, đặt vé có mã giới thiệu: khi bạn đặt qua đó, Việt Travel có thể nhận hoa hồng, giá bạn trả không đổi. Site không có quảng cáo hiển thị.', 'Some booking links carry a referral code: if you book through one, Viet Travel may earn a commission at no extra cost to you. The site shows no display ads.')
+                : P('Hiện Việt Travel không có quảng cáo và không nhận hoa hồng từ các trang đặt chỗ.', 'Viet Travel currently shows no ads and earns no commission from booking sites.'),
+            P(`Nếu sau này có link giới thiệu, đối tác hay nội dung tài trợ, chúng luôn được ghi rõ – xem ${pageLink('cam-ket')}.`, `Any future referral links, partners or sponsored content will always be labelled – see ${pageLink('cam-ket')}.`),
+        ]],
+        [P('Liên hệ & báo sai', 'Contact and corrections'), [
+            P(`Thấy thông tin sai, giá đã đổi hay muốn góp ý: dùng nút "Báo sai" trên từng trang hoặc mở một Issue tại ${extLink(issuesUrl())}.`, `Spotted an error or an outdated price, or have feedback? Use the "Report" button on any page or open an Issue at ${extLink(issuesUrl())}.`),
+            P(`Dữ liệu cá nhân: xem ${extLink(privacyUrl(), privacyTitle())}.`, `Personal data: see ${extLink(privacyUrl(), privacyTitle())}.`),
+        ]],
+    ]
+}
+
+function commitmentSections() {
+    const P = (vi, en) => [vi, en]
+    return [
+        [P('1. Không theo dõi bạn', '1. We do not track you'), [
+            P('Không tài khoản, không cookie quảng cáo, không bán hay chia sẻ dữ liệu. Thống kê lượt xem (nếu bật) dùng công cụ không cookie, chỉ ở dạng tổng hợp.', 'No accounts, no advertising cookies, no selling or sharing of data. Visitor statistics (when enabled) use a cookieless tool and are aggregated only.'),
+        ]],
+        [P('2. Badge không bán được', '2. Badges cannot be bought'), [
+            P(`Badge bền vững chỉ dựa trên chứng nhận còn hạn của tổ chức độc lập hoặc tiêu chí công khai tại ${pageLink('tieu-chi-badge')}. Đối tác trả tiền hiển thị (nếu có) không vì thế mà được gắn badge.`, `Sustainability badges rely only on valid certificates from independent bodies or the public criteria on ${pageLink('tieu-chi-badge')}. A partner paying for visibility (if any) does not get a badge because of it.`),
+            P('Chứng nhận được xác minh lại ít nhất 12 tháng một lần; quá hạn thì badge tự ẩn.', 'Certificates are re-checked at least every 12 months; expired badges are hidden automatically.'),
+        ]],
+        [P('3. Link thương mại luôn ghi rõ', '3. Commercial links are always labelled'), [
+            P('Link mở trang ngoài có mũi tên ↗. Link có mã giới thiệu được đánh dấu cho công cụ tìm kiếm (rel="sponsored") và kèm dòng ghi chú "có thể nhận hoa hồng". Nội dung tài trợ (nếu có) gắn nhãn "Tài trợ".', 'Links to other sites carry an ↗ arrow. Referral links are marked for search engines (rel="sponsored") and come with a "may earn a commission" note. Sponsored content (if any) is labelled "Sponsored".'),
+            P('Không nhận quảng cáo cho hoạt động khai thác động vật (cưỡi voi, show thú nuôi nhốt), sản phẩm từ động vật hoang dã hay tour "tham quan bản làng" thiếu tôn trọng người dân.', 'No advertising for animal exploitation (elephant rides, captive-animal shows), wildlife products or disrespectful "village viewing" tours.'),
+        ]],
+        [P('4. Ưu tiên cách đi ít phát thải', '4. Lower-emission travel first'), [
+            P('Điểm đến có ga tàu hỏa mang badge "Đi tàu được" và có bộ lọc riêng; trang đường đi luôn hiện lựa chọn tàu hỏa khi tuyến có tàu.', 'Destinations with a railway station carry a "By train" badge and have their own filter; route pages always show the train option where there is one.'),
+            P('Việt Travel sẽ chỉ hiện con số CO₂ khi đã công bố phương pháp tính và nguồn hệ số phát thải.', 'Viet Travel will only show CO₂ figures once the method and emission-factor sources are published.'),
+        ]],
+        [P('5. Website nhẹ', '5. A lightweight website'), [
+            P('Ảnh nén WebP nhiều kích thước, điện thoại chỉ tải bản vừa màn hình; mỗi lần cập nhật site đều được kiểm tra tự động về dung lượng và tốc độ trước khi đưa lên. Trang nhẹ hơn là ít dữ liệu truyền đi hơn, ít điện năng hơn.', 'Photos are compressed WebP in several sizes and phones only download what fits the screen; every update is automatically checked for page weight and speed before release. Lighter pages mean less data transferred and less energy used.'),
+        ]],
+        [P('6. Thông tin đúng & minh bạch', '6. Accurate, transparent information'), [
+            P(`Giá là giá tham khảo, có tháng cập nhật; công thức tính chi phí công khai tại ${pageLink('cach-tinh-chi-phi')}. Thông tin sai được sửa khi có người báo.`, `Prices are indicative and dated; the cost formulas are public on ${pageLink('cach-tinh-chi-phi')}. Errors are fixed when reported.`),
+            P('Khi có đối tác, Việt Travel sẽ công bố định kỳ: số đối tác đã xác minh, số badge bị thu hồi và tỉ lệ doanh thu đến từ đối tác có badge.', 'Once there are partners, Viet Travel will publish regularly: how many partners were verified, how many badges were withdrawn and the share of revenue from badged partners.'),
+        ]],
+    ]
+}
+
+/* Mô tả từng loại chứng nhận / badge (khóa trùng CERT_SCHEMES trong components.js) */
+const CERT_INFO = {
+    'travelife': ['Chương trình chứng nhận bền vững quốc tế cho công ty lữ hành và cơ sở lưu trú. Lữ hành có các bậc Engaged → Partner → Certified; lưu trú đạt chuẩn được chứng nhận Gold và đánh giá lại định kỳ.', 'International sustainability certification for tour operators and accommodation. Tour operators progress Engaged → Partner → Certified; accommodation that meets the standard is certified Gold and re-audited periodically.'],
+    'green-key': ['Nhãn sinh thái quốc tế cho cơ sở lưu trú của Foundation for Environmental Education (FEE); tra cứu cơ sở đạt chuẩn trên greenkey.global.', 'International eco-label for accommodation run by the Foundation for Environmental Education (FEE); certified properties are listed on greenkey.global.'],
+    'bong-sen-xanh': ['Nhãn Du lịch bền vững Bông Sen Xanh cho cơ sở lưu trú, theo bộ tiêu chí của Bộ Văn hóa, Thể thao và Du lịch (Quyết định 1355/QĐ-BVHTTDL năm 2012), xếp từ 1 đến 5 bông sen.', 'The Green Lotus sustainable tourism label for accommodation, under criteria from Vietnam’s Ministry of Culture, Sports and Tourism (Decision 1355/QĐ-BVHTTDL, 2012), rated 1 to 5 lotuses.'],
+    'vita-green': ['Chứng nhận VITA Green của Hiệp hội Du lịch Việt Nam cho điểm đến, cơ sở lưu trú, lữ hành và ăn uống.', 'The VITA Green label from the Vietnam Tourism Association for destinations, accommodation, tour operators and restaurants.'],
+    'tinh-da-nang': ['Bộ tiêu chí cơ sở lưu trú du lịch xanh do TP. Đà Nẵng công bố.', 'The green tourist accommodation criteria published by Da Nang city.'],
+    'cong-dong': ['Việt Travel đánh giá: cơ sở do người dân địa phương sở hữu hoặc điều hành, phần lớn tiền khách trả ở lại cộng đồng (thuê người địa phương, mua nguyên liệu tại chỗ).', 'Assessed by Viet Travel: owned or run by local people, with most of what guests pay staying in the community (local staff, locally sourced supplies).'],
+    'eco': ['Việt Travel đánh giá: có biện pháp cụ thể và bằng chứng về giảm rác thải nhựa, tiết kiệm nước và năng lượng.', 'Assessed by Viet Travel: concrete, evidenced measures to cut plastic waste and save water and energy.'],
+}
+
+function badgeCriteriaHtml() {
+    const P = (vi, en) => pickLang([vi, en])
+    const row = (badge, text) => `<li class="badge-criteria__item"><span>${badge}</span><p>${text}</p></li>`
+    const third = Object.entries(CERT_SCHEMES).filter(([, s]) => s.third)
+    const self = Object.entries(CERT_SCHEMES).filter(([, s]) => !s.third)
+    const badge = ([, s]) => ecoBadge({ icon: s.icon, label: pickLang(s.name), self: !s.third })
+    return `
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Hai loại badge', 'Two kinds of badge')}</h2>
+            <ul class="guide-section__list">
+                <li>${ecoBadge({ icon: 'ri-shield-check-line', label: 'Green Key' })} ${P('Viền đặc: chứng nhận của tổ chức độc lập, Việt Travel đã tra cứu tại nguồn.', 'Solid border: a certificate from an independent body, checked at the source by Viet Travel.')}</li>
+                <li>${ecoBadge({ icon: 'ri-community-line', label: P('Cộng đồng', 'Community-run'), self: true })} ${P('Viền nét đứt: Việt Travel tự đánh giá theo tiêu chí bên dưới, hoặc lấy từ dữ liệu.', 'Dashed border: assessed by Viet Travel against the criteria below, or derived from data.')}</li>
+            </ul>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Chứng nhận của tổ chức độc lập', 'Independent certifications')}</h2>
+            <ul class="badge-criteria">${third.map(e => row(badge(e), pickLang(CERT_INFO[e[0]]))).join('')}</ul>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Badge Việt Travel đánh giá hoặc lấy từ dữ liệu', 'Badges assessed by Viet Travel or derived from data')}</h2>
+            <ul class="badge-criteria">
+                ${self.map(e => row(badge(e), pickLang(CERT_INFO[e[0]]))).join('')}
+                ${row(ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), self: true }), P('Tự động: điểm đến có ga tàu hỏa trên tuyến Thống Nhất hoặc Hà Nội – Lào Cai (với đảo: tàu tới ga gần cảng rồi đi tàu cao tốc).', 'Automatic: the destination has a station on the North–South or Hanoi–Lao Cai railway (for islands: train to the station nearest the port, then a speedboat).'))}
+            </ul>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Quy tắc hiển thị', 'Display rules')}</h2>
+            <ul class="guide-section__list">
+                <li>${P('Mỗi chứng nhận phải có bằng chứng: link tra cứu trên trang tổ chức cấp hoặc ảnh giấy chứng nhận còn hạn. Bấm vào badge để mở bằng chứng.', 'Every certificate needs proof: a lookup link on the issuer’s site or a photo of a valid certificate. Click a badge to open its proof.')}</li>
+                <li>${P('Badge chỉ hiện khi Việt Travel xác minh trong 12 tháng gần nhất và chứng nhận chưa hết hạn; quá hạn thì tự ẩn cho tới khi xác minh lại.', 'A badge only shows if Viet Travel verified it within the last 12 months and the certificate has not expired; otherwise it is hidden until re-verified.')}</li>
+                <li>${P('Badge không mua được và không phụ thuộc việc cơ sở có trả tiền hiển thị hay không.', 'Badges cannot be bought and do not depend on whether a business pays for visibility.')}</li>
+                <li>${P('Việt Travel ghi tên chứng nhận bằng chữ, không dùng logo của tổ chức cấp khi chưa được phép.', 'Viet Travel names certificates in text and does not use issuers’ logos without permission.')}</li>
+                <li>${P(`Cơ sở muốn được xét badge, hoặc bạn thấy badge không còn đúng: mở một Issue tại ${extLink(issuesUrl())} kèm bằng chứng.`, `Businesses wanting to be assessed, or anyone who finds a badge no longer accurate: open an Issue at ${extLink(issuesUrl())} with evidence.`)}</li>
+            </ul>
+        </section>
+    `
+}
+
+function costMethodSections() {
+    const P = (vi, en) => [vi, en]
+    const s = COST_TIERS.saving
+    const c = COST_TIERS.comfort
+    const rail = transportData().rail.fare
+    const road = TRANSPORT_COST.road
+    const flight = TRANSPORT_COST.flight
+    const km = n => `${vndText(n)}/km`
+    return [
+        [P('Nguyên tắc chung', 'General principles'), [
+            P('Chi phí tính cho một người, theo hai mức: tiết kiệm và thoải mái. Số đêm lưu trú = số ngày − 1. Các khoản được làm tròn tới 10.000đ.', 'Costs are per person at two levels: budget and comfort. Nights = days − 1. Amounts are rounded to the nearest 10,000 VND.'),
+            P('Tất cả dựa trên giá tham khảo trong dữ liệu của từng điểm đến (chỗ ở, quán ăn, vé tham quan). Lễ Tết, cuối tuần và mùa cao điểm thường đắt hơn.', 'Everything is based on the indicative prices stored for each destination (accommodation, eateries, tickets). Holidays, Tet, weekends and peak season usually cost more.'),
+        ]],
+        [P('Chi phí tại một điểm đến (mỗi ngày)', 'Costs at a destination (per day)'), [
+            P(`Lưu trú: tiết kiệm = giá thấp nhất trong các khu lưu trú gợi ý, phòng đôi chia 2 người; thoải mái ≈ ${numText(c.stay)} lần mức đó (tương đương khách sạn 3–4 sao).`, `Accommodation: budget = the lowest price among the suggested areas, double room shared by 2; comfort ≈ ${c.stay}× that (roughly a 3–4 star hotel).`),
+            P(`Ăn uống: ăn sáng bình dân + 2 bữa theo giá trung bình của các quán trong danh sách, giới hạn ${vndText(150000)}–${vndText(300000)}/ngày; thoải mái ≈ ${numText(c.food)} lần (nhà hàng tầm trung, đặc sản).`, `Food: a simple breakfast + 2 meals at the average price of the listed eateries, capped at ${vndText(150000)}–${vndText(300000)} a day; comfort ≈ ${c.food}× (mid-range restaurants, specialities).`),
+            P(`Đi lại tại chỗ: ${vndText(s.transport)}/ngày khi tiết kiệm (thuê xe máy hoặc xe buýt, chia 2 người); ${vndText(c.transport)}/ngày khi thoải mái (Grab, taxi).`, `Local transport: ${vndText(s.transport)} a day on a budget (motorbike rental or bus, shared by 2); ${vndText(c.transport)} a day for comfort (Grab, taxi).`),
+            P('Vé tham quan & trải nghiệm: mức trung bình mỗi ngày theo lịch trình gợi ý của điểm đến; mức thoải mái gồm thêm tour, show có hướng dẫn.', 'Tickets and activities: the average daily amount for the destination’s suggested itinerary; comfort adds guided tours and shows.'),
+        ]],
+        [P('Đi lại giữa các điểm đến', 'Travel between destinations'), [
+            P(`Đường bộ: quãng đường và thời gian lái xe thật (OSRM, dữ liệu OpenStreetMap); xe khách tính chậm hơn ô tô riêng 25% vì dừng đón trả. Khi chưa có số liệu đo: đường chim bay × 1,3, tốc độ 45 km/h. Giá ${km(road.saving)} (tiết kiệm) hoặc ${km(road.comfort)} (thoải mái), tối thiểu ${vndText(road.min)}.`, `Road: real driving distance and time (OSRM, OpenStreetMap data); coaches are counted 25% slower than a private car because of stops. Where no measurement exists: straight-line distance × 1.3 at 45 km/h. Price ${km(road.saving)} (budget) or ${km(road.comfort)} (comfort), minimum ${vndText(road.min)}.`),
+            P(`Tàu hỏa: theo km lý trình giữa hai ga và tốc độ trung bình đã gồm thời gian dừng đỗ; giá ${km(rail.saving)} (ghế mềm điều hòa) hoặc ${km(rail.comfort)} (giường nằm khoang 4), tối thiểu ${vndText(rail.min)}.`, `Train: by the official distance between stations and an average speed that includes stops; ${km(rail.saving)} (soft seat, air-con) or ${km(rail.comfort)} (4-berth sleeper), minimum ${vndText(rail.min)}.`),
+            P(`Máy bay: gợi ý khi đường bộ từ ${FLIGHT_FROM_KM} km trở lên và hai nơi dùng sân bay khác nhau; vé một chiều phổ thông ước ${vndText(flight.saving)} (tiết kiệm) hoặc ${vndText(flight.comfort)} (thoải mái). Thời gian bay chưa gồm thời gian ra sân bay.`, `Flights: suggested when the road distance is ${FLIGHT_FROM_KM} km or more and the two places use different airports; a one-way economy ticket is estimated at ${vndText(flight.saving)} (budget) or ${vndText(flight.comfort)} (comfort). Flight time excludes getting to the airport.`),
+            P('Ra đảo: đường bộ tới cảng gần nhất rồi tàu cao tốc theo giá vé của từng cảng. Đi xa tới đảo không có sân bay (Cát Bà, Cô Tô, Lý Sơn, Nam Du, Phú Quý): bay tới sân bay gần đảo, đi xe ra cảng rồi lên tàu. Giữa hai đảo: tàu – xe – tàu.', 'Islands: road to the nearest port, then a speedboat at that port’s fare. For long trips to islands without an airport (Cat Ba, Co To, Ly Son, Nam Du, Phu Quy): fly to the nearest airport, drive to the port and take the boat. Between two islands: boat – road – boat.'),
+        ]],
+        [P('Chưa tính', 'Not included'), [
+            P('Vé tới điểm xuất phát đầu tiên (trừ khi bạn chọn nơi xuất phát trong trang kế hoạch), mua sắm, quà, bảo hiểm du lịch, tiền tip và các chi phí phát sinh.', 'Getting to your first stop (unless you set a starting point in the planner), shopping, souvenirs, travel insurance, tips and other extras.'),
+            P(`Thấy giá đã thay đổi? Báo cho Việt Travel tại ${extLink(issuesUrl())}.`, `Seen a price change? Tell Viet Travel at ${extLink(issuesUrl())}.`),
+        ]],
+    ]
+}
+
+/* Khung chung cho trang tin cậy: tiêu đề + các mục [tiêu đề, [đoạn]] hoặc HTML dựng sẵn */
+function trustPage(slug) {
+    const info = trustInfo(slug)
+    const sections = { 've-chung-toi': aboutSections, 'cam-ket': commitmentSections, 'cach-tinh-chi-phi': costMethodSections }[slug]
+    const body = sections
+        ? sections().map(([title, items]) => `
+            <section class="guide-section">
+                <h2 class="guide-section__title">${pickLang(title)}</h2>
+                <ul class="guide-section__list">${items.map(x => `<li>${pickLang(x)}</li>`).join('')}</ul>
+            </section>`).join('')
+        : badgeCriteriaHtml()
+    const others = TRUST_PAGES.filter(p => p.slug !== slug)
+    return `
+        <section class="planner-hero guide-hero">
+            <div class="container">
+                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()]])}
+                <span class="guide-hero__icon"><i class="${info.icon}"></i></span>
+                <h1 class="planner-hero__title">${trustTitle(slug)}</h1>
+                <p class="planner-hero__text">${trustDescription(slug)}</p>
+                <p class="guide-hero__updated">${t('Cập nhật: tháng {date}', { date: `${TRUST_UPDATED.slice(5)}/${TRUST_UPDATED.slice(0, 4)}` })}</p>
+            </div>
+        </section>
+        <div class="guide container">
+            <article class="guide__body">
+                ${body}
+                <nav class="trust-links" aria-label="${t('Xem thêm')}">
+                    ${others.map(p => `<a href="${trustUrl(p.slug)}" class="book-link"><i class="${p.icon}"></i> ${pickLang(p.title)}</a>`).join('')}
+                </nav>
+            </article>
+        </div>
+    `
+}
