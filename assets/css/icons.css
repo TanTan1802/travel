@@ -1,5 +1,5 @@
 /* Sinh tự động bởi tools/build-icons.js (npm run icons) – không sửa tay.
-   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 161 icon site đang dùng. */
+   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 164 icon site đang dùng. */
 @font-face {
   font-family: "remixicon";
   src: url("../fonts/remixicon.woff2") format("woff2");
@@ -46,6 +46,7 @@
 .ri-camera-3-line:before { content: "\eb2d"; }
 .ri-camera-lens-line:before { content: "\eb30"; }
 .ri-camera-line:before { content: "\eb31"; }
+.ri-camera-off-line:before { content: "\eb33"; }
 .ri-capsule-line:before { content: "\eb37"; }
 .ri-car-line:before { content: "\eb39"; }
 .ri-chat-smile-2-line:before { content: "\eb6f"; }
@@ -87,6 +88,7 @@
 .ri-flight-takeoff-line:before { content: "\ed43"; }
 .ri-focus-3-line:before { content: "\ed4c"; }
 .ri-footprint-line:before { content: "\ed91"; }
+.ri-forbid-line:before { content: "\ed95"; }
 .ri-function-line:before { content: "\ed9e"; }
 .ri-gas-station-line:before { content: "\edad"; }
 .ri-global-line:before { content: "\edcf"; }
@@ -136,6 +138,7 @@
 .ri-printer-line:before { content: "\f029"; }
 .ri-question-line:before { content: "\f045"; }
 .ri-questionnaire-line:before { content: "\f048"; }
+.ri-recycle-line:before { content: "\f05e"; }
 .ri-refresh-line:before { content: "\f064"; }
 .ri-restaurant-2-line:before { content: "\f082"; }
 .ri-restaurant-line:before { content: "\f084"; }

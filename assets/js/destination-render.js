@@ -210,11 +210,12 @@ function stayCard(s, city) {
     return `
         <article class="stay-card">
             <span class="stay-card__type stay-card__type--${s.type}">${pickLang(STAY_TYPES[s.type])}</span>
-            <h4 class="stay-card__area">${pickLang(s.area)}</h4>
+            <h4 class="stay-card__area">${s.name ? s.name : pickLang(s.area)}</h4>
+            ${s.name ? `<p class="stay-card__where"><i class="ri-map-pin-line" aria-hidden="true"></i> ${pickLang(s.area)}</p>` : ''}
             ${badgeRow(certBadges(s.certifications || []), 'stay-card__badges')}
             <p class="stay-card__price">${priceRange(s.price)} <small>/ ${t('đêm')}</small></p>
             <p class="stay-card__note">${pickLang(s.note)}</p>
-            <div class="book-links">${linkButtons(stayLinks(city, pickLang(s.area)))}</div>
+            <div class="book-links">${linkButtons(stayLinks(city, s.name || pickLang(s.area)))}</div>
         </article>
     `
 }
@@ -272,6 +273,70 @@ function foodCard(f, d) {
     `
 }
 
+/*
+ * Đi có trách nhiệm: lời khuyên chung theo loại điểm đến (biển, núi, di sản, thành phố, hang động)
+ * + thông tin lấy từ dữ liệu (ga tàu, khu lưu trú có chứng nhận còn hiệu lực). Không nêu số liệu riêng
+ * của từng nơi khi chưa có nguồn.
+ */
+/* build:responsible-tips – trang điểm đến tĩnh đã có sẵn khối này trong HTML, tools/build.js thay bằng {} */
+const RESPONSIBLE_TIPS = {
+    'bien': [
+        ['ri-recycle-line', 'Mang bình nước và túi vải, hạn chế đồ nhựa dùng một lần – rác nhựa dễ trôi ra biển.'],
+        ['ri-water-flash-line', 'Khi lặn ngắm san hô: không giẫm, không chạm, không bẻ; không mua đồ lưu niệm làm từ san hô, vỏ đồi mồi.'],
+    ],
+    'nui': [
+        ['ri-camera-off-line', 'Hỏi trước khi chụp ảnh người dân, nhất là trẻ em và người lớn tuổi ở bản làng.'],
+        ['ri-hand-heart-line', 'Không cho trẻ em kẹo hay tiền; muốn giúp thì mua đồ thủ công, ở homestay, thuê người dẫn đường của bản.'],
+        ['ri-delete-bin-line', 'Mang rác của mình xuống núi, đi đúng đường mòn.'],
+    ],
+    'di-san': [
+        ['ri-t-shirt-line', 'Ăn mặc kín vai và gối khi vào đền, chùa, lăng; nói khẽ ở nơi thờ tự.'],
+        ['ri-forbid-line', 'Không chạm, leo trèo hay viết lên di tích, hiện vật.'],
+    ],
+    'thanh-pho': [
+        ['ri-walk-line', 'Quãng ngắn thì đi bộ, xe đạp hoặc xe buýt thay cho xe riêng.'],
+        ['ri-store-2-line', 'Ăn ở quán địa phương, mua đồ trực tiếp từ người làm nghề.'],
+    ],
+    'hang-dong': [
+        ['ri-forbid-line', 'Không chạm vào nhũ đá – dầu trên tay làm nhũ đá đổi màu và ngừng phát triển.'],
+        ['ri-footprint-line', 'Đi đúng lối, theo người hướng dẫn; không để lại rác hay vẽ lên vách hang.'],
+    ],
+}
+/* /build:responsible-tips */
+const RESPONSIBLE_MAX_TIPS = 4
+
+/* Lấy lần lượt lời khuyên thứ nhất của mỗi loại, rồi thứ hai… (tối đa 4) để điểm đến nhiều loại vẫn đủ đa dạng */
+function responsibleTips(d) {
+    const lists = d.categories.map(c => RESPONSIBLE_TIPS[c] || [])
+    const out = []
+    for (let i = 0; out.length < RESPONSIBLE_MAX_TIPS && lists.some(l => l[i]); i++) {
+        lists.forEach(l => { if (l[i] && out.length < RESPONSIBLE_MAX_TIPS && !out.some(x => x[1] === l[i][1])) out.push(l[i]) })
+    }
+    return out
+}
+
+function responsibleBlock(d) {
+    const station = railStationOf(d.id)
+    const certified = ((placesOf(d.id) || {}).stays || []).map(s => activeCertifications(s.certifications || [])).filter(l => l.length)
+    const until = certified.flat().map(certUntil).sort().pop()
+    const items = [
+        station && `<li class="tip-item responsible__item"><i class="ri-train-line" aria-hidden="true"></i> <span>${t('Có tàu hỏa tới ga {station}: đi tàu thay cho chuyến bay ngắn hoặc xe riêng giúp giảm phát thải.', { station })}</span></li>`,
+        certified.length && `<li class="tip-item responsible__item" data-until="${until}"><i class="ri-shield-check-line" aria-hidden="true"></i> <span><a href="#stay">${t('{n} khu lưu trú có chứng nhận xanh còn hiệu lực', { n: certified.length })}</a></span></li>`,
+        ...responsibleTips(d).map(([icon, text]) => `<li class="tip-item responsible__item"><i class="${icon}" aria-hidden="true"></i> <span>${t(text)}</span></li>`),
+    ].filter(Boolean)
+    if (!items.length) return ''
+    const page = slug => `${SITE_ROOT}${LANG_PREFIX}${slug}/index.html`
+    return `
+            <div class="tips responsible container" id="responsible">
+                <h3 class="tips__title"><i class="ri-leaf-line"></i> ${t('Đi có trách nhiệm')}</h3>
+                <ul class="tips__list">${items.join('')}</ul>
+                <p class="responsible__more">
+                    <a href="${page('cam-ket')}">${t('Cam kết của Việt Travel')}</a> ·
+                    <a href="${page('tieu-chi-badge')}">${t('Tiêu chí badge')}</a>
+                </p>
+            </div>`
+}
+
 function activitiesSection(d) {
     return `
         <section class="activities section" id="activities">
@@ -295,6 +360,8 @@ function activitiesSection(d) {
                     ${d.tips.map(t => `<li class="tip-item">${t}</li>`).join('')}
                 </ul>
             </div>` : ''}
+
+            ${responsibleBlock(d)}
 
             <div class="packing-block container" id="packing" data-dest="${d.id}">
                 <h3 class="tips__title"><i class="ri-luggage-cart-line"></i> <span data-packing-title>${t('Đồ cần mang')}</span></h3>

@@ -261,7 +261,18 @@ function cleanBundle(b) {
     ;['eats', 'cafes'].forEach(list => {
         b.place[list] = b.place[list].map(e => ({ ...e, name: trim(e.name), address: trim(e.address) })).filter(e => e.name)
     })
-    b.place.stays = b.place.stays.filter(s => filled(s.area?.[0]) || filled(s.area?.[1]))
+    b.place.stays = b.place.stays.filter(s => filled(s.area?.[0]) || filled(s.area?.[1])).map(s => {
+        const out = { ...s }
+        if (filled(s.name)) out.name = trim(s.name); else delete out.name
+        const certs = (s.certifications || []).map(c => {
+            const x = { scheme: c.scheme, verifiedAt: trim(c.verifiedAt), proof: trim(c.proof), verifiedBy: trim(c.verifiedBy) }
+            if (filled(c.level)) x.level = trim(c.level)
+            if (filled(c.expires)) x.expires = trim(c.expires)
+            return x
+        }).filter(c => c.proof || c.verifiedBy)
+        if (certs.length) out.certifications = certs; else delete out.certifications
+        return out
+    })
     if (!filled(b.place.rail)) delete b.place.rail
     b.sights = b.sights.map(list => list.filter(s => filled(s.name?.[0]) || filled(s.name?.[1])).map(s => {
         const out = { at: s.at || 'm', name: s.name.map(trim), price: cleanPrice(s.price) }
@@ -337,6 +348,11 @@ function validate(b) {
     p.cafes.forEach((x, i) => need(filled(x.address) && pairFilled(x.drink) && priceOk(x.price) && YM_RE.test(x.updated || ''), `Quán nước ${i + 1} (${x.name}): thiếu địa chỉ, đồ uống (2 thứ tiếng), giá thấp < cao hoặc tháng cập nhật`))
     need(p.stays.length >= 2, 'Quán & lưu trú: cần ít nhất 2 khu lưu trú')
     p.stays.forEach((x, i) => need(pairFilled(x.area) && pairFilled(x.note) && priceOk(x.price) && state.data.places.stayTypes[x.type], `Lưu trú ${i + 1}: thiếu khu vực / ghi chú (2 thứ tiếng), loại hoặc giá thấp < cao`))
+    p.stays.forEach((x, i) => (x.certifications || []).forEach((c, j) => {
+        need(filled(x.name), `Lưu trú ${i + 1}: có chứng nhận thì phải điền tên cơ sở`)
+        need(/^20\d{2}-(0[1-9]|1[0-2])$/.test(c.verifiedAt || '') && (!c.expires || /^20\d{2}-(0[1-9]|1[0-2])$/.test(c.expires)), `Lưu trú ${i + 1}, chứng nhận ${j + 1}: tháng xác minh / hết hạn phải dạng YYYY-MM`)
+        need(/^https:\/\//.test(c.proof || '') && filled(c.verifiedBy), `Lưu trú ${i + 1}, chứng nhận ${j + 1}: cần link bằng chứng (https) và người xác minh`)
+    }))
 
     need(b.sights.length === DAYS, `Điểm tham quan: cần đủ ${DAYS} ngày`)
     let cafes = 0
@@ -746,6 +762,47 @@ function field(spec) {
             input = ''
     }
     return `<div class="field">${label}${src}${input}${help}</div>`
+}
+
+/*---------- Chứng nhận xanh / badge (xem trang Tiêu chí badge) ----------*/
+const CERT_OPTIONS = {
+    'travelife': 'Travelife (bên thứ ba)',
+    'green-key': 'Green Key (bên thứ ba)',
+    'bong-sen-xanh': 'Bông Sen Xanh (bên thứ ba)',
+    'vita-green': 'VITA Green (bên thứ ba)',
+    'tinh-da-nang': 'Lưu trú xanh Đà Nẵng (bên thứ ba)',
+    'cong-dong': 'Cộng đồng – Việt Travel tự đánh giá',
+    'eco': 'Eco – Việt Travel tự đánh giá',
+}
+/* Còn bao nhiêu tháng trước khi badge tự ẩn (12 tháng từ lần xác minh hoặc tới tháng hết hạn) */
+function certMonthsLeft(c) {
+    if (!/^\d{4}-\d{2}$/.test(c.verifiedAt || '')) return -1
+    const num = ym => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1
+    const last = Math.min(num(c.verifiedAt) + 11, /^\d{4}-\d{2}$/.test(c.expires || '') ? num(c.expires) : Infinity)
+    return last - num(MONTH())
+}
+function certWarning(list = []) {
+    if (!list.length) return ''
+    const left = Math.min(...list.map(certMonthsLeft))
+    return left < 0 ? ' · ⚠ badge đã ẩn (hết hạn)' : left <= 1 ? ' · ⚠ badge sắp hết hạn' : ` · ${list.length} chứng nhận`
+}
+function certificationsField(path) {
+    return { type: 'list', path, label: 'Chứng nhận xanh / badge', addLabel: 'Thêm chứng nhận',
+        help: 'Chỉ nhập khi đã tự tra cứu tại nguồn. Badge tự ẩn sau 12 tháng kể từ tháng xác minh hoặc khi quá tháng hết hạn – xác minh lại thì sửa tháng xác minh.',
+        newItem: () => ({ scheme: 'cong-dong', verifiedAt: MONTH(), proof: '', verifiedBy: '' }),
+        itemLabel: c => `${CERT_OPTIONS[c.scheme] || c.scheme}${certMonthsLeft(c) < 0 ? ' · ⚠ đã ẩn' : certMonthsLeft(c) <= 1 ? ' · ⚠ sắp hết hạn' : ''}`,
+        fields: j => [
+            { type: 'group', fields: [
+                { type: 'select', path: [...path, j, 'scheme'], label: 'Loại', options: CERT_OPTIONS },
+                { type: 'text', path: [...path, j, 'level'], label: 'Hạng (tùy chọn)', placeholder: 'vd. 4 bông sen' },
+            ] },
+            { type: 'group', cols: 3, fields: [
+                { type: 'text', path: [...path, j, 'verifiedAt'], label: 'Tháng xác minh', placeholder: 'YYYY-MM' },
+                { type: 'text', path: [...path, j, 'expires'], label: 'Hết hạn (tùy chọn)', placeholder: 'YYYY-MM' },
+                { type: 'text', path: [...path, j, 'verifiedBy'], label: 'Người xác minh' },
+            ] },
+            { type: 'text', path: [...path, j, 'proof'], label: 'Bằng chứng (link https)', help: 'Trang tra cứu của tổ chức cấp, hoặc ảnh giấy chứng nhận đã đăng' },
+        ] }
 }
 
 /* Mục danh sách thu gọn được (nhớ trạng thái mở theo đường dẫn); danh sách ngắn mở sẵn */
@@ -1786,14 +1843,16 @@ const TABS = {
                 fields: i => placeFields('cafes', i, 'drink', 'Đồ uống') },
             { type: 'list', path: ['place', 'stays'], label: 'Khu lưu trú (ít nhất 2)', addLabel: 'Thêm khu lưu trú',
                 newItem: () => ({ area: ['', ''], type: 'hotel', price: [0, 0], note: ['', ''] }),
-                itemLabel: s => s.area?.[0] || 'Khu mới',
+                itemLabel: s => `${s.name ? `${s.name} · ` : ''}${s.area?.[0] || 'Khu mới'}${certWarning(s.certifications)}`,
                 fields: i => [
                     { type: 'pair', path: ['place', 'stays', i, 'area'], label: 'Khu vực' },
+                    { type: 'text', path: ['place', 'stays', i, 'name'], label: 'Tên cơ sở (tùy chọn)', help: 'Chỉ điền khi đây là một cơ sở cụ thể (đối tác) – bắt buộc nếu gắn chứng nhận bên dưới' },
                     { type: 'group', fields: [
                         { type: 'select', path: ['place', 'stays', i, 'type'], label: 'Loại', options: Object.fromEntries(Object.entries(state.data.places.stayTypes).map(([k, v]) => [k, v[0]])) },
                         { type: 'range', path: ['place', 'stays', i, 'price'], label: 'Giá phòng / đêm (VND)' },
                     ] },
                     { type: 'pair', path: ['place', 'stays', i, 'note'], label: 'Ghi chú' },
+                    certificationsField(['place', 'stays', i, 'certifications']),
                 ] },
         ],
     },
