@@ -278,6 +278,7 @@ function foodCard(f, d) {
  * + thông tin lấy từ dữ liệu (ga tàu, khu lưu trú có chứng nhận còn hiệu lực). Không nêu số liệu riêng
  * của từng nơi khi chưa có nguồn.
  */
+/* build:responsible-tips – trang điểm đến tĩnh đã có sẵn khối này trong HTML, tools/build.js thay bằng {} */
 const RESPONSIBLE_TIPS = {
     'bien': [
         ['ri-recycle-line', 'Mang bình nước và túi vải, hạn chế đồ nhựa dùng một lần – rác nhựa dễ trôi ra biển.'],
@@ -301,6 +302,7 @@ const RESPONSIBLE_TIPS = {
         ['ri-footprint-line', 'Đi đúng lối, theo người hướng dẫn; không để lại rác hay vẽ lên vách hang.'],
     ],
 }
+/* /build:responsible-tips */
 const RESPONSIBLE_MAX_TIPS = 4
 
 /* Lấy lần lượt lời khuyên thứ nhất của mỗi loại, rồi thứ hai… (tối đa 4) để điểm đến nhiều loại vẫn đủ đa dạng */

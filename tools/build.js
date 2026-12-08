@@ -79,7 +79,7 @@ const SCRIPTS = [
     'assets/js/legal-render.js',
     'assets/js/compare-render.js',
 ]
-const EXPORTS = ['PLACES', 'SIGHTS', 'STAY_TYPES', 'TRANSPORT', 'ITINERARIES', 'TOUR_LENGTHS', 'COMMUNITY_PHOTOS', 'DESTINATIONS', 'REGIONS', 'CATEGORIES', 'LOCAL_IMAGES', 'WIKI_BASE', 'TRANSLATION_EN',
+const EXPORTS = ['RESPONSIBLE_TIPS', 'PLACES', 'SIGHTS', 'STAY_TYPES', 'TRANSPORT', 'ITINERARIES', 'TOUR_LENGTHS', 'COMMUNITY_PHOTOS', 'DESTINATIONS', 'REGIONS', 'CATEGORIES', 'LOCAL_IMAGES', 'WIKI_BASE', 'TRANSLATION_EN',
     'renderDestinationPage', 'destinationCard', 'wikiImg', 'wikiSrcset', 'imageSizes',
     'TRANSLATION_LOCAL', 'GUIDES', 'GUIDE_UPDATED', 'guidesIndexPage', 'guideArticlePage', 'homeGuidesSection', 'pickLang',
     'pricesPage', 'pricesJsonLd', 'destinationSights', 'monthPage', 'monthTitle', 'monthDestinations', 'MONTH_NOTES',
@@ -932,6 +932,16 @@ function monolingualData(file, site, lang, lazy) {
     return `const STAY_TYPES = ${JSON.stringify(stayTypes)}\nconst TRANSPORT = ${JSON.stringify(transport)}\nconst PLACES = ${JSON.stringify(places)}`
 }
 
+/*
+ * Chuỗi chỉ dùng khi build: lời khuyên "Đi có trách nhiệm" đã nằm sẵn trong HTML trang điểm đến tĩnh, còn trang
+ * động destination.html?id= chỉ có bản tiếng Việt → bỏ bản dịch của chúng khỏi gói JS chạy trên trình duyệt.
+ */
+const buildOnlyUi = site => new Set(Object.values(site.RESPONSIBLE_TIPS).flat().map(([, text]) => text))
+const withoutBuildOnly = (ui, site) => {
+    const skip = buildOnlyUi(site)
+    return Object.fromEntries(Object.entries(ui || {}).filter(([k]) => !skip.has(k)))
+}
+
 function scriptSource(file, site, pageFiles) {
     if (file === 'assets/js/data/local-images.js') return compactLocalImages(site.LOCAL_IMAGES)
     if (file === 'assets/js/data/places.js' || file === 'assets/js/data/sights.js') return monolingualData(file, site, siteLangs.get(site), isPlannerPage(pageFiles))
@@ -949,6 +959,7 @@ function scriptSource(file, site, pageFiles) {
             ;['ui', 'regions', 'categories'].forEach(k => { en[k] = omit(en[k], local[k]) })
             en.destinations = Object.fromEntries(Object.entries(en.destinations).map(([id, d]) => [id, omit(d, local.destinations[id])]))
         }
+        en.ui = withoutBuildOnly(en.ui, site)
         const withPlans = pageFiles.includes('assets/js/data/itineraries.js') && !isPlannerPage(pageFiles)
         return `const TRANSLATION_EN = ${JSON.stringify({ ...en, itineraries: withPlans ? itineraries : {} })}`
     }
@@ -957,7 +968,14 @@ function scriptSource(file, site, pageFiles) {
            Bỏ bảng dịch HTML tĩnh */
         const { html, ...local } = site.TRANSLATION_LOCAL
         const titles = mapValues(local.itineraries || {}, plan => ({ days: plan.days.map(day => ({ title: day.title })) }))
-        return `const TRANSLATION_LOCAL = ${JSON.stringify({ ...local, itineraries: titles })}`
+        return `const TRANSLATION_LOCAL = ${JSON.stringify({ ...local, ui: withoutBuildOnly(local.ui, site), itineraries: titles })}`
+    }
+    /* Trang điểm đến tĩnh (có data/dest/<id>.js riêng): lời khuyên "Đi có trách nhiệm" đã nằm trong HTML */
+    if (file === 'assets/js/destination-render.js' && pageFiles.some(isOwnFile)) {
+        const code = read(file)
+        const out = code.replace(/(\/\* build:responsible-tips[^\n]*\n)const RESPONSIBLE_TIPS = \{[\s\S]*?\n\}\n(?=\/\* \/build:responsible-tips \*\/)/, '$1const RESPONSIBLE_TIPS = {}\n')
+        if (out === code) throw new Error('destination-render.js: không tìm thấy khối build:responsible-tips')
+        return out
     }
     return read(file)
 }
