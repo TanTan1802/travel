@@ -8,6 +8,7 @@
  * - Kết quả xếp theo mức độ liên quan và hiển thị lý do khớp.
  */
 const PREFIX_MIN_LENGTH = 4
+const CJK_RE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
 
 function normalizeText(text) {
     return text.toLowerCase()
@@ -41,6 +42,8 @@ function tokenQuality(token, word, allowPrefix) {
     const b = exact ? token : normalizeText(token)
     if (a === b) return 2
     if (allowPrefix && a.startsWith(b)) return 1
+    /* Tiếng Nhật / Trung không có dấu cách giữa các từ ("フエの王宮" là một "từ") → khớp chuỗi con */
+    if (CJK_RE.test(b) && a.includes(b)) return 1
     return 0
 }
 

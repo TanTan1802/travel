@@ -982,8 +982,34 @@ const withoutBuildOnly = (ui = {}, site) => {
     return uiCache.get(ui)
 }
 
+/*
+ * Trường điểm đến chỉ dùng khi vẽ toàn bộ trang điểm đến (lúc build, hoặc trang động destination.html?id= – trang này
+ * nạp file dữ liệu đầy đủ, không qua gói): bỏ khỏi gói JS của trang đã build, cả dữ liệu gốc lẫn bản dịch.
+ * Điểm nhấn + tên trải nghiệm chỉ ô tìm kiếm ở trang chủ (home.js) dùng.
+ */
+const BUILD_ONLY_DEST_FIELDS = ['description', 'tips', 'bestTime']
+const isHomePage = pageFiles => pageFiles.includes('assets/js/home.js')
+function slimDestination(d, home) {
+    const out = { ...d }
+    BUILD_ONLY_DEST_FIELDS.forEach(k => delete out[k])
+    if (!home) {
+        delete out.highlights
+        delete out.activities
+    } else if (Array.isArray(out.activities)) {
+        out.activities = out.activities.map(a => (a && a.title ? { title: a.title } : {}))
+    }
+    return out
+}
+
 function scriptSource(file, site, pageFiles) {
     if (file === 'assets/js/data/local-images.js') return compactLocalImages(site.LOCAL_IMAGES)
+    if (file === 'assets/js/data/destinations.js') {
+        const code = read(file)
+        const out = code.replace(/^const DESTINATIONS = (.*)$/m, (_, json) =>
+            `const DESTINATIONS = ${JSON.stringify(JSON.parse(json).map(d => slimDestination(d, isHomePage(pageFiles))))}`)
+        if (out === code) throw new Error('destinations.js: không tìm thấy dòng const DESTINATIONS = [...]')
+        return out
+    }
     if (file === 'assets/js/data/places.js' || file === 'assets/js/data/sights.js') return monolingualData(file, site, siteLangs.get(site), isPlannerPage(pageFiles))
     if (file === 'assets/js/data/itineraries.js' && isPlannerPage(pageFiles)) return `const TOUR_LENGTHS = ${JSON.stringify(site.TOUR_LENGTHS)}\nconst ITINERARIES = {}`
     if (file === 'assets/js/data/en.js') {
@@ -1000,6 +1026,7 @@ function scriptSource(file, site, pageFiles) {
             en.destinations = Object.fromEntries(Object.entries(en.destinations).map(([id, d]) => [id, omit(d, local.destinations[id])]))
         }
         en.ui = withoutBuildOnly(en.ui, site)
+        en.destinations = mapValues(en.destinations, d => slimDestination(d, isHomePage(pageFiles)))
         const withPlans = pageFiles.includes('assets/js/data/itineraries.js') && !isPlannerPage(pageFiles)
         return `const TRANSLATION_EN = ${JSON.stringify({ ...en, itineraries: withPlans ? itineraries : {} })}`
     }
@@ -1008,7 +1035,8 @@ function scriptSource(file, site, pageFiles) {
            Bỏ bảng dịch HTML tĩnh */
         const { html, ...local } = site.TRANSLATION_LOCAL
         const titles = mapValues(local.itineraries || {}, plan => ({ days: plan.days.map(day => ({ title: day.title })) }))
-        return `const TRANSLATION_LOCAL = ${JSON.stringify({ ...local, ui: withoutBuildOnly(local.ui, site), itineraries: titles })}`
+        const destinations = mapValues(local.destinations || {}, d => slimDestination(d, isHomePage(pageFiles)))
+        return `const TRANSLATION_LOCAL = ${JSON.stringify({ ...local, ui: withoutBuildOnly(local.ui, site), destinations, itineraries: titles })}`
     }
     /* Trang điểm đến tĩnh (có data/dest/<id>.js riêng): lời khuyên "Đi có trách nhiệm" đã nằm trong HTML */
     if (file === 'assets/js/destination-render.js' && pageFiles.some(isOwnFile)) {

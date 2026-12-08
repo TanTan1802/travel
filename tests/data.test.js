@@ -1115,3 +1115,26 @@ test('gói bản dịch tải về trình duyệt không mang chuỗi chỉ dùn
         assert.ok(!code.includes(key), `chuỗi chỉ dùng khi build vẫn nằm trong gói JS: ${key}`)
     }
 })
+
+test('gói JS trang đã build không mang mô tả, mẹo, trải nghiệm của điểm đến (chỉ dùng khi build / trang động)', () => {
+    const bundle = rel => {
+        const html = fs.readFileSync(path.join(ROOT, rel), 'utf8')
+        return [...html.matchAll(/<script defer src="((?:\.\.\/)*assets\/js\/dist\/[^"]+)"/g)]
+            .map(m => fs.readFileSync(path.join(ROOT, path.dirname(rel), m[1]), 'utf8')).join('\n')
+    }
+    const hue = DESTINATIONS.find(d => d.id === 'hue')
+    const jaHue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/i18n/ja.json'), 'utf8')).destinations.hue
+    for (const rel of ['diem-den/hue/index.html', 'ja/diem-den/hue/index.html', 'ja/ke-hoach/index.html', 'ja/index.html', 'cam-nang/index.html']) {
+        const code = bundle(rel)
+        assert.ok(code.includes('const DESTINATIONS') || code.includes('DESTINATIONS='), `${rel}: thiếu dữ liệu điểm đến`)
+        for (const text of [hue.description.slice(0, 30), hue.tips[0].slice(0, 30), jaHue.description.slice(0, 15)]) {
+            assert.ok(!code.includes(text), `${rel}: gói JS vẫn mang "${text}"`)
+        }
+        assert.ok(code.includes(hue.foods[0].name), `${rel}: món ăn cần cho lịch theo giờ / tải offline`)
+    }
+    /* Ô tìm kiếm trang chủ cần điểm nhấn + tên trải nghiệm; trang khác không cần */
+    assert.ok(bundle('index.html').includes(`"${hue.highlights[0]}"`))
+    assert.ok(!bundle('diem-den/hue/index.html').includes(`"highlights"`))
+    /* Trang động destination.html?id= vẫn nạp file dữ liệu đầy đủ */
+    assert.match(fs.readFileSync(path.join(ROOT, 'destination.html'), 'utf8'), /<script defer src="assets\/js\/data\/destinations\.js"><\/script>/)
+})
