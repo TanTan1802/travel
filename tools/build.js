@@ -27,6 +27,7 @@ const PRICES_DIR = 'gia-ve'
 const MONTH_DIR = 'thang'
 const THEME_DIR = 'chu-de'
 const ROUTE_DIR = 'duong-di'
+const COST_DIR = 'chi-phi'
 const FESTIVAL_DIR = 'le-hoi'
 
 /* code: mã trong SITE_LANG / thư mục; html: thuộc tính lang + hreflang; label: tên trong menu ngôn ngữ */
@@ -79,7 +80,7 @@ const SCRIPTS = [
     'assets/js/legal-render.js',
     'assets/js/compare-render.js',
 ]
-const EXPORTS = ['RESPONSIBLE_TIPS', 'PLACES', 'SIGHTS', 'STAY_TYPES', 'TRANSPORT', 'ITINERARIES', 'TOUR_LENGTHS', 'COMMUNITY_PHOTOS', 'DESTINATIONS', 'REGIONS', 'CATEGORIES', 'LOCAL_IMAGES', 'WIKI_BASE', 'TRANSLATION_EN',
+const EXPORTS = ['costPairs', 'costPage', 'costTitle', 'costDescription', 'costFaq', 'costHubPage', 'costHubTitle', 'RESPONSIBLE_TIPS', 'PLACES', 'SIGHTS', 'STAY_TYPES', 'TRANSPORT', 'ITINERARIES', 'TOUR_LENGTHS', 'COMMUNITY_PHOTOS', 'DESTINATIONS', 'REGIONS', 'CATEGORIES', 'LOCAL_IMAGES', 'WIKI_BASE', 'TRANSLATION_EN',
     'renderDestinationPage', 'destinationCard', 'wikiImg', 'wikiSrcset', 'imageSizes',
     'TRANSLATION_LOCAL', 'GUIDES', 'GUIDE_UPDATED', 'guidesIndexPage', 'guideArticlePage', 'homeGuidesSection', 'pickLang',
     'pricesPage', 'pricesJsonLd', 'destinationSights', 'monthPage', 'monthTitle', 'monthDestinations', 'MONTH_NOTES',
@@ -244,6 +245,7 @@ const monthPath = (lang, m) => `${LANGS[lang].prefix}${MONTH_DIR}/${m}/index.htm
 const themePath = (lang, slug) => `${LANGS[lang].prefix}${THEME_DIR}/${slug}/index.html`
 const festivalPath = lang => `${LANGS[lang].prefix}${FESTIVAL_DIR}/index.html`
 const routePath = (lang, from, to) => `${LANGS[lang].prefix}${ROUTE_DIR}/${from}-${to}/index.html`
+const costPath = (lang, id = '', n = 0) => `${LANGS[lang].prefix}${COST_DIR}/${id ? `${id}-${n}-ngay/` : ''}index.html`
 const comparePath = lang => `${LANGS[lang].prefix}so-sanh/index.html`
 const privacyPath = lang => `${LANGS[lang].prefix}chinh-sach-bao-mat/index.html`
 const trustPath = (lang, slug) => `${LANGS[lang].prefix}${slug}/index.html`
@@ -693,6 +695,30 @@ function explorePages(template, lang) {
             crumbs: [home, [b.name, pageUrl(destPath(lang, b.id))]],
         }), routeSite])
     }
+    /* Chi phí theo số ngày: trang tổng + mỗi điểm đến × số ngày của tour (3/4/5) */
+    const costHubSite = loadSite(lang, rootFor(costPath(lang)))
+    pages.push([costPath(lang), () => buildContentPage(template, lang, l => costPath(l), costHubSite, {
+        title: costHubSite.costHubTitle(),
+        description: costHubSite.t('Bảng chi phí du lịch mỗi người cho 3, 4, 5 ngày ở từng điểm đến Việt Nam: lưu trú, ăn uống, đi lại, vé tham quan theo mức tiết kiệm và thoải mái.'),
+        main: costHubSite.costHubPage(),
+        image: ogImage(costHubSite, costHubSite.getDestination('hoi-an') || costHubSite.DESTINATIONS[0]),
+        jsonLd: [{ '@type': 'ItemList', name: costHubSite.costHubTitle(),
+            itemListElement: costHubSite.costPairs().filter(([, n]) => n === costHubSite.TOUR_LENGTHS[0])
+                .map(([d, n], i) => ({ '@type': 'ListItem', position: i + 1, url: pageUrl(costPath(lang, d.id, n)), name: costHubSite.costTitle(d, n) })) }],
+        crumbs: [home],
+    }), costHubSite])
+    const costSite = loadSite(lang, rootFor(costPath(lang, 'x', 3)))
+    for (const [d, n] of costSite.costPairs()) {
+        const rel = costPath(lang, d.id, n)
+        pages.push([rel, () => buildContentPage(template, lang, l => costPath(l, d.id, n), costSite, {
+            title: costSite.costTitle(d, n),
+            description: costSite.costDescription(d, n),
+            main: costSite.costPage(d, n),
+            image: ogImage(costSite, d),
+            jsonLd: [{ '@type': 'FAQPage', mainEntity: costSite.costFaq(d, n).map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }],
+            crumbs: [home, [costSite.t('Chi phí du lịch'), pageUrl(costPath(lang))], [d.name, pageUrl(destPath(lang, d.id))]],
+        }), costSite])
+    }
     /* Trekking: trang tổng + từng cung (menu đánh dấu "Trekking") */
     const trekTemplate = template.replace(' class="nav__link active-link"', ' class="nav__link"')
         .replace('href="trekking/index.html" class="nav__link"', 'href="trekking/index.html" class="nav__link active-link"')
@@ -933,13 +959,27 @@ function monolingualData(file, site, lang, lazy) {
 }
 
 /*
- * Chuỗi chỉ dùng khi build: lời khuyên "Đi có trách nhiệm" đã nằm sẵn trong HTML trang điểm đến tĩnh, còn trang
- * động destination.html?id= chỉ có bản tiếng Việt → bỏ bản dịch của chúng khỏi gói JS chạy trên trình duyệt.
+ * Chuỗi chỉ dùng khi build (trang khám phá, chi phí, tour… do *-render.js sinh sẵn HTML) không cần có trong gói bản dịch
+ * tải về trình duyệt: chỉ giữ chuỗi xuất hiện trong mã JS mà các mẫu trang nạp (home / destination / planner / guide.html).
+ * Lời khuyên "Đi có trách nhiệm" có trong destination-render.js nhưng chỉ trang động tiếng Việt dùng → cũng bỏ.
  */
-const buildOnlyUi = site => new Set(Object.values(site.RESPONSIBLE_TIPS).flat().map(([, text]) => text))
-const withoutBuildOnly = (ui, site) => {
-    const skip = buildOnlyUi(site)
-    return Object.fromEntries(Object.entries(ui || {}).filter(([k]) => !skip.has(k)))
+let browserCode = null
+function browserSource() {
+    if (browserCode === null) {
+        const files = new Set(['home.html', 'destination.html', 'planner.html', 'guide.html'].flatMap(f =>
+            [...read(f).matchAll(/<script defer src="(assets\/js\/[^"]+\.js)"><\/script>/g)].map(m => m[1])))
+        browserCode = [...files].map(f => read(f)).join('\n').replace(/\\(['"])/g, '$1')
+    }
+    return browserCode
+}
+const uiCache = new WeakMap()
+const withoutBuildOnly = (ui = {}, site) => {
+    if (!uiCache.has(ui)) {
+        const tips = new Set(Object.values(site.RESPONSIBLE_TIPS).flat().map(([, text]) => text))
+        const code = browserSource()
+        uiCache.set(ui, Object.fromEntries(Object.entries(ui).filter(([k]) => !tips.has(k) && code.includes(k))))
+    }
+    return uiCache.get(ui)
 }
 
 function scriptSource(file, site, pageFiles) {
@@ -1105,7 +1145,7 @@ function main() {
     fs.rmSync(path.join(ROOT, THEME_DIR), { recursive: true, force: true })
     fs.rmSync(path.join(ROOT, FESTIVAL_DIR), { recursive: true, force: true })
     /* Trang trekking / tour đã xóa khỏi dữ liệu không còn sót lại trên site */
-    for (const dir of ['trekking', 'tour', 'chinh-sach-bao-mat', 'so-sanh', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true })
+    for (const dir of ['trekking', 'tour', 'chinh-sach-bao-mat', 'so-sanh', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'chi-phi']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true })
     fs.rmSync(path.join(ROOT, DEST_DATA_DIR), { recursive: true, force: true })
     /* Bundle JS / CSS cũ không xóa ở đây: pruneBundles() giữ lại vài thế hệ gần nhất (xem dưới) */
 

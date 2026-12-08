@@ -553,3 +553,15 @@ body.no-scroll {
   font-size: var(--small-font-size);
   color: var(--text-color-light);
 }
+
+.budget__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .75rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--first-color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
