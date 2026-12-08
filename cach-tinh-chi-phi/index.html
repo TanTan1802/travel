@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan và đi lại giữa các điểm đến.">
+        <meta name="description" content="Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan, đi lại giữa các điểm đến và lượng CO₂ khi di chuyển.">
         <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
         <link rel="alternate icon" href="../assets/img/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png">
@@ -25,7 +25,7 @@
         <meta property="og:site_name" content="Việt Travel">
         <meta property="og:locale" content="vi_VN">
         <meta property="og:title" content="Cách tính chi phí">
-        <meta property="og:description" content="Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan và đi lại giữa các điểm đến.">
+        <meta property="og:description" content="Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan, đi lại giữa các điểm đến và lượng CO₂ khi di chuyển.">
         <meta property="og:url" content="https://viet-travel.congtan5918.workers.dev/cach-tinh-chi-phi/">
         <meta property="og:image" content="https://viet-travel.congtan5918.workers.dev/assets/img/og/hoi-an.jpg">
         <meta name="twitter:card" content="summary_large_image">
@@ -103,7 +103,7 @@
     
                 <span class="guide-hero__icon"><i class="ri-calculator-line"></i></span>
                 <h1 class="planner-hero__title">Cách tính chi phí</h1>
-                <p class="planner-hero__text">Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan và đi lại giữa các điểm đến.</p>
+                <p class="planner-hero__text">Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan, đi lại giữa các điểm đến và lượng CO₂ khi di chuyển.</p>
                 <p class="guide-hero__updated">Cập nhật: tháng 12/2026</p>
             </div>
         </section>
@@ -121,6 +121,10 @@
             <section class="guide-section">
                 <h2 class="guide-section__title">Đi lại giữa các điểm đến</h2>
                 <ul class="guide-section__list"><li>Đường bộ: quãng đường và thời gian lái xe thật (OSRM, dữ liệu OpenStreetMap); xe khách tính chậm hơn ô tô riêng 25% vì dừng đón trả. Khi chưa có số liệu đo: đường chim bay × 1,3, tốc độ 45 km/h. Giá 900đ/km (tiết kiệm) hoặc 2.200đ/km (thoải mái), tối thiểu 120.000đ.</li><li>Tàu hỏa: theo km lý trình giữa hai ga và tốc độ trung bình đã gồm thời gian dừng đỗ; giá 800đ/km (ghế mềm điều hòa) hoặc 1.500đ/km (giường nằm khoang 4), tối thiểu 90.000đ.</li><li>Máy bay: gợi ý khi đường bộ từ 450 km trở lên và hai nơi dùng sân bay khác nhau; vé một chiều phổ thông ước 1.300.000đ (tiết kiệm) hoặc 2.800.000đ (thoải mái). Thời gian bay chưa gồm thời gian ra sân bay.</li><li>Ra đảo: đường bộ tới cảng gần nhất rồi tàu cao tốc theo giá vé của từng cảng. Đi xa tới đảo không có sân bay (Cát Bà, Cô Tô, Lý Sơn, Nam Du, Phú Quý): bay tới sân bay gần đảo, đi xe ra cảng rồi lên tàu. Giữa hai đảo: tàu – xe – tàu.</li></ul>
+            </section>
+            <section class="guide-section" id="co2">
+                <h2 class="guide-section__title">Phát thải CO₂ ước tính</h2>
+                <ul class="guide-section__list"><li>Trang kế hoạch và trang đường đi ghi lượng khí nhà kính ước tính <strong>cho mỗi người</strong> khi di chuyển giữa các điểm đến, tính bằng kg CO₂e (CO₂ tương đương), theo công thức: quãng đường × hệ số của phương tiện.</li><li>Nguồn hệ số: bộ hệ số phát thải năm 2026 của Chính phủ Anh (Bộ An ninh Năng lượng & Net Zero – DESNZ), <a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026" target="_blank" rel="noopener">Greenhouse gas reporting: conversion factors 2026</a>, bản cập nhật 10/7/2026. Việt Nam chưa công bố bộ hệ số tương tự cho từng phương tiện chở khách, nên Việt Travel dùng bộ hệ số công khai, cập nhật hằng năm này.</li><li>Máy bay: 0,22928 kg CO₂e/người/km (chuyến bay nội địa, hành khách trung bình, có tính hiệu ứng phi CO₂ ở độ cao – "with RF"), nhân với khoảng cách đường chim bay giữa hai nơi. Hệ số này đã gồm 8% quãng đường bay vòng, chờ hạ cánh.</li><li>Tàu hỏa: 0,03092 kg CO₂e/người/km (tàu quốc gia), nhân với km lý trình giữa hai ga.</li><li>Đường bộ: 0,03948 kg CO₂e/người/km (xe khách), nhân với quãng đường lái xe. Đi ô tô riêng phát thải cao hơn nhiều: hệ số ô tô trung bình là 0,16591 kg CO₂e cho mỗi km xe chạy, chia cho số người đi cùng xe.</li><li>Tàu cao tốc ra đảo: bộ hệ số chỉ có số cho phà lớn chở khách và ô tô ở Anh, không phù hợp với tàu cao tốc nhỏ ở Việt Nam. Vì vậy Việt Travel chưa tính đoạn đường biển và ghi rõ "+ đoạn tàu biển" ở những chặng này.</li><li>Giới hạn: đây là hệ số trung bình của Anh, đội máy bay, tàu và xe ở Việt Nam có thể phát thải khác. Con số dùng để so sánh các cách đi với nhau, không phải số đo chính xác cho chuyến đi của bạn. Chưa tính đi lại tại chỗ, lưu trú và ăn uống.</li></ul>
             </section>
             <section class="guide-section">
                 <h2 class="guide-section__title">Chưa tính</h2>
@@ -196,7 +200,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../'; window.SITE_LANG = 'vi'</script>
-        <script defer src="../assets/js/dist/1c888a2367.js"></script>
+        <script defer src="../assets/js/dist/b9112196a8.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

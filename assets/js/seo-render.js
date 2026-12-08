@@ -709,13 +709,15 @@ function routePage(a, b) {
                                 <dl class="route-option__facts">
                                     <div><dt>${t('Tiết kiệm')}</dt><dd>${formatVnd(o.cost)}</dd></div>
                                     <div><dt>${t('Thoải mái')}</dt><dd>${formatVnd(o.comfortCost)}</dd></div>
+                                    <div><dt>CO₂e</dt><dd>${(kg => (o.co2Partial ? t('{co2} + đoạn tàu biển', { co2: kg }) : kg))(co2Text(o.co2).replace(/ CO₂e$/, ''))}</dd></div>
                                 </dl>
                                 ${modeNote(o) ? `<p class="route-option__note">${modeNote(o)}</p>` : ''}
                                 <div class="book-links">${linkButtons(transportLinks(a, b, o.mode).filter(l => l.mode === o.mode))}</div>
                             </div>
                         `).join('')}
                     </div>
-                    <p class="budget__note">${t('Giá một chiều / người, thời gian lúc di chuyển – ước tính để tham khảo, hãy kiểm tra khi đặt vé.')}</p>
+                    <p class="budget__note">${t('Giá một chiều / người, thời gian lúc di chuyển – ước tính để tham khảo, hãy kiểm tra khi đặt vé.')}
+                        ${t('CO₂: phát thải ước tính mỗi người cho chặng này.')} <a href="${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html#co2">${t('Cách tính')}</a></p>
                     <div class="book-links">${linkButtons(transportLinks(a, b, '').filter(l => !l.mode))}</div>
                 </section>
                 ${howTo ? `

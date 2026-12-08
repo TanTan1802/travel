@@ -672,7 +672,15 @@
     "Điểm đến cùng miền, {tour}": "같은 지역 여행지, {tour}",
     "đến {price}": "~ {price}",
     "Ước tính cho 1 người, phòng đôi ở 2 người, {n} đêm; giá thay đổi theo mùa và ngày lễ.": "1인, 2인 1실, {n}박 기준 추정치이며 시즌과 공휴일에 따라 달라집니다.",
-    "≈ {price}/ngày": "≈ {price}/일"
+    "≈ {price}/ngày": "≈ {price}/일",
+    "<1 kg CO₂e": "<1 kg CO₂e",
+    "~{n} kg CO₂e": "~{n} kg CO₂e",
+    "Phát thải khi di chuyển: {co2} / người": "이동 배출량: 1인당 {co2}",
+    "chưa gồm đoạn tàu ra đảo": "섬으로 가는 배 구간 제외",
+    "Cách tính": "계산 방법",
+    "bớt {co2}": "{co2} 감소",
+    "{co2} + đoạn tàu biển": "{co2} + 배 구간",
+    "CO₂: phát thải ước tính mỗi người cho chặng này.": "CO₂: 이 구간의 1인당 예상 배출량."
   },
   "html": {
     "Vùng miền": "지역",

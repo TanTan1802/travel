@@ -1138,3 +1138,26 @@ test('gói JS trang đã build không mang mô tả, mẹo, trải nghiệm củ
     /* Trang động destination.html?id= vẫn nạp file dữ liệu đầy đủ */
     assert.match(fs.readFileSync(path.join(ROOT, 'destination.html'), 'utf8'), /<script defer src="assets\/js\/data\/destinations\.js"><\/script>/)
 })
+
+test('CO₂ ước tính: hệ số DESNZ 2026, tàu < xe khách < máy bay, đảo ghi rõ chưa tính đoạn tàu biển, phương pháp công khai', () => {
+    const app = loadBrowserScripts(
+        ['assets/js/data/local-images.js', 'assets/js/i18n.js', 'assets/js/data/destinations.js', 'assets/js/core.js', 'assets/js/data/places.js',
+            'assets/js/data/routes.js', 'assets/js/components.js'],
+        ['transportOptions', 'CO2_FACTORS', 'getDestination', 'distanceKm'], { SITE_ROOT: '', SITE_LANG: 'vi' })
+    assert.deepEqual({ ...app.CO2_FACTORS }, { flight: 0.22928, train: 0.03092, road: 0.03948 })
+    const { options } = app.transportOptions(app.getDestination('ha-noi'), app.getDestination('hue'))
+    const by = mode => options.find(o => o.mode === mode)
+    for (const mode of ['flight', 'train', 'road']) assert.ok(by(mode) && by(mode).co2 > 0, `thiếu CO₂ cho ${mode}`)
+    assert.ok(by('train').co2 < by('road').co2 && by('road').co2 < by('flight').co2)
+    /* Máy bay: khoảng cách đường chim bay × hệ số (hệ số đã gồm 8% bay vòng) */
+    const crow = app.distanceKm(app.getDestination('ha-noi'), app.getDestination('hue'))
+    assert.ok(Math.abs(by('flight').co2 - crow * 0.22928) < 1e-6)
+    const boat = app.transportOptions(app.getDestination('hai-phong') || app.getDestination('ha-noi'), app.getDestination('cat-ba')).options.find(o => o.mode === 'boat')
+    assert.ok(boat && boat.co2Partial, 'chặng ra đảo phải đánh dấu chưa tính đoạn tàu biển')
+    const method = fs.readFileSync(path.join(ROOT, 'cach-tinh-chi-phi/index.html'), 'utf8')
+    assert.match(method, /id="co2"/)
+    assert.ok(method.includes('greenhouse-gas-reporting-conversion-factors-2026') && method.includes('0,22928') && method.includes('0,03092') && method.includes('0,03948'))
+    const route = fs.readFileSync(path.join(ROOT, 'duong-di/ha-noi-hue/index.html'), 'utf8')
+    assert.match(route, /<dt>CO₂e<\/dt><dd>~\d+ kg<\/dd>/)
+    assert.match(route, /cach-tinh-chi-phi\/index\.html#co2/)
+})

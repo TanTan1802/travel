@@ -1311,3 +1311,26 @@ body.dark-theme .offline-status {
     display: none !important;
   }
 }
+
+/* CO₂ ước tính: trong ô tổng chi phí (nền màu) và trên từng nút phương tiện */
+.planner__co2 {
+  margin-top: .5rem;
+  font-size: var(--smaller-font-size);
+  color: var(--white-color);
+  opacity: .95;
+}
+
+.planner__co2 i {
+  margin-right: .25rem;
+  vertical-align: -.1em;
+}
+
+.planner__co2 a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.leg__co2 {
+  flex-basis: 100%;
+  padding-left: 1.35rem;
+}
