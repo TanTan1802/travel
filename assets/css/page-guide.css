@@ -1098,3 +1098,55 @@ body.dark-theme .month-nav__prevnext a {
   gap: .5rem;
   margin-top: 2rem;
 }
+
+/*=============== CHI PHÍ THEO SỐ NGÀY (chi-phi/) ===============*/
+.cost-tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .75rem;
+}
+
+.cost-tier {
+  display: grid;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  background-color: var(--input-color);
+}
+
+.cost-tier__total {
+  font-size: var(--h2-font-size);
+  color: var(--title-color);
+}
+
+.cost-table td {
+  white-space: nowrap;
+}
+
+.cost-table td.cost-table__mode {
+  white-space: normal;
+}
+
+.cost-table tbody th {
+  width: auto;
+  min-width: 6.5rem;
+}
+
+.cost-table a {
+  color: var(--first-color-text);
+}
+
+.cost-table small {
+  display: block;
+  font-weight: normal;
+  color: var(--text-color-light);
+}
+
+.cost-hub td a {
+  display: grid;
+  text-decoration: none;
+}
+
+.cost-hub td a strong {
+  color: inherit;
+  text-decoration: underline;
+}

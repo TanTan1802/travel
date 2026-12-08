@@ -1075,3 +1075,43 @@ test('trang tin cậy & bản ko/zh/ja chưa dịch: noindex, bỏ khỏi sitema
     assert.doesNotMatch(dest, /name="robots"/)
     assert.equal((dest.match(/<link rel="alternate" hreflang=/g) || []).length, 6)
 })
+
+test('chi phí theo số ngày: trang tổng + mỗi điểm đến × 3/4/5 ngày, số liệu từ tripCost, có trong sitemap', () => {
+    const loadSite = lang => loadBrowserScripts(
+        ['assets/js/data/local-images.js', 'assets/js/i18n.js', 'assets/js/data/destinations.js', 'assets/js/core.js', 'assets/js/data/itineraries.js', 'assets/js/data/places.js',
+            'assets/js/data/routes.js', 'assets/js/data/sights.js', 'assets/js/data/events.js', 'assets/js/data/packing.js', 'assets/js/components.js', 'assets/js/config.js',
+            'assets/js/destination-render.js', 'assets/js/seo-render.js'],
+        ['tripCost', 'costPairs'], { SITE_ROOT: '', SITE_LANG: lang })
+    const vi = loadSite('vi')
+    const pairs = vi.costPairs()
+    assert.ok(pairs.length >= DESTINATIONS.length * 3 - 3, `quá ít trang chi phí: ${pairs.length}`)
+    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
+    const hub = fs.readFileSync(path.join(ROOT, 'chi-phi/index.html'), 'utf8')
+    for (const [d, n] of pairs) {
+        const rel = `chi-phi/${d.id}-${n}-ngay/index.html`
+        assert.ok(fs.existsSync(path.join(ROOT, rel)), `thiếu ${rel}`)
+        assert.ok(hub.includes(`href="../chi-phi/${d.id}-${n}-ngay/index.html"`), `trang tổng thiếu link ${rel}`)
+        for (const prefix of ['', 'en/']) assert.ok(sitemap.includes(`/${prefix}chi-phi/${d.id}-${n}-ngay/</loc>`), `sitemap thiếu ${prefix}${rel}`)
+    }
+    const html = fs.readFileSync(path.join(ROOT, 'chi-phi/da-lat-3-ngay/index.html'), 'utf8')
+    const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + 'đ'
+    for (const tier of ['saving', 'comfort']) assert.ok(html.includes(vnd(vi.tripCost('da-lat', 3, tier).total)), `thiếu tổng mức ${tier}`)
+    assert.match(html, /<title>Chi phí du lịch Đà Lạt 3 ngày 2 đêm – Việt Travel<\/title>/)
+    assert.match(html, /"@type":"FAQPage"/)
+    assert.match(html, /href="\.\.\/\.\.\/duong-di\/ha-noi-da-lat\/index\.html"/, 'link sang trang đường đi')
+    assert.match(html, /href="\.\.\/\.\.\/cach-tinh-chi-phi\/index\.html"/)
+    assert.match(fs.readFileSync(path.join(ROOT, 'en/chi-phi/da-lat-4-ngay/index.html'), 'utf8'), /<title>Da Lat travel costs: 4 days 3 nights – Việt Travel<\/title>/)
+    /* Trang điểm đến dẫn sang trang chi phí từng độ dài tour */
+    assert.match(fs.readFileSync(path.join(ROOT, 'diem-den/da-lat/index.html'), 'utf8'), /class="budget__link" href="\.\.\/\.\.\/chi-phi\/da-lat-3-ngay\/index\.html"/)
+})
+
+test('gói bản dịch tải về trình duyệt không mang chuỗi chỉ dùng khi build', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ja/diem-den/hue/index.html'), 'utf8')
+    const code = [...html.matchAll(/<script defer src="((?:\.\.\/)+assets\/js\/dist\/[^"]+)"/g)]
+        .map(m => fs.readFileSync(path.join(ROOT, 'ja/diem-den/hue', m[1]), 'utf8')).join('\n')
+    assert.ok(code.includes('TRANSLATION_LOCAL'), 'trang ja phải có gói bản dịch')
+    assert.ok(code.includes('"Đi tàu":'), 'vẫn giữ chuỗi trình duyệt dùng (nút Đi tàu ở trang kế hoạch)')
+    for (const key of ['Chi phí du lịch {name} {tour}', 'Khoản nào tốn nhiều nhất?', 'Không chạm vào nhũ đá']) {
+        assert.ok(!code.includes(key), `chuỗi chỉ dùng khi build vẫn nằm trong gói JS: ${key}`)
+    }
+})

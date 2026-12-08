@@ -468,6 +468,7 @@ function budgetBlock(d, n, hidden = false) {
                     ${costBreakdownHtml(costs[tier])}
                 </div>
             `).join('')}
+            <a class="budget__link" href="${costUrl(d.id, n)}"><i class="ri-calculator-line"></i> ${t('Chi phí {tour} kèm vé khứ hồi từ Hà Nội, Đà Nẵng, Sài Gòn', { tour: tourLabel(n) })}</a>
         </div>
     `
 }

@@ -393,10 +393,210 @@ function exploreHubHtml() {
                 <div class="month-nav"><a href="${festivalUrl()}" class="chip"><i class="ri-flag-2-line"></i> ${t('Lịch lễ hội cả năm ({count})', { count: EVENTS.length })}</a></div>
             </div>
             <div class="explore-hub__group">
+                <strong>${t('Chi phí')}</strong>
+                <div class="month-nav"><a href="${costUrl()}" class="chip"><i class="ri-wallet-3-line"></i> ${costHubTitle()}</a></div>
+            </div>
+            <div class="explore-hub__group">
                 <strong>${t('Theo chủ đề')}</strong>
                 <div class="month-nav">${themeList().map(x => `<a href="${themeUrl(x.slug)}" class="chip">${x.label}</a>`).join('')}</div>
             </div>
         </section>
+    `
+}
+
+/*---------- Chi phí theo số ngày: chi-phi/<id>-<n>-ngay/ và trang tổng chi-phi/ ----------*/
+/*
+ * Toàn bộ số liệu lấy từ tripCost (lưu trú, ăn uống, đi lại tại chỗ, vé tham quan – xem trang Cách tính chi phí)
+ * và transportOptions (vé đi về từ Hà Nội / Đà Nẵng / Sài Gòn, phương tiện gợi ý) nên tự cập nhật khi dữ liệu đổi.
+ */
+const costLengths = id => {
+    const plan = typeof ITINERARIES !== 'undefined' && ITINERARIES[id]
+    return plan && placesOf(id) ? TOUR_LENGTHS.filter(n => n <= plan.days.length) : []
+}
+const costPairs = () => DESTINATIONS.flatMap(d => costLengths(d.id).map(n => [d, n]))
+const costTitle = (d, n) => t('Chi phí du lịch {name} {tour}', { name: d.name, tour: tourLabel(n) })
+const costTotals = (d, n) => Object.fromEntries(BUDGET_TIERS.map(({ tier }) => [tier, tripCost(d.id, n, tier)]))
+
+/* Vé khứ hồi từ ba thành phố lớn theo phương tiện gợi ý (giá một chiều × 2) */
+function costTrips(d) {
+    return HUB_IDS.filter(id => id !== d.id && getDestination(id)).map(id => {
+        const hub = getDestination(id)
+        const saving = transportOptions(hub, d, 'saving')
+        const comfort = transportOptions(hub, d, 'comfort')
+        const best = saving.options.find(o => o.mode === saving.recommended) || saving.options[0]
+        const comfortBest = comfort.options.find(o => o.mode === best.mode) || best
+        return { hub, option: best, saving: best.cost * 2, comfort: comfortBest.cost * 2 }
+    })
+}
+
+function costDescription(d, n) {
+    const c = costTotals(d, n)
+    return t('Du lịch {name} {tour} hết khoảng {saving} (tiết kiệm) đến {comfort} (thoải mái) mỗi người, chưa gồm vé đi về. Chi tiết lưu trú, ăn uống, đi lại, vé tham quan và vé khứ hồi từ Hà Nội, Đà Nẵng, Sài Gòn.',
+        { name: d.name, tour: tourLabel(n), saving: formatVnd(c.saving.total), comfort: formatVnd(c.comfort.total) })
+}
+
+function costFaq(d, n) {
+    const c = costTotals(d, n)
+    const vars = { name: d.name, tour: tourLabel(n) }
+    const top = [...c.saving.items].sort((a, b) => b.amount - a.amount)[0]
+    const trips = costTrips(d)
+    const near = [...trips].sort((a, b) => a.saving - b.saving)[0]
+    return [
+        [t('Du lịch {name} {tour} hết bao nhiêu tiền?', vars),
+            t('Khoảng {saving}/người nếu đi tiết kiệm (homestay, quán địa phương, xe máy) và {comfort}/người nếu đi thoải mái (khách sạn 3–4 sao, nhà hàng, Grab), chưa gồm vé đi về.',
+                { saving: formatVnd(c.saving.total), comfort: formatVnd(c.comfort.total) })],
+        [t('Khoản nào tốn nhiều nhất?'),
+            t('{label}: khoảng {amount}, chiếm {pct}% chi phí mức tiết kiệm.', { label: top.label, amount: formatVnd(top.amount), pct: Math.round(top.amount / c.saving.total * 100) })],
+        ...(near ? [[t('Tính cả vé đi về từ {hub} thì hết bao nhiêu?', { hub: near.hub.name }),
+            t('Phương tiện gợi ý: {mode}. Vé khứ hồi khoảng {trip}/người, cộng lại cả chuyến khoảng {total}/người ở mức tiết kiệm.',
+                { mode: modeLabel(near.option), trip: formatVnd(near.saving), total: formatVnd(near.saving + c.saving.total) })]] : []),
+    ]
+}
+
+function costPage(d, n) {
+    const c = costTotals(d, n)
+    const plan = ITINERARIES[d.id]
+    const trips = costTrips(d)
+    const vars = { name: d.name, tour: tourLabel(n) }
+    const sections = [
+        ['tong-chi-phi', t('Tổng chi phí mỗi người')],
+        ['chi-tiet', t('Chi tiết từng khoản')],
+        ...(trips.length ? [['ve-di-ve', t('Vé khứ hồi từ thành phố lớn')]] : []),
+        ['lich-trinh', t('Lịch trình {tour}', vars)],
+        ['hoi-dap', t('Câu hỏi thường gặp')],
+    ]
+    const others = costLengths(d.id).filter(x => x !== n)
+    const sameRegion = DESTINATIONS.filter(x => x.region === d.region && x.id !== d.id && costLengths(x.id).includes(n))
+        .map(x => [x, tripCost(x.id, n, 'saving').total]).sort((a, b) => a[1] - b[1]).slice(0, 8)
+    return `
+        <section class="planner-hero guide-hero">
+            <div class="container">
+                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()], [t('Chi phí du lịch'), costUrl()], [d.name, destinationUrl(d.id)]])}
+                <span class="guide-hero__icon"><i class="ri-wallet-3-line"></i></span>
+                <h1 class="planner-hero__title">${costTitle(d, n)}</h1>
+                <p class="planner-hero__text">${t('Khoảng {saving} – {comfort} mỗi người, chưa gồm vé đi về.', { saving: formatVnd(c.saving.total), comfort: formatVnd(c.comfort.total) })}</p>
+            </div>
+        </section>
+
+        <div class="guide container">
+            <aside class="guide__toc">
+                <strong>${t('Nội dung')}</strong>
+                <ol>${sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol>
+            </aside>
+            <article class="guide__body">
+                <section class="guide-section" id="tong-chi-phi">
+                    <h2 class="guide-section__title">${sections[0][1]}</h2>
+                    <div class="cost-tiers">
+                        ${BUDGET_TIERS.map(({ tier, label, desc }) => `
+                            <div class="cost-tier">
+                                <span class="cost-tier__label">${label()}</span>
+                                <strong class="cost-tier__total">${formatVnd(c[tier].total)}</strong>
+                                <small>${t('≈ {price}/ngày', { price: formatVnd(Math.round(c[tier].total / n / 1000) * 1000) })}</small>
+                                <p class="cost-tier__desc">${desc()}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p class="budget__note">${t('Ước tính cho 1 người, phòng đôi ở 2 người, {n} đêm; giá thay đổi theo mùa và ngày lễ.', { n: Math.max(1, n - 1) })}
+                        <a href="${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html">${t('Cách tính chi phí')}</a></p>
+                </section>
+                <section class="guide-section" id="chi-tiet">
+                    <h2 class="guide-section__title">${sections[1][1]}</h2>
+                    ${BUDGET_TIERS.map(({ tier, label }) => `
+                        <h3 class="cost-page__tier">${t('Mức {tier}', { tier: label().toLowerCase() })} · ${formatVnd(c[tier].total)}</h3>
+                        ${costBreakdownHtml(c[tier])}
+                    `).join('')}
+                </section>
+                ${trips.length ? `
+                    <section class="guide-section" id="ve-di-ve">
+                        <h2 class="guide-section__title">${t('Vé khứ hồi từ thành phố lớn')}</h2>
+                        <div class="compare-scroll">
+                            <table class="compare-table cost-table">
+                                <thead><tr><th scope="col">${t('Đi từ')}</th><th scope="col">${t('Phương tiện gợi ý')}</th><th scope="col">${t('Tiết kiệm')}</th><th scope="col">${t('Cả chuyến')}</th></tr></thead>
+                                <tbody>
+                                    ${trips.map(x => `
+                                        <tr>
+                                            <th scope="row"><a href="${routeUrl(x.hub.id, d.id)}">${x.hub.name}</a></th>
+                                            <td class="cost-table__mode"><i class="${MODE_ICONS[x.option.mode]}" aria-hidden="true"></i> ${modeLabel(x.option)}</td>
+                                            <td>${formatVnd(x.saving)}</td>
+                                            <td><strong>${formatVnd(x.saving + c.saving.total)}</strong></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="budget__note">${t('Vé khứ hồi = giá một chiều × 2 ở mức tiết kiệm; "Cả chuyến" = vé khứ hồi + chi phí tại {name}. Bấm tên thành phố để xem mọi cách đi và link đặt vé.', vars)}</p>
+                    </section>
+                ` : ''}
+                <section class="guide-section" id="lich-trinh">
+                    <h2 class="guide-section__title">${t('Lịch trình {tour}', vars)}</h2>
+                    <ol class="cost-days">${plan.days.slice(0, n).map(day => `<li>${day.title}</li>`).join('')}</ol>
+                    <p class="book-links route-cta">
+                        <a href="${destinationUrl(d.id)}#itinerary" class="button button--flex">${t('Xem lịch trình {name}', { name: d.name })} <i class="ri-arrow-right-line"></i></a>
+                        <a href="${plannerUrl(`?p=${d.id}.${n}`)}" class="book-link"><i class="ri-calendar-todo-line"></i> ${t('Lên kế hoạch & chỉnh chi phí')}</a>
+                    </p>
+                </section>
+                <section class="guide-section" id="hoi-dap">
+                    <h2 class="guide-section__title">${t('Câu hỏi thường gặp')}</h2>
+                    <dl class="route-faq">${costFaq(d, n).map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl>
+                </section>
+                <section class="guide-section explore-hub">
+                    ${others.length ? `
+                        <div class="explore-hub__group">
+                            <strong>${t('Đi {name} dài ngày hơn / ngắn hơn', vars)}</strong>
+                            <div class="month-nav">${others.map(x => `<a href="${costUrl(d.id, x)}" class="chip">${costTitle(d, x)}</a>`).join('')}</div>
+                        </div>
+                    ` : ''}
+                    ${sameRegion.length ? `
+                        <div class="explore-hub__group">
+                            <strong>${t('Điểm đến cùng miền, {tour}', vars)}</strong>
+                            <div class="month-nav">${sameRegion.map(([x, total]) => `<a href="${costUrl(x.id, n)}" class="chip">${x.name} · ${formatVnd(total)}</a>`).join('')}</div>
+                        </div>
+                    ` : ''}
+                    <div class="explore-hub__group">
+                        <div class="month-nav"><a href="${costUrl()}" class="chip"><i class="ri-table-line"></i> ${t('Bảng chi phí {count} điểm đến', { count: DESTINATIONS.filter(x => costLengths(x.id).length).length })}</a></div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    `
+}
+
+const costHubTitle = () => t('Chi phí du lịch {count} điểm đến Việt Nam', { count: DESTINATIONS.filter(d => costLengths(d.id).length).length })
+
+function costHubPage() {
+    const lengths = TOUR_LENGTHS
+    const rows = DESTINATIONS.filter(d => costLengths(d.id).length)
+        .map(d => [d, tripCost(d.id, lengths[0], 'saving').total]).sort((a, b) => a[1] - b[1])
+    return `
+        <section class="planner-hero guide-hero">
+            <div class="container">
+                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()]])}
+                <span class="guide-hero__icon"><i class="ri-wallet-3-line"></i></span>
+                <h1 class="planner-hero__title">${costHubTitle()}</h1>
+                <p class="planner-hero__text">${t('Chi phí mỗi người tại điểm đến (lưu trú, ăn uống, đi lại, vé tham quan), chưa gồm vé đi về. Sắp xếp từ rẻ đến đắt theo mức tiết kiệm {tour}.', { tour: tourLabel(lengths[0]) })}</p>
+            </div>
+        </section>
+        <div class="guide container">
+            <article class="guide__body">
+                <section class="guide-section">
+                    <div class="compare-scroll">
+                        <table class="compare-table cost-table cost-hub">
+                            <thead><tr><th scope="col">${t('Điểm đến')}</th>${lengths.map(n => `<th scope="col">${tourLabel(n)}</th>`).join('')}</tr></thead>
+                            <tbody>
+                                ${rows.map(([d]) => `
+                                    <tr>
+                                        <th scope="row"><a href="${destinationUrl(d.id)}">${d.name}</a><small>${REGIONS[d.region]}</small></th>
+                                        ${lengths.map(n => costLengths(d.id).includes(n) ? `<td><a href="${costUrl(d.id, n)}"><strong>${formatVnd(tripCost(d.id, n, 'saving').total)}</strong><small>${t('đến {price}', { price: formatVnd(tripCost(d.id, n, 'comfort').total) })}</small></a></td>` : '<td>–</td>').join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="budget__note">${t('Mức tiết kiệm → mức thoải mái, mỗi người. Bấm số tiền để xem chi tiết từng khoản và vé khứ hồi.')}
+                        <a href="${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html">${t('Cách tính chi phí')}</a></p>
+                </section>
+            </article>
+        </div>
     `
 }
 

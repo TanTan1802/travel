@@ -408,6 +408,9 @@ const HUB_IDS = ['ha-noi', 'da-nang', 'sai-gon']
 /* Trang "Hà Nội đi Sa Pa" (duong-di/ha-noi-sa-pa/) – build sinh cho mọi cặp thành phố lớn → điểm đến (seo-render.js) */
 const ROUTE_DIR = 'duong-di'
 const routeUrl = (fromId, toId) => `${SITE_ROOT}${LANG_PREFIX}${ROUTE_DIR}/${fromId}-${toId}/index.html`
+/* Trang chi phí theo số ngày (chi-phi/<id>-<n>-ngay/) và trang tổng (chi-phi/) – build sinh từ tripCost (seo-render.js) */
+const COST_DIR = 'chi-phi'
+const costUrl = (id = '', n = 0) => `${SITE_ROOT}${LANG_PREFIX}${COST_DIR}/${id ? `${id}-${n}-ngay/` : ''}index.html`
 
 function hubTransportTable(d) {
     const rows = HUB_IDS.filter(id => id !== d.id && getDestination(id)).map(id => {
