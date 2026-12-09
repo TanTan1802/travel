@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="The formulas Viet Travel uses to estimate accommodation, food, tickets and travel between destinations.">
+        <meta name="description" content="The formulas Viet Travel uses to estimate accommodation, food, tickets, travel between destinations and the CO₂ from getting around.">
         <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
         <link rel="alternate icon" href="../../assets/img/favicon.png" type="image/png">
         <link rel="apple-touch-icon" href="../../assets/img/icons/apple-touch-icon.png">
@@ -26,7 +26,7 @@
         <meta property="og:site_name" content="Việt Travel">
         <meta property="og:locale" content="ko_KR">
         <meta property="og:title" content="How costs are estimated">
-        <meta property="og:description" content="The formulas Viet Travel uses to estimate accommodation, food, tickets and travel between destinations.">
+        <meta property="og:description" content="The formulas Viet Travel uses to estimate accommodation, food, tickets, travel between destinations and the CO₂ from getting around.">
         <meta property="og:url" content="https://viet-travel.congtan5918.workers.dev/ko/cach-tinh-chi-phi/">
         <meta property="og:image" content="https://viet-travel.congtan5918.workers.dev/assets/img/og/hoi-an.jpg">
         <meta name="twitter:card" content="summary_large_image">
@@ -104,7 +104,7 @@
     
                 <span class="guide-hero__icon"><i class="ri-calculator-line"></i></span>
                 <h1 class="planner-hero__title">How costs are estimated</h1>
-                <p class="planner-hero__text">The formulas Viet Travel uses to estimate accommodation, food, tickets and travel between destinations.</p>
+                <p class="planner-hero__text">The formulas Viet Travel uses to estimate accommodation, food, tickets, travel between destinations and the CO₂ from getting around.</p>
                 <p class="guide-hero__updated">업데이트: 12/2026</p>
             </div>
         </section>
@@ -122,6 +122,10 @@
             <section class="guide-section">
                 <h2 class="guide-section__title">Travel between destinations</h2>
                 <ul class="guide-section__list"><li>Road: real driving distance and time (OSRM, OpenStreetMap data); coaches are counted 25% slower than a private car because of stops. Where no measurement exists: straight-line distance × 1.3 at 45 km/h. Price 900 VND/km (budget) or 2,200 VND/km (comfort), minimum 120,000 VND.</li><li>Train: by the official distance between stations and an average speed that includes stops; 800 VND/km (soft seat, air-con) or 1,500 VND/km (4-berth sleeper), minimum 90,000 VND.</li><li>Flights: suggested when the road distance is 450 km or more and the two places use different airports; a one-way economy ticket is estimated at 1,300,000 VND (budget) or 2,800,000 VND (comfort). Flight time excludes getting to the airport.</li><li>Islands: road to the nearest port, then a speedboat at that port’s fare. For long trips to islands without an airport (Cat Ba, Co To, Ly Son, Nam Du, Phu Quy): fly to the nearest airport, drive to the port and take the boat. Between two islands: boat – road – boat.</li></ul>
+            </section>
+            <section class="guide-section" id="co2">
+                <h2 class="guide-section__title">Estimated CO₂ emissions</h2>
+                <ul class="guide-section__list"><li>The planner and route pages show the estimated greenhouse gas emissions <strong>per person</strong> for travel between destinations, in kg CO₂e (CO₂ equivalent): distance × the factor for that mode.</li><li>Factor source: the UK Government's 2026 emission factors (Department for Energy Security and Net Zero – DESNZ), <a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026" target="_blank" rel="noopener">Greenhouse gas reporting: conversion factors 2026</a>, updated 10 July 2026. Vietnam has not published an equivalent per-mode set for passenger transport, so Viet Travel uses this public, annually updated set.</li><li>Flights: 0.22928 kg CO₂e per passenger-km (domestic flight, average passenger, including non-CO₂ effects at altitude – "with RF"), multiplied by the straight-line distance. The factor already includes an 8% uplift for indirect routing and holding.</li><li>Train: 0.03092 kg CO₂e per passenger-km (national rail), multiplied by the official distance between stations.</li><li>Road: 0.03948 kg CO₂e per passenger-km (coach), multiplied by the driving distance. A private car emits far more: the average-car factor is 0.16591 kg CO₂e per vehicle-km, divided by the number of people in the car.</li><li>Speedboats to islands: the factor set only covers large UK car-and-passenger ferries, which do not match the small fast boats used in Vietnam. Viet Travel therefore leaves the sea crossing out and marks these legs "+ boat section".</li><li>Limitations: these are UK averages, and aircraft, trains and vehicles in Vietnam may emit differently. Use the figures to compare ways of travelling, not as a precise measurement of your trip. Local transport, accommodation and food are not included.</li></ul>
             </section>
             <section class="guide-section">
                 <h2 class="guide-section__title">Not included</h2>
@@ -197,7 +201,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../../'; window.SITE_LANG = 'ko'</script>
-        <script defer src="../../assets/js/dist/efe216b644.js"></script>
+        <script defer src="../../assets/js/dist/ad23176bb9.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

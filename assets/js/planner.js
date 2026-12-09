@@ -65,8 +65,12 @@ function planTotals(plan) {
     const total = stay + transport + originCost
     const stayPerPerson = byKey.stay ? byKey.stay.amount : 0
     const people = plan.people || 2
+    /* CO₂ đi lại / người (hệ số CO2_FACTORS trong components.js); co2Partial: có chặng chưa tính phần tàu ra đảo */
+    const moves = [...legs, outbound, inbound].filter(Boolean)
     return {
         dests, legs, days, stay, stopCosts, breakdown, total, origin, outbound, inbound, people,
+        co2: moves.reduce((sum, l) => sum + l.co2, 0),
+        co2Partial: moves.some(l => l.co2Partial),
         km: km + (outbound ? outbound.km : 0) + (inbound ? inbound.km : 0),
         transport: transport + originCost,
         groupTotal: groupCost(total, stayPerPerson, people),
@@ -204,6 +208,7 @@ function legItem(leg, title = '') {
                         <i class="${MODE_ICONS[o.mode]}"></i>
                         <span>${modeLabel(o)}</span>
                         <small>${formatVnd(o.cost)}${o.mode === leg.recommended && options.length > 1 ? ` · ${t('gợi ý')}` : ''}</small>
+                        <small class="leg__co2">${o.co2Partial ? t('{co2} + đoạn tàu biển', { co2: co2Text(o.co2) }) : co2Text(o.co2)}</small>
                     </button>
                 `).join('')}
             </div>
@@ -373,6 +378,7 @@ function renderSummary(plan, totals) {
             <span>${t('Chi phí ước tính / người')}</span>
             <strong>${formatVnd(totals.total)}</strong>
             <small>${plan.tier === 'comfort' ? t('Khách sạn 3–4 sao, nhà hàng, Grab') : t('Homestay, ăn quán địa phương, xe máy')}</small>
+            ${totals.co2 > 0 ? `<p class="planner__co2"><i class="ri-leaf-line"></i> ${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` · ${t('chưa gồm đoạn tàu ra đảo')}` : ''} · <a href="${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html#co2">${t('Cách tính')}</a></p>` : ''}
             <p class="planner__group" id="planner-group"><i class="ri-group-line"></i> ${t('Cả nhóm {n} người: {total}', { n: totals.people, total: formatVnd(totals.groupTotal) })}${totals.people === 1 ? ` · ${t('ở một mình trả trọn giá phòng')}` : totals.people % 2 ? ` · ${t('lẻ người nên tính thêm 1 phòng')}` : ''}</p>
         </div>
         ${plan.style ? `
@@ -981,11 +987,14 @@ function handlePlannerClick(e) {
         case 'share':
             return sharePlan()
         case 'all-train': {
-            const swap = trainSwitchable(planTotals(plan))
-            const before = planTotals(plan).total
+            const before = planTotals(plan)
+            const swap = trainSwitchable(before)
             const next = { ...plan, modes: { ...(plan.modes || {}), ...Object.fromEntries(swap.map(leg => [leg.key, 'train'])) } }
-            const diff = planTotals(next).total - before
-            showToast(t('Đã chọn tàu hỏa cho {n} chặng · chi phí {change}', { n: swap.length, change: `${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${formatVnd(Math.abs(diff))}` }))
+            const after = planTotals(next)
+            const diff = after.total - before.total
+            const saved = Math.round(before.co2 - after.co2)
+            showToast(t('Đã chọn tàu hỏa cho {n} chặng · chi phí {change}', { n: swap.length, change: `${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${formatVnd(Math.abs(diff))}` })
+                + (saved >= 1 ? ` · ${t('bớt {co2}', { co2: co2Text(saved) })}` : ''))
             return commit(next)
         }
         case 'copy-text':

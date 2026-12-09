@@ -672,7 +672,15 @@
     "Điểm đến cùng miền, {tour}": "Same region, {tour}",
     "đến {price}": "to {price}",
     "Ước tính cho 1 người, phòng đôi ở 2 người, {n} đêm; giá thay đổi theo mùa và ngày lễ.": "Estimate for 1 person, sharing a double room, {n} nights; prices vary by season and holidays.",
-    "≈ {price}/ngày": "≈ {price}/day"
+    "≈ {price}/ngày": "≈ {price}/day",
+    "<1 kg CO₂e": "<1 kg CO₂e",
+    "~{n} kg CO₂e": "~{n} kg CO₂e",
+    "Phát thải khi di chuyển: {co2} / người": "Travel emissions: {co2} per person",
+    "chưa gồm đoạn tàu ra đảo": "boat crossings to islands not included",
+    "Cách tính": "How it is calculated",
+    "bớt {co2}": "{co2} less",
+    "{co2} + đoạn tàu biển": "{co2} + boat section",
+    "CO₂: phát thải ước tính mỗi người cho chặng này.": "CO₂: estimated emissions per person for this journey."
   },
   "html": {
     "Vùng miền": "Region",

@@ -247,6 +247,20 @@ const TRANSPORT_COST = {
     flight: { saving: 1300000, comfort: 2800000 }, // vé một chiều phổ thông
 }
 
+/*
+ * CO₂ ước tính mỗi người (kg CO₂e / hành khách·km) – hệ số của Chính phủ Anh: DESNZ, "Greenhouse gas reporting:
+ * conversion factors 2026" (flat file v1.2, cập nhật 10/7/2026). Phương pháp công khai ở trang cach-tinh-chi-phi/.
+ *   flight: Flights › Domestic, to/from UK › Average passenger › With RF (gồm hiệu ứng phi CO₂ ở độ cao); hệ số đã
+ *           gồm 8% quãng đường bay vòng (Methodology 2026, mục 8.37–8.38) nên nhân với khoảng cách đường chim bay.
+ *   train:  Rail › National rail.   road: Bus › Coach (xe khách).
+ * Tàu cao tốc ra đảo: bộ hệ số chỉ có phà Anh (ro-ro) – không hợp với tàu cao tốc nhỏ, nên phần đường biển không tính (partial).
+ */
+const CO2_FACTORS = { flight: 0.22928, train: 0.03092, road: 0.03948 }
+const CO2_SOURCE_URL = 'https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026'
+const co2Of = (mode, km) => km * CO2_FACTORS[mode]
+/* 12,4 → "~12 kg CO₂e"; dưới 1 kg → "<1 kg CO₂e" */
+const co2Text = kg => (kg < 1 ? t('<1 kg CO₂e') : t('~{n} kg CO₂e', { n: Math.round(kg).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US') }))
+
 const transportData = () => (typeof TRANSPORT !== 'undefined' && TRANSPORT) || { rail: { lines: [], fare: {} }, ports: [], stations: {} }
 const stationOf = id => transportData().stations[id] || placesOf(id) || {}
 const roundTo = (n, step) => Math.round(n / step) * step
@@ -338,6 +352,7 @@ function transportOptions(a, b, tier = 'saving') {
                 mode: 'flight', km: road.km,
                 hours: roundTo(0.5 + crow / 750 + ends[0].hours + ends[1].hours, port ? 0.5 : 1 / 6),
                 cost: TRANSPORT_COST.flight[tier] + ends[0].cost + ends[1].cost,
+                co2: co2Of('flight', crow), co2Partial: Boolean(port),
                 ...(port ? { port } : {}),
             })
         }
@@ -345,7 +360,7 @@ function transportOptions(a, b, tier = 'saving') {
     const rail = !islandId && railRoute(a, b)
     if (rail) {
         const fare = transportData().rail.fare
-        options.push({ mode: 'train', km: rail.km, hours: roundTo(rail.hours, 0.5), cost: Math.max(fare.min, roundTo(rail.km * fare[tier], 10000)), stations: [rail.from, rail.to] })
+        options.push({ mode: 'train', km: rail.km, hours: roundTo(rail.hours, 0.5), cost: Math.max(fare.min, roundTo(rail.km * fare[tier], 10000)), co2: co2Of('train', rail.km), stations: [rail.from, rail.to] })
     }
     if (islands.length === 1) {
         const mainland = islandId === a.id ? b : a
@@ -354,6 +369,7 @@ function transportOptions(a, b, tier = 'saving') {
             options.push({
                 mode: 'boat', km: boat.km, hours: roundTo(boat.hours, 0.5), port: boat.port,
                 cost: boatLegCost(boat, tier),
+                co2: co2Of('road', boat.road.km), co2Partial: true,
                 direct: boat.road.km === 0,
             })
         }
@@ -364,12 +380,13 @@ function transportOptions(a, b, tier = 'saving') {
             options.push({
                 mode: 'boat', km: hop.km, hours: roundTo(hop.hours, 0.5), port: hop.next.port,
                 cost: hop.portA.price[tier === 'comfort' ? 1 : 0] + boatLegCost(hop.next, tier),
+                co2: co2Of('road', hop.next.road.km), co2Partial: true,
             })
         }
     } else if (!islands.length) {
-        options.push({ mode: 'road', km: road.km, hours: Math.max(1, roundTo(road.hours, 0.5)), cost: roadCost(road.km, tier) })
+        options.push({ mode: 'road', km: road.km, hours: Math.max(1, roundTo(road.hours, 0.5)), cost: roadCost(road.km, tier), co2: co2Of('road', road.km) })
     }
-    if (!options.length) options.push({ mode: 'road', km: road.km, hours: Math.max(1, roundTo(road.hours, 0.5)), cost: roadCost(road.km, tier) })
+    if (!options.length) options.push({ mode: 'road', km: road.km, hours: Math.max(1, roundTo(road.hours, 0.5)), cost: roadCost(road.km, tier), co2: co2Of('road', road.km) })
 
     const has = mode => options.find(o => o.mode === mode)
     let recommended

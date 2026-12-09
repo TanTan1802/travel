@@ -96,7 +96,7 @@ const TRUST_PAGES = [
     { slug: 'tieu-chi-badge', icon: 'ri-shield-check-line', title: ['Tiêu chí badge bền vững', 'Sustainability badge criteria'],
         description: ['Ý nghĩa từng badge trên Việt Travel, ai cấp, cách xác minh và khi nào badge bị ẩn.', 'What each badge on Viet Travel means, who issues it, how it is verified and when it is hidden.'] },
     { slug: 'cach-tinh-chi-phi', icon: 'ri-calculator-line', title: ['Cách tính chi phí', 'How costs are estimated'],
-        description: ['Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan và đi lại giữa các điểm đến.', 'The formulas Viet Travel uses to estimate accommodation, food, tickets and travel between destinations.'] },
+        description: ['Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan, đi lại giữa các điểm đến và lượng CO₂ khi di chuyển.', 'The formulas Viet Travel uses to estimate accommodation, food, tickets, travel between destinations and the CO₂ from getting around.'] },
 ]
 const trustInfo = slug => TRUST_PAGES.find(p => p.slug === slug)
 const trustUrl = slug => `${SITE_ROOT}${LANG_PREFIX}${slug}/index.html`
@@ -164,7 +164,7 @@ function commitmentSections() {
         ]],
         [P('4. Ưu tiên cách đi ít phát thải', '4. Lower-emission travel first'), [
             P('Điểm đến có ga tàu hỏa mang badge "Đi tàu được" và có bộ lọc riêng; trang đường đi luôn hiện lựa chọn tàu hỏa khi tuyến có tàu.', 'Destinations with a railway station carry a "By train" badge and have their own filter; route pages always show the train option where there is one.'),
-            P('Việt Travel sẽ chỉ hiện con số CO₂ khi đã công bố phương pháp tính và nguồn hệ số phát thải.', 'Viet Travel will only show CO₂ figures once the method and emission-factor sources are published.'),
+            P(`Con số CO₂ trên trang kế hoạch và trang đường đi chỉ dùng phương pháp và nguồn hệ số phát thải đã công bố tại ${pageLink('cach-tinh-chi-phi')}.`, `CO₂ figures in the planner and on route pages use only the method and emission-factor sources published on ${pageLink('cach-tinh-chi-phi')}.`),
         ]],
         [P('5. Website nhẹ', '5. A lightweight website'), [
             P('Ảnh nén WebP nhiều kích thước, điện thoại chỉ tải bản vừa màn hình; mỗi lần cập nhật site đều được kiểm tra tự động về dung lượng và tốc độ trước khi đưa lên. Trang nhẹ hơn là ít dữ liệu truyền đi hơn, ít điện năng hơn.', 'Photos are compressed WebP in several sizes and phones only download what fits the screen; every update is automatically checked for page weight and speed before release. Lighter pages mean less data transferred and less energy used.'),
@@ -250,6 +250,15 @@ function costMethodSections() {
             P(`Máy bay: gợi ý khi đường bộ từ ${FLIGHT_FROM_KM} km trở lên và hai nơi dùng sân bay khác nhau; vé một chiều phổ thông ước ${vndText(flight.saving)} (tiết kiệm) hoặc ${vndText(flight.comfort)} (thoải mái). Thời gian bay chưa gồm thời gian ra sân bay.`, `Flights: suggested when the road distance is ${FLIGHT_FROM_KM} km or more and the two places use different airports; a one-way economy ticket is estimated at ${vndText(flight.saving)} (budget) or ${vndText(flight.comfort)} (comfort). Flight time excludes getting to the airport.`),
             P('Ra đảo: đường bộ tới cảng gần nhất rồi tàu cao tốc theo giá vé của từng cảng. Đi xa tới đảo không có sân bay (Cát Bà, Cô Tô, Lý Sơn, Nam Du, Phú Quý): bay tới sân bay gần đảo, đi xe ra cảng rồi lên tàu. Giữa hai đảo: tàu – xe – tàu.', 'Islands: road to the nearest port, then a speedboat at that port’s fare. For long trips to islands without an airport (Cat Ba, Co To, Ly Son, Nam Du, Phu Quy): fly to the nearest airport, drive to the port and take the boat. Between two islands: boat – road – boat.'),
         ]],
+        [P('Phát thải CO₂ ước tính', 'Estimated CO₂ emissions'), [
+            P(`Trang kế hoạch và trang đường đi ghi lượng khí nhà kính ước tính <strong>cho mỗi người</strong> khi di chuyển giữa các điểm đến, tính bằng kg CO₂e (CO₂ tương đương), theo công thức: quãng đường × hệ số của phương tiện.`, `The planner and route pages show the estimated greenhouse gas emissions <strong>per person</strong> for travel between destinations, in kg CO₂e (CO₂ equivalent): distance × the factor for that mode.`),
+            P(`Nguồn hệ số: bộ hệ số phát thải năm 2026 của Chính phủ Anh (Bộ An ninh Năng lượng & Net Zero – DESNZ), ${extLink(CO2_SOURCE_URL, 'Greenhouse gas reporting: conversion factors 2026')}, bản cập nhật 10/7/2026. Việt Nam chưa công bố bộ hệ số tương tự cho từng phương tiện chở khách, nên Việt Travel dùng bộ hệ số công khai, cập nhật hằng năm này.`, `Factor source: the UK Government's 2026 emission factors (Department for Energy Security and Net Zero – DESNZ), ${extLink(CO2_SOURCE_URL, 'Greenhouse gas reporting: conversion factors 2026')}, updated 10 July 2026. Vietnam has not published an equivalent per-mode set for passenger transport, so Viet Travel uses this public, annually updated set.`),
+            P(`Máy bay: ${numText(CO2_FACTORS.flight)} kg CO₂e/người/km (chuyến bay nội địa, hành khách trung bình, có tính hiệu ứng phi CO₂ ở độ cao – "with RF"), nhân với khoảng cách đường chim bay giữa hai nơi. Hệ số này đã gồm 8% quãng đường bay vòng, chờ hạ cánh.`, `Flights: ${CO2_FACTORS.flight} kg CO₂e per passenger-km (domestic flight, average passenger, including non-CO₂ effects at altitude – "with RF"), multiplied by the straight-line distance. The factor already includes an 8% uplift for indirect routing and holding.`),
+            P(`Tàu hỏa: ${numText(CO2_FACTORS.train)} kg CO₂e/người/km (tàu quốc gia), nhân với km lý trình giữa hai ga.`, `Train: ${CO2_FACTORS.train} kg CO₂e per passenger-km (national rail), multiplied by the official distance between stations.`),
+            P(`Đường bộ: ${numText(CO2_FACTORS.road)} kg CO₂e/người/km (xe khách), nhân với quãng đường lái xe. Đi ô tô riêng phát thải cao hơn nhiều: hệ số ô tô trung bình là 0,16591 kg CO₂e cho mỗi km xe chạy, chia cho số người đi cùng xe.`, `Road: ${CO2_FACTORS.road} kg CO₂e per passenger-km (coach), multiplied by the driving distance. A private car emits far more: the average-car factor is 0.16591 kg CO₂e per vehicle-km, divided by the number of people in the car.`),
+            P('Tàu cao tốc ra đảo: bộ hệ số chỉ có số cho phà lớn chở khách và ô tô ở Anh, không phù hợp với tàu cao tốc nhỏ ở Việt Nam. Vì vậy Việt Travel chưa tính đoạn đường biển và ghi rõ "+ đoạn tàu biển" ở những chặng này.', 'Speedboats to islands: the factor set only covers large UK car-and-passenger ferries, which do not match the small fast boats used in Vietnam. Viet Travel therefore leaves the sea crossing out and marks these legs "+ boat section".'),
+            P('Giới hạn: đây là hệ số trung bình của Anh, đội máy bay, tàu và xe ở Việt Nam có thể phát thải khác. Con số dùng để so sánh các cách đi với nhau, không phải số đo chính xác cho chuyến đi của bạn. Chưa tính đi lại tại chỗ, lưu trú và ăn uống.', 'Limitations: these are UK averages, and aircraft, trains and vehicles in Vietnam may emit differently. Use the figures to compare ways of travelling, not as a precise measurement of your trip. Local transport, accommodation and food are not included.'),
+        ], 'co2'],
         [P('Chưa tính', 'Not included'), [
             P('Vé tới điểm xuất phát đầu tiên (trừ khi bạn chọn nơi xuất phát trong trang kế hoạch), mua sắm, quà, bảo hiểm du lịch, tiền tip và các chi phí phát sinh.', 'Getting to your first stop (unless you set a starting point in the planner), shopping, souvenirs, travel insurance, tips and other extras.'),
             P(`Thấy giá đã thay đổi? Báo cho Việt Travel tại ${extLink(issuesUrl())}.`, `Seen a price change? Tell Viet Travel at ${extLink(issuesUrl())}.`),
@@ -262,8 +271,8 @@ function trustPage(slug) {
     const info = trustInfo(slug)
     const sections = { 've-chung-toi': aboutSections, 'cam-ket': commitmentSections, 'cach-tinh-chi-phi': costMethodSections }[slug]
     const body = sections
-        ? sections().map(([title, items]) => `
-            <section class="guide-section">
+        ? sections().map(([title, items, id]) => `
+            <section class="guide-section"${id ? ` id="${id}"` : ''}>
                 <h2 class="guide-section__title">${pickLang(title)}</h2>
                 <ul class="guide-section__list">${items.map(x => `<li>${pickLang(x)}</li>`).join('')}</ul>
             </section>`).join('')
