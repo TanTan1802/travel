@@ -684,7 +684,10 @@
     "Đẹp nhất: {m}": "Best: {m}",
     "Từ {cost} / 3 ngày": "From {cost} / 3 days",
     "Năm {y}: {d} ({l} âm lịch)": "{y}: {d} ({l} lunar calendar)",
-    "Việt Nam": "Vietnam"
+    "Việt Nam": "Vietnam",
+    "Lộ trình": "Route",
+    "Xem lịch trình": "View itinerary",
+    "2 ngày 1 đêm": "2 days, 1 night"
   },
   "html": {
     "Vùng miền": "Region",

@@ -13,7 +13,7 @@ const tourHubUrl = (hash = '') => `${SITE_ROOT}${LANG_PREFIX}${TOUR_DIR}/index.h
 const tourUrl = id => `${SITE_ROOT}${LANG_PREFIX}${TOUR_DIR}/${id}/index.html`
 const tourList = () => (typeof TOUR_PACKAGES !== 'undefined' ? TOUR_PACKAGES : [])
 const tourStyle = tp => TOUR_STYLES[tp.style]
-const tourDaysText = tp => (tp.days === 1 ? t('Trong ngày') : t('{days} ngày {nights} đêm', { days: tp.days, nights: tp.days - 1 }))
+const tourDaysText = tp => (tp.days === 1 ? t('Trong ngày') : tp.days === 2 ? t('2 ngày 1 đêm') : t('{days} ngày {nights} đêm', { days: tp.days, nights: tp.days - 1 }))
 
 /*---------- Tour một hoặc nhiều điểm đến ----------*/
 /* Điểm đến của ngày i: plan[i].dest nếu có, không thì như ngày trước (ngày đầu: tp.dest). Ngủ đêm ở điểm đến của ngày đó. */
@@ -108,27 +108,36 @@ function tourImages(tp) {
     return [...(tp.images || []), ...all.slice(k), ...all.slice(0, k)]
 }
 
+/* Tên ngắn của điểm dừng trên thẻ: "Châu Đốc – Núi Sam" → "Châu Đốc" */
+const stopShortName = id => getDestination(id).name.split(' – ')[0]
+
 function tourCard(tp) {
     const style = tourStyle(tp)
     const d = getDestination(tp.dest)
     const { total } = tourCost(tp)
+    const stops = tourStops(tp)
     return `
         <div class="dest-card-wrap" data-tour-style="${tp.style}" data-tour-days="${tp.days}" data-tour-region="${d.region}" data-tour-months="${tourBestMonths(tp).join(' ')}">
             <a href="${tourUrl(tp.id)}" class="dest-card pkg-card">
-                <div class="dest-card__media">
+                <div class="pkg-card__media">
                     <img data-wiki="${wikiAttr(tourImages(tp))}" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="${pickLang(tp.name)}" class="dest-card__img" loading="lazy">
-                    <span class="dest-card__region pkg-style"><i class="${style.icon}"></i> ${pickLang(style.label)}</span>
+                    <span class="pkg-card__style"><i class="${style.icon}"></i> ${pickLang(style.label)}</span>
+                    <span class="pkg-card__days"><i class="ri-time-line"></i> ${tourDaysText(tp)}</span>
                 </div>
-                <div class="dest-card__body">
-                    <h3 class="dest-card__title">${pickLang(tp.name)}</h3>
-                    <span class="dest-card__province"><i class="${tourStops(tp).length > 1 ? 'ri-route-line' : 'ri-map-pin-2-line'}"></i> ${tourStopNames(tp)}</span>
-                    <p class="dest-card__tagline">${pickLang(tp.summary)}</p>
-                    <div class="dest-card__tags">
-                        <span class="tag"><i class="ri-time-line"></i> ${tourDaysText(tp)}</span>
-                        <span class="tag"><i class="ri-wallet-3-line"></i> ${priceRange(total)}</span>
+                <div class="pkg-card__body">
+                    <h3 class="pkg-card__title">${pickLang(tp.name)}</h3>
+                    <ol class="pkg-card__route${stops.length > 1 ? '' : ' pkg-card__route--single'}" aria-label="${t('Lộ trình')}">
+                        ${stops.map(s => `<li>${stopShortName(s.id)}</li>`).join('')}
+                    </ol>
+                    <p class="pkg-card__summary">${pickLang(tp.summary)}</p>
+                    <div class="pkg-card__foot">
+                        <div class="pkg-card__price">
+                            <small>${t('Chi phí ước tính / người')}</small>
+                            <strong>${priceRange(total)}</strong>
+                        </div>
+                        <span class="pkg-card__cta">${t('Xem lịch trình')} <i class="ri-arrow-right-line"></i></span>
                     </div>
                 </div>
-                <span class="dest-card__button" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
             </a>
         </div>
     `
@@ -146,7 +155,7 @@ function tourFilterHtml(tours) {
     return `
         <form class="trek-filter" id="tour-filter" hidden>
             ${select('style', t('Phong cách'), styles.map(s => opt(s, pickLang(TOUR_STYLES[s].label))).join(''))}
-            ${select('days', t('Số ngày'), [opt('1', t('Trong ngày')), opt('2', t('{days} ngày {nights} đêm', { days: 2, nights: 1 })), opt('3', t('3 ngày trở lên'))].join(''))}
+            ${select('days', t('Số ngày'), [opt('1', t('Trong ngày')), opt('2', t('2 ngày 1 đêm')), opt('3', t('3 ngày trở lên'))].join(''))}
             ${select('region', t('Miền'), regions.map(r => opt(r, REGIONS[r])).join(''))}
             ${select('month', t('Tháng đi'), Array.from({ length: 12 }, (_, i) => opt(i + 1, t('Tháng {m}', { m: monthLabel(i + 1) }))).join(''))}
             <p class="trek-filter__count" aria-live="polite" data-template="${t('{count} tour phù hợp')}"></p>
@@ -195,7 +204,7 @@ function tourHubPage() {
                 <section class="guide-section" id="tim-tour">
                     <h2 class="guide-section__title">${t('Tìm tour phù hợp')}</h2>
                     ${tourFilterHtml(tours)}
-                    <div class="dest__grid trek-grid">${tours.map(tourCard).join('')}</div>
+                    <div class="dest__grid trek-grid pkg-grid">${tours.map(tourCard).join('')}</div>
                 </section>
                 <section class="guide-section" id="cach-tinh">
                     <h2 class="guide-section__title">${t('Cách tính chi phí')}</h2>
@@ -357,7 +366,7 @@ function tourPage(tp) {
                 ${others.length ? `
                 <section class="guide-section">
                     <h2 class="guide-section__title">${t('Tour khác')}</h2>
-                    <div class="dest__grid trek-grid">${others.map(tourCard).join('')}</div>
+                    <div class="dest__grid trek-grid pkg-grid">${others.map(tourCard).join('')}</div>
                     <p><a href="${tourHubUrl()}">${t('Xem tất cả tour & combo')} <i class="ri-arrow-right-line"></i></a></p>
                 </section>` : ''}
             </article>
@@ -406,7 +415,7 @@ function homeToursSection() {
             <span class="section__subtitle">${t('Tour & combo')}</span>
             <h2 class="section__title">${t('Đi trọn gói, khỏi lo lịch trình')}</h2>
             <p class="season__description container">${t('{count} tour từ 1 đến 7 ngày, có tour liên tuyến nhiều điểm đến – lịch từng ngày, chặng di chuyển và chi phí đã tính sẵn.', { count: all.length })}</p>
-            <div class="dest__grid container">${picks.map(tourCard).join('')}</div>
+            <div class="dest__grid pkg-grid container">${picks.map(tourCard).join('')}</div>
             <div class="guides-home__more">
                 <a href="${tourHubUrl()}" class="button button--flex">${t('Xem tất cả tour & combo')} <i class="ri-arrow-right-line"></i></a>
             </div>
@@ -421,7 +430,7 @@ function monthToursHtml(m) {
     return `
         <section class="section">
             <h2 class="section__title">${t('Tour đẹp tháng {m}', { m: monthLabel(m) })}</h2>
-            <div class="dest__grid container">${tours.map(tourCard).join('')}</div>
+            <div class="dest__grid pkg-grid container">${tours.map(tourCard).join('')}</div>
             <p class="container"><a href="${tourHubUrl()}">${t('Xem tất cả tour & combo')} <i class="ri-arrow-right-line"></i></a></p>
         </section>
     `

@@ -684,7 +684,10 @@
     "Đẹp nhất: {m}": "ベスト：{m}",
     "Từ {cost} / 3 ngày": "3日間 {cost}〜",
     "Năm {y}: {d} ({l} âm lịch)": "{y}年：{d}（旧暦 {l}）",
-    "Việt Nam": "ベトナム"
+    "Việt Nam": "ベトナム",
+    "Lộ trình": "ルート",
+    "Xem lịch trình": "日程を見る",
+    "2 ngày 1 đêm": "1泊2日"
   },
   "html": {
     "Vùng miền": "地域",
