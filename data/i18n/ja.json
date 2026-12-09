@@ -682,7 +682,9 @@
     "{co2} + đoạn tàu biển": "{co2} + 船の区間",
     "CO₂: phát thải ước tính mỗi người cho chặng này.": "CO₂：この区間の1人あたりの推定排出量。",
     "Đẹp nhất: {m}": "ベスト：{m}",
-    "Từ {cost} / 3 ngày": "3日間 {cost}〜"
+    "Từ {cost} / 3 ngày": "3日間 {cost}〜",
+    "Năm {y}: {d} ({l} âm lịch)": "{y}年：{d}（旧暦 {l}）",
+    "Việt Nam": "ベトナム"
   },
   "html": {
     "Vùng miền": "地域",

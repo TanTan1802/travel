@@ -1028,12 +1028,13 @@ function toEditableEvents(data) {
         events: data.events.map(e => ({
             id: e.id, type: e.type, whereAll: e.where === 'all', where: e.where === 'all' ? [] : [...e.where],
             useDates: !!e.dates, dates: e.dates ? [...e.dates] : ['', ''], months: e.months ? [...e.months] : [], lunar: !!e.lunar,
+            lunarDates: e.lunarDates ? [...e.lunarDates] : ['', ''], dateSource: e.dateSource || '',
             severe: !!e.severe, name: [...e.name], short: e.short ? [...e.short] : ['', ''], desc: [...e.desc], tip: [...e.tip],
         })),
     }
 }
 
-const newEvent = () => ({ id: '', type: 'festival', whereAll: false, where: [], useDates: false, dates: ['', ''], months: [], lunar: false, severe: false, name: ['', ''], short: ['', ''], desc: ['', ''], tip: ['', ''] })
+const newEvent = () => ({ id: '', type: 'festival', whereAll: false, where: [], useDates: false, dates: ['', ''], months: [], lunar: false, lunarDates: ['', ''], dateSource: '', severe: false, name: ['', ''], short: ['', ''], desc: ['', ''], tip: ['', ''] })
 
 function fromEditableEvents(e) {
     const data = {
@@ -1043,7 +1044,14 @@ function fromEditableEvents(e) {
             const out = { id: x.id.trim(), where: x.whereAll ? 'all' : x.where, type: x.type }
             if (x.useDates) out.dates = x.dates.map(d => String(d || '').trim())
             else out.months = x.months
-            if (x.lunar && !x.useDates) out.lunar = true
+            if (x.lunar && !x.useDates) {
+                out.lunar = true
+                /* Ngày âm cố định (tùy chọn): cần đủ cả hai ô */
+                const ld = x.lunarDates.map(d => String(d || '').trim())
+                if (ld.every(Boolean)) out.lunarDates = ld
+            }
+            const src = String(x.dateSource || '').trim()
+            if (src && (out.dates || out.lunarDates)) out.dateSource = src
             if (x.severe && x.type === 'weather') out.severe = true
             out.name = x.name.map(t => String(t || '').trim())
             /* Nhãn ngắn trên lịch 12 tháng: bỏ trống cả hai ô = không có */
@@ -1070,6 +1078,11 @@ function validateEvents(data) {
         if (x.dates) {
             if (!x.dates.every(d => MD_RE.test(d))) e.push(`${w}: ngày dạng MM-DD (vd. 04-28)`)
         } else if (!x.months.length) e.push(`${w}: chọn ít nhất một tháng`)
+        if (x.lunarDates) {
+            if (!x.lunarDates.every(d => MD_RE.test(d) && Number(d.slice(3)) <= 30)) e.push(`${w}: ngày âm lịch dạng MM-DD, ngày ≤ 30 (vd. 01-06 là mùng 6 tháng Giêng)`)
+            else if (x.lunarDates[0] > x.lunarDates[1]) e.push(`${w}: ngày âm lịch kết thúc phải sau ngày bắt đầu`)
+        }
+        if (x.dateSource && !/^https:\/\//.test(x.dateSource)) e.push(`${w}: nguồn ngày phải là link https://`)
         for (const [k, label] of [['name', 'tên'], ['desc', 'mô tả'], ['tip', 'lời khuyên']]) {
             if (!pairFilled(x[k])) e.push(`${w}: thiếu ${label} (tiếng Việt và tiếng Anh)`)
         }
@@ -1100,7 +1113,13 @@ function eventFields(i) {
         ] }] : [
             { type: 'checks', path: [...base, 'months'], label: 'Các tháng', options: MONTHS, numeric: true },
             { type: 'bool', path: [...base, 'lunar'], text: 'Theo âm lịch (ngày dương thay đổi mỗi năm)' },
+            ...(ev.lunar ? [{ type: 'group', cols: 3, fields: [
+                { type: 'text', path: [...base, 'lunarDates', 0], label: 'Từ ngày âm (MM-DD, tùy chọn)', placeholder: '01-06' },
+                { type: 'text', path: [...base, 'lunarDates', 1], label: 'Đến ngày âm (MM-DD)', placeholder: '01-08' },
+                { type: 'text', path: [...base, 'dateSource'], label: 'Nguồn ngày (link)', placeholder: 'https://…' },
+            ] }] : []),
         ]),
+        ...(ev.useDates ? [{ type: 'text', path: [...base, 'dateSource'], label: 'Nguồn ngày (link, tùy chọn)', placeholder: 'https://…' }] : []),
         ...(ev.type === 'weather' ? [{ type: 'bool', path: [...base, 'severe'], label: 'Mức độ', text: 'Nên tránh (bão, lũ, biển động) – lịch 12 tháng tô đỏ các tháng ngoài mùa đẹp' }] : []),
         { type: 'pair', path: [...base, 'name'], label: 'Tên sự kiện' },
         { type: 'pair', path: [...base, 'short'], label: 'Nhãn ngắn trên lịch 12 tháng (tùy chọn, vd. "Lúa chín")' },

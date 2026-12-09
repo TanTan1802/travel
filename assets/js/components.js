@@ -913,8 +913,21 @@ function eventWhenText(e) {
     return t('Tháng {m}', { m: label })
 }
 
+/* Ngày dương của lần tới cho lễ âm lịch có ngày cố định, vd. "Năm 2027: 11/2 – 13/2 (6/1 – 8/1 âm lịch)" */
+function eventNextText(e, now = new Date()) {
+    if (!e.lunarDates) return ''
+    /* Tính theo giờ Việt Nam để trang build sẵn và trình duyệt cho cùng kết quả */
+    const r = eventNextDates(e, new Date(now.getTime() + 7 * 3600e3).toISOString().slice(0, 10))
+    if (!r) return ''
+    const dm = iso => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`
+    const lunar = md => `${Number(md.slice(3))}/${Number(md.slice(0, 2))}`
+    const span = (a, b) => (a === b ? a : `${a} – ${b}`)
+    return t('Năm {y}: {d} ({l} âm lịch)', { y: r.start.slice(0, 4), d: span(dm(r.start), dm(r.end)), l: span(lunar(e.lunarDates[0]), lunar(e.lunarDates[1])) })
+}
+
 function eventCardHtml(e, { destName = '', attrs = '' } = {}) {
     const type = EVENT_TYPES[e.type]
+    const next = eventNextText(e)
     return `
         <li class="event event--${e.type}" data-event-months="${eventMonths(e).join(',')}"${attrs}>
             <span class="event__icon" title="${pickLang(type.label)}"><i class="${type.icon}"></i></span>
@@ -923,6 +936,7 @@ function eventCardHtml(e, { destName = '', attrs = '' } = {}) {
                     <strong class="event__name">${pickLang(e.name)}${destName ? ` <small>· ${destName}</small>` : ''}</strong>
                     <span class="event__when">${eventWhenText(e)}${e.lunar ? ` · ${t('âm lịch')}` : ''}</span>
                 </div>
+                ${next ? `<p class="event__next"><i class="ri-calendar-event-line"></i> ${next}</p>` : ''}
                 <p class="event__desc">${pickLang(e.desc)}</p>
                 <p class="event__tip"><i class="ri-lightbulb-line"></i> ${pickLang(e.tip)}</p>
             </div>

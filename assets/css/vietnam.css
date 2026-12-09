@@ -2286,6 +2286,17 @@ body.dark-theme .sight__price--free {
   color: var(--text-color-light);
 }
 
+.event__next {
+  margin: .1rem 0 .2rem;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+.event__next i {
+  color: var(--first-color);
+}
+
 .event--active {
   border-color: var(--accent-color);
 }

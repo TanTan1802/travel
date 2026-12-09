@@ -682,7 +682,9 @@
     "{co2} + đoạn tàu biển": "{co2} + 배 구간",
     "CO₂: phát thải ước tính mỗi người cho chặng này.": "CO₂: 이 구간의 1인당 예상 배출량.",
     "Đẹp nhất: {m}": "추천 시기: {m}",
-    "Từ {cost} / 3 ngày": "3일 {cost}부터"
+    "Từ {cost} / 3 ngày": "3일 {cost}부터",
+    "Năm {y}: {d} ({l} âm lịch)": "{y}년: {d} (음력 {l})",
+    "Việt Nam": "베트남"
   },
   "html": {
     "Vùng miền": "지역",
