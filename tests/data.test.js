@@ -1181,3 +1181,35 @@ test('thẻ điểm đến gọn: tháng đẹp dạng đoạn (vòng qua năm),
     /* Trang chủ đã build: thẻ có giá từ (DEST_COSTS / tripCost cùng công thức) */
     assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /class="dest-card__meta"/)
 })
+
+test('lễ hội: đổi âm lịch → dương lịch đúng, lần tới, schema Event trên trang lễ hội', () => {
+    const app = loadBrowserScripts(
+        ['assets/js/data/local-images.js', 'assets/js/i18n.js', 'assets/js/data/destinations.js', 'assets/js/core.js', 'assets/js/data/events.js'],
+        ['lunarToSolar', 'eventNextDates', 'EVENTS'], { SITE_ROOT: '', SITE_LANG: 'vi' })
+    /* Mốc đối chiếu: Tết, Trung thu, các ngày đã đưa tin (gồm năm 2025 có tháng 6 nhuận) */
+    for (const [d, m, y, iso] of [[1, 1, 2024, '2024-02-10'], [1, 1, 2025, '2025-01-29'], [1, 1, 2026, '2026-02-17'], [1, 1, 2027, '2027-02-06'],
+        [15, 7, 2025, '2025-09-06'], [15, 8, 2025, '2025-10-06'], [15, 8, 2026, '2026-09-25'], [6, 1, 2026, '2026-02-22'], [17, 2, 2026, '2026-04-04'], [19, 3, 2025, '2025-04-16']]) {
+        assert.equal(app.lunarToSolar(d, m, y), iso, `${d}/${m}/${y} âm lịch`)
+    }
+    const giong = app.EVENTS.find(e => e.id === 'hoi-giong')
+    assert.deepEqual({ ...app.eventNextDates(giong, '2026-12-09') }, { start: '2027-02-11', end: '2027-02-13', lunar: true })
+    assert.deepEqual({ ...app.eventNextDates(giong, '2026-02-23') }, { start: '2026-02-22', end: '2026-02-24', lunar: true }, 'đang diễn ra vẫn tính là lần này')
+    assert.equal(app.eventNextDates(app.EVENTS.find(e => e.id === 'festival-hue'), '2026-12-09'), null, 'không có ngày cụ thể thì không đoán')
+    for (const e of app.EVENTS.filter(x => x.lunarDates)) {
+        assert.ok(e.lunar, `${e.id}: lunarDates chỉ dùng cho lễ âm lịch`)
+        assert.ok(e.lunarDates[0] <= e.lunarDates[1], `${e.id}: ngày âm kết thúc trước bắt đầu`)
+    }
+    /* Trang lễ hội đã build: có Event với ngày, địa điểm; thẻ hiện ngày dương của lần tới */
+    const html = fs.readFileSync(path.join(ROOT, 'le-hoi/index.html'), 'utf8')
+    const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .flatMap(m => { const j = JSON.parse(m[1]); return j['@graph'] || [j] })
+    const events = graph.filter(x => x['@type'] === 'Event')
+    assert.ok(events.length >= 10, `chỉ có ${events.length} Event`)
+    for (const ev of events) {
+        assert.match(ev.startDate, /^\d{4}-\d{2}-\d{2}$/)
+        assert.ok(ev.endDate >= ev.startDate, ev.name)
+        assert.ok(ev.location, ev.name)
+    }
+    assert.ok(events.some(ev => ev.name === 'Hội Gióng đền Sóc'))
+    assert.match(html, /class="event__next"/)
+})

@@ -379,6 +379,30 @@ function festivalPage() {
     `
 }
 
+/* Schema.org Event cho lễ hội có ngày cụ thể (ngày dương cố định hoặc ngày âm có nguồn) – lần diễn ra tới tính từ today */
+function festivalEventsLd(pageUrl, today) {
+    const place = e => (e.where === 'all'
+        ? [{ '@type': 'Place', name: t('Việt Nam'), address: { '@type': 'PostalAddress', addressCountry: 'VN' } }]
+        : e.where.map(getDestination).filter(Boolean).map(d => ({
+            '@type': 'Place', name: d.name,
+            address: { '@type': 'PostalAddress', addressRegion: d.province, addressCountry: 'VN' },
+        })))
+    return EVENTS.filter(e => e.type === 'festival').map(e => [e, eventNextDates(e, today)]).filter(([, r]) => r).map(([e, r]) => {
+        const loc = place(e)
+        return {
+            '@type': 'Event',
+            name: pickLang(e.name),
+            description: pickLang(e.desc),
+            startDate: r.start,
+            endDate: r.end,
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: loc.length === 1 ? loc[0] : loc,
+            url: `${pageUrl}#su-kien-${e.id}`,
+        }
+    })
+}
+
 /* Khối liên kết tới các trang khám phá (đặt ở trang cẩm nang) */
 function exploreHubHtml() {
     return `

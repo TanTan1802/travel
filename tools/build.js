@@ -85,7 +85,7 @@ const EXPORTS = ['costPairs', 'costPage', 'costTitle', 'costDescription', 'costF
     'TRANSLATION_LOCAL', 'GUIDES', 'GUIDE_UPDATED', 'guidesIndexPage', 'guideArticlePage', 'homeGuidesSection', 'pickLang',
     'pricesPage', 'pricesJsonLd', 'destinationSights', 'monthPage', 'monthTitle', 'monthDestinations', 'MONTH_NOTES',
     'themeList', 'themePage', 'themeTitle', 'THEME_INTROS', 'exploreHubHtml', 't', 'monthLabel',
-    'festivalPage', 'festivalTitle', 'festivalGroups', 'destinationSeoTitle', 'destinationSeoDescription',
+    'festivalPage', 'festivalTitle', 'festivalGroups', 'festivalEventsLd', 'destinationSeoTitle', 'destinationSeoDescription',
     'routePairs', 'routePage', 'routeTitle', 'routeDescription', 'routeFaq', 'EVENTS', 'EVENT_TYPES',
     'TREKS', 'trekHubPage', 'trekHubTitle', 'trekPage', 'trekTitle', 'trekDescription', 'trekFaq', 'getDestination',
     'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost']
@@ -251,6 +251,8 @@ const privacyPath = lang => `${LANGS[lang].prefix}chinh-sach-bao-mat/index.html`
 const trustPath = (lang, slug) => `${LANGS[lang].prefix}${slug}/index.html`
 const tourPath = (lang, id = '') => `${LANGS[lang].prefix}tour/${id ? `${id}/` : ''}index.html`
 const trekPath = (lang, id = '') => `${LANGS[lang].prefix}trekking/${id ? `${id}/` : ''}index.html`
+/* Ngày build (giờ Việt Nam) – lễ hội tính "lần tới" theo ngày này */
+const BUILD_DAY = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)
 const pageUrl = rel => SITE_URL + rel.replace(/index\.html$/, '')
 const rootFor = rel => '../'.repeat(rel.split('/').length - 1)
 
@@ -812,7 +814,8 @@ function explorePages(template, lang) {
         main: festSite.festivalPage(),
         image: `${SITE_URL}assets/img/og/hoi-an.jpg`,
         jsonLd: [{ '@type': 'ItemList', name: festSite.festivalTitle(),
-            itemListElement: festPicks.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: festSite.pickLang(e.name) })) }],
+            itemListElement: festPicks.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: festSite.pickLang(e.name) })) },
+        ...festSite.festivalEventsLd(pageUrl(festivalPath(lang)), BUILD_DAY)],
         crumbs: [home],
     }), festSite])
     return pages

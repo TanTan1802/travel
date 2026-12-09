@@ -168,6 +168,11 @@
         4
       ],
       "lunar": true,
+      "lunarDates": [
+        "01-06",
+        "03-30"
+      ],
+      "dateSource": "https://vneconomy.vn/khai-hoi-chua-huong-2026-dong-trong-mo-mua-hanh-huong.htm",
       "name": [
         "Lễ hội chùa Hương",
         "Perfume Pagoda Festival"
@@ -193,6 +198,10 @@
         10
       ],
       "lunar": true,
+      "lunarDates": [
+        "08-15",
+        "08-15"
+      ],
       "name": [
         "Tết Trung thu",
         "Mid-Autumn Festival"
@@ -307,6 +316,11 @@
         5
       ],
       "lunar": true,
+      "lunarDates": [
+        "03-27",
+        "03-27"
+      ],
+      "dateSource": "https://daidoanket.vn/nhieu-hoat-dong-thu-vi-tai-le-hoi-cho-phong-luu-khau-vai-10303950.html",
       "name": [
         "Chợ tình Khâu Vai",
         "Khau Vai Love Market"
@@ -335,6 +349,11 @@
         6
       ],
       "lunar": true,
+      "lunarDates": [
+        "04-22",
+        "04-27"
+      ],
+      "dateSource": "https://hoilhpn.angiang.gov.vn/wp-content/uploads/2025/03/DC_UNESCO.pdf",
       "name": [
         "Lễ hội Vía Bà Chúa Xứ núi Sam",
         "Ba Chua Xu Festival at Sam Mountain"
@@ -902,6 +921,10 @@
         9
       ],
       "lunar": true,
+      "lunarDates": [
+        "07-15",
+        "07-15"
+      ],
       "name": [
         "Lễ Vu Lan báo hiếu (rằm tháng 7 âm lịch)",
         "Vu Lan – Buddhist filial piety festival (15th day of the 7th lunar month)"
@@ -925,6 +948,11 @@
         2
       ],
       "lunar": true,
+      "lunarDates": [
+        "01-06",
+        "01-08"
+      ],
+      "dateSource": "https://baovanhoa.vn/van-hoa/khong-con-tinh-trang-lon-xon-tranh-cuop-loc-tai-le-hoi-giong-den-soc-2025-120167.html",
       "name": [
         "Hội Gióng đền Sóc",
         "Giong Festival at Soc Temple"
@@ -1035,6 +1063,11 @@
         4
       ],
       "lunar": true,
+      "lunarDates": [
+        "01-06",
+        "03-30"
+      ],
+      "dateSource": "https://baovanhoa.vn/van-hoa/khai-hoi-chua-bai-dinh-xuan-binh-ngo-2026-206037.html",
       "name": [
         "Mùa hành hương chùa Bái Đính – Tràng An",
         "Bai Dinh – Trang An pilgrimage season"
@@ -1307,6 +1340,11 @@
         4
       ],
       "lunar": true,
+      "lunarDates": [
+        "02-17",
+        "02-19"
+      ],
+      "dateSource": "https://vov.vn/van-hoa/le-hoi-quan-the-am-ngu-hanh-son-2025-dien-ra-tu-ngay-16-den-193-post1160500.vov",
       "name": [
         "Lễ hội Quán Thế Âm Ngũ Hành Sơn",
         "Quan The Am Festival at the Marble Mountains"
@@ -1355,6 +1393,11 @@
         5
       ],
       "lunar": true,
+      "lunarDates": [
+        "03-20",
+        "03-23"
+      ],
+      "dateSource": "https://www.sggp.org.vn/khanh-hoa-khai-mac-le-hoi-thap-ba-ponagar-nam-2025-post791192.html",
       "name": [
         "Lễ hội Tháp Bà Ponagar",
         "Po Nagar Tower Festival"
@@ -1605,6 +1648,11 @@
         10
       ],
       "lunar": true,
+      "lunarDates": [
+        "08-14",
+        "08-15"
+      ],
+      "dateSource": "https://www.vietnamplus.vn/dai-le-hoi-yen-dieu-tri-cung-giu-gin-net-van-hoa-tin-nguong-cao-dai-post1138420.vnp",
       "name": [
         "Hội Yến Diêu Trì Cung – Tòa Thánh Cao Đài",
         "Dieu Tri Palace Banquet – Cao Dai Holy See"
