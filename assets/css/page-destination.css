@@ -1778,3 +1778,44 @@ body.no-scroll {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* "Đi xanh ở …": nhóm Đến bằng gì / Ở đâu / Ứng xử */
+.responsible__group {
+  margin: 1rem 0 .4rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--eco-color);
+}
+
+.responsible .tips__title + .responsible__group {
+  margin-top: .5rem;
+}
+
+.responsible__best {
+  color: var(--eco-color);
+}
+
+/* Hàng badge trên ảnh bìa + link giải thích */
+.dest-hero__eco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+  margin: -.75rem 0 var(--mb-1-5, 1.5rem);
+}
+
+.dest-hero__eco .dest-hero__badges {
+  margin: 0;
+}
+
+.dest-hero__why {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  font-size: var(--small-font-size);
+  color: var(--white-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

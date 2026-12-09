@@ -1018,17 +1018,21 @@ test('chứng nhận xanh: chỉ hiện khi xác minh trong 12 tháng và chưa 
     assert.deepEqual(els.map(e => e.removed), [true, false, false])
 })
 
-test('khối "Đi có trách nhiệm": theo loại điểm đến, có ga tàu; chứng nhận chỉ gắn với cơ sở có tên', () => {
+test('khối "Đi xanh ở …": đến bằng gì (CO₂ từ Hà Nội / TP.HCM), ở đâu, ứng xử theo loại điểm đến; chứng nhận chỉ gắn với cơ sở có tên', () => {
     const block = rel => {
         const html = fs.readFileSync(path.join(ROOT, rel), 'utf8')
-        const i = html.indexOf('id="responsible"')
-        assert.ok(i > 0, `${rel}: thiếu khối Đi có trách nhiệm`)
+        const i = html.indexOf('id="di-xanh"')
+        assert.ok(i > 0, `${rel}: thiếu khối Đi xanh`)
         return html.slice(i, html.indexOf('id="packing"', i))
     }
     const sapa = block('diem-den/sa-pa/index.html')
     assert.match(sapa, /ga Lào Cai/)
     assert.match(sapa, /chụp ảnh người dân/)
-    assert.ok((sapa.match(/<li /g) || []).length <= 5, 'tối đa ga tàu + 4 lời khuyên')
+    assert.match(sapa, /Từ Hà Nội:<\/strong> <b class="responsible__best">Tàu hỏa ~\d+ kg CO₂e<\/b>/, 'cách đi ít CO₂ nhất đứng đầu')
+    assert.match(sapa, /Chưa có chỗ ở có chứng nhận đã xác minh/, 'chưa có đối tác thì nói thẳng')
+    const tips = sapa.slice(sapa.indexOf('Ứng xử'))
+    assert.ok((tips.match(/<li /g) || []).length <= 4, 'tối đa 4 lời khuyên')
+    assert.match(fs.readFileSync(path.join(ROOT, 'diem-den/sa-pa/index.html'), 'utf8'), /class="dest-hero__why" href="#di-xanh"/)
     assert.match(sapa, /href="\.\.\/\.\.\/cam-ket\/index\.html"/)
     const halong = block('diem-den/vinh-ha-long/index.html')
     assert.doesNotMatch(halong, /ri-train-line/, 'Hạ Long không có ga tàu')
@@ -1212,4 +1216,28 @@ test('lễ hội: đổi âm lịch → dương lịch đúng, lần tới, sche
     }
     assert.ok(events.some(ev => ev.name === 'Hội Gióng đền Sóc'))
     assert.match(html, /class="event__next"/)
+})
+
+test('bền vững hiện hình: dải Đi xanh trang chủ, mục bền vững trang tour, CO₂ cho bộ lọc Ít CO₂', () => {
+    const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    /* Trang chủ: số điểm đi tàu được đúng với dữ liệu ga tàu */
+    const costs = read('assets/js/data/dest-costs.js')
+    const rail = JSON.parse(costs.match(/const DEST_RAIL = (.*)/)[1])
+    const home = read('index.html')
+    assert.match(home, /id="ben-vung"/)
+    assert.ok(home.includes(`${Object.keys(rail).length} điểm đến đi tàu được`))
+    assert.match(read('en/index.html'), /destinations reachable by train/)
+    /* DEST_CO2: [Hà Nội, TP.HCM]; điểm xuất phát = 0; đảo chỉ có phương án tính một phần → null */
+    const co2 = JSON.parse(costs.match(/const DEST_CO2 = (.*)/)[1])
+    assert.deepEqual(co2['ha-noi'].slice(0, 1), [0])
+    assert.ok(co2['sa-pa'][0] > 0 && co2['sa-pa'][0] < co2['sa-pa'][1], 'Sa Pa gần Hà Nội hơn')
+    assert.ok(Object.values(co2).every(v => v.every(x => x === null || Number.isInteger(x))))
+    assert.match(home, /id="co2-filter"/)
+    /* Trang tour: có mục bền vững trong mục lục, ghi cả điểm chưa đạt */
+    const tour = read('tour/sa-pa-3-ngay/index.html')
+    assert.match(tour, /href="#di-xanh"/)
+    assert.match(tour, /Đi tàu tới được điểm đầu \(ga Lào Cai\)/)
+    assert.match(tour, /Chưa có chỗ ở có chứng nhận đã xác minh/)
+    assert.match(read('tour/phu-quoc-4-dao-1-ngay/index.html'), /Chưa có ga tàu ở Phú Quốc/)
+    assert.match(read('tour/index.html'), /class="pkg-card__eco"/)
 })

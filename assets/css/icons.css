@@ -1,5 +1,5 @@
 /* Sinh tự động bởi tools/build-icons.js (npm run icons) – không sửa tay.
-   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 165 icon site đang dùng. */
+   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 166 icon site đang dùng. */
 @font-face {
   font-family: "remixicon";
   src: url("../fonts/remixicon.woff2") format("woff2");
@@ -57,6 +57,7 @@
 .ri-checkbox-circle-line:before { content: "\eb81"; }
 .ri-checkbox-multiple-line:before { content: "\eb89"; }
 .ri-close-circle-fill:before { content: "\eb96"; }
+.ri-close-circle-line:before { content: "\eb97"; }
 .ri-close-line:before { content: "\eb99"; }
 .ri-cloud-line:before { content: "\eb9d"; }
 .ri-cloud-off-line:before { content: "\eb9f"; }

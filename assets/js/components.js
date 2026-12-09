@@ -285,6 +285,12 @@ const TRANSPORT_COST = {
 const CO2_FACTORS = { flight: 0.22928, train: 0.03092, road: 0.03948 }
 const CO2_SOURCE_URL = 'https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026'
 const co2Of = (mode, km) => km * CO2_FACTORS[mode]
+/* CO₂e / người thấp nhất từ fromId tới toId trong các cách đi đã tính đủ (bỏ phương án chỉ tính một phần – có đoạn tàu thủy); null nếu không có */
+function minCo2From(fromId, toId) {
+    if (fromId === toId) return 0
+    const full = transportOptions(getDestination(fromId), getDestination(toId), 'saving').options.filter(o => o.co2 != null && !o.co2Partial)
+    return full.length ? Math.round(Math.min(...full.map(o => o.co2))) : null
+}
 /* 12,4 → "~12 kg CO₂e"; dưới 1 kg → "<1 kg CO₂e" */
 const co2Text = kg => (kg < 1 ? t('<1 kg CO₂e') : t('~{n} kg CO₂e', { n: Math.round(kg).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US') }))
 

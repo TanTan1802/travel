@@ -21,7 +21,7 @@ function heroSection(d) {
                 <span class="dest-hero__subtitle"><i class="ri-map-pin-2-fill"></i> ${d.province}</span>
                 <h1 class="dest-hero__title">${d.name}</h1>
                 <p class="dest-hero__tagline">${d.tagline}</p>
-                ${badgeRow(destinationBadges(d), 'dest-hero__badges')}
+                ${destinationBadges(d).length ? `<div class="dest-hero__eco">${badgeRow(destinationBadges(d), 'dest-hero__badges')}<a class="dest-hero__why" href="#di-xanh"><i class="ri-question-line"></i> ${t('Badge này nghĩa là gì?')}</a></div>` : ''}
 
                 <div class="dest-hero__actions">
                     <a href="#gallery" class="button button--flex">${t('Xem hình ảnh')} <i class="ri-image-line"></i></a>
@@ -315,22 +315,48 @@ function responsibleTips(d) {
     return out
 }
 
+/* CO₂ / người từ Hà Nội và TP.HCM theo từng cách đi (thấp → cao); trang không có dữ liệu đi lại thì bỏ qua */
+function greenArrivals(d) {
+    try {
+        return ['ha-noi', 'sai-gon'].filter(id => id !== d.id).map(getDestination).filter(Boolean)
+            .filter(hub => distanceKm(hub, d) > 30)
+            .map(hub => ({
+                hub,
+                options: transportOptions(hub, d, 'saving').options
+                    .filter((o, i, all) => all.findIndex(x => x.mode === o.mode) === i && o.co2 != null)
+                    .sort((a, b) => a.co2 - b.co2),
+            }))
+            .filter(x => x.options.length)
+    } catch {
+        return []
+    }
+}
+
 function responsibleBlock(d) {
     const station = railStationOf(d.id)
     const certified = ((placesOf(d.id) || {}).stays || []).map(s => activeCertifications(s.certifications || [])).filter(l => l.length)
     const until = certified.flat().map(certUntil).sort().pop()
-    const items = [
-        station && `<li class="tip-item responsible__item"><i class="ri-train-line" aria-hidden="true"></i> <span>${t('Có tàu hỏa tới ga {station}: đi tàu thay cho chuyến bay ngắn hoặc xe riêng giúp giảm phát thải.', { station })}</span></li>`,
-        certified.length && `<li class="tip-item responsible__item" data-until="${until}"><i class="ri-shield-check-line" aria-hidden="true"></i> <span><a href="#stay">${t('{n} khu lưu trú có chứng nhận xanh còn hiệu lực', { n: certified.length })}</a></span></li>`,
-        ...responsibleTips(d).map(([icon, text]) => `<li class="tip-item responsible__item"><i class="${icon}" aria-hidden="true"></i> <span>${t(text)}</span></li>`),
-    ].filter(Boolean)
-    if (!items.length) return ''
     const page = slug => `${SITE_ROOT}${LANG_PREFIX}${slug}/index.html`
+    const li = (icon, html, attrs = '') => `<li class="tip-item responsible__item"${attrs}><i class="${icon}" aria-hidden="true"></i> <span>${html}</span></li>`
+    const arrivals = greenArrivals(d)
+    const modeName = { flight: t('Máy bay'), train: t('Tàu hỏa'), road: t('Xe khách'), boat: t('Tàu cao tốc') }
+    const getThere = [
+        station && li('ri-train-line', t('Có tàu hỏa tới ga {station}: đi tàu thay cho chuyến bay ngắn hoặc xe riêng giúp giảm phát thải.', { station })),
+        ...arrivals.map(({ hub, options }) => li('ri-route-line', `<strong>${t('Từ {city}', { city: hub.name })}:</strong> ${options.map((o, i) => (i === 0 && !o.co2Partial ? `<b class="responsible__best">${modeName[o.mode]} ${co2Text(o.co2)}</b>` : `${modeName[o.mode]} ${co2Text(o.co2)}${o.co2Partial ? '*' : ''}`)).join(' · ')} · <a href="${routeUrl(hub.id, d.id)}">${t('Xem cách đi')}</a>`)),
+    ].filter(Boolean)
+    const stay = certified.length
+        ? li('ri-shield-check-line', `<a href="#stay">${t('{n} khu lưu trú có chứng nhận xanh còn hiệu lực', { n: certified.length })}</a>`, ` data-until="${until}"`)
+        : li('ri-hotel-line', `${t('Chưa có chỗ ở có chứng nhận đã xác minh')}. <a href="${reportUrl({ dest: d.name, item: t('Gợi ý chỗ ở xanh') })}" target="_blank" rel="noopener">${t('Gợi ý cho chúng tôi')}</a>`)
+    const tips = responsibleTips(d).map(([icon, text]) => li(icon, t(text)))
+    const group = (title, items) => (items.length ? `<h4 class="responsible__group">${title}</h4><ul class="tips__list">${items.join('')}</ul>` : '')
     return `
-            <div class="tips responsible container" id="responsible">
-                <h3 class="tips__title"><i class="ri-leaf-line"></i> ${t('Đi có trách nhiệm')}</h3>
-                <ul class="tips__list">${items.join('')}</ul>
+            <div class="tips responsible container" id="di-xanh">
+                <h3 class="tips__title"><i class="ri-leaf-line"></i> ${t('Đi xanh ở {dest}', { dest: d.name })}</h3>
+                ${group(t('Đến bằng gì'), getThere)}
+                ${group(t('Ở đâu'), [stay])}
+                ${group(t('Ứng xử'), tips)}
                 <p class="responsible__more">
+                    ${arrivals.length ? `${t('CO₂e ước tính / người, một chiều; * chưa gồm phần đi tàu thủy.')} <a href="${page('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a> ·` : ''}
                     <a href="${page('cam-ket')}">${t('Cam kết của Việt Travel')}</a> ·
                     <a href="${page('tieu-chi-badge')}">${t('Tiêu chí badge')}</a>
                 </p>
@@ -675,6 +701,7 @@ function destNav(d) {
         ['gallery', t('Hình ảnh')],
         ['food', t('Ẩm thực')],
         ['activities', t('Vui chơi')],
+        ['di-xanh', t('Đi xanh')],
         placesOf(d.id) && ['stay', t('Lưu trú & đi lại')],
         typeof ITINERARIES !== 'undefined' && ITINERARIES[d.id] && ['itinerary', t('Lịch trình')],
         ['location', t('Bản đồ')],
