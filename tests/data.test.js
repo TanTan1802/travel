@@ -1161,3 +1161,23 @@ test('CO₂ ước tính: hệ số DESNZ 2026, tàu < xe khách < máy bay, đ�
     assert.match(route, /<dt>CO₂e<\/dt><dd>~\d+ kg<\/dd>/)
     assert.match(route, /cach-tinh-chi-phi\/index\.html#co2/)
 })
+
+test('thẻ điểm đến gọn: tháng đẹp dạng đoạn (vòng qua năm), giá từ 3 ngày lấy đúng tripCost', () => {
+    const app = loadBrowserScripts(
+        ['assets/js/data/local-images.js', 'assets/js/i18n.js', 'assets/js/data/destinations.js', 'assets/js/core.js', 'assets/js/data/itineraries.js', 'assets/js/data/places.js',
+            'assets/js/data/routes.js', 'assets/js/data/sights.js', 'assets/js/components.js'],
+        ['monthsRangeText', 'destinationCard', 'getDestination', 'tripCost'], { SITE_ROOT: '', SITE_LANG: 'vi' })
+    assert.equal(app.monthsRangeText([4, 5, 6, 7, 8, 9, 10]), 'T4–T10')
+    assert.equal(app.monthsRangeText([11, 12, 1, 2, 3]), 'T11–T3')
+    assert.equal(app.monthsRangeText([1, 2, 3, 9, 10, 11, 12]), 'T9–T3')
+    assert.equal(app.monthsRangeText([2, 3, 9, 10]), 'T2–T3, T9–T10')
+    assert.equal(app.monthsRangeText([5]), 'T5')
+    assert.equal(app.monthsRangeText([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), 'Quanh năm')
+    const card = app.destinationCard(app.getDestination('sa-pa'))
+    assert.match(card, /class="dest-card__meta"/)
+    assert.ok(card.includes('Đẹp nhất: T9–T11'))
+    const cost = app.tripCost('sa-pa', 3, 'saving').total.toLocaleString('vi-VN').replace(/,/g, '.')
+    assert.ok(card.includes(`Từ ${cost}đ / 3 ngày`), 'giá từ phải bằng chi phí 3 ngày mức tiết kiệm')
+    /* Trang chủ đã build: thẻ có giá từ (DEST_COSTS / tripCost cùng công thức) */
+    assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /class="dest-card__meta"/)
+})
