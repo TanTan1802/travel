@@ -107,7 +107,30 @@ function destinationBadges(d) {
 const BADGES_ON_CARD = 2
 const badgeRow = (badges, cls) => (badges.length ? `<div class="${cls}">${badges.slice(0, BADGES_ON_CARD).join('')}${badges.length > BADGES_ON_CARD ? `<span class="eco-badge eco-badge--more">+${badges.length - BADGES_ON_CARD}</span>` : ''}</div>` : '')
 
+/* Tháng đẹp dạng gọn: [10,11,12,1,2] → "T10–T2"; nhiều đoạn → "T1–T3, T9–T12"; đủ 12 tháng → "Quanh năm" */
+function monthsRangeText(months) {
+    const set = new Set(months || [])
+    if (!set.size) return ''
+    if (set.size >= 12) return t('Quanh năm')
+    const prev = m => (m === 1 ? 12 : m - 1)
+    const next = m => (m === 12 ? 1 : m + 1)
+    return [...set].filter(m => !set.has(prev(m))).sort((x, y) => x - y).map(start => {
+        let end = start
+        while (set.has(next(end))) end = next(end)
+        return start === end ? monthShort(start) : `${monthShort(start)}–${monthShort(end)}`
+    }).join(', ')
+}
+
+/* Chi phí 3 ngày 2 đêm / người, mức tiết kiệm: DEST_COSTS (sinh khi build) hoặc tính lại khi có dữ liệu điểm đến; không có thì bỏ trống */
+function cardCost(id) {
+    if (typeof DEST_COSTS !== 'undefined' && DEST_COSTS[id]) return DEST_COSTS[id][0]
+    if (!placesOf(id)) return 0
+    try { return tripCost(id, 3, 'saving').total } catch { return 0 }
+}
+
 function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
+    const best = monthsRangeText(d.bestMonths)
+    const cost = cardCost(d.id)
     return `
         <div class="dest-card-wrap">
             <a href="${destinationUrl(d.id)}" class="dest-card">
@@ -118,7 +141,11 @@ function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
                 </div>
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">${d.name}</h3>
-                    <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> ${d.province}</span>
+                    <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> <span>${d.province}<span class="dest-card__region-text"> · ${REGIONS[d.region]}</span></span></span>
+                    ${best || cost ? `<div class="dest-card__meta">
+                        ${best ? `<span><i class="ri-sun-line"></i> ${t('Đẹp nhất: {m}', { m: best })}</span>` : ''}
+                        ${cost ? `<span><i class="ri-wallet-3-line"></i> ${t('Từ {cost} / 3 ngày', { cost: formatVnd(cost) })}</span>` : ''}
+                    </div>` : ''}
                     ${badgeRow(destinationBadges(d), 'dest-card__badges')}
                     ${hint ? `<span class="dest-card__hint"><i class="${hintIcon}"></i> ${hint}</span>` : ''}
                     <p class="dest-card__tagline">${d.tagline}</p>

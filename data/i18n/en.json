@@ -680,7 +680,9 @@
     "Cách tính": "How it is calculated",
     "bớt {co2}": "{co2} less",
     "{co2} + đoạn tàu biển": "{co2} + boat section",
-    "CO₂: phát thải ước tính mỗi người cho chặng này.": "CO₂: estimated emissions per person for this journey."
+    "CO₂: phát thải ước tính mỗi người cho chặng này.": "CO₂: estimated emissions per person for this journey.",
+    "Đẹp nhất: {m}": "Best: {m}",
+    "Từ {cost} / 3 ngày": "From {cost} / 3 days"
   },
   "html": {
     "Vùng miền": "Region",

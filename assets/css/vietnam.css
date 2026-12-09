@@ -206,6 +206,29 @@ body:not(.dark-theme) .itinerary__tab--active span {
   margin-bottom: var(--mb-0-75);
 }
 
+.dest-card__region-text {
+  display: none;
+}
+
+/* Tháng đẹp + chi phí 3 ngày (giá từ) */
+.dest-card__meta {
+  display: grid;
+  gap: .2rem;
+  margin: calc(-1 * var(--mb-0-5)) 0 var(--mb-0-75);
+  font-size: var(--smaller-font-size);
+  color: var(--text-color);
+}
+
+.dest-card__meta span {
+  display: flex;
+  align-items: center;
+  column-gap: .3rem;
+}
+
+.dest-card__meta i {
+  color: var(--first-color-text, var(--first-color));
+}
+
 .dest-card__hint {
   display: inline-flex;
   align-items: center;
@@ -816,6 +839,75 @@ body.search-is-open {
 
 .dest-card-wrap > .dest-card {
   flex: 1;
+}
+
+/*
+ * Điện thoại: lưới dọc (trang chủ, trang theo tháng / chủ đề...) dùng thẻ ngang gọn – ảnh trái, tên, tỉnh · miền,
+ * tháng đẹp, giá từ, badge; bỏ mô tả và nhãn loại hình (xem ở trang chi tiết). Dải trượt ngang (gợi ý theo mùa,
+ * điểm đến khác) giữ thẻ dọc.
+ */
+@media screen and (max-width: 576px) {
+  .dest__grid:not(.season__grid):not(.related .dest__grid) {
+    gap: .85rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card {
+    flex-direction: row;
+    min-height: 8.5rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__media {
+    flex: 0 0 36%;
+    aspect-ratio: auto;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__body {
+    padding: .7rem .85rem .75rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__title {
+    font-size: 1.05rem;
+    margin-bottom: .1rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__province {
+    margin-bottom: .35rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__meta {
+    margin: 0 0 .35rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__region-text {
+    display: inline;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__region,
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__tagline,
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__tags,
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__button {
+    display: none;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__rating {
+    top: auto;
+    bottom: .4rem;
+    left: .4rem;
+    right: auto;
+    padding: .1rem .45rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .fav-btn {
+    top: .4rem;
+    left: .4rem;
+    right: auto;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.related .dest__grid) .dest-card__hint {
+    margin-bottom: .3rem;
+  }
 }
 
 .dest-card__rating {
