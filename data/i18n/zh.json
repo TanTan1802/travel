@@ -684,7 +684,10 @@
     "Đẹp nhất: {m}": "最佳：{m}",
     "Từ {cost} / 3 ngày": "3天 {cost} 起",
     "Năm {y}: {d} ({l} âm lịch)": "{y}年：{d}（农历 {l}）",
-    "Việt Nam": "越南"
+    "Việt Nam": "越南",
+    "Lộ trình": "路线",
+    "Xem lịch trình": "查看行程",
+    "2 ngày 1 đêm": "2天1夜"
   },
   "html": {
     "Vùng miền": "地区",
