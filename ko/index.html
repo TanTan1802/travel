@@ -13,7 +13,7 @@
         <link rel="preload" href="../assets/fonts/open-sans-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/open-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/remixicon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../assets/css/site-039a6b2da7.css">
+        <link rel="stylesheet" href="../assets/css/site-f51ddd8118.css">
 
         <link rel="canonical" href="https://viet-travel.congtan5918.workers.dev/ko/">
         <!-- build:alternate -->
@@ -118,7 +118,7 @@
                     <div class="home__data">
                         <!-- Slogan, ảnh bìa, thông báo theo mùa: data/site.json (trang quản trị → Giao diện & mùa), build ghi vào đây -->
                         <a class="home__promo" id="home-promo" hidden><i class="ri-calendar-event-line"></i> <span></span> <b class="home__countdown" hidden></b> <i class="ri-arrow-right-line"></i></a>
-                        <span class="home__data-subtitle">베트남 – 끝없는 아름다움</span>
+                        <span class="home__data-subtitle">지속 가능하고 깊이 있는 베트남 여행</span>
                         <h1 class="home__data-title">만나 보세요 <br> 베트남의 <b>가장 아름다운 <br> 절경을</b></h1>
                         <div class="home__actions">
                             <a href="#place" class="button">지금 둘러보기</a>
@@ -141,6 +141,36 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Đi xanh cùng Việt Travel: sinh khi build (homeEcoSection – assets/js/legal-render.js) -->
+            <!-- build:eco -->
+        <section class="eco-home section" id="ben-vung" aria-labelledby="eco-home-title">
+            <span class="section__subtitle">지속 가능하고 깊이 있게</span>
+            <h2 class="section__title" id="eco-home-title">Viet Travel과 함께하는 친환경 여행</h2>
+            <div class="eco-home__grid container">
+                
+                    <a class="eco-home__tile" href="../ko/index.html?rail=1#place" data-rail-on>
+                        <span class="eco-home__icon"><i class="ri-train-line"></i></span>
+                        <strong class="eco-home__title">기차로 갈 수 있는 여행지 15곳</strong>
+                        <span class="eco-home__text">기차는 1km당 비행기보다 CO₂를 약 7배 적게 배출합니다. 기차역이 있는 곳만 빠르게 골라 보세요.</span>
+                        <span class="eco-home__cta">기차로 가는 곳 보기 <i class="ri-arrow-right-line"></i></span>
+                    </a>
+                    <a class="eco-home__tile" href="../ko/ke-hoach/index.html">
+                        <span class="eco-home__icon"><i class="ri-leaf-line"></i></span>
+                        <strong class="eco-home__title">구간별 CO₂</strong>
+                        <span class="eco-home__text">여행 계획에서 구간별 예상 CO₂를 확인하고, 한 번에 기차로 바꿀 수 있습니다.</span>
+                        <span class="eco-home__cta">여행 계획 <i class="ri-arrow-right-line"></i></span>
+                    </a>
+                    <a class="eco-home__tile" href="../ko/tieu-chi-badge/index.html">
+                        <span class="eco-home__icon"><i class="ri-shield-check-line"></i></span>
+                        <strong class="eco-home__title">투명한 배지</strong>
+                        <span class="eco-home__text">배지는 공개된 기준과 증거가 있을 때만 붙고, 만료된 인증은 자동으로 숨겨집니다. 배지는 돈으로 살 수 없습니다.</span>
+                        <span class="eco-home__cta">기준 보기 <i class="ri-arrow-right-line"></i></span>
+                    </a>
+            </div>
+            <p class="eco-home__more container"><a href="../ko/cam-ket/index.html"><i class="ri-leaf-line"></i> Việt Travel의 약속</a> · <a href="../ko/cach-tinh-chi-phi/index.html#co2">CO₂ 계산 방법</a></p>
+        </section>
+    <!-- /build:eco -->
 
             <!-- Đã xem gần đây: lưu trên máy người xem (assets/js/favorites.js), chỉ hiện khi có (assets/js/home.js) -->
             <section class="recent container" id="recent" aria-labelledby="recent-title" hidden>
@@ -284,6 +314,10 @@
                                     <label class="month-filter">
                                         <i class="ri-wallet-3-line"></i>
                                         <select id="budget-filter" aria-label="예산별 필터"></select>
+                                    </label>
+                                    <label class="month-filter month-filter--eco">
+                                        <i class="ri-leaf-line"></i>
+                                        <select id="co2-filter" aria-label="도착 CO₂로 필터"></select>
                                     </label>
                                     <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
                                         <i class="ri-heart-3-fill"></i> 즐겨찾기 <span class="chip__count" id="fav-count">0</span>
@@ -1558,6 +1592,7 @@
                     <img data-wiki="HoXuanHuong.JPG|Hồ Xuân Hương, Đà Lạt (2).JPG|Rail cars at Dalat Station.JPG|Xuan Huong Lake (31404267520).jpg|Da Lat - Viet Nam.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Da Lat – Nha Trang in 5 days: highlands then sea" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="ri-route-line"></i> Multi-stop</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> 4박 5일</span>
+                    
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">Da Lat – Nha Trang in 5 days: highlands then sea</h3>
@@ -1582,6 +1617,7 @@
                     <img data-wiki="Vietnam, Hue, Imperial City of Hue.jpg|Vietnam, Hue, Imperial City of Hue, The Meridian Gate.jpg|Vietnam, Hue, Imperial City of Hue, Thế Miếu temple.jpg|Hue Vietnam Thien-Mu-Temple-and-Pagoda-01.jpg|Imperial City, Hue, Vietnam (6927420512).jpg|Vietnam, Hue, Imperial City of Hue, Enclosure.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Hue – Da Nang – Hoi An in 5 days: the heritage road" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="ri-route-line"></i> Multi-stop</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> 4박 5일</span>
+                    <span class="pkg-card__eco"><span class="eco-badge eco-badge--self" title="Huế역까지 기차 운행"><i class="ri-train-line" aria-hidden="true"></i> 기차로 이동 가능</span></span>
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">Hue – Da Nang – Hoi An in 5 days: the heritage road</h3>
@@ -1606,6 +1642,7 @@
                     <img data-wiki="Turtle Tower, Hoan Kiem Lake, Hanoi 4G4A7301.jpg|Hoan Kiem lake Hanoi (39513889222).jpg|Temple of Literature, Hanoi by Xiquinho Silva 04.jpg|Well of Heavenly Clarity - Temple of Literature, Hanoi - DSC04565.JPG|Stelae of Doctors - Temple of Literature, Hanoi - DSC04563.JPG|Hoan Kiem Lake, Hanoi, Vietnam (8120855653).jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Hanoi – Ninh Binh – Ha Long in 4 days" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="ri-route-line"></i> Multi-stop</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> 3박 4일</span>
+                    <span class="pkg-card__eco"><span class="eco-badge eco-badge--self" title="Hà Nội역까지 기차 운행"><i class="ri-train-line" aria-hidden="true"></i> 기차로 이동 가능</span></span>
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">Hanoi – Ninh Binh – Ha Long in 4 days</h3>
@@ -1630,6 +1667,7 @@
                     <img data-wiki="Ho Chi Minh City Skyline at Night.jpg|Ho Chi Minh City Skyline 2022 (1).jpg|Notre Dame Cathedral Ho Chi Minh city (39543912241).jpg|Ben Thanh Market, 2023 (02).jpg|Saigon skyline night view.jpg|Ben Thanh Market, Saigon.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Saigon – Can Tho – Chau Doc in 4 days: the Mekong Delta" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="ri-route-line"></i> Multi-stop</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> 3박 4일</span>
+                    <span class="pkg-card__eco"><span class="eco-badge eco-badge--self" title="Sài Gòn역까지 기차 운행"><i class="ri-train-line" aria-hidden="true"></i> 기차로 이동 가능</span></span>
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">Saigon – Can Tho – Chau Doc in 4 days: the Mekong Delta</h3>
@@ -1654,6 +1692,7 @@
                     <img data-wiki="Quy-Nhon-morning-city-view-1300px.jpg|Skyline of Quy Nhon.jpg|Quy Nhơn, tp. Quy Nhơn, Vietnam (Unsplash).jpg|0040323 Thap Doi Cham Hindu complex, Quy Nhon, Binh Dinh Vietnam 248.jpg|Xuan Dieu Avenue Quy Nhon 2.JPG" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Quy Nhon – Phu Yen in 5 days: blue sea and rock reefs" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="ri-route-line"></i> Multi-stop</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> 4박 5일</span>
+                    <span class="pkg-card__eco"><span class="eco-badge eco-badge--self" title="Diêu Trì역까지 기차 운행"><i class="ri-train-line" aria-hidden="true"></i> 기차로 이동 가능</span></span>
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">Quy Nhon – Phu Yen in 5 days: blue sea and rock reefs</h3>
@@ -1678,6 +1717,7 @@
                     <img data-wiki="Vietnam, Mui Ne sand dunes.jpg|Đồi cát Mũi Né.jpg|Fishing Boats, Mui Ne.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Mui Ne – Da Lat in 4 days: sand dunes then pine forests" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="ri-route-line"></i> Multi-stop</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> 3박 4일</span>
+                    <span class="pkg-card__eco"><span class="eco-badge eco-badge--self" title="Phan Thiết역까지 기차 운행"><i class="ri-train-line" aria-hidden="true"></i> 기차로 이동 가능</span></span>
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">Mui Ne – Da Lat in 4 days: sand dunes then pine forests</h3>
@@ -1831,7 +1871,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../'; window.SITE_LANG = 'ko'</script>
-        <script defer src="../assets/js/dist/0f58dffb9c.js"></script>
+        <script defer src="../assets/js/dist/090ee1fa2a.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

@@ -88,7 +88,7 @@ const EXPORTS = ['costPairs', 'costPage', 'costTitle', 'costDescription', 'costF
     'festivalPage', 'festivalTitle', 'festivalGroups', 'festivalEventsLd', 'destinationSeoTitle', 'destinationSeoDescription',
     'routePairs', 'routePage', 'routeTitle', 'routeDescription', 'routeFaq', 'EVENTS', 'EVENT_TYPES',
     'TREKS', 'trekHubPage', 'trekHubTitle', 'trekPage', 'trekTitle', 'trekDescription', 'trekFaq', 'getDestination',
-    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost']
+    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From']
 
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const write = (rel, content) => {
@@ -516,6 +516,7 @@ function buildHome(template, lang, site) {
         .replace(/<!-- build:grid -->[\s\S]*?<!-- \/build:grid -->/, `<!-- build:grid -->${cards}<!-- /build:grid -->`)
         .replace(/<!-- build:guides -->[\s\S]*?<!-- \/build:guides -->/, `<!-- build:guides -->${site.homeGuidesSection()}<!-- /build:guides -->`)
         .replace(/<!-- build:tours -->[\s\S]*?<!-- \/build:tours -->/, `<!-- build:tours -->${site.homeToursSection()}<!-- /build:tours -->`)
+        .replace(/<!-- build:eco -->[\s\S]*?<!-- \/build:eco -->/, `<!-- build:eco -->${site.homeEcoSection()}<!-- /build:eco -->`)
         .replace(/(<span id="dest-count">)\d+(<\/span>)/, `$1${site.DESTINATIONS.length}$2`)
         .replace(/(data-dest-count>)\d+/g, `$1${site.DESTINATIONS.length}`)
         .replace(/<!-- build:alternate -->[\s\S]*?<!-- \/build:alternate -->/,
@@ -1218,7 +1219,8 @@ function main() {
     for (const lang of Object.keys(LANGS)) write(`assets/js/data/search-${lang}.json`, JSON.stringify(buildSearchIndex(lang)))
     /* Chi phí 3 ngày 2 đêm / người [tiết kiệm, thoải mái] cho bộ lọc ngân sách ở trang chủ (trang chủ không nạp giá phòng) */
     const costSite = loadSite('vi', '')
-    write('assets/js/data/dest-costs.js', `/* Sinh bởi tools/build.js – chi phí 3 ngày 2 đêm / người [tiết kiệm, thoải mái], cùng cách tính tripCost */\nconst DEST_COSTS = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, ['saving', 'comfort'].map(tier => costSite.tripCost(d.id, 3, tier).total)])))}\n/* Ga tàu hỏa gần điểm đến – badge và bộ lọc "Đi tàu được" */\nconst DEST_RAIL = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.filter(d => costSite.PLACES[d.id] && costSite.PLACES[d.id].rail).map(d => [d.id, costSite.PLACES[d.id].rail])))}\n`)
+    const CO2_HUBS = ['ha-noi', 'sai-gon']
+    write('assets/js/data/dest-costs.js', `/* Sinh bởi tools/build.js – chi phí 3 ngày 2 đêm / người [tiết kiệm, thoải mái], cùng cách tính tripCost */\nconst DEST_COSTS = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, ['saving', 'comfort'].map(tier => costSite.tripCost(d.id, 3, tier).total)])))}\n/* Ga tàu hỏa gần điểm đến – badge và bộ lọc "Đi tàu được" */\nconst DEST_RAIL = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.filter(d => costSite.PLACES[d.id] && costSite.PLACES[d.id].rail).map(d => [d.id, costSite.PLACES[d.id].rail])))}\n/* CO₂e / người thấp nhất từ Hà Nội, TP.HCM (kg, một chiều; null = chỉ có phương án tính một phần) – bộ lọc "Ít CO₂" */\nconst DEST_CO2 = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, CO2_HUBS.map(h => costSite.minCo2From(h, d.id))])))}\n`)
     bundles.forEach((code, rel) => write(rel, code))
     pruneBundles([...bundles.keys()])
     write('sitemap.xml', buildSitemap(loadSite('vi', '')))

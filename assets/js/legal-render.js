@@ -298,3 +298,39 @@ function trustPage(slug) {
         </div>
     `
 }
+
+/* Trang chủ: dải "Đi xanh cùng Việt Travel" – 3 ô dẫn tới lọc đi tàu, CO₂ trong kế hoạch, tiêu chí badge (số liệu lấy từ dữ liệu) */
+function homeEcoSection() {
+    const railCount = DESTINATIONS.filter(d => railStationOf(d.id)).length
+    const ratio = Math.round(CO2_FACTORS.flight / CO2_FACTORS.train)
+    const tiles = [
+        { icon: 'ri-train-line', href: `${homeUrl('?rail=1#place')}`, attrs: ' data-rail-on',
+            title: t('{n} điểm đến đi tàu được', { n: railCount }),
+            text: t('Tàu hỏa thải CO₂ ít hơn máy bay khoảng {x} lần trên mỗi km. Lọc nhanh các điểm có ga tàu.', { x: ratio }),
+            cta: t('Xem điểm đi tàu được') },
+        { icon: 'ri-leaf-line', href: plannerUrl(),
+            title: t('CO₂ cho từng chặng'),
+            text: t('Lên kế hoạch là thấy lượng CO₂ ước tính của mỗi chặng, đổi sang tàu chỉ với một chạm.'),
+            cta: t('Lên kế hoạch') },
+        { icon: 'ri-shield-check-line', href: trustUrl('tieu-chi-badge'),
+            title: t('Badge minh bạch'),
+            text: t('Badge chỉ gắn khi có tiêu chí công khai và bằng chứng; chứng nhận hết hạn sẽ tự ẩn. Badge không bán được.'),
+            cta: t('Xem tiêu chí') },
+    ]
+    return `
+        <section class="eco-home section" id="ben-vung" aria-labelledby="eco-home-title">
+            <span class="section__subtitle">${t('Bền vững & có chiều sâu')}</span>
+            <h2 class="section__title" id="eco-home-title">${t('Đi xanh cùng Việt Travel')}</h2>
+            <div class="eco-home__grid container">
+                ${tiles.map(x => `
+                    <a class="eco-home__tile" href="${x.href}"${x.attrs || ''}>
+                        <span class="eco-home__icon"><i class="${x.icon}"></i></span>
+                        <strong class="eco-home__title">${x.title}</strong>
+                        <span class="eco-home__text">${x.text}</span>
+                        <span class="eco-home__cta">${x.cta} <i class="ri-arrow-right-line"></i></span>
+                    </a>`).join('')}
+            </div>
+            <p class="eco-home__more container"><a href="${trustUrl('cam-ket')}"><i class="ri-leaf-line"></i> ${t('Cam kết của Việt Travel')}</a> · <a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a></p>
+        </section>
+    `
+}

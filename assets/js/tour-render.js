@@ -123,6 +123,7 @@ function tourCard(tp) {
                     <img data-wiki="${wikiAttr(tourImages(tp))}" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="${pickLang(tp.name)}" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="${style.icon}"></i> ${pickLang(style.label)}</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> ${tourDaysText(tp)}</span>
+                    ${railStationOf(stops[0].id) ? `<span class="pkg-card__eco">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station: railStationOf(stops[0].id) }), self: true })}</span>` : ''}
                 </div>
                 <div class="pkg-card__body">
                     <h3 class="pkg-card__title">${pickLang(tp.name)}</h3>
@@ -271,6 +272,68 @@ function tourSightHtml(s, key = '', on = true) {
         </li>`
 }
 
+/*
+ * "Tour này bền vững ở đâu?": từng tiêu chí đạt / chưa đạt, tính từ dữ liệu (ga tàu, CO₂ các chặng theo hệ số đã công bố,
+ * chứng nhận chỗ ở còn hiệu lực) – ghi cả điểm chưa đạt, không tô vẽ.
+ */
+const MODE_NAMES = { flight: 'Máy bay', train: 'Tàu hỏa', road: 'Xe khách', boat: 'Tàu cao tốc' }
+function tourGreenRows(tp) {
+    const stops = tourStops(tp)
+    const start = getDestination(stops[0].id)
+    const rows = []
+    const station = railStationOf(start.id)
+    /* Đến điểm đầu: so CO₂ từ Hà Nội hoặc TP.HCM (nơi gần hơn – phần lớn khách xuất phát từ đây) */
+    const hub = ['ha-noi', 'sai-gon'].filter(id => id !== start.id).map(getDestination).sort((a, b) => distanceKm(a, start) - distanceKm(b, start))[0]
+    const near = hub && distanceKm(hub, start) > 30 && !['ha-noi', 'sai-gon'].includes(start.id)
+    const compare = near ? transportOptions(hub, start, 'saving').options
+        .filter((o, i, all) => all.findIndex(x => x.mode === o.mode) === i)
+        .sort((a, b) => a.co2 - b.co2)
+        .map(o => `${t(MODE_NAMES[o.mode])} ${co2Text(o.co2)}${o.co2Partial ? '*' : ''}`).join(' · ') : ''
+    rows.push({
+        ok: Boolean(station),
+        title: station ? t('Đi tàu tới được điểm đầu (ga {station})', { station }) : t('Chưa có ga tàu ở {dest}', { dest: start.name }),
+        text: near ? `${t('Từ {city}, mỗi người', { city: hub.name })}: ${compare}` : '',
+    })
+    const legs = tourLegs(tp).filter(Boolean)
+    if (legs.length) {
+        const kg = legs.reduce((sum, l) => sum + (l.option.co2 || 0), 0)
+        const flights = legs.filter(l => l.option.mode === 'flight')
+        rows.push({
+            ok: !flights.length,
+            title: flights.length ? t('Có {n} chặng bay trong tour', { n: flights.length }) : t('Các chặng trong tour đi đường bộ, tàu hỏa hoặc tàu thủy'),
+            text: t('CO₂ ước tính các chặng: {co2} / người', { co2: co2Text(kg) }) + (legs.some(l => l.option.co2Partial) ? '*' : ''),
+        })
+    }
+    if (tp.days > 1) {
+        const nightStops = stops.filter((x, k) => k < stops.length - 1 || x.days > 1)
+        const certified = nightStops.flatMap(x => ((placesOf(x.id) || {}).stays || [])
+            .filter(st => tp.stay.includes(st.type) && activeCertifications(st.certifications || []).length)
+            .map(st => st.name))
+        rows.push({
+            ok: certified.length > 0,
+            title: certified.length ? t('Có chỗ ở có chứng nhận đã xác minh') : t('Chưa có chỗ ở có chứng nhận đã xác minh'),
+            text: certified.length ? certified.join(', ') : `${t('Việt Travel đang xác minh đối tác – bạn biết chỗ ở xanh ở đây?')} <a href="${reportUrl({ dest: nightStops.map(x => getDestination(x.id).name).join(', '), item: t('Gợi ý chỗ ở xanh'), page: tourUrl(tp.id) })}" target="_blank" rel="noopener">${t('Gợi ý cho chúng tôi')}</a>`,
+        })
+    }
+    return rows
+}
+
+function tourGreenHtml(tp) {
+    const rows = tourGreenRows(tp)
+    return `
+        <section class="guide-section" id="di-xanh">
+            <h2 class="guide-section__title">${t('Tour này bền vững ở đâu?')}</h2>
+            <ul class="green-check">
+                ${rows.map(r => `
+                    <li class="green-check__item${r.ok ? ' green-check__item--ok' : ''}">
+                        <i class="${r.ok ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'}" aria-hidden="true"></i>
+                        <div><strong>${r.ok ? '' : `<span class="visually-hidden">${t('Chưa đạt')}: </span>`}${r.title}</strong>${r.text ? `<span>${r.text}</span>` : ''}</div>
+                    </li>`).join('')}
+            </ul>
+            <p class="budget__note">${t('CO₂e ước tính theo hệ số phát thải đã công bố; * chưa gồm phần đi tàu thủy.')} <a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a> · <a href="${trustUrl('tieu-chi-badge')}">${t('Tiêu chí badge')}</a></p>
+        </section>`
+}
+
 function tourPage(tp) {
     const list = items => `<ul class="guide-section__list">${items.map(x => `<li>${pickLang(x)}</li>`).join('')}</ul>`
     const { items, total } = tourCost(tp)
@@ -282,6 +345,7 @@ function tourPage(tp) {
         ['tong-quan', t('Tổng quan')],
         ['lich-trinh', t('Lịch trình từng ngày')],
         ['chi-phi', t('Chi phí ước tính')],
+        ['di-xanh', t('Bền vững')],
         ['dat-cho', t('Đặt phòng & lên kế hoạch')],
         ['mua-dep', t('Mùa đẹp')],
         ['noi-tiep', t('Nối tiếp hành trình')],
@@ -345,6 +409,7 @@ function tourPage(tp) {
                     </table>
                     <p class="budget__note">${t('Chưa gồm vé máy bay, tàu xe tới {dest} và chi tiêu cá nhân. Giá vé, giá phòng lấy từ trang điểm đến – combo phòng + vé của resort, khu vui chơi có thể rẻ hơn.', { dest: getDestination(stops[0].id).name })}</p>
                 </section>
+                ${tourGreenHtml(tp)}
                 <section class="guide-section" id="dat-cho">
                     <h2 class="guide-section__title">${t('Đặt phòng & lên kế hoạch')}</h2>
                     <div class="book-links">

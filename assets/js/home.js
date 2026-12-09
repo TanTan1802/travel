@@ -108,6 +108,7 @@ const exploreState = {
     railOnly: false,
     month: 0,
     budget: 'all',
+    co2: '',
     near: null,
 }
 
@@ -225,10 +226,10 @@ function renderChips(containerId, options, key, { icons = null } = {}) {
 
 /* Có bộ lọc nào đang bật không (để hiện nút "Xóa bộ lọc") */
 const filtersActive = () => exploreState.region !== 'all' || exploreState.category !== 'all' || exploreState.beach !== 'all'
-    || exploreState.month > 0 || exploreState.budget !== 'all' || exploreState.favoritesOnly || exploreState.railOnly || exploreState.query.trim() !== ''
+    || exploreState.month > 0 || exploreState.budget !== 'all' || exploreState.co2 || exploreState.favoritesOnly || exploreState.railOnly || exploreState.query.trim() !== ''
 
 function resetFilters() {
-    Object.assign(exploreState, { region: 'all', category: 'all', beach: 'all', month: 0, budget: 'all', favoritesOnly: false, railOnly: false, query: '' })
+    Object.assign(exploreState, { region: 'all', category: 'all', beach: 'all', month: 0, budget: 'all', co2: '', favoritesOnly: false, railOnly: false, query: '' })
     syncChips('region-filters', 'region')
     syncChips('category-filters', 'category')
     syncChips('beach-filters', 'beach')
@@ -243,6 +244,11 @@ function resetFilters() {
     if (budget) {
         budget.value = 'all'
         budget.parentElement.classList.remove('month-filter--active')
+    }
+    const co2 = document.getElementById('co2-filter')
+    if (co2) {
+        co2.value = ''
+        co2.parentElement.classList.remove('month-filter--active')
     }
     for (const id of ['fav-filter', 'rail-filter']) {
         const chip = document.getElementById(id)
@@ -340,7 +346,8 @@ function renderGrid({ more = false } = {}) {
             (!exploreState.favoritesOnly || Favorites.has(d.id)) &&
             (!exploreState.railOnly || railStationOf(d.id)) &&
             (!exploreState.month || d.bestMonths.includes(exploreState.month)) &&
-            inBudget(d.id))
+            inBudget(d.id) &&
+            lowCo2(d.id))
         .map(d => ({ d, match: tokens.length ? scoreDestination(d, tokens) : { score: 0, hint: '' } }))
         .filter(r => r.match)
         .map(r => (exploreState.near ? { ...r, km: distanceKm(exploreState.near, r.d) } : r))
@@ -385,7 +392,7 @@ function renderGrid({ more = false } = {}) {
 /* Số bộ lọc đang bật (không tính ô tìm kiếm – ô này luôn hiện ngoài bảng) */
 const activeFilterCount = () => [
     exploreState.region !== 'all', exploreState.category !== 'all', exploreState.beach !== 'all',
-    exploreState.month > 0, exploreState.budget !== 'all', exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
+    exploreState.month > 0, exploreState.budget !== 'all', Boolean(exploreState.co2), exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
 ].filter(Boolean).length
 
 function updateFilterSheet(count) {
@@ -444,6 +451,14 @@ function initRailFilter() {
         btn.setAttribute('aria-pressed', exploreState.railOnly)
         renderGrid()
     })
+    /* Ô "điểm đến đi tàu được" ở trang chủ (?rail=1 khi mở từ trang khác) */
+    const turnOn = () => { if (!exploreState.railOnly) btn.click() }
+    document.querySelectorAll('[data-rail-on]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault()
+        turnOn()
+        document.getElementById('place')?.scrollIntoView({ behavior: 'smooth' })
+    }))
+    if (new URLSearchParams(location.search).get('rail') === '1') turnOn()
 }
 
 function initFavoriteFilter() {
@@ -504,6 +519,34 @@ function initBudgetFilter() {
     })
 }
 
+/*
+ * "Ít CO₂": cách đi ít phát thải nhất từ Hà Nội / TP.HCM ≤ CO2_MAX_KG / người, một chiều (DEST_CO2 sinh khi build theo
+ * hệ số đã công bố; điểm chỉ có số liệu tính một phần – có đoạn tàu thủy – không được tính là "ít CO₂").
+ */
+const CO2_MAX_KG = 15
+const CO2_HUB_INDEX = { 'ha-noi': 0, 'sai-gon': 1 }
+function lowCo2(id) {
+    if (!exploreState.co2) return true
+    const kg = typeof DEST_CO2 !== 'undefined' && DEST_CO2[id] ? DEST_CO2[id][CO2_HUB_INDEX[exploreState.co2]] : null
+    return kg != null && kg > 0 && kg <= CO2_MAX_KG
+}
+
+function initCo2Filter() {
+    const select = document.getElementById('co2-filter')
+    if (!select) return
+    select.innerHTML = [
+        ['', t('CO₂ khi đến: mọi mức')],
+        ['ha-noi', t('Ít CO₂ từ Hà Nội (≤ {kg} kg)', { kg: CO2_MAX_KG })],
+        ['sai-gon', t('Ít CO₂ từ TP.HCM (≤ {kg} kg)', { kg: CO2_MAX_KG })],
+    ].map(([v, label]) => `<option value="${v}">${label}</option>`).join('')
+    select.title = t('CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)')
+    select.addEventListener('change', () => {
+        exploreState.co2 = select.value
+        select.parentElement.classList.toggle('month-filter--active', Boolean(exploreState.co2))
+        renderGrid()
+    })
+}
+
 /*==================== BẠN ĐÃ XEM GẦN ĐÂY ====================*/
 function initRecent() {
     const box = document.getElementById('recent')
@@ -559,6 +602,7 @@ function initExplore() {
     initRecent()
     initBudgetFilter()
     initRailFilter()
+    initCo2Filter()
     initFilterSheet()
     initNearFilter()
 

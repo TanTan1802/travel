@@ -481,6 +481,65 @@ body.dark-theme .pkg-card:hover .pkg-card__cta {
   background-color: var(--white-color);
 }
 
+.pkg-card__eco {
+  position: absolute;
+  right: .75rem;
+  bottom: .6rem;
+  z-index: 1;
+}
+
+/* "Tour này bền vững ở đâu?": đạt (xanh, dấu tích) / chưa đạt (xám, ghi rõ) */
+.green-check {
+  display: grid;
+  gap: .6rem;
+  margin-bottom: .75rem;
+}
+
+.green-check__item {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .75rem .9rem;
+  border: 1px dashed var(--text-color-light);
+  border-radius: .75rem;
+}
+
+.green-check__item > i {
+  flex: none;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--text-color-light);
+}
+
+.green-check__item div {
+  display: grid;
+  gap: .15rem;
+}
+
+.green-check__item strong {
+  color: var(--title-color);
+}
+
+.green-check__item span {
+  font-size: var(--small-font-size);
+}
+
+.green-check__item a {
+  color: var(--first-color-text);
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.green-check__item--ok {
+  border: 1px solid var(--eco-border);
+  background-color: var(--eco-bg);
+}
+
+.green-check__item--ok > i {
+  color: var(--eco-color);
+}
+
 /*=============== TRANG CHI TIẾT ===============*/
 body.page-detail {
   margin: 0;

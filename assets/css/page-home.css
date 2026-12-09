@@ -1267,3 +1267,97 @@ body.dark-theme .filter-reset {
     transition: none;
   }
 }
+
+/*=============== ĐI XANH CÙNG VIỆT TRAVEL (trang chủ) ===============*/
+.eco-home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.eco-home__tile {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid var(--eco-border);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--eco-bg), var(--container-color) 70%);
+  color: var(--text-color);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.eco-home__tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--eco-color);
+  box-shadow: 0 14px 30px hsla(145, 40%, 15%, .14);
+}
+
+.eco-home__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  color: var(--white-color);
+  background-color: var(--eco-color, var(--first-color));
+}
+
+.eco-home__title {
+  font-size: var(--h3-font-size);
+  color: var(--title-color);
+}
+
+.eco-home__text {
+  font-size: var(--small-font-size);
+}
+
+.eco-home__cta {
+  display: inline-flex;
+  align-items: center;
+  column-gap: .3rem;
+  margin-top: auto;
+  padding-top: .35rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--eco-color);
+}
+
+.eco-home__cta i {
+  transition: transform .3s;
+}
+
+.eco-home__tile:hover .eco-home__cta i {
+  transform: translateX(3px);
+}
+
+.eco-home__more {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: var(--small-font-size);
+}
+
+.eco-home__more a {
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}
+
+body.dark-theme .eco-home__icon {
+  color: var(--body-color);
+}
+
+/* Bộ lọc "Ít CO₂": màu xanh lá của nội dung bền vững */
+.month-filter--eco i {
+  color: var(--eco-color);
+}
+
+.month-filter--eco.month-filter--active {
+  background-color: var(--eco-color);
+}
+
+body.dark-theme .month-filter--eco.month-filter--active,
+body.dark-theme .month-filter--eco.month-filter--active i,
+body.dark-theme .month-filter--eco.month-filter--active select {
+  color: var(--body-color);
+}

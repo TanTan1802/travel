@@ -140,6 +140,9 @@
                 </div>
             </section>
 
+            <!-- Đi xanh cùng Việt Travel: sinh khi build (homeEcoSection – assets/js/legal-render.js) -->
+            <!-- build:eco --><!-- /build:eco -->
+
             <!-- Đã xem gần đây: lưu trên máy người xem (assets/js/favorites.js), chỉ hiện khi có (assets/js/home.js) -->
             <section class="recent container" id="recent" aria-labelledby="recent-title" hidden>
                 <div class="recent__head">
@@ -285,6 +288,10 @@
                                     <label class="month-filter">
                                         <i class="ri-wallet-3-line"></i>
                                         <select id="budget-filter" aria-label="Lọc theo ngân sách"></select>
+                                    </label>
+                                    <label class="month-filter month-filter--eco">
+                                        <i class="ri-leaf-line"></i>
+                                        <select id="co2-filter" aria-label="Lọc theo CO₂ khi đến"></select>
                                     </label>
                                     <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
                                         <i class="ri-heart-3-fill"></i> Yêu thích <span class="chip__count" id="fav-count">0</span>
