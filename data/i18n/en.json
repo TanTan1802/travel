@@ -728,7 +728,17 @@
     "CO₂ khi đến: mọi mức": "Arrival CO₂: any",
     "Ít CO₂ từ Hà Nội (≤ {kg} kg)": "Low CO₂ from Hanoi (≤ {kg} kg)",
     "Ít CO₂ từ TP.HCM (≤ {kg} kg)": "Low CO₂ from HCMC (≤ {kg} kg)",
-    "CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)": "Estimated CO₂e per person, one way, using the lowest-emission option (train, coach or plane)"
+    "CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)": "Estimated CO₂e per person, one way, using the lowest-emission option (train, coach or plane)",
+    "Không khai thác động vật": "No animal exploitation",
+    "Lịch trình không có vườn thú, cưỡi hay xem biểu diễn động vật": "No zoos, animal rides or animal shows in the itinerary",
+    "Nhóm nhỏ": "Small group",
+    "Tối đa {n} khách mỗi đoàn": "Up to {n} guests per group",
+    "Lịch trình có điểm nuôi nhốt động vật": "The itinerary includes captive animals",
+    "Việt Travel đã rà lịch trình: không vườn thú, không cưỡi hay xem biểu diễn động vật.": "Viet Travel has checked the itinerary: no zoos, no animal rides or shows.",
+    "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "To avoid it, untick this stop when customising the itinerary.",
+    "Đoàn đông": "Large group",
+    "Tất cả về du lịch bền vững": "All about sustainable travel",
+    "ga {station}": "{station} station"
   },
   "html": {
     "Vùng miền": "Region",
@@ -860,7 +870,8 @@
     "Bộ lọc": "Filters",
     "Đóng bộ lọc": "Close filters",
     "Xem kết quả": "Show results",
-    "Lọc theo CO₂ khi đến": "Filter by arrival CO₂"
+    "Lọc theo CO₂ khi đến": "Filter by arrival CO₂",
+    "Bền vững": "Sustainability"
   },
   "regions": {
     "bac": "Northern Vietnam",

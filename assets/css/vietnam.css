@@ -482,10 +482,10 @@ body.dark-theme .pkg-card:hover .pkg-card__cta {
 }
 
 .pkg-card__eco {
-  position: absolute;
-  right: .75rem;
-  bottom: .6rem;
-  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-bottom: .5rem;
 }
 
 /* "Tour này bền vững ở đâu?": đạt (xanh, dấu tích) / chưa đạt (xám, ghi rõ) */

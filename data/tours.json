@@ -81,6 +81,7 @@
       "stay": [
         "resort"
       ],
+      "animalFree": false,
       "summary": [
         "Hai đêm resort ở Bắc đảo, một ngày trọn ở VinWonders và Vinpearl Safari, cáp treo vượt biển Hòn Thơm trước khi bay về.",
         "Two resort nights in the north of the island, a full day at VinWonders and Vinpearl Safari, and the Hon Thom sea cable car before flying home."
@@ -149,6 +150,7 @@
       "style": "island",
       "days": 1,
       "stay": [],
+      "animalFree": true,
       "summary": [
         "Một ngày cano quanh quần đảo An Thới: lặn ngắm san hô, tắm biển Hòn Mây Rút, tối về chợ đêm.",
         "A day by speedboat around the An Thoi islands: snorkelling, swimming off Hon May Rut, then the night market."
@@ -389,6 +391,7 @@
         "hotel",
         "homestay"
       ],
+      "animalFree": true,
       "summary": [
         "Bản Cát Cát, cáp treo lên nóc nhà Đông Dương, thác Bạc và một buổi đi bộ qua ruộng bậc thang Lao Chải – Tả Van.",
         "Cat Cat village, the cable car to the roof of Indochina, Silver Falls and a walk through the Lao Chai – Ta Van terraces."
@@ -457,6 +460,7 @@
       "style": "culture",
       "days": 1,
       "stay": [],
+      "animalFree": true,
       "summary": [
         "Đò Tràng An qua hang động và núi đá vôi, leo Hang Múa ngắm Tam Cốc, ghé cố đô Hoa Lư – đi về trong ngày từ Hà Nội.",
         "Rowing boats through Trang An's caves and karsts, the Mua Cave climb over Tam Coc and the Hoa Lu ancient capital – a day trip from Hanoi."
@@ -500,6 +504,7 @@
         "homestay",
         "resort"
       ],
+      "animalFree": true,
       "summary": [
         "Phố núi se lạnh: hồ Xuân Hương, cáp treo qua rừng thông xuống hồ Tuyền Lâm, máng trượt thác Datanla, săn mây đồi chè Cầu Đất.",
         "Cool highland air: Xuan Huong lake, a cable car over pine forest to Tuyen Lam lake, the Datanla falls coaster and cloud-hunting at Cau Dat tea hills."
@@ -571,6 +576,7 @@
         "hotel",
         "homestay"
       ],
+      "animalFree": true,
       "summary": [
         "Bến Ninh Kiều về đêm, chợ nổi Cái Răng lúc bình minh, lò hủ tiếu và miệt vườn Phong Điền.",
         "Ninh Kieu wharf by night, Cai Rang floating market at dawn, a noodle workshop and the Phong Dien orchards."
@@ -733,6 +739,7 @@
         "hotel",
         "homestay"
       ],
+      "animalFree": true,
       "summary": [
         "Kinh thành và lăng tẩm Huế, vượt đèo Hải Vân vào Đà Nẵng, rồi phố cổ Hội An và thánh địa Mỹ Sơn.",
         "Hue citadel and royal tombs, over the Hai Van pass to Da Nang, then Hoi An old town and the My Son sanctuary."
@@ -839,6 +846,7 @@
       "stay": [
         "hotel"
       ],
+      "animalFree": true,
       "summary": [
         "Phố cổ Hà Nội, đò Tràng An và Hang Múa, rồi một ngày trên vịnh Hạ Long – vòng kinh điển miền Bắc.",
         "Hanoi old quarter, Trang An boats and Mua Cave, then a day on Ha Long Bay – the classic northern loop."
@@ -924,6 +932,7 @@
       "stay": [
         "hotel"
       ],
+      "animalFree": true,
       "summary": [
         "Một ngày Sài Gòn, chợ nổi Cái Răng lúc bình minh, rồi rừng tràm Trà Sư và núi Sam ở Châu Đốc.",
         "A day in Saigon, Cai Rang floating market at dawn, then Tra Su cajuput forest and Sam mountain in Chau Doc."
@@ -1011,6 +1020,7 @@
       "stay": [
         "hotel"
       ],
+      "animalFree": true,
       "summary": [
         "Eo Gió, cano Kỳ Co, lặn Hòn Khô ở Quy Nhơn; xuống Phú Yên ngắm Gành Đá Đĩa, đầm Ô Loan và đón bình minh Mũi Điện.",
         "Eo Gio, the Ky Co speedboat and Hon Kho snorkelling in Quy Nhon, then down to Phu Yen for Ganh Da Dia, O Loan lagoon and sunrise at Mui Dien."
@@ -1116,6 +1126,7 @@
         "resort",
         "homestay"
       ],
+      "animalFree": true,
       "summary": [
         "Đồi cát Bay, Bàu Trắng lúc bình minh, Suối Tiên ở Mũi Né; lên Đà Lạt mát lạnh với hồ Tuyền Lâm và thác Datanla.",
         "Red dunes, White Sand Dunes at sunrise and Fairy Stream in Mui Ne; then up to cool Da Lat for Tuyen Lam lake and Datanla falls."
@@ -1203,6 +1214,7 @@
         "homestay",
         "hotel"
       ],
+      "animalFree": true,
       "summary": [
         "Cung đèo đẹp nhất miền Bắc: cổng trời Quản Bạ, dinh họ Vương, cột cờ Lũng Cú, đèo Mã Pí Lèng và thuyền sông Nho Quế.",
         "The north’s finest mountain loop: Quan Ba gate, the Vuong palace, Lung Cu flag tower, Ma Pi Leng pass and a boat on the Nho Que river."

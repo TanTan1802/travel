@@ -1150,3 +1150,66 @@ body.dark-theme .month-nav__prevnext a {
   color: inherit;
   text-decoration: underline;
 }
+
+/* Badge bền vững dưới tiêu đề trang tour */
+.pkg-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem .75rem;
+  margin-top: .75rem;
+}
+
+.pkg-hero__why {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  font-size: var(--small-font-size);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Trang /ben-vung/: danh sách điểm đi tàu, nơi ít CO₂, tour */
+.eco-hub__region {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin: 1.25rem 0 .5rem;
+  font-size: var(--normal-font-size);
+  color: var(--title-color);
+}
+
+.eco-hub__rail,
+.eco-hub__tours {
+  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .35rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.eco-hub__low {
+  display: grid;
+  gap: .35rem;
+  padding-left: 1.25rem;
+}
+
+.eco-hub__rail small,
+.eco-hub__tours small,
+.eco-hub__low small {
+  color: var(--text-color-light);
+}
+
+.eco-hub__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 2rem;
+}
+
+#chua-co .guide-section__list {
+  margin-bottom: 1rem;
+}

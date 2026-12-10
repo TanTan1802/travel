@@ -111,6 +111,19 @@ function tourImages(tp) {
 /* Tên ngắn của điểm dừng trên thẻ: "Châu Đốc – Núi Sam" → "Châu Đốc" */
 const stopShortName = id => getDestination(id).name.split(' – ')[0]
 
+/* Badge của tour: đi tàu tới điểm đầu (từ dữ liệu ga), không khai thác động vật (đã rà lịch trình), nhóm nhỏ (đơn vị tổ chức xác nhận) */
+const SMALL_GROUP_MAX = 12
+/* Tên điểm tham quan có động vật nuôi nhốt / cưỡi / biểu diễn – để nêu tên khi lịch trình "chưa đạt" */
+const ANIMAL_SIGHT_RE = /safari|vườn thú|sở thú|thảo cầm|xiếc|cá heo|cưỡi/i
+function tourBadges(tp) {
+    const station = railStationOf(tourStops(tp)[0].id)
+    return [
+        station && ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), self: true }),
+        tp.animalFree === true && ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), title: t('Lịch trình không có vườn thú, cưỡi hay xem biểu diễn động vật'), self: true }),
+        tp.groupMax && tp.groupMax <= SMALL_GROUP_MAX && ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), title: t('Tối đa {n} khách mỗi đoàn', { n: tp.groupMax }), self: true }),
+    ].filter(Boolean)
+}
+
 function tourCard(tp) {
     const style = tourStyle(tp)
     const d = getDestination(tp.dest)
@@ -123,9 +136,9 @@ function tourCard(tp) {
                     <img data-wiki="${wikiAttr(tourImages(tp))}" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="${pickLang(tp.name)}" class="dest-card__img" loading="lazy">
                     <span class="pkg-card__style"><i class="${style.icon}"></i> ${pickLang(style.label)}</span>
                     <span class="pkg-card__days"><i class="ri-time-line"></i> ${tourDaysText(tp)}</span>
-                    ${railStationOf(stops[0].id) ? `<span class="pkg-card__eco">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station: railStationOf(stops[0].id) }), self: true })}</span>` : ''}
                 </div>
                 <div class="pkg-card__body">
+                    ${badgeRow(tourBadges(tp), 'pkg-card__eco')}
                     <h3 class="pkg-card__title">${pickLang(tp.name)}</h3>
                     <ol class="pkg-card__route${stops.length > 1 ? '' : ' pkg-card__route--single'}" aria-label="${t('Lộ trình')}">
                         ${stops.map(s => `<li>${stopShortName(s.id)}</li>`).join('')}
@@ -304,6 +317,21 @@ function tourGreenRows(tp) {
             text: t('CO₂ ước tính các chặng: {co2} / người', { co2: co2Text(kg) }) + (legs.some(l => l.option.co2Partial) ? '*' : ''),
         })
     }
+    if (typeof tp.animalFree === 'boolean') {
+        rows.push({
+            ok: tp.animalFree,
+            title: tp.animalFree ? t('Không khai thác động vật') : t('Lịch trình có điểm nuôi nhốt động vật'),
+            text: tp.animalFree ? t('Việt Travel đã rà lịch trình: không vườn thú, không cưỡi hay xem biểu diễn động vật.')
+                : [...tp.plan.flatMap(d => d.sights).filter(n => ANIMAL_SIGHT_RE.test(n)), t('Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.')].join(' · '),
+        })
+    }
+    if (tp.groupMax) {
+        rows.push({
+            ok: tp.groupMax <= SMALL_GROUP_MAX,
+            title: tp.groupMax <= SMALL_GROUP_MAX ? t('Nhóm nhỏ') : t('Đoàn đông'),
+            text: t('Tối đa {n} khách mỗi đoàn', { n: tp.groupMax }),
+        })
+    }
     if (tp.days > 1) {
         const nightStops = stops.filter((x, k) => k < stops.length - 1 || x.days > 1)
         const certified = nightStops.flatMap(x => ((placesOf(x.id) || {}).stays || [])
@@ -357,6 +385,7 @@ function tourPage(tp) {
                 <span class="guide-hero__icon"><i class="${tourStyle(tp).icon}"></i></span>
                 <h1 class="planner-hero__title">${pickLang(tp.name)}</h1>
                 <p class="planner-hero__text">${tourStopNames(tp)} · ${pickLang(tourStyle(tp).label)} · ${tourDaysText(tp)} · ${priceRange(total)} / ${t('người')}</p>
+                ${tourBadges(tp).length ? `<div class="pkg-hero__badges">${tourBadges(tp).join('')}<a class="pkg-hero__why" href="#di-xanh"><i class="ri-question-line"></i> ${t('Badge này nghĩa là gì?')}</a></div>` : ''}
                 <p class="guide-hero__updated">${t('Cập nhật: tháng {date}', { date: `${tp.updated.slice(5)}/${tp.updated.slice(0, 4)}` })}</p>
             </div>
         </section>

@@ -728,7 +728,17 @@
     "CO₂ khi đến: mọi mức": "도착 CO₂: 전체",
     "Ít CO₂ từ Hà Nội (≤ {kg} kg)": "하노이에서 저탄소 (≤ {kg} kg)",
     "Ít CO₂ từ TP.HCM (≤ {kg} kg)": "호찌민에서 저탄소 (≤ {kg} kg)",
-    "CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)": "가장 배출이 적은 수단(기차, 버스, 비행기) 기준 1인당 편도 예상 CO₂e"
+    "CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)": "가장 배출이 적은 수단(기차, 버스, 비행기) 기준 1인당 편도 예상 CO₂e",
+    "Không khai thác động vật": "동물 착취 없음",
+    "Lịch trình không có vườn thú, cưỡi hay xem biểu diễn động vật": "일정에 동물원, 동물 타기, 동물 쇼가 없음",
+    "Nhóm nhỏ": "소규모 그룹",
+    "Tối đa {n} khách mỗi đoàn": "그룹당 최대 {n}명",
+    "Lịch trình có điểm nuôi nhốt động vật": "일정에 동물 사육 시설이 포함됨",
+    "Việt Travel đã rà lịch trình: không vườn thú, không cưỡi hay xem biểu diễn động vật.": "Việt Travel이 일정을 확인했습니다: 동물원, 동물 타기, 동물 쇼 없음.",
+    "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "피하고 싶다면 일정 맞춤 설정에서 이 장소를 빼세요.",
+    "Đoàn đông": "대규모 그룹",
+    "Tất cả về du lịch bền vững": "지속 가능한 여행 한눈에",
+    "ga {station}": "{station}역"
   },
   "html": {
     "Vùng miền": "지역",
@@ -860,7 +870,8 @@
     "Bộ lọc": "필터",
     "Đóng bộ lọc": "필터 닫기",
     "Xem kết quả": "결과 보기",
-    "Lọc theo CO₂ khi đến": "도착 CO₂로 필터"
+    "Lọc theo CO₂ khi đến": "도착 CO₂로 필터",
+    "Bền vững": "지속 가능성"
   },
   "regions": {
     "bac": "북부 베트남",
