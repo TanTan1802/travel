@@ -1666,6 +1666,156 @@ function transportTabs() {
     return { ports: { label: `Cảng tàu ra đảo (${state.bundle.transport.ports.length})`, fields: portTab }, rail: { label: 'Đường sắt', fields: railTab } }
 }
 
+/*==================== ĐỐI TÁC XANH (chỗ ở có tên cơ sở trong data/places.json) ====================*/
+/*
+ * Gom mọi chỗ ở có tên cơ sở (đối tác) của các điểm đến vào một danh sách để nhập / xác minh lại nhanh.
+ * Khu lưu trú chung (không có tên) giữ nguyên ở tab Quán & lưu trú của từng điểm đến.
+ */
+const THIRD_PARTY_CERTS = ['travelife', 'green-key', 'bong-sen-xanh', 'vita-green', 'tinh-da-nang']
+const GREEN_FILTER_MIN = 3
+const PARTNER_GOAL = 10
+const certActive = c => /^\d{4}-\d{2}$/.test(c.verifiedAt || '') && c.verifiedAt <= MONTH() && certMonthsLeft(c) >= 0
+
+function partnerList(places = state.data.places) {
+    return Object.entries(places.places).flatMap(([dest, p]) => (p.stays || []).map((s, i) => [dest, s, i]).filter(([, s]) => s.name))
+}
+
+/* Số liệu bền vững cho trang Tổng quan và đầu trang Đối tác xanh */
+function greenStats(places = state.data.places) {
+    const list = partnerList(places)
+    const verified = list.filter(([, s]) => (s.certifications || []).some(certActive))
+    const destsWith = test => new Set(list.filter(([, s]) => (s.certifications || []).some(c => certActive(c) && test(c))).map(([d]) => d)).size
+    const certs = list.flatMap(([dest, s]) => (s.certifications || []).map(c => ({ dest, stay: s.name, c, left: certMonthsLeft(c) })))
+    return {
+        partners: list.length,
+        verified: verified.length,
+        community: destsWith(c => c.scheme === 'cong-dong'),
+        certified: destsWith(c => THIRD_PARTY_CERTS.includes(c.scheme)),
+        soon: certs.filter(x => x.left >= 0 && x.left <= 2).sort((a, b) => a.left - b.left),
+        hidden: certs.filter(x => x.left < 0),
+    }
+}
+
+function toEditablePartners(places) {
+    return { partners: partnerList(places).map(([dest, s, i]) => ({ _key: `${dest}#${i}`, dest, ...clone(s), note: clone(s.note || ['', '']), certifications: clone(s.certifications || []) })) }
+}
+const newPartner = () => ({ _key: '', dest: '', name: '', area: ['', ''], type: 'homestay', price: [0, 0], note: ['', ''],
+    certifications: [{ scheme: 'cong-dong', verifiedAt: MONTH(), proof: '', verifiedBy: '' }] })
+
+function cleanPartnerStay(x) {
+    const out = { area: trimPair(x.area), name: String(x.name || '').trim(), type: x.type, price: (x.price || [0, 0]).map(Number), note: trimPair(x.note) }
+    const certs = (x.certifications || []).map(c => {
+        const y = { scheme: c.scheme, verifiedAt: String(c.verifiedAt || '').trim(), proof: String(c.proof || '').trim(), verifiedBy: String(c.verifiedBy || '').trim() }
+        if (filled(c.level)) y.level = String(c.level).trim()
+        if (filled(c.expires)) y.expires = String(c.expires).trim()
+        return y
+    })
+    if (certs.length) out.certifications = certs
+    return out
+}
+
+/* Ghép lại places.json: khu lưu trú chung giữ chỗ cũ, đối tác thay đúng vị trí, đối tác mới / đổi điểm đến thêm vào cuối */
+function fromEditablePartners(e) {
+    const places = clone(state.data.places)
+    const byKey = new Map(e.partners.filter(x => x._key).map(x => [x._key, x]))
+    for (const [dest, p] of Object.entries(places.places)) {
+        p.stays = (state.data.places.places[dest].stays || []).flatMap((s, i) => {
+            if (!s.name) return [s]
+            const x = byKey.get(`${dest}#${i}`)
+            return x && x.dest === dest ? [cleanPartnerStay(x)] : []
+        })
+    }
+    e.partners.filter(x => !x._key || x._key.split('#')[0] !== x.dest).forEach(x => {
+        if (places.places[x.dest]) places.places[x.dest].stays.push(cleanPartnerStay(x))
+    })
+    return ordered(places, state.data.places)
+}
+
+function validatePartners(places) {
+    const e = []
+    const ym = v => /^20\d{2}-(0[1-9]|1[0-2])$/.test(v || '')
+    state.bundle.partners.partners.forEach((x, i) => {
+        const w = `Đối tác ${i + 1} (${x.name || 'mới'})`
+        if (!places.places[x.dest]) { e.push(`${w}: chọn điểm đến`); return }
+        if (!filled(x.name)) e.push(`${w}: thiếu tên cơ sở`)
+        if (!pairFilled(x.area) || !pairFilled(x.note)) e.push(`${w}: thiếu khu vực / ghi chú (tiếng Việt và tiếng Anh)`)
+        if (!state.data.places.stayTypes[x.type]) e.push(`${w}: chọn loại chỗ ở`)
+        if (!(Number(x.price[0]) > 0 && Number(x.price[0]) < Number(x.price[1]))) e.push(`${w}: giá phòng / đêm – thấp phải > 0 và < cao`)
+        if (!(x.certifications || []).length) e.push(`${w}: cần ít nhất một chứng nhận / đánh giá (không có thì thêm ở tab Quán & lưu trú của điểm đến)`)
+        ;(x.certifications || []).forEach((c, j) => {
+            if (!ym(c.verifiedAt) || (filled(c.expires) && !ym(c.expires))) e.push(`${w}, chứng nhận ${j + 1}: tháng xác minh / hết hạn dạng YYYY-MM`)
+            else if (c.verifiedAt > MONTH()) e.push(`${w}, chứng nhận ${j + 1}: tháng xác minh không được ở tương lai`)
+            if (!/^https:\/\//.test(String(c.proof || '').trim()) || !filled(c.verifiedBy)) e.push(`${w}, chứng nhận ${j + 1}: cần link bằng chứng (https) và người xác minh`)
+        })
+    })
+    const names = state.bundle.partners.partners.map(x => `${x.dest}|${String(x.name || '').trim().toLowerCase()}`)
+    names.forEach((k, i) => { if (k.split('|')[1] && names.indexOf(k) !== i) e.push(`Đối tác ${i + 1}: trùng tên với đối tác khác ở cùng điểm đến`) })
+    Object.entries(places.places).forEach(([id, p]) => { if ((p.stays || []).length < 2) e.push(`Điểm đến ${id}: cần ít nhất 2 khu lưu trú`) })
+    return e
+}
+
+function buildPartnersFiles(places) {
+    const text = `${JSON.stringify(places, null, 2)}\n`
+    return text === state.texts.places ? {} : { [FILES.places]: text }
+}
+
+function greenStatsHtml(g) {
+    const need = n => (n >= GREEN_FILTER_MIN ? '<span class="text-ok">đã bật trên trang chủ</span>' : `còn thiếu ${GREEN_FILTER_MIN - n} điểm để bật bộ lọc`)
+    return `
+        <div class="stats">
+            <div class="stat"><span class="stat__num">${g.verified}<small> / ${PARTNER_GOAL}</small></span><span class="stat__label">Đối tác có chứng nhận còn hiệu lực</span></div>
+            <div class="stat"><span class="stat__num">${g.community}</span><span class="stat__label">Điểm đến có lựa chọn cộng đồng · ${need(g.community)}</span></div>
+            <div class="stat"><span class="stat__num">${g.certified}</span><span class="stat__label">Điểm đến có chỗ ở chứng nhận (bên thứ ba) · ${need(g.certified)}</span></div>
+            <div class="stat"><span class="stat__num${g.soon.length + g.hidden.length ? ' text-bad' : ''}">${g.soon.length + g.hidden.length}</span><span class="stat__label">Chứng nhận sắp hết hạn (≤ 2 tháng) hoặc đã ẩn</span></div>
+        </div>`
+}
+
+function partnersTabs() {
+    const list = state.bundle.partners.partners
+    const g = greenStats()
+    const tab = () => [
+        { type: 'html', html: `${greenStatsHtml(g)}
+            <p class="muted small">Mỗi đối tác là một chỗ ở cụ thể (có tên) của một điểm đến. Chỉ nhập khi đã tự tra cứu chứng nhận tại nguồn hoặc tự đánh giá theo
+            <a href="../tieu-chi-badge/" target="_blank" rel="noopener">tiêu chí badge</a>. Badge tự ẩn sau 12 tháng kể từ tháng xác minh – xác minh lại thì sửa tháng xác minh.
+            Số liệu bên trên tính theo dữ liệu đã đăng.</p>` },
+        { type: 'list', path: ['partners', 'partners'], label: `Đối tác (${list.length})`, addLabel: 'Thêm đối tác', newItem: newPartner,
+            itemLabel: x => `${x.name || 'Đối tác mới'} · ${destOptions()[x.dest] || 'chưa chọn điểm đến'}${certWarning(x.certifications)}`,
+            fields: i => [
+                { type: 'group', fields: [
+                    { type: 'select', path: ['partners', 'partners', i, 'dest'], label: 'Điểm đến', options: { '': '— chọn —', ...destOptions() } },
+                    { type: 'text', path: ['partners', 'partners', i, 'name'], label: 'Tên cơ sở', placeholder: 'vd. Homestay A Phủ' },
+                ] },
+                { type: 'pair', path: ['partners', 'partners', i, 'area'], label: 'Khu vực' },
+                { type: 'group', fields: [
+                    { type: 'select', path: ['partners', 'partners', i, 'type'], label: 'Loại', options: Object.fromEntries(Object.entries(state.data.places.stayTypes).map(([k, v]) => [k, v[0]])) },
+                    { type: 'range', path: ['partners', 'partners', i, 'price'], label: 'Giá phòng / đêm (VND)' },
+                ] },
+                { type: 'pair', path: ['partners', 'partners', i, 'note'], label: 'Ghi chú (hiện trên trang điểm đến)', multiline: true },
+                certificationsField(['partners', 'partners', i, 'certifications']),
+            ] },
+    ]
+    return { list: { label: 'Đối tác xanh', fields: tab } }
+}
+
+/* Trang Tổng quan: mục Bền vững – đối tác, chứng nhận cần xác minh lại, tour chưa rà mục động vật */
+function greenDashboardHtml() {
+    const g = greenStats()
+    const tours = state.data.tours.tours
+    const unchecked = tours.filter(x => typeof x.animalFree !== 'boolean')
+    const certRow = x => `<li><a href="#/partners"><strong>${esc(x.stay)}</strong> · ${esc(destOptions()[x.dest] || x.dest)} · ${esc(CERT_OPTIONS[x.c.scheme] || x.c.scheme)}</a>
+        <span class="${x.left < 0 ? 'text-bad' : 'muted'} small">${x.left < 0 ? 'badge đã ẩn – cần xác minh lại' : x.left === 0 ? 'hết hiệu lực cuối tháng này' : `còn ${x.left} tháng`}</span></li>`
+    return `
+        <section class="card">
+            <div class="card__head"><h2>Bền vững</h2><a href="#/partners">Đối tác xanh →</a></div>
+            ${greenStatsHtml(g)}
+            ${g.hidden.length + g.soon.length ? `<h3>Cần xác minh lại</h3><ul class="green-due">${[...g.hidden, ...g.soon].map(certRow).join('')}</ul>`
+                : `<p class="muted small">${g.partners ? 'Không có chứng nhận nào sắp hết hạn trong 2 tháng tới.' : 'Chưa có đối tác nào – bấm "Đối tác xanh" để nhập đối tác đầu tiên.'}</p>`}
+            <p class="small">${unchecked.length
+                ? `<a href="#/tours">${unchecked.length} / ${tours.length} tour</a> chưa rà mục "Không khai thác động vật" (${unchecked.map(x => esc(x.name[0])).join(', ')}).`
+                : `<span class="text-ok">Đã rà mục động vật cho cả ${tours.length} tour.</span>`}</p>
+        </section>`
+}
+
 /* Các loại dữ liệu không phải điểm đến: cách mở, kiểm tra, lưu và tab của từng loại */
 const MODES = {
     site: {
@@ -1750,6 +1900,23 @@ const MODES = {
             const parts = [added.length && `thêm "${added.join('", "')}"`, edited.length && `sửa "${edited.join('", "')}"`, removed.length && `xóa "${removed.join('", "')}"`].filter(Boolean)
             const what = parts.join('; ') || 'cập nhật'
             return { title: `Cẩm nang: ${what}`.slice(0, 120), slug: 'cam-nang', summary: `Cập nhật cẩm nang (\`data/guides.json\`) từ trang quản trị: ${what} – ${w.guides.length} bài.` }
+        },
+    },
+    partners: {
+        route: '/partners', label: 'Đối tác xanh', firstTab: 'list',
+        desc: 'Chỗ ở có chứng nhận bền vững hoặc đánh giá "Cộng đồng" – badge, bộ lọc chỗ ở xanh và mục "Ở đâu" trên trang điểm đến lấy từ đây.',
+        open: () => ({ partners: toEditablePartners(state.data.places) }),
+        working: b => fromEditablePartners(b.partners), validate: validatePartners, files: buildPartnersFiles, tabs: partnersTabs,
+        errorTab: () => 'list', extraTab: '', datalist: () => '',
+        view: '<a class="btn btn--ghost btn--sm" href="../ben-vung/" target="_blank" rel="noopener">Trang Bền vững ↗</a>',
+        pr: () => {
+            const old = new Set(partnerList().map(([d, s]) => `${d}|${s.name}`))
+            const now = state.bundle.partners.partners
+            const added = now.filter(x => !old.has(`${x.dest}|${String(x.name).trim()}`)).map(x => String(x.name).trim())
+            const removed = partnerList().filter(([d, s]) => !now.some(x => x.dest === d && String(x.name).trim() === s.name)).map(([, s]) => s.name)
+            const parts = [added.length && `thêm ${added.join(', ')}`, removed.length && `bỏ ${removed.join(', ')}`].filter(Boolean)
+            const what = parts.join('; ') || 'cập nhật chứng nhận'
+            return { title: `Đối tác xanh: ${what}`.slice(0, 120), slug: 'doi-tac-xanh', summary: `Cập nhật đối tác xanh (\`data/places.json\` → stays có tên cơ sở) từ trang quản trị: ${what} – ${now.length} đối tác.` }
         },
     },
     transport: {
@@ -2008,6 +2175,7 @@ const NAV = [
     ['/tours', 'Tour & combo', '✈'],
     ['/treks', 'Trekking', '▲'],
     ['/guides', 'Cẩm nang', '❖'],
+    ['/partners', 'Đối tác xanh', '❀'],
     ['/transport', 'Cảng tàu & đường sắt', '⚓'],
     ['/photos', 'Ảnh người đọc', '▣'],
     ['/prs', 'Pull Request', '⇄'],
@@ -2553,6 +2721,7 @@ function renderDashboard() {
                 <div id="dash-prs">${prListHtml(state.prs)}</div>
             </section>
         </div>
+        ${greenDashboardHtml()}
         <section class="card traffic">
             <div class="card__head"><h2>Người xem 30 ngày</h2><span class="muted small" id="traffic-updated"></span></div>
             <div id="dash-traffic"><p class="muted small"><span class="spin"></span> Đang tải số liệu…</p></div>

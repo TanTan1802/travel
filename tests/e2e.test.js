@@ -1157,3 +1157,77 @@ test('so sánh điểm đến: chọn theo link ?d=, đổi lựa chọn cập n
     assert.deepEqual(errors, [])
     await close()
 })
+
+test('trang quản trị – Đối tác xanh: mở không đổi dữ liệu, thêm đối tác ghi vào đúng điểm đến, Tổng quan có mục Bền vững', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    /* Tổng quan: mục Bền vững, số tour chưa rà mục động vật đúng với dữ liệu */
+    const { tours } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/tours.json'), 'utf8'))
+    const unchecked = tours.filter(x => typeof x.animalFree !== 'boolean').length
+    assert.match(await page.textContent('#app'), new RegExp(`${unchecked} / ${tours.length} tour`))
+    assert.match(await page.textContent('#app'), /Đối tác có chứng nhận còn hiệu lực/)
+
+    await page.evaluate(() => { location.hash = '#/partners' })
+    await page.waitForSelector('[data-op="add"]')
+    assert.deepEqual(await page.evaluate(() => computeErrors()), [])
+    assert.deepEqual(await page.evaluate(() => Object.keys(MODES.partners.files(workingCopy()))), [], 'mở ra lưu lại: places.json không đổi')
+    await page.click('[data-op="add"]')
+    assert.ok((await page.evaluate(() => computeErrors())).some(m => m.startsWith('Đối tác 1')), 'đối tác trống phải báo lỗi')
+    const sel = p => `[data-path='${JSON.stringify(['partners', 'partners', 0, ...p])}']`
+    await page.selectOption(sel(['dest']), 'sa-pa')
+    await page.fill(sel(['name']), 'Homestay Thử')
+    for (const k of ['area', 'note']) { await page.fill(sel([k, 0]), 'vi'); await page.fill(sel([k, 1]), 'en') }
+    await page.fill(sel(['price', 0]), '300000')
+    await page.fill(sel(['price', 1]), '600000')
+    assert.match((await page.evaluate(() => computeErrors())).join('\n'), /link bằng chứng/)
+    await page.fill(sel(['certifications', 0, 'proof']), 'https://example.org/chung-nhan')
+    await page.fill(sel(['certifications', 0, 'verifiedBy']), 'Việt Travel')
+    assert.deepEqual(await page.evaluate(() => computeErrors()), [])
+    const out = await page.evaluate(() => {
+        const places = MODES.partners.working(state.bundle)
+        const files = MODES.partners.files(places)
+        return { stays: places.places['sa-pa'].stays, before: state.data.places.places['sa-pa'].stays.length, files: Object.keys(files) }
+    })
+    assert.equal(out.stays.length, out.before + 1)
+    const added = out.stays[out.stays.length - 1]
+    assert.equal(added.name, 'Homestay Thử')
+    assert.equal(added.certifications[0].scheme, 'cong-dong')
+    assert.ok(!('_key' in added) && !('dest' in added), 'không ghi trường nội bộ vào dữ liệu')
+    assert.deepEqual(out.files, ['data/places.json'])
+    /* Đối tác có sẵn: mở – ghép lại giữ nguyên vị trí; đổi điểm đến thì chuyển sang điểm mới; đếm vào số liệu bền vững */
+    const round = await page.evaluate(() => {
+        const saved = state.data.places
+        const p = clone(saved)
+        p.places['hoi-an'].stays.splice(1, 0, { area: ['a', 'a'], name: 'KS X', type: 'hotel', price: [1, 2], note: ['n', 'n'],
+            certifications: [{ scheme: 'green-key', verifiedAt: MONTH(), proof: 'https://example.org/x', verifiedBy: 'VT' }] })
+        state.data.places = p
+        const e = toEditablePartners(p)
+        const same = JSON.stringify(fromEditablePartners(e)) === JSON.stringify(p)
+        const stats = greenStats(p)
+        e.partners[0].dest = 'da-nang'
+        const moved = fromEditablePartners(e)
+        state.data.places = saved
+        return { same, stats: [stats.partners, stats.verified, stats.certified, stats.community],
+            left: moved.places['hoi-an'].stays.some(s => s.name), dn: moved.places['da-nang'].stays.at(-1).name }
+    })
+    assert.equal(round.same, true)
+    assert.deepEqual(round.stats, [1, 1, 1, 0])
+    assert.equal(round.left, false)
+    assert.equal(round.dn, 'KS X')
+    assert.deepEqual(errors, [])
+    await close()
+})
