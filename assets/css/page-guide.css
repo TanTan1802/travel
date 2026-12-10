@@ -1192,6 +1192,20 @@ body.dark-theme .month-nav__prevnext a {
   list-style: none;
 }
 
+.eco-hub__stories {
+  padding: 0;
+  list-style: none;
+}
+
+.eco-hub__stories li + li {
+  margin-top: 1.25rem;
+}
+
+.eco-hub__meta {
+  margin: .15rem 0 .35rem;
+  color: var(--text-color-light);
+}
+
 .eco-hub__low {
   display: grid;
   gap: .35rem;

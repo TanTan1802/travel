@@ -28,6 +28,11 @@ const FILES = {
     treks: 'data/treks.json',
     guides: 'data/guides.json',
     tours: 'data/tours.json',
+    trust: 'data/trust.json',
+}
+/* File không phải JSON – chỉ giữ văn bản gốc, sửa bằng thay chuỗi có đích (giữ nguyên chú thích) */
+const TEXT_FILES = {
+    config: 'assets/js/config.js',
 }
 const TR_LANGS = ['en', 'ko', 'zh', 'ja']
 const LANG_NAMES = { en: 'English', ko: '한국어 (Hàn)', zh: '中文 (Trung)', ja: '日本語 (Nhật)' }
@@ -179,6 +184,9 @@ async function loadData() {
         state.texts[key] = text
         state.data[key] = JSON.parse(text)
     })
+    await Promise.all(Object.entries(TEXT_FILES).map(async ([key, path]) => {
+        state.texts[key] = await gh(`/repos/${REPO}/contents/${encodeURIComponent(path).replace(/%2F/g, '/')}?ref=${state.baseSha}`, { raw: true })
+    }))
 }
 
 /*---------- Dữ liệu một điểm đến ----------*/
@@ -1128,15 +1136,19 @@ function eventFields(i) {
     ]
 }
 
+/* Lễ hội đi theo năm mà chưa có ngày cụ thể (dương hay âm) – site chỉ hiện theo tháng */
+const eventUndated = x => x.type === 'festival' && !(x.useDates && x.dates.every(d => String(d || '').trim())) && !(x.lunar && x.lunarDates.every(d => String(d || '').trim()))
+
 function eventsTabs() {
     const list = state.bundle.events.events
     const types = EVENT_TYPES()
     const tab = type => () => [
-        { type: 'html', html: '<p class="muted small">Lễ hội, mùa cảnh sắc, nghỉ lễ và thời tiết cần lưu ý – hiện ở trang theo tháng, trang điểm đến (chọn tháng đi) và trình lập kế hoạch. Mỗi sự kiện có tên, mô tả, lời khuyên bằng tiếng Việt và tiếng Anh.</p>' },
+        { type: 'html', html: '<p class="muted small">Lễ hội, mùa cảnh sắc, nghỉ lễ và thời tiết cần lưu ý – hiện ở trang theo tháng, trang điểm đến (chọn tháng đi) và trình lập kế hoạch. Mỗi sự kiện có tên, mô tả, lời khuyên bằng tiếng Việt và tiếng Anh.</p>'
+            + (type === 'festival' ? (n => n ? `<p class="muted small" data-undated>⚠ ${n} lễ hội chưa có ngày cụ thể (dương lịch hoặc âm lịch) – site chỉ ghi theo tháng. Thêm ngày khi có nguồn chính thức.</p>` : '')(list.filter(eventUndated).length) : '') },
         { type: 'list', path: ['events', 'events'], label: types[type] || 'Sự kiện', addLabel: 'Thêm sự kiện',
             newItem: () => ({ ...newEvent(), type }),
             filter: item => item.type === type,
-            itemLabel: x => `${x.name[0] || 'Sự kiện mới'} · ${x.whereAll ? 'cả nước' : `${x.where.length} điểm`} · ${x.useDates ? `${x.dates[0]} → ${x.dates[1]}` : `tháng ${x.months.join(', ')}${x.lunar ? ' (âm lịch)' : ''}`}`,
+            itemLabel: x => `${eventUndated(x) ? '⚠ chưa có ngày · ' : ''}${x.name[0] || 'Sự kiện mới'} · ${x.whereAll ? 'cả nước' : `${x.where.length} điểm`} · ${x.useDates ? `${x.dates[0]} → ${x.dates[1]}` : `tháng ${x.months.join(', ')}${x.lunar ? ' (âm lịch)' : ''}`}`,
             fields: eventFields },
     ]
     return Object.fromEntries(Object.keys(types).map(type => [type, { label: `${types[type]} (${list.filter(x => x.type === type).length})`, fields: tab(type) }]))
@@ -1403,6 +1415,7 @@ function tourFields(i) {
                 <span style="margin-left:auto"></span>
                 ${itemTools(i, state.bundle.tours.tours.length, 'Xóa tour')}
             </div>
+            ${animalSummaryHtml()}
             <p class="muted small">Lịch trình chọn từ điểm tham quan đã có của điểm đến – giá vé, giờ mở cửa lấy từ đó nên tour luôn khớp trang điểm đến. Muốn thêm điểm mới: sửa ở Điểm đến → tab Điểm tham quan trước.</p>` },
         { type: 'group', cols: 3, fields: [
             { type: 'text', path: [...base, 'id'], label: 'Mã (đường dẫn tour/…/)', placeholder: 'vd. phu-quoc-3-ngay', help: saved ? 'Đổi mã sẽ đổi địa chỉ trang – hạn chế đổi.' : 'Chữ thường không dấu, số, gạch nối.' },
@@ -1416,7 +1429,7 @@ function tourFields(i) {
             ...(Number(tp.days) > 1 ? [{ type: 'checks', path: [...base, 'stay'], label: 'Loại lưu trú (lấy giá phòng của điểm đến)', options: STAY_OPTS() }] : []),
         ] },
         { type: 'group', fields: [
-            { type: 'select', path: [...base, 'animalFree'], label: 'Không khai thác động vật', options: { '': 'Chưa rà soát (không hiện)', true: 'Đã rà: không vườn thú, cưỡi, biểu diễn động vật', false: 'Có điểm nuôi nhốt / cưỡi / biểu diễn động vật' },
+            { type: 'select', path: [...base, 'animalFree'], label: 'Không khai thác động vật', options: { '': 'Chưa rà soát (không hiện)', true: 'Đã rà: không vườn thú, cưỡi, biểu diễn động vật', false: 'Có điểm nuôi nhốt / cưỡi / biểu diễn động vật' }, rerender: true,
                 help: 'Đọc từng ngày trong lịch trình rồi mới chọn. Chọn "Đã rà" sẽ hiện badge Không khai thác động vật.' },
             { type: 'number', path: [...base, 'groupMax'], label: 'Số khách tối đa mỗi đoàn (tùy chọn)', step: 1,
                 help: 'Chỉ ghi khi đơn vị tổ chức xác nhận. Từ 12 trở xuống hiện badge Nhóm nhỏ. Tour tự túc để trống.' },
@@ -1438,9 +1451,17 @@ function tourFields(i) {
     ]
 }
 
+/* Dấu rà soát động vật trên tab tour: ✓ đã rà · ⚠ có điểm nuôi nhốt · ? chưa rà */
+const ANIMAL_MARK = { true: '✓', false: '⚠', '': '?' }
+function animalSummaryHtml() {
+    const list = state.bundle.tours.tours
+    const n = v => list.filter(x => (x.animalFree || '') === v).length
+    return `<p class="muted small" data-animal-summary>Rà soát động vật (dấu trên tab): <b>✓ ${n('true')}</b> đã rà · <b>⚠ ${n('false')}</b> có điểm nuôi nhốt / cưỡi / biểu diễn · <b>? ${n('')}</b> chưa rà.</p>`
+}
+
 function toursTabs() {
     if (!state.bundle.tours.tours.length) return { u0: { label: 'Chưa có tour', fields: () => [{ type: 'html', html: '<p class="empty">Chưa có tour nào – bấm "＋ Thêm tour".</p>' }] } }
-    return Object.fromEntries(state.bundle.tours.tours.map((tp, i) => [`u${i}`, { label: tp.name[0] || 'Tour mới', fields: () => tourFields(i) }]))
+    return Object.fromEntries(state.bundle.tours.tours.map((tp, i) => [`u${i}`, { label: `${ANIMAL_MARK[tp.animalFree || '']} ${tp.name[0] || 'Tour mới'}`, fields: () => tourFields(i) }]))
 }
 
 /*==================== CẨM NANG (data/guides.json) ====================*/
@@ -1817,6 +1838,262 @@ function greenDashboardHtml() {
 }
 
 /* Các loại dữ liệu không phải điểm đến: cách mở, kiểm tra, lưu và tab của từng loại */
+/*==================== TRANG TIN CẬY & BỀN VỮNG (data/trust.json) ====================*/
+const TRUST_SLUGS = { 'ben-vung': 'Bền vững', 've-chung-toi': 'Về Việt Travel', 'cam-ket': 'Cam kết', 'tieu-chi-badge': 'Tiêu chí badge', 'cach-tinh-chi-phi': 'Cách tính chi phí' }
+const TRUST_TOKENS = ['dest', 'tours', 'treks', 'guides', 'events', 'issues', 'privacy']
+const TRUST_HELP = 'Chỗ giữ trong câu (giữ nguyên cả hai bản): {dest} {tours} {treks} {guides} {events} = số lượng tự đếm · {link:cam-ket} = link trang tin cậy (ve-chung-toi, cam-ket, tieu-chi-badge, cach-tinh-chi-phi, ben-vung) · {issues} = link báo lỗi GitHub · {privacy} = link Chính sách bảo mật.'
+
+const toEditableTrustSections = list => list.map(sec => ({
+    title: [...sec.title],
+    items: sec.items.map(x => (Array.isArray(x) ? { kind: '', text: [...x], alt: ['', ''] } : { kind: 'aff', text: [...x.affiliate], alt: [...x.noAffiliate] })),
+}))
+function toEditableTrust(d) {
+    return {
+        about: toEditableTrustSections(d.about),
+        commitments: toEditableTrustSections(d.commitments),
+        badgeRules: d.badgeRules.map(p => [...p]),
+        does: d.hub.does.map(p => [...p]),
+        notYet: d.hub.notYet.map(p => [...p]),
+        experiences: d.hub.experiences.map(x => ({ title: [...x.title], text: [...x.text], month: x.month, dest: x.dest || '', by: x.by || '' })),
+    }
+}
+
+const fromEditableTrustSections = list => list.map(sec => ({
+    title: trimPair(sec.title),
+    items: sec.items.map(x => (x.kind === 'aff' ? { affiliate: trimPair(x.text), noAffiliate: trimPair(x.alt) } : trimPair(x.text))),
+}))
+function fromEditableTrust(e) {
+    const old = state.data.trust
+    const body = {
+        about: fromEditableTrustSections(e.about),
+        commitments: fromEditableTrustSections(e.commitments),
+        badgeRules: e.badgeRules.map(trimPair),
+        hub: {
+            does: e.does.map(trimPair),
+            notYet: e.notYet.map(trimPair),
+            experiences: e.experiences.map(x => ({
+                title: trimPair(x.title), text: trimPair(x.text), month: String(x.month || '').trim(),
+                ...(x.dest ? { dest: x.dest } : {}), ...(String(x.by || '').trim() ? { by: String(x.by).trim() } : {}),
+            })),
+        },
+    }
+    /* Đổi nội dung thì tự cập nhật tháng hiển thị "Cập nhật: tháng …" */
+    const same = JSON.stringify(body) === JSON.stringify({ about: old.about, commitments: old.commitments, badgeRules: old.badgeRules, hub: old.hub })
+    return { $schema: old.$schema, updated: same ? old.updated : MONTH(), ...body }
+}
+
+function validateTrust(d) {
+    const e = []
+    const tokens = (where, p) => p.forEach(text => [...text.matchAll(/\{([^}]*)\}/g)].forEach(([tok, inner]) => {
+        const link = inner.match(/^link:(.+)$/)
+        if (link ? !TRUST_SLUGS[link[1]] : !TRUST_TOKENS.includes(inner)) e.push(`${where}: chỗ giữ ${tok} không hợp lệ`)
+    }))
+    const pair = (where, p) => { if (!pairFilled(p)) e.push(`${where}: cần đủ tiếng Việt và tiếng Anh`); else tokens(where, p) }
+    const sections = (name, list) => {
+        if (!list.length) e.push(`${name}: cần ít nhất một mục`)
+        list.forEach((sec, i) => {
+            const w = `${name} – mục ${i + 1} (${sec.title[0] || 'mới'})`
+            pair(`${w}, tiêu đề`, sec.title)
+            if (!sec.items.length) e.push(`${w}: cần ít nhất một đoạn`)
+            sec.items.forEach((x, j) => (Array.isArray(x) ? pair(`${w}, đoạn ${j + 1}`, x) : (pair(`${w}, đoạn ${j + 1} (có mã đối tác)`, x.affiliate), pair(`${w}, đoạn ${j + 1} (chưa có mã)`, x.noAffiliate))))
+        })
+    }
+    sections('Về Việt Travel', d.about)
+    sections('Cam kết', d.commitments)
+    if (!d.badgeRules.length) e.push('Quy tắc badge: cần ít nhất một dòng')
+    d.badgeRules.forEach((p, i) => pair(`Quy tắc badge ${i + 1}`, p))
+    if (!d.hub.does.length) e.push('Bền vững – Việt Travel làm gì: cần ít nhất một dòng')
+    d.hub.does.forEach((p, i) => pair(`Bền vững – Việt Travel làm gì ${i + 1}`, p))
+    d.hub.notYet.forEach((p, i) => pair(`Bền vững – Điều chưa có ${i + 1}`, p))
+    const ids = new Set(state.data.destinations.destinations.map(x => x.id))
+    d.hub.experiences.forEach((x, i) => {
+        const w = `Trải nghiệm ${i + 1} (${x.title[0] || 'mới'})`
+        pair(`${w}, tiêu đề`, x.title)
+        pair(`${w}, nội dung`, x.text)
+        if (!YM_RE.test(x.month)) e.push(`${w}: tháng đi dạng YYYY-MM`)
+        else if (x.month > MONTH()) e.push(`${w}: tháng đi ở tương lai – chỉ ghi chuyến đã đi`)
+        if (x.dest && !ids.has(x.dest)) e.push(`${w}: điểm đến không tồn tại`)
+    })
+    return e
+}
+
+function buildTrustFiles(d) {
+    const text = `${JSON.stringify(d, null, 2)}\n`
+    return text === state.texts.trust ? {} : { [FILES.trust]: text }
+}
+
+function trustSectionsField(key, label) {
+    return {
+        type: 'list', path: ['trust', key], label, addLabel: 'Thêm mục',
+        newItem: () => ({ title: ['', ''], items: [{ kind: '', text: ['', ''], alt: ['', ''] }] }),
+        itemLabel: x => x.title[0] || 'Mục mới',
+        fields: i => [
+            { type: 'pair', path: ['trust', key, i, 'title'], label: 'Tiêu đề mục' },
+            { type: 'list', path: ['trust', key, i, 'items'], label: 'Các đoạn', addLabel: 'Thêm đoạn',
+                newItem: () => ({ kind: '', text: ['', ''], alt: ['', ''] }),
+                itemLabel: x => `${x.kind === 'aff' ? '⇄ ' : ''}${x.text[0] || '(trống)'}`,
+                fields: j => {
+                    const x = state.bundle.trust[key][i].items[j]
+                    const p = ['trust', key, i, 'items', j]
+                    return [
+                        { type: 'select', path: [...p, 'kind'], label: 'Hiển thị', rerender: true,
+                            options: { '': 'Luôn hiện', aff: 'Đổi theo việc có bật mã đối tác (affiliate)' } },
+                        { type: 'pair', path: [...p, 'text'], label: x.kind === 'aff' ? 'Khi đã bật mã đối tác' : 'Nội dung', multiline: true },
+                        ...(x.kind === 'aff' ? [{ type: 'pair', path: [...p, 'alt'], label: 'Khi chưa bật mã đối tác', multiline: true }] : []),
+                    ]
+                } },
+        ],
+    }
+}
+
+function trustTabs() {
+    const note = html => ({ type: 'html', html: `<p class="muted small">${html}</p><p class="muted small">${esc(TRUST_HELP)}</p>` })
+    const ex = ['trust', 'experiences']
+    return {
+        about: { label: 'Về Việt Travel', fields: () => [note('Trang <a href="../ve-chung-toi/" target="_blank" rel="noopener">Về Việt Travel ↗</a>. Số điểm đến, tour… tự đếm khi build.'), trustSectionsField('about', 'Các mục')] },
+        commitments: { label: 'Cam kết', fields: () => [note('Trang <a href="../cam-ket/" target="_blank" rel="noopener">Cam kết ↗</a>. Chỉ ghi điều site thật sự làm.'), trustSectionsField('commitments', 'Các cam kết')] },
+        rules: { label: 'Quy tắc badge', fields: () => [note('Mục "Quy tắc hiển thị" ở trang <a href="../tieu-chi-badge/" target="_blank" rel="noopener">Tiêu chí badge ↗</a>. Bảng badge phía trên tự sinh từ danh sách chứng nhận.'), pairList(['trust', 'badgeRules'], 'Quy tắc', 'Thêm quy tắc')] },
+        hub: { label: 'Bền vững', fields: () => [
+            note('Trang <a href="../ben-vung/" target="_blank" rel="noopener">Bền vững ↗</a>. Danh sách ga tàu, nơi ít CO₂ và tour xanh tự tính từ dữ liệu – ở đây chỉ sửa phần chữ.'),
+            pairList(['trust', 'does'], 'Việt Travel làm gì', 'Thêm dòng'),
+            pairList(['trust', 'notYet'], 'Điều chưa có (ghi thật điều chưa làm được)', 'Thêm dòng'),
+        ] },
+        stories: { label: `Trải nghiệm thật (${state.bundle.trust.experiences.length})`, fields: () => [
+            { type: 'html', html: '<p class="muted small">Chuyến đi có thật của người viết – hiện thành mục "Trải nghiệm thật" trên trang Bền vững (trống thì không hiện). Không ghi chuyến chưa đi hoặc nghe kể lại.</p>' },
+            { type: 'list', path: ex, label: 'Trải nghiệm', addLabel: 'Thêm trải nghiệm',
+                newItem: () => ({ title: ['', ''], text: ['', ''], month: MONTH(), dest: '', by: '' }),
+                itemLabel: x => `${x.title[0] || 'Trải nghiệm mới'} · ${x.month || '?'}`,
+                fields: i => [
+                    { type: 'pair', path: [...ex, i, 'title'], label: 'Tiêu đề' },
+                    { type: 'group', cols: 3, fields: [
+                        { type: 'text', path: [...ex, i, 'month'], label: 'Tháng đi (YYYY-MM)', placeholder: MONTH() },
+                        { type: 'select', path: [...ex, i, 'dest'], label: 'Điểm đến (tùy chọn)', options: { '': '— không —', ...destOptions() } },
+                        { type: 'text', path: [...ex, i, 'by'], label: 'Người viết (tùy chọn)' },
+                    ] },
+                    { type: 'pair', path: [...ex, i, 'text'], label: 'Nội dung', multiline: true },
+                ] },
+        ] },
+    }
+}
+
+/*==================== CẤU HÌNH TÍNH NĂNG (assets/js/config.js) ====================*/
+/* Mỗi ô ứng với đúng một dòng `khóa: '...'` trong config.js – đọc và ghi bằng biểu thức có đích nên chú thích trong file giữ nguyên */
+const CFG_KEYS = [
+    { id: 'newsletterEndpoint', re: /(\bnewsletterEndpoint:\s*)'((?:[^'\\]|\\.)*)'/, group: 'forms', kind: 'url',
+        label: 'Đăng ký nhận tin – URL form', placeholder: 'https://formspree.io/f/xxxxxxx',
+        help: 'Tạo form miễn phí ở formspree.io rồi dán URL form. Để trống: ô đăng ký hiện "sắp ra mắt".' },
+    { id: 'reportEndpoint', re: /(\breportEndpoint:\s*)'((?:[^'\\]|\\.)*)'/, group: 'forms', kind: 'url',
+        label: 'Báo sai thông tin – URL form', placeholder: 'https://formspree.io/f/yyyyyyy',
+        help: 'Có thể là một form Formspree khác. Để trống: nút mở GitHub Issue điền sẵn (người báo cần tài khoản GitHub).' },
+    { id: 'assistantEndpoint', re: /(\bassistantEndpoint:\s*)'((?:[^'\\]|\\.)*)'/, group: 'worker', kind: 'url',
+        label: 'Trợ lý hỏi đáp – URL Worker', placeholder: 'https://<tên-worker>.<tài-khoản>.workers.dev',
+        help: 'Deploy thư mục worker/ (xem worker/README.md) rồi dán URL. Để trống: không hiện nút "Hỏi Việt Travel".' },
+    { id: 'metricsEndpoint', re: /(\bmetricsEndpoint:\s*)'((?:[^'\\]|\\.)*)'/, group: 'worker', kind: 'metric',
+        label: 'Đếm tính năng xanh – URL /metric', placeholder: 'https://<worker trợ lý>/metric',
+        help: 'Chỉ cộng dồn số lần dùng theo tháng, không gửi trang, IP hay mã người dùng. Cần bật KV METRICS cho Worker (worker/README.md). Bật lên thì trang Chính sách bảo mật tự thêm mục nói rõ.' },
+    ...['booking.com', 'agoda.com', 'airbnb.com', 'vexere.com'].map(host => ({
+        id: `param:${host}`, re: new RegExp(`('${host.replace('.', '\\.')}':\\s*)'((?:[^'\\\\]|\\\\.)*)'`), group: 'aff', kind: 'param',
+        label: `${host} – chuỗi thêm vào link`, placeholder: 'vd. aid=1234567',
+        help: 'Lấy trong trang quản lý chương trình đối tác. Không gõ dấu ? hay & ở đầu.' })),
+    { id: 'wrap:klook.com', re: /('klook\.com':\s*)'((?:[^'\\]|\\.)*)'/, group: 'aff', kind: 'wrap',
+        label: 'klook.com – mẫu link bọc', placeholder: 'https://…{url}…',
+        help: 'Chép đúng mẫu link do Klook cung cấp; {url} là chỗ đặt link gốc.' },
+    { id: 'giscus:repoId', re: /(\brepoId:\s*)'((?:[^'\\]|\\.)*)'/, group: 'giscus', kind: 'id',
+        label: 'Giscus – data-repo-id', placeholder: 'R_…',
+        help: 'Bật Discussions cho repo, cài app giscus, rồi vào giscus.app nhập repo để lấy mã.' },
+    { id: 'giscus:category', re: /(\bcategory:\s*)'((?:[^'\\]|\\.)*)'/, group: 'giscus', kind: 'id',
+        label: 'Giscus – data-category', placeholder: 'Announcements', help: 'Tên chuyên mục Discussions dùng cho bình luận.' },
+    { id: 'giscus:categoryId', re: /(\bcategoryId:\s*)'((?:[^'\\]|\\.)*)'/, group: 'giscus', kind: 'id',
+        label: 'Giscus – data-category-id', placeholder: 'DIC_…', help: 'Lấy cùng chỗ với data-repo-id trên giscus.app.' },
+]
+const CFG_GROUPS = {
+    forms: 'Biểu mẫu', worker: 'Trợ lý & đếm xanh', aff: 'Mã đối tác (affiliate)', giscus: 'Bình luận Giscus',
+}
+const cfgUnescape = v => v.replace(/\\(.)/g, '$1')
+const cfgEscape = v => v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+
+/* Tìm khóa trong mã, bỏ qua chú thích (chú thích có ví dụ cùng dạng 'booking.com': '…') */
+function cfgFind(text, re) {
+    const masked = (text || '').replace(/\/\*[\s\S]*?\*\//g, c => c.replace(/[^\n]/g, ' '))
+    const m = re.exec(masked)
+    return m && { index: m.index, length: m[0].length, pre: m[1], value: cfgUnescape(text.slice(m.index + m[1].length + 1, m.index + m[0].length - 1)) }
+}
+
+function readConfig(text) {
+    return Object.fromEntries(CFG_KEYS.map(k => { const m = cfgFind(text, k.re); return [k.id, m ? m.value : null] }))
+}
+
+/* Các tính năng phụ thuộc cấu hình – bật khi đủ khóa */
+function configFeatures(v) {
+    const on = id => Boolean(String(v[id] || '').trim())
+    const aff = CFG_KEYS.filter(k => k.group === 'aff' && on(k.id)).map(k => k.id.split(':')[1])
+    return [
+        { name: 'Đăng ký nhận tin', on: on('newsletterEndpoint'), off: 'ô đăng ký hiện "sắp ra mắt"', tab: 'forms' },
+        { name: 'Báo sai thông tin qua form', on: on('reportEndpoint'), off: 'mở GitHub Issue điền sẵn', tab: 'forms' },
+        { name: 'Trợ lý hỏi đáp', on: on('assistantEndpoint'), off: 'không hiện nút hỏi đáp', tab: 'worker' },
+        { name: 'Đếm tính năng xanh', on: on('metricsEndpoint'), off: 'không gửi gì', tab: 'worker' },
+        { name: 'Mã đối tác trên link đặt chỗ', on: aff.length > 0, note: aff.length ? aff.join(', ') : '', off: 'link giữ nguyên', tab: 'aff' },
+        { name: 'Bình luận Giscus', on: on('giscus:repoId') && on('giscus:category') && on('giscus:categoryId'), off: 'mục bình luận ẩn', tab: 'giscus' },
+    ]
+}
+
+function configStatusHtml(v) {
+    return `<table class="cfg-status"><tbody>${configFeatures(v).map(f => `<tr>
+        <td>${esc(f.name)}</td>
+        <td>${f.on ? `<span class="badge badge--ok">Đang bật</span>${f.note ? ` <span class="muted small">${esc(f.note)}</span>` : ''}` : `<span class="badge badge--miss">Chưa bật</span> <span class="muted small">– ${esc(f.off)}</span>`}</td>
+    </tr>`).join('')}</tbody></table>`
+}
+
+const toEditableConfig = () => readConfig(state.texts.config)
+const fromEditableConfig = c => Object.fromEntries(CFG_KEYS.map(k => [k.id, c[k.id] === null ? null : String(c[k.id] || '').trim()]))
+
+function validateConfig(c) {
+    const e = []
+    CFG_KEYS.forEach(k => {
+        const v = c[k.id]
+        if (v === null) { e.push(`${k.label}: không tìm thấy dòng tương ứng trong ${TEXT_FILES.config} – sửa file trực tiếp`); return }
+        if (!v) return
+        if (/[\n\r]/.test(v)) e.push(`${k.label}: không được xuống dòng`)
+        if ((k.kind === 'url' || k.kind === 'metric') && !/^https:\/\/[^\s/]+\.[^\s]+$/.test(v)) e.push(`${k.label}: cần URL bắt đầu bằng https://`)
+        if (k.kind === 'metric' && !/\/metric$/.test(v)) e.push(`${k.label}: URL phải kết thúc bằng /metric`)
+        if (k.kind === 'param' && (/^[?&]/.test(v) || /\s/.test(v) || !v.includes('='))) e.push(`${k.label}: dạng tên=giá-trị, không dấu cách, không bắt đầu bằng ? hay &`)
+        if (k.kind === 'wrap' && (!/^https:\/\//.test(v) || !v.includes('{url}'))) e.push(`${k.label}: mẫu phải bắt đầu bằng https:// và chứa {url}`)
+        if (k.kind === 'id' && /\s/.test(v)) e.push(`${k.label}: không chứa dấu cách`)
+    })
+    const g = ['giscus:repoId', 'giscus:categoryId'].map(id => Boolean(c[id]))
+    if (g[0] !== g[1]) e.push('Bình luận Giscus: cần điền cả data-repo-id lẫn data-category-id (thiếu một thì mục bình luận vẫn ẩn)')
+    return e
+}
+
+function buildConfigFiles(c) {
+    let text = state.texts.config
+    CFG_KEYS.forEach(k => {
+        const m = c[k.id] !== null && cfgFind(text, k.re)
+        if (m) text = `${text.slice(0, m.index)}${m.pre}'${cfgEscape(c[k.id])}'${text.slice(m.index + m.length)}`
+    })
+    return text === state.texts.config ? {} : { [TEXT_FILES.config]: text }
+}
+
+function configDashboardHtml() {
+    const f = configFeatures(readConfig(state.texts.config))
+    return `
+        <section class="card" data-config-card>
+            <div class="card__head"><h2>Cấu hình tính năng</h2><a href="#/config">Sửa →</a></div>
+            <p class="muted small">${f.filter(x => x.on).length} / ${f.length} tính năng cần dịch vụ ngoài đang bật.</p>
+            ${configStatusHtml(readConfig(state.texts.config))}
+        </section>`
+}
+
+function configTabs() {
+    const now = readConfig(state.texts.config)
+    const tab = group => () => [
+        ...(group === 'forms' ? [{ type: 'html', html: `<p class="muted small">Trạng thái đang chạy trên site (theo nhánh main):</p>${configStatusHtml(now)}
+            <p class="muted small">Số liệu Cloudflare ở ô Lượt truy cập không nằm ở đây: cần hai secret <code>CF_API_TOKEN</code> và <code>CF_ACCOUNT_ID</code> trong GitHub → Settings → Secrets and variables → Actions. Không dán token vào trang này – mọi thứ ở đây đều công khai trong mã nguồn.</p>` }] : []),
+        ...CFG_KEYS.filter(k => k.group === group).map(k => ({ type: 'text', path: ['config', k.id], label: k.label, placeholder: k.placeholder, help: k.help })),
+    ]
+    return Object.fromEntries(Object.entries(CFG_GROUPS).map(([g, label]) => [g, { label, fields: tab(g) }]))
+}
+
 const MODES = {
     site: {
         route: '/site', label: 'Giao diện & mùa', firstTab: 'general',
@@ -1900,6 +2177,39 @@ const MODES = {
             const parts = [added.length && `thêm "${added.join('", "')}"`, edited.length && `sửa "${edited.join('", "')}"`, removed.length && `xóa "${removed.join('", "')}"`].filter(Boolean)
             const what = parts.join('; ') || 'cập nhật'
             return { title: `Cẩm nang: ${what}`.slice(0, 120), slug: 'cam-nang', summary: `Cập nhật cẩm nang (\`data/guides.json\`) từ trang quản trị: ${what} – ${w.guides.length} bài.` }
+        },
+    },
+    trust: {
+        route: '/trust', label: 'Trang tin cậy & Bền vững', firstTab: 'about',
+        desc: 'Phần chữ của trang Về Việt Travel, Cam kết, quy tắc badge và trang Bền vững (kể cả trải nghiệm thật). Số liệu vẫn tự tính từ dữ liệu.',
+        open: () => ({ trust: toEditableTrust(state.data.trust) }),
+        working: b => fromEditableTrust(b.trust), validate: validateTrust, files: buildTrustFiles, tabs: trustTabs,
+        errorTab: msg => (msg.startsWith('Cam kết') ? 'commitments' : msg.startsWith('Quy tắc') ? 'rules' : msg.startsWith('Bền vững') ? 'hub' : msg.startsWith('Trải nghiệm') ? 'stories' : 'about'),
+        extraTab: '', datalist: () => '',
+        view: '<a class="btn btn--ghost btn--sm" href="../ben-vung/" target="_blank" rel="noopener">Trang Bền vững ↗</a>',
+        pr: w => {
+            const old = state.data.trust
+            const parts = [['about', 'Về Việt Travel'], ['commitments', 'Cam kết'], ['badgeRules', 'quy tắc badge']].filter(([k]) => JSON.stringify(old[k]) !== JSON.stringify(w[k])).map(([, l]) => l)
+            if (JSON.stringify({ ...old.hub, experiences: [] }) !== JSON.stringify({ ...w.hub, experiences: [] })) parts.push('Bền vững')
+            const added = w.hub.experiences.length - old.hub.experiences.length
+            if (JSON.stringify(old.hub.experiences) !== JSON.stringify(w.hub.experiences)) parts.push(added > 0 ? `thêm ${added} trải nghiệm thật` : 'trải nghiệm thật')
+            const what = parts.join(', ') || 'không đổi'
+            return { title: `Trang tin cậy: ${what}`.slice(0, 120), slug: 'trang-tin-cay', summary: `Cập nhật nội dung trang tin cậy (\`data/trust.json\`) từ trang quản trị: ${what}.` }
+        },
+    },
+    config: {
+        route: '/config', label: 'Cấu hình tính năng', firstTab: 'forms',
+        desc: 'Bật / tắt các tính năng cần dịch vụ ngoài: form nhận tin, form báo sai, trợ lý, đếm tính năng xanh, mã đối tác, bình luận. Lưu = sửa assets/js/config.js qua Pull Request.',
+        open: () => ({ config: toEditableConfig() }),
+        working: b => fromEditableConfig(b.config), validate: validateConfig, files: buildConfigFiles, tabs: configTabs,
+        errorTab: msg => (CFG_KEYS.find(k => msg.startsWith(k.label)) || { group: msg.startsWith('Bình luận') ? 'giscus' : 'forms' }).group,
+        extraTab: '', datalist: () => '',
+        view: '',
+        pr: w => {
+            const old = readConfig(state.texts.config)
+            const changed = CFG_KEYS.filter(k => (old[k.id] || '') !== (w[k.id] || '')).map(k => `${k.label.split(' – ')[0]} (${w[k.id] ? 'đặt' : 'xóa'})`)
+            const what = changed.join(', ') || 'không đổi'
+            return { title: `Cấu hình tính năng: ${what}`.slice(0, 120), slug: 'cau-hinh', summary: `Cập nhật \`${TEXT_FILES.config}\` từ trang quản trị: ${what}.` }
         },
     },
     partners: {
@@ -2176,6 +2486,8 @@ const NAV = [
     ['/treks', 'Trekking', '▲'],
     ['/guides', 'Cẩm nang', '❖'],
     ['/partners', 'Đối tác xanh', '❀'],
+    ['/trust', 'Trang tin cậy', '❦'],
+    ['/config', 'Cấu hình tính năng', '⚙'],
     ['/transport', 'Cảng tàu & đường sắt', '⚓'],
     ['/photos', 'Ảnh người đọc', '▣'],
     ['/prs', 'Pull Request', '⇄'],
@@ -2722,6 +3034,7 @@ function renderDashboard() {
             </section>
         </div>
         ${greenDashboardHtml()}
+        ${configDashboardHtml()}
         <section class="card traffic">
             <div class="card__head"><h2>Người xem 30 ngày</h2><span class="muted small" id="traffic-updated"></span></div>
             <div id="dash-traffic"><p class="muted small"><span class="spin"></span> Đang tải số liệu…</p></div>
@@ -3052,7 +3365,7 @@ function openReview() {
         toast('Không có thay đổi nào so với dữ liệu hiện tại.', 4000)
         return
     }
-    const texts = Object.fromEntries(Object.entries(FILES).map(([k, f]) => [f, state.texts[k]]))
+    const texts = Object.fromEntries(Object.entries({ ...FILES, ...TEXT_FILES }).map(([k, f]) => [f, state.texts[k]]))
     const diffs = files.map(f => ({ f, ...lineDiff(texts[f], changed[f]) }))
     const total = diffs.reduce((n, x) => [n[0] + x.added, n[1] + x.removed], [0, 0])
     const MAX = 400
