@@ -738,7 +738,18 @@
     "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "To avoid it, untick this stop when customising the itinerary.",
     "Đoàn đông": "Large group",
     "Tất cả về du lịch bền vững": "All about sustainable travel",
-    "ga {station}": "{station} station"
+    "ga {station}": "{station} station",
+    "Có lựa chọn cộng đồng": "Community option",
+    "Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá": "Has accommodation run by local people, assessed by Viet Travel",
+    "Chỗ ở có chứng nhận": "Certified stays",
+    "Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh": "Has accommodation with an independent sustainability certificate, verified by Viet Travel",
+    "Có chỗ ở có chứng nhận": "Has certified stays",
+    "Chỗ ở xanh: tất cả": "Green stays: all",
+    "Đi trái mùa: đầu hoặc cuối mùa đẹp": "Travel off-peak: start or end of the best season",
+    "Tháng {m} là tháng đầu hoặc cuối mùa đẹp của các điểm dưới đây (theo thời điểm đẹp Việt Travel ghi cho từng nơi). Đi lúc này thời tiết vẫn hợp, lại giãn bớt khách khỏi giữa mùa – nhẹ hơn cho điểm đến và cho bạn. Tránh trùng nghỉ Tết, 30/4 – 1/5, 2/9 nếu muốn vắng.": "{m} is the first or last month of the best season for the places below (based on the best time Viet Travel lists for each). The weather is still good, and visiting now spreads visitors away from mid-season – easier on the destination and on you. Avoid Tet, 30 April – 1 May and 2 September if you want it quiet.",
+    "đầu mùa": "start of season",
+    "cuối mùa": "end of season",
+    "Đi trái mùa": "Off-peak"
   },
   "html": {
     "Vùng miền": "Region",
@@ -871,7 +882,8 @@
     "Đóng bộ lọc": "Close filters",
     "Xem kết quả": "Show results",
     "Lọc theo CO₂ khi đến": "Filter by arrival CO₂",
-    "Bền vững": "Sustainability"
+    "Bền vững": "Sustainability",
+    "Lọc theo chỗ ở xanh": "Filter by green stays"
   },
   "regions": {
     "bac": "Northern Vietnam",

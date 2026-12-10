@@ -738,7 +738,18 @@
     "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "피하고 싶다면 일정 맞춤 설정에서 이 장소를 빼세요.",
     "Đoàn đông": "대규모 그룹",
     "Tất cả về du lịch bền vững": "지속 가능한 여행 한눈에",
-    "ga {station}": "{station}역"
+    "ga {station}": "{station}역",
+    "Có lựa chọn cộng đồng": "커뮤니티 숙소 있음",
+    "Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá": "현지인이 운영하는 숙소가 있음 (Việt Travel 평가)",
+    "Chỗ ở có chứng nhận": "인증 숙소",
+    "Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh": "독립 기관의 지속 가능성 인증 숙소가 있음 (Việt Travel 확인)",
+    "Có chỗ ở có chứng nhận": "인증 숙소 있음",
+    "Chỗ ở xanh: tất cả": "친환경 숙소: 전체",
+    "Đi trái mùa: đầu hoặc cuối mùa đẹp": "비수기 여행: 성수기의 시작 또는 끝",
+    "Tháng {m} là tháng đầu hoặc cuối mùa đẹp của các điểm dưới đây (theo thời điểm đẹp Việt Travel ghi cho từng nơi). Đi lúc này thời tiết vẫn hợp, lại giãn bớt khách khỏi giữa mùa – nhẹ hơn cho điểm đến và cho bạn. Tránh trùng nghỉ Tết, 30/4 – 1/5, 2/9 nếu muốn vắng.": "{m}은 아래 여행지의 성수기 첫 달 또는 마지막 달입니다. 날씨는 여전히 좋고 성수기 한가운데를 피해 방문객이 분산됩니다. 한적함을 원하면 뗏, 4/30–5/1, 9/2 연휴는 피하세요.",
+    "đầu mùa": "성수기 시작",
+    "cuối mùa": "성수기 끝",
+    "Đi trái mùa": "비수기 여행"
   },
   "html": {
     "Vùng miền": "지역",
@@ -871,7 +882,8 @@
     "Đóng bộ lọc": "필터 닫기",
     "Xem kết quả": "결과 보기",
     "Lọc theo CO₂ khi đến": "도착 CO₂로 필터",
-    "Bền vững": "지속 가능성"
+    "Bền vững": "지속 가능성",
+    "Lọc theo chỗ ở xanh": "친환경 숙소로 필터"
   },
   "regions": {
     "bac": "북부 베트남",

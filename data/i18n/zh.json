@@ -738,7 +738,18 @@
     "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "如想避开，可在自定义行程时去掉此景点。",
     "Đoàn đông": "大团",
     "Tất cả về du lịch bền vững": "可持续旅行一览",
-    "ga {station}": "{station}站"
+    "ga {station}": "{station}站",
+    "Có lựa chọn cộng đồng": "有社区经营住宿",
+    "Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá": "有当地人经营的住宿（Việt Travel 评估）",
+    "Chỗ ở có chứng nhận": "认证住宿",
+    "Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh": "有获独立机构可持续认证的住宿（Việt Travel 核实）",
+    "Có chỗ ở có chứng nhận": "有认证住宿",
+    "Chỗ ở xanh: tất cả": "绿色住宿：全部",
+    "Đi trái mùa: đầu hoặc cuối mùa đẹp": "错峰出行：最佳季节的开头或结尾",
+    "Tháng {m} là tháng đầu hoặc cuối mùa đẹp của các điểm dưới đây (theo thời điểm đẹp Việt Travel ghi cho từng nơi). Đi lúc này thời tiết vẫn hợp, lại giãn bớt khách khỏi giữa mùa – nhẹ hơn cho điểm đến và cho bạn. Tránh trùng nghỉ Tết, 30/4 – 1/5, 2/9 nếu muốn vắng.": "{m}是以下目的地最佳季节的第一个或最后一个月。天气依然适宜，又能避开旺季中段的人潮。想要清静请避开春节、4/30–5/1 和 9/2 假期。",
+    "đầu mùa": "季初",
+    "cuối mùa": "季末",
+    "Đi trái mùa": "错峰出行"
   },
   "html": {
     "Vùng miền": "地区",
@@ -871,7 +882,8 @@
     "Đóng bộ lọc": "关闭筛选",
     "Xem kết quả": "查看结果",
     "Lọc theo CO₂ khi đến": "按到达 CO₂ 筛选",
-    "Bền vững": "可持续"
+    "Bền vững": "可持续",
+    "Lọc theo chỗ ở xanh": "按绿色住宿筛选"
   },
   "regions": {
     "bac": "越南北部",

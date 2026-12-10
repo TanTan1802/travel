@@ -109,6 +109,7 @@ const exploreState = {
     month: 0,
     budget: 'all',
     co2: '',
+    green: '',
     near: null,
 }
 
@@ -226,10 +227,10 @@ function renderChips(containerId, options, key, { icons = null } = {}) {
 
 /* Có bộ lọc nào đang bật không (để hiện nút "Xóa bộ lọc") */
 const filtersActive = () => exploreState.region !== 'all' || exploreState.category !== 'all' || exploreState.beach !== 'all'
-    || exploreState.month > 0 || exploreState.budget !== 'all' || exploreState.co2 || exploreState.favoritesOnly || exploreState.railOnly || exploreState.query.trim() !== ''
+    || exploreState.month > 0 || exploreState.budget !== 'all' || exploreState.co2 || exploreState.green || exploreState.favoritesOnly || exploreState.railOnly || exploreState.query.trim() !== ''
 
 function resetFilters() {
-    Object.assign(exploreState, { region: 'all', category: 'all', beach: 'all', month: 0, budget: 'all', co2: '', favoritesOnly: false, railOnly: false, query: '' })
+    Object.assign(exploreState, { region: 'all', category: 'all', beach: 'all', month: 0, budget: 'all', co2: '', green: '', favoritesOnly: false, railOnly: false, query: '' })
     syncChips('region-filters', 'region')
     syncChips('category-filters', 'category')
     syncChips('beach-filters', 'beach')
@@ -245,10 +246,12 @@ function resetFilters() {
         budget.value = 'all'
         budget.parentElement.classList.remove('month-filter--active')
     }
-    const co2 = document.getElementById('co2-filter')
-    if (co2) {
-        co2.value = ''
-        co2.parentElement.classList.remove('month-filter--active')
+    for (const id of ['co2-filter', 'green-filter']) {
+        const select = document.getElementById(id)
+        if (select) {
+            select.value = ''
+            select.parentElement.classList.remove('month-filter--active')
+        }
     }
     for (const id of ['fav-filter', 'rail-filter']) {
         const chip = document.getElementById(id)
@@ -347,7 +350,8 @@ function renderGrid({ more = false } = {}) {
             (!exploreState.railOnly || railStationOf(d.id)) &&
             (!exploreState.month || d.bestMonths.includes(exploreState.month)) &&
             inBudget(d.id) &&
-            lowCo2(d.id))
+            lowCo2(d.id) &&
+            (!exploreState.green || destGreen(d.id)[exploreState.green]))
         .map(d => ({ d, match: tokens.length ? scoreDestination(d, tokens) : { score: 0, hint: '' } }))
         .filter(r => r.match)
         .map(r => (exploreState.near ? { ...r, km: distanceKm(exploreState.near, r.d) } : r))
@@ -392,7 +396,7 @@ function renderGrid({ more = false } = {}) {
 /* Số bộ lọc đang bật (không tính ô tìm kiếm – ô này luôn hiện ngoài bảng) */
 const activeFilterCount = () => [
     exploreState.region !== 'all', exploreState.category !== 'all', exploreState.beach !== 'all',
-    exploreState.month > 0, exploreState.budget !== 'all', Boolean(exploreState.co2), exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
+    exploreState.month > 0, exploreState.budget !== 'all', Boolean(exploreState.co2), Boolean(exploreState.green), exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
 ].filter(Boolean).length
 
 function updateFilterSheet(count) {
@@ -547,6 +551,30 @@ function initCo2Filter() {
     })
 }
 
+/*
+ * Lọc chỗ ở xanh: chứng nhận bên thứ ba / lựa chọn cộng đồng. Chỉ hiện lựa chọn có từ GREEN_FILTER_MIN điểm đến trở lên
+ * (ít hơn thì lọc ra gần như trống) – chưa đủ dữ liệu thì ẩn cả ô.
+ */
+const GREEN_FILTER_MIN = 3
+function initGreenFilter() {
+    const select = document.getElementById('green-filter')
+    if (!select) return
+    const count = key => DESTINATIONS.filter(d => destGreen(d.id)[key]).length
+    const opts = [
+        ['certified', t('Có chỗ ở có chứng nhận')],
+        ['community', t('Có lựa chọn cộng đồng')],
+    ].filter(([key]) => count(key) >= GREEN_FILTER_MIN)
+    if (!opts.length) return
+    select.innerHTML = [['', t('Chỗ ở xanh: tất cả')], ...opts.map(([key, label]) => [key, `${label} (${count(key)})`])]
+        .map(([v, label]) => `<option value="${v}">${label}</option>`).join('')
+    select.parentElement.hidden = false
+    select.addEventListener('change', () => {
+        exploreState.green = select.value
+        select.parentElement.classList.toggle('month-filter--active', Boolean(exploreState.green))
+        renderGrid()
+    })
+}
+
 /*==================== BẠN ĐÃ XEM GẦN ĐÂY ====================*/
 function initRecent() {
     const box = document.getElementById('recent')
@@ -603,6 +631,7 @@ function initExplore() {
     initBudgetFilter()
     initRailFilter()
     initCo2Filter()
+    initGreenFilter()
     initFilterSheet()
     initNearFilter()
 
