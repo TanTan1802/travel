@@ -89,6 +89,8 @@ function privacyPage(opts = {}) {
  */
 const TRUST_UPDATED = '2026-12'
 const TRUST_PAGES = [
+    { slug: 'ben-vung', icon: 'ri-plant-line', title: ['Du lịch bền vững cùng Việt Travel', 'Sustainable travel with Viet Travel'],
+        description: ['Điểm đến đi tàu được, nơi đến ít phát thải từ Hà Nội và TP. Hồ Chí Minh, tour không khai thác động vật – tất cả tính từ dữ liệu, kèm cách tính.', 'Destinations you can reach by train, low-emission trips from Hanoi and Ho Chi Minh City, tours without animal exploitation – all derived from data, with the method.'] },
     { slug: 've-chung-toi', icon: 'ri-information-line', title: ['Về Việt Travel', 'About Viet Travel'],
         description: ['Việt Travel là gì, dữ liệu lấy từ đâu, cách site kiếm tiền và cách liên hệ.', 'What Viet Travel is, where its data comes from, how the site makes money and how to get in touch.'] },
     { slug: 'cam-ket', icon: 'ri-leaf-line', title: ['Cam kết của Việt Travel', 'Our commitments'],
@@ -210,6 +212,8 @@ function badgeCriteriaHtml() {
             <ul class="badge-criteria">
                 ${self.map(e => row(badge(e), pickLang(CERT_INFO[e[0]]))).join('')}
                 ${row(ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), self: true }), P('Tự động: điểm đến có ga tàu hỏa trên tuyến Thống Nhất hoặc Hà Nội – Lào Cai (với đảo: tàu tới ga gần cảng rồi đi tàu cao tốc).', 'Automatic: the destination has a station on the North–South or Hanoi–Lao Cai railway (for islands: train to the station nearest the port, then a speedboat).'))}
+                ${row(ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), self: true }), P('Tour: Việt Travel đã rà từng ngày trong lịch trình – không vườn thú, không cưỡi voi, ngựa hay xem biểu diễn động vật. Lịch trình có điểm như vậy thì ghi rõ "chưa đạt"; tour chưa rà xong thì không ghi gì.', 'Tours: Viet Travel has checked every day of the itinerary – no zoos, no elephant or horse rides, no animal shows. Itineraries that include one are marked "not met"; tours not yet checked show nothing.'))}
+                ${row(ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), self: true }), P(`Tour: đơn vị tổ chức xác nhận tối đa ${SMALL_GROUP_MAX} khách mỗi đoàn. Tour tự túc trên Việt Travel không có badge này.`, `Tours: the operator confirms a maximum of ${SMALL_GROUP_MAX} guests per group. Self-guided itineraries on Viet Travel do not carry this badge.`))}
             </ul>
         </section>
         <section class="guide-section">
@@ -270,7 +274,7 @@ function costMethodSections() {
 function trustPage(slug) {
     const info = trustInfo(slug)
     const sections = { 've-chung-toi': aboutSections, 'cam-ket': commitmentSections, 'cach-tinh-chi-phi': costMethodSections }[slug]
-    const body = sections
+    const body = slug === 'ben-vung' ? sustainabilityHubHtml() : sections
         ? sections().map(([title, items, id]) => `
             <section class="guide-section"${id ? ` id="${id}"` : ''}>
                 <h2 class="guide-section__title">${pickLang(title)}</h2>
@@ -296,6 +300,83 @@ function trustPage(slug) {
                 </nav>
             </article>
         </div>
+    `
+}
+
+/*
+ * Trang /ben-vung/: gom phần bền vững đã có – mọi con số lấy từ dữ liệu lúc build (ga tàu, CO₂ theo hệ số đã công bố,
+ * cờ đã rà soát trên tour), không thêm khẳng định nào chưa có nguồn.
+ */
+const ECO_HUBS = ['ha-noi', 'sai-gon']
+const ECO_LOW_PER_HUB = 6
+function sustainabilityHubHtml() {
+    const P = (vi, en) => pickLang([vi, en])
+    const destLink = d => `<a href="${destinationUrl(d.id)}">${d.name}</a>`
+    const rail = DESTINATIONS.filter(d => railStationOf(d.id))
+    const railGroups = Object.keys(REGIONS).map(r => [r, rail.filter(d => d.region === r)]).filter(([, list]) => list.length)
+    const lowFrom = hubId => DESTINATIONS.filter(d => !ECO_HUBS.includes(d.id))
+        .map(d => [d, minCo2From(hubId, d.id)])
+        .filter(([, kg]) => kg)
+        .sort((a, b) => a[1] - b[1])
+        .slice(0, ECO_LOW_PER_HUB)
+    const tours = tourList()
+    const railTours = tours.filter(tp => railStationOf(tourStops(tp)[0].id))
+    const animalTours = tours.filter(tp => tp.animalFree === true)
+    const tourLinks = list => `<ul class="eco-hub__tours">${list.map(tp => `<li><a href="${tourUrl(tp.id)}">${pickLang(tp.name)}</a> <small>${tourDaysText(tp)}</small></li>`).join('')}</ul>`
+    return `
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Việt Travel làm gì', 'What Viet Travel does')}</h2>
+            <ul class="guide-section__list">
+                <li>${P('Ghi lượng CO₂ ước tính cho mỗi chặng đi lại trong trang kế hoạch, trang đường đi và trang tour, để bạn so sánh máy bay, tàu hỏa và xe khách.', 'Shows the estimated CO₂ for every leg in the planner, route pages and tours, so you can compare flying, train and coach.')}</li>
+                <li>${P('Đánh dấu điểm đến có ga tàu và cho lọc nhanh ở trang chủ.', 'Marks destinations with a railway station and lets you filter them on the home page.')}</li>
+                <li>${P('Chỉ gắn badge khi có tiêu chí công khai và bằng chứng; badge không bán được, chứng nhận hết hạn tự ẩn.', 'Only shows a badge when there are public criteria and evidence; badges cannot be bought and expired certificates hide themselves.')}</li>
+                <li>${P('Ghi rõ điểm chưa đạt (chặng bay, chưa có chỗ ở có chứng nhận) thay vì chỉ nói điều tốt.', 'States what is not met (flights, no certified stays yet) instead of only the good parts.')}</li>
+            </ul>
+        </section>
+        <section class="guide-section" id="di-tau">
+            <h2 class="guide-section__title">${P(`${rail.length} điểm đến đi tàu tới được`, `${rail.length} destinations reachable by train`)}</h2>
+            <p>${P(`Mỗi km đi tàu thải khoảng ${numText(CO2_FACTORS.train)} kg CO₂e/người, máy bay khoảng ${numText(CO2_FACTORS.flight)} kg – gấp khoảng ${Math.round(CO2_FACTORS.flight / CO2_FACTORS.train)} lần.`, `Each km by train emits about ${CO2_FACTORS.train} kg CO₂e per person, a flight about ${CO2_FACTORS.flight} kg – roughly ${Math.round(CO2_FACTORS.flight / CO2_FACTORS.train)} times more.`)}</p>
+            ${railGroups.map(([r, list]) => `
+                <h3 class="eco-hub__region">${REGIONS[r]}</h3>
+                <ul class="eco-hub__rail">${list.map(d => `<li>${destLink(d)} <small>${t('ga {station}', { station: railStationOf(d.id) })}</small></li>`).join('')}</ul>`).join('')}
+            <p><a href="${homeUrl('?rail=1#place')}"><i class="ri-train-line"></i> ${P('Lọc điểm đi tàu được ở trang chủ', 'Filter train-reachable destinations on the home page')}</a></p>
+        </section>
+        <section class="guide-section" id="it-co2">
+            <h2 class="guide-section__title">${P('Gần mà ít phát thải', 'Close by, low emissions')}</h2>
+            <p>${P('Những nơi có cách đi phát thải ít nhất (mỗi người, một chiều, tính cả chặng đường bộ và tàu hỏa):', 'Places with the lowest-emission way to get there (per person, one way, road and rail included):')}</p>
+            <div class="eco-hub__cols">
+                ${ECO_HUBS.map(id => `
+                    <div>
+                        <h3 class="eco-hub__region">${P('Từ', 'From')} ${getDestination(id).name}</h3>
+                        <ol class="eco-hub__low">${lowFrom(id).map(([d, kg]) => `<li>${destLink(d)} <small>${co2Text(kg)}</small></li>`).join('')}</ol>
+                    </div>`).join('')}
+            </div>
+        </section>
+        <section class="guide-section" id="tour-xanh">
+            <h2 class="guide-section__title">${P('Tour', 'Tours')}</h2>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), self: true })} ${P(`${railTours.length}/${tours.length} tour bắt đầu ở nơi có ga tàu`, `${railTours.length}/${tours.length} tours start where there is a station`)}</h3>
+            ${tourLinks(railTours)}
+            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), self: true })} ${P(`${animalTours.length}/${tours.length} tour đã rà lịch trình`, `${animalTours.length}/${tours.length} tours with a checked itinerary`)}</h3>
+            ${tourLinks(animalTours)}
+            <p>${P('Mỗi trang tour có mục "Tour này bền vững ở đâu?" ghi từng tiêu chí đạt và chưa đạt.', 'Each tour page has a "How sustainable is this tour?" section listing what is and is not met.')}</p>
+        </section>
+        <section class="guide-section" id="chua-co">
+            <h2 class="guide-section__title">${P('Điều chưa có', 'Not there yet')}</h2>
+            <ul class="guide-section__list">
+                <li>${P('Chưa có chỗ ở nào mang chứng nhận bền vững đã được Việt Travel xác minh. Việt Travel đang liên hệ các cơ sở và chỉ gắn badge khi có bằng chứng.', 'No accommodation yet carries a sustainability certificate verified by Viet Travel. We are contacting businesses and only add badges with evidence.')}</li>
+                <li>${P('Các tour trên Việt Travel là lịch trình tự túc, chưa có đơn vị tổ chức nên chưa có badge Nhóm nhỏ.', 'Tours on Viet Travel are self-guided itineraries without an operator, so none carries the Small group badge yet.')}</li>
+                <li>${P('Lượng CO₂ chưa gồm đoạn tàu cao tốc ra đảo, đi lại tại chỗ, lưu trú và ăn uống.', 'CO₂ figures exclude speedboat crossings, local transport, accommodation and food.')}</li>
+            </ul>
+            <p><a href="${reportUrl({ item: P('Gợi ý đối tác bền vững', 'Suggest a sustainable partner'), page: trustUrl('ben-vung') })}" target="_blank" rel="noopener" class="book-link"><i class="ri-hand-heart-line"></i> ${P('Gợi ý chỗ ở, đơn vị tour bền vững', 'Suggest a sustainable stay or tour operator')}</a></p>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Cách tính & tiêu chí', 'Method & criteria')}</h2>
+            <ul class="guide-section__list">
+                <li><a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a> – ${P('nguồn hệ số, công thức và giới hạn.', 'factor source, formula and limits.')}</li>
+                <li><a href="${trustUrl('tieu-chi-badge')}">${t('Tiêu chí badge')}</a> – ${P('ai cấp, cách xác minh, khi nào badge bị ẩn.', 'who issues them, how they are verified, when they are hidden.')}</li>
+                <li><a href="${trustUrl('cam-ket')}">${t('Cam kết của Việt Travel')}</a></li>
+            </ul>
+        </section>
     `
 }
 
@@ -330,7 +411,7 @@ function homeEcoSection() {
                         <span class="eco-home__cta">${x.cta} <i class="ri-arrow-right-line"></i></span>
                     </a>`).join('')}
             </div>
-            <p class="eco-home__more container"><a href="${trustUrl('cam-ket')}"><i class="ri-leaf-line"></i> ${t('Cam kết của Việt Travel')}</a> · <a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a></p>
+            <p class="eco-home__more container"><a href="${trustUrl('ben-vung')}"><i class="ri-plant-line"></i> ${t('Tất cả về du lịch bền vững')}</a> · <a href="${trustUrl('cam-ket')}">${t('Cam kết của Việt Travel')}</a> · <a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a></p>
         </section>
     `
 }

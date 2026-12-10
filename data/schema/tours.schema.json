@@ -92,6 +92,16 @@
               ]
             }
           },
+          "animalFree": {
+            "description": "true = lịch trình đã rà soát: không vườn thú, không cưỡi hay xem biểu diễn động vật; false = có (ghi rõ trên trang); bỏ trống = chưa xác minh (không hiện gì)",
+            "type": "boolean"
+          },
+          "groupMax": {
+            "description": "Số khách tối đa mỗi đoàn (chỉ ghi khi có đơn vị tổ chức xác nhận); ≤ 12 hiện badge Nhóm nhỏ",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
           "summary": {
             "$ref": "common.schema.json#/$defs/pair"
           },

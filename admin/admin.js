@@ -1314,7 +1314,8 @@ const newTourDay = () => ({ dest: '', title: emptyPair(), text: emptyPair(), sig
 const tourDayDest = (tp, i) => tp.plan.slice(0, i + 1).reduce((d, day) => day.dest || d, tp.dest)
 
 function toEditableTours(data) {
-    return { tours: data.tours.map(x => ({ ...clone(x), plan: x.plan.map(d => ({ dest: '', ...clone(d) })), tips: clone(x.tips || []), images: joinFiles(x.images) })) }
+    return { tours: data.tours.map(x => ({ ...clone(x), plan: x.plan.map(d => ({ dest: '', ...clone(d) })), tips: clone(x.tips || []), images: joinFiles(x.images),
+        animalFree: typeof x.animalFree === 'boolean' ? String(x.animalFree) : '', groupMax: x.groupMax || '' })) }
 }
 
 const newTour = () => ({ id: '', name: emptyPair(), dest: '', style: Object.keys(state.data.tours.styles)[0], days: 2, stay: ['hotel'],
@@ -1326,7 +1327,10 @@ function fromEditableTours(e) {
         styles: state.data.tours.styles,
         tours: e.tours.map(x => {
             const out = { id: String(x.id || '').trim(), name: trimPair(x.name), dest: x.dest, style: x.style, days: Number(x.days) || 0,
-                stay: Number(x.days) === 1 ? [] : [...x.stay], summary: trimPair(x.summary),
+                stay: Number(x.days) === 1 ? [] : [...x.stay],
+                ...(x.animalFree === 'true' || x.animalFree === 'false' ? { animalFree: x.animalFree === 'true' } : {}),
+                ...(Number(x.groupMax) ? { groupMax: Number(x.groupMax) } : {}),
+                summary: trimPair(x.summary),
                 plan: x.plan.map((d, k) => ({ ...(k && d.dest && d.dest !== tourDayDest(x, k - 1) ? { dest: d.dest } : {}), title: trimPair(d.title), text: trimPair(d.text), sights: [...d.sights] })) }
             if (x.tips.length) out.tips = x.tips.map(trimPair)
             const images = splitFiles(x.images)
@@ -1365,6 +1369,7 @@ function validateTours(data) {
         })
         ;(x.tips || []).forEach((p, j) => { if (!pairFilled(p)) e.push(`${w}: mẹo ${j + 1} thiếu tiếng Việt hoặc tiếng Anh`) })
         ;(x.images || []).filter(f => !IMAGE_RE.test(f)).forEach(f => e.push(`${w}: ảnh "${f}" phải là tên file .jpg / .png / .webp`))
+        if (x.groupMax !== undefined && (!Number.isInteger(x.groupMax) || x.groupMax < 1 || x.groupMax > 60)) e.push(`${w}: số khách tối đa mỗi đoàn là số nguyên 1 – 60`)
         if (!YM_RE.test(x.updated)) e.push(`${w}: tháng cập nhật dạng YYYY-MM`)
     })
     return e
@@ -1409,6 +1414,12 @@ function tourFields(i) {
         { type: 'group', fields: [
             { type: 'number', path: [...base, 'days'], label: 'Số ngày (1 – 7)', step: 1, help: 'Số đêm = số ngày − 1. Lịch trình phải có đúng chừng ấy ngày.' },
             ...(Number(tp.days) > 1 ? [{ type: 'checks', path: [...base, 'stay'], label: 'Loại lưu trú (lấy giá phòng của điểm đến)', options: STAY_OPTS() }] : []),
+        ] },
+        { type: 'group', fields: [
+            { type: 'select', path: [...base, 'animalFree'], label: 'Không khai thác động vật', options: { '': 'Chưa rà soát (không hiện)', true: 'Đã rà: không vườn thú, cưỡi, biểu diễn động vật', false: 'Có điểm nuôi nhốt / cưỡi / biểu diễn động vật' },
+                help: 'Đọc từng ngày trong lịch trình rồi mới chọn. Chọn "Đã rà" sẽ hiện badge Không khai thác động vật.' },
+            { type: 'number', path: [...base, 'groupMax'], label: 'Số khách tối đa mỗi đoàn (tùy chọn)', step: 1,
+                help: 'Chỉ ghi khi đơn vị tổ chức xác nhận. Từ 12 trở xuống hiện badge Nhóm nhỏ. Tour tự túc để trống.' },
         ] },
         ...(tp.dest ? [{ type: 'html', html: tourQuickCost(tp) }] : []),
         { type: 'list', path: [...base, 'plan'], label: `Lịch trình (${tp.plan.length} / ${tp.days} ngày)`, addLabel: 'Thêm ngày', newItem: newTourDay,

@@ -728,7 +728,17 @@
     "CO₂ khi đến: mọi mức": "到达 CO₂：不限",
     "Ít CO₂ từ Hà Nội (≤ {kg} kg)": "从河内出发低 CO₂（≤ {kg} kg）",
     "Ít CO₂ từ TP.HCM (≤ {kg} kg)": "从胡志明市出发低 CO₂（≤ {kg} kg）",
-    "CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)": "按排放最低的方式（火车、大巴或飞机）估算的每人单程 CO₂e"
+    "CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)": "按排放最低的方式（火车、大巴或飞机）估算的每人单程 CO₂e",
+    "Không khai thác động vật": "不剥削动物",
+    "Lịch trình không có vườn thú, cưỡi hay xem biểu diễn động vật": "行程不含动物园、骑乘动物或动物表演",
+    "Nhóm nhỏ": "小团",
+    "Tối đa {n} khách mỗi đoàn": "每团最多 {n} 人",
+    "Lịch trình có điểm nuôi nhốt động vật": "行程包含圈养动物的景点",
+    "Việt Travel đã rà lịch trình: không vườn thú, không cưỡi hay xem biểu diễn động vật.": "Việt Travel 已核查行程：无动物园、无骑乘动物或动物表演。",
+    "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "如想避开，可在自定义行程时去掉此景点。",
+    "Đoàn đông": "大团",
+    "Tất cả về du lịch bền vững": "可持续旅行一览",
+    "ga {station}": "{station}站"
   },
   "html": {
     "Vùng miền": "地区",
@@ -860,7 +870,8 @@
     "Bộ lọc": "筛选",
     "Đóng bộ lọc": "关闭筛选",
     "Xem kết quả": "查看结果",
-    "Lọc theo CO₂ khi đến": "按到达 CO₂ 筛选"
+    "Lọc theo CO₂ khi đến": "按到达 CO₂ 筛选",
+    "Bền vững": "可持续"
   },
   "regions": {
     "bac": "越南北部",

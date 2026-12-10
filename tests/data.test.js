@@ -1241,3 +1241,45 @@ test('bền vững hiện hình: dải Đi xanh trang chủ, mục bền vững 
     assert.match(read('tour/phu-quoc-4-dao-1-ngay/index.html'), /Chưa có ga tàu ở Phú Quốc/)
     assert.match(read('tour/index.html'), /class="pkg-card__eco"/)
 })
+
+test('tuần 2 bền vững: cờ "không khai thác động vật" khớp lịch trình, nhóm nhỏ chỉ khi có số, trang /ben-vung/', () => {
+    const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const { tours } = JSON.parse(read('data/tours.json'))
+    const sights = JSON.parse(read('data/sights.json'))
+    const root = sights.sights || sights
+    /* Từ khóa điểm có động vật bị nuôi nhốt / cưỡi / biểu diễn: tour gắn animalFree = true không được chứa */
+    const ANIMAL = /safari|vườn thú|sở thú|thảo cầm|cưỡi|xiếc|cá heo|thủy cung|aquarium|zoo|voi\b|câu cá/i
+    for (const tp of tours) {
+        if (tp.animalFree !== true) continue
+        let dest = tp.dest
+        tp.plan.forEach((day, i) => {
+            dest = day.dest || dest
+            assert.ok(!ANIMAL.test(`${day.title[0]} ${day.text[0]}`), `${tp.id} ngày ${i + 1}: lịch trình có hoạt động động vật`)
+            const all = (root[dest] || []).flat()
+            for (const name of day.sights) {
+                const s = all.find(x => x.name[0] === name)
+                assert.ok(!ANIMAL.test(JSON.stringify(s ? [s.name, s.note] : name)), `${tp.id}: "${name}" có động vật`)
+            }
+        })
+    }
+    assert.equal(tours.find(x => x.id === 'phu-quoc-nghi-duong-3-ngay').animalFree, false, 'có Vinpearl Safari')
+    assert.ok(tours.every(tp => tp.groupMax === undefined), 'tour tự túc: chưa có số khách tối đa từ đơn vị tổ chức')
+    /* Trang tour: badge + dòng đạt / chưa đạt */
+    assert.match(read('tour/sa-pa-3-ngay/index.html'), /class="pkg-hero__badges"[\s\S]*Không khai thác động vật/)
+    assert.match(read('tour/phu-quoc-nghi-duong-3-ngay/index.html'), /Lịch trình có điểm nuôi nhốt động vật/)
+    /* Chưa rà soát (VinWonders Nha Trang chưa có nguồn): không ghi gì ở hero lẫn mục bền vững */
+    const nt = read('tour/nha-trang-2-ngay/index.html')
+    assert.doesNotMatch(nt.match(/<section class="guide-section" id="di-xanh">[\s\S]*?<\/section>/)[0], /động vật/)
+    assert.doesNotMatch(nt.match(/<h1[\s\S]*?<\/section>/)[0], /động vật/)
+    assert.doesNotMatch(read('tour/index.html'), /Nhóm nhỏ/)
+    /* Trang /ben-vung/: số liệu từ dữ liệu, có ở chân trang và dải trang chủ */
+    const hub = read('ben-vung/index.html')
+    const rail = JSON.parse(read('assets/js/data/dest-costs.js').match(/const DEST_RAIL = (.*)/)[1])
+    assert.ok(hub.includes(`${Object.keys(rail).length} điểm đến đi tàu tới được`))
+    assert.ok(hub.includes(`${tours.filter(x => x.animalFree === true).length}/${tours.length} tour đã rà lịch trình`))
+    assert.match(hub, /id="it-co2"[\s\S]*Từ Hà Nội[\s\S]*Từ TP\. Hồ Chí Minh/)
+    assert.match(hub, /Chưa có chỗ ở nào mang chứng nhận/)
+    assert.match(read('index.html'), /href="ben-vung\/index.html"/)
+    assert.match(read('tieu-chi-badge/index.html'), /Không khai thác động vật[\s\S]*Nhóm nhỏ/)
+    assert.match(read('sitemap.xml'), /\/ben-vung\//)
+})
