@@ -17,3 +17,9 @@ name = "RATE_LIMITER"
 type = "ratelimit"
 namespace_id = "1001"
 simple = { limit = 10, period = 60 }
+
+# Bộ đếm tổng hợp lượt dùng tính năng xanh (/metric) – bỏ dấu # sau khi tạo KV:
+#   npx wrangler kv namespace create METRICS   → dán id vào dưới đây
+# [[kv_namespaces]]
+# binding = "METRICS"
+# id = "<id KV>"

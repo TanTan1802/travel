@@ -41,6 +41,18 @@ Muốn rẻ hơn có thể đổi `MODEL`, đổi lại thì chất lượng tr�
 - Bộ lọc an toàn từ chối → Worker trả lời lịch sự; bật sẵn `fallbacks: "default"` để server tự chạy lại trên model dự phòng.
 - Câu trả lời hiển thị dạng chữ (không chèn HTML), liên kết mở tab mới.
 
+## Đếm lượt dùng tính năng xanh (tùy chọn)
+
+Cùng Worker này có đường `/metric` cộng dồn **theo tháng** số lần người xem bấm badge bền vững, dùng bộ lọc xanh
+(đi tàu, ít CO₂, chỗ ở xanh) và đổi chặng sang tàu trong trang kế hoạch. Chỉ lưu con số tổng – không IP, không trang,
+không mã người dùng.
+
+1. `npx wrangler kv namespace create METRICS` → bỏ dấu `#` ở mục `kv_namespaces` cuối `wrangler.toml`, dán id, `npx wrangler deploy`.
+2. Dán `https://viet-travel-assistant.<tên>.workers.dev/metric` vào `assets/js/config.js` → `metricsEndpoint`, build, commit.
+3. Xem số: mở trang quản trị → Tổng quan (ô "Tính năng xanh"), hoặc mở URL `/metric` trên trình duyệt.
+
+Chính sách bảo mật tự thêm mục mô tả bộ đếm khi `metricsEndpoint` được đặt.
+
 ## Kiểm tra
 
 `npm run test:worker` (thư mục gốc) chạy với client giả – không gọi API thật, không cần khóa.

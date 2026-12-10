@@ -203,7 +203,87 @@ function familyWidget() {
     `
 }
 
-const GUIDE_WIDGETS = { months: monthsWidget, calendar: calendarWidget, budget: budgetWidget, family: familyWidget }
+/* Đi tàu khắp Việt Nam: điểm đến có ga, thời gian và CO₂ đi tàu từ Hà Nội / TP.HCM (cùng công thức trang đường đi) */
+function railWidget() {
+    const rows = DESTINATIONS.filter(d => railStationOf(d.id))
+    const cell = (hubId, d) => {
+        if (hubId === d.id) return `<td>${t('Ngay tại đây')}</td>`
+        if (isIslandDest(d.id)) return `<td>${t('Tàu tới ga {station}, rồi tàu cao tốc ra đảo', { station: railStationOf(d.id) })}</td>`
+        const o = transportOptions(getDestination(hubId), d, 'saving').options.find(x => x.mode === 'train')
+        return o ? `<td>${formatHours(o.hours)} · ${co2Text(o.co2)}</td>` : `<td class="is-muted">${t('Chưa có tàu thẳng')}</td>`
+    }
+    return `
+        <div class="compare-scroll guide-table" tabindex="0" role="region" aria-label="${t('Điểm đến đi tàu được')}">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th scope="col">${t('Điểm đến')}</th>
+                        <th scope="col">${t('Ga tàu')}</th>
+                        <th scope="col">${t('Tàu từ Hà Nội')}</th>
+                        <th scope="col">${t('Tàu từ TP. Hồ Chí Minh')}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map(d => `
+                        <tr>
+                            <th scope="row"><a href="${destinationUrl(d.id)}">${d.name}</a></th>
+                            <td>${railStationOf(d.id)}</td>
+                            ${['ha-noi', 'sai-gon'].map(h => cell(h, d)).join('')}
+                        </tr>`).join('')}
+                </tbody>
+            </table>
+        </div>
+        <p class="budget__note">${t('Thời gian tàu đã gồm dừng đỗ; CO₂e ước tính / người, một chiều. Mỗi km đi máy bay phát thải gấp khoảng {x} lần tàu hỏa.', { x: Math.round(CO2_FACTORS.flight / CO2_FACTORS.train) })} <a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a></p>
+    `
+}
+
+/* Đi trái mùa: tháng đầu / cuối mùa đẹp của từng điểm đến (seasonEdges – seo-render.js), xếp theo tháng */
+function shoulderWidget() {
+    const months = Array.from({ length: 12 }, (_, i) => i + 1)
+    const names = (m, edge) => shoulderDestinations(m).filter(([, e]) => e === edge).map(([d]) => `<a href="${destinationUrl(d.id)}">${d.name}</a>`).join(', ') || '–'
+    return `
+        <div class="compare-scroll guide-table" tabindex="0" role="region" aria-label="${t('Đi trái mùa')}">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th scope="col">${t('Tháng')}</th>
+                        <th scope="col">${t('Đầu mùa đẹp')}</th>
+                        <th scope="col">${t('Cuối mùa đẹp')}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${months.map(m => `
+                        <tr>
+                            <th scope="row"><a href="${monthUrl(m)}#trai-mua">${t('Tháng {m}', { m: monthLabel(m) })}</a></th>
+                            <td>${names(m, 'start')}</td>
+                            <td>${names(m, 'end')}</td>
+                        </tr>`).join('')}
+                </tbody>
+            </table>
+        </div>
+        <p class="budget__note">${t('Theo thời điểm đẹp Việt Travel ghi cho từng điểm đến; chỉ xét mùa đẹp dài từ 3 tháng.')}</p>
+    `
+}
+
+const GUIDE_WIDGETS = { months: monthsWidget, calendar: calendarWidget, budget: budgetWidget, family: familyWidget, rail: railWidget, shoulder: shoulderWidget }
+
+/* Hộp "Đi có trách nhiệm" cuối mỗi bài cẩm nang */
+function responsibleGuideBox() {
+    const items = [
+        ['ri-train-line', t('Chặng dài có tàu: cân nhắc tàu hỏa hoặc xe khách thay máy bay – trang kế hoạch ghi CO₂ từng chặng để bạn so sánh.')],
+        ['ri-calendar-check-line', t('Đi đầu hoặc cuối mùa đẹp, tránh trùng nghỉ lễ để giãn khách cho điểm đến.')],
+        ['ri-home-heart-line', t('Ở, ăn và thuê hướng dẫn viên của người địa phương để tiền ở lại cộng đồng.')],
+        ['ri-bear-smile-line', t('Không cưỡi voi, không xem biểu diễn động vật, không mua sản phẩm từ động vật hoang dã.')],
+        ['ri-camera-line', t('Hỏi trước khi chụp ảnh người dân, ăn mặc kín đáo khi vào chùa, đền.')],
+        ['ri-recycle-line', t('Mang bình nước, túi vải; mang rác ra khỏi bãi biển, đường mòn.')],
+    ]
+    return `
+        <aside class="responsible-box" aria-labelledby="responsible-box-title">
+            <h2 class="responsible-box__title" id="responsible-box-title"><i class="ri-leaf-line"></i> ${t('Đi có trách nhiệm')}</h2>
+            <ul class="responsible-box__list">${items.map(([icon, text]) => `<li><i class="${icon}" aria-hidden="true"></i> ${text}</li>`).join('')}</ul>
+            <p class="responsible-box__more"><a href="${trustUrl('ben-vung')}">${t('Tất cả về du lịch bền vững')} <i class="ri-arrow-right-line"></i></a></p>
+        </aside>`
+}
 
 function guideSection(section, i) {
     return `
@@ -244,6 +324,7 @@ function guideArticlePage(g) {
             <article class="guide__body">
                 ${g.sections.map(guideSection).join('')}
                 <p class="budget__note">${t('Thông tin mang tính tham khảo và có thể thay đổi – hãy kiểm tra nguồn chính thức trước chuyến đi.')}</p>
+                ${responsibleGuideBox()}
             </article>
         </div>
 
