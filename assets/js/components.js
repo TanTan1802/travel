@@ -98,9 +98,30 @@ const certBadges = (list, today) => activeCertifications(list, today).map(c => {
 const railStationOf = id => (typeof DEST_RAIL !== 'undefined' && DEST_RAIL[id]) || (placesOf(id) || {}).rail || ''
 
 /* Badge của điểm đến (hiện tại lấy từ dữ liệu: có ga tàu hỏa) */
+/*
+ * Chỗ ở xanh của điểm đến: { certified, community } = tháng cuối còn hiện (YYYY-MM) của chứng nhận bên thứ ba /
+ * đánh giá "Cộng đồng" còn hiệu lực, '' nếu không có. DEST_GREEN sinh khi build cho trang không nạp PLACES.
+ */
+const ymNow = (today = new Date()) => `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`
+function destGreen(id, today = new Date()) {
+    const now = ymNow(today)
+    if (typeof DEST_GREEN !== 'undefined' && typeof PLACES === 'undefined') {
+        const g = DEST_GREEN[id] || {}
+        return { certified: g.certified >= now ? g.certified : '', community: g.community >= now ? g.community : '' }
+    }
+    const certs = ((placesOf(id) || {}).stays || []).flatMap(st => activeCertifications(st.certifications || [], today))
+    const latest = list => list.map(certUntil).sort().pop() || ''
+    return { certified: latest(certs.filter(c => CERT_SCHEMES[c.scheme].third)), community: latest(certs.filter(c => c.scheme === 'cong-dong')) }
+}
+
 function destinationBadges(d) {
     const station = railStationOf(d.id)
-    return station ? [ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), self: true })] : []
+    const green = destGreen(d.id)
+    return [
+        station && ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), self: true }),
+        green.community && ecoBadge({ icon: 'ri-community-line', label: t('Có lựa chọn cộng đồng'), title: t('Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá'), self: true, until: green.community }),
+        green.certified && ecoBadge({ icon: 'ri-shield-check-line', label: t('Chỗ ở có chứng nhận'), title: t('Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh'), self: true, until: green.certified }),
+    ].filter(Boolean)
 }
 
 /* Thẻ chỉ hiện tối đa 2 badge, phần còn lại gộp thành "+n" */

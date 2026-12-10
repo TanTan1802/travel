@@ -738,7 +738,18 @@
     "Muốn tránh, bạn có thể bỏ điểm này khi tùy chỉnh lịch trình.": "避けたい場合は、行程のカスタマイズでこの場所を外してください。",
     "Đoàn đông": "大人数",
     "Tất cả về du lịch bền vững": "サステナブルな旅のすべて",
-    "ga {station}": "{station}駅"
+    "ga {station}": "{station}駅",
+    "Có lựa chọn cộng đồng": "地域運営の宿あり",
+    "Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá": "地元の人が運営する宿あり（Việt Travel評価）",
+    "Chỗ ở có chứng nhận": "認証宿泊施設",
+    "Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh": "独立機関のサステナビリティ認証を持つ宿あり（Việt Travel確認済み）",
+    "Có chỗ ở có chứng nhận": "認証宿泊施設あり",
+    "Chỗ ở xanh: tất cả": "グリーンな宿：すべて",
+    "Đi trái mùa: đầu hoặc cuối mùa đẹp": "オフピーク旅行：ベストシーズンの始めか終わり",
+    "Tháng {m} là tháng đầu hoặc cuối mùa đẹp của các điểm dưới đây (theo thời điểm đẹp Việt Travel ghi cho từng nơi). Đi lúc này thời tiết vẫn hợp, lại giãn bớt khách khỏi giữa mùa – nhẹ hơn cho điểm đến và cho bạn. Tránh trùng nghỉ Tết, 30/4 – 1/5, 2/9 nếu muốn vắng.": "{m}は以下の目的地のベストシーズンの最初か最後の月です。天気は良く、シーズン中盤の混雑を避けられます。静かに過ごしたいならテト、4/30–5/1、9/2の連休は避けましょう。",
+    "đầu mùa": "シーズン初め",
+    "cuối mùa": "シーズン終わり",
+    "Đi trái mùa": "オフピーク"
   },
   "html": {
     "Vùng miền": "地域",
@@ -871,7 +882,8 @@
     "Đóng bộ lọc": "絞り込みを閉じる",
     "Xem kết quả": "結果を見る",
     "Lọc theo CO₂ khi đến": "到着時のCO₂で絞り込む",
-    "Bền vững": "サステナビリティ"
+    "Bền vững": "サステナビリティ",
+    "Lọc theo chỗ ở xanh": "グリーンな宿で絞り込み"
   },
   "regions": {
     "bac": "北部ベトナム",

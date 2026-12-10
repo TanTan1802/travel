@@ -159,6 +159,44 @@ const MONTH_NOTES = {
 }
 
 const monthDestinations = m => DESTINATIONS.filter(d => d.bestMonths.includes(m)).sort((a, b) => b.rating - a.rating)
+/*
+ * "Đi trái mùa": tháng đầu / cuối của mỗi đoạn mùa đẹp (bestMonths, vòng qua năm) – thời tiết vẫn hợp đi,
+ * giãn khách khỏi giữa mùa. Chỉ xét đoạn dài ≥ SHOULDER_MIN_SEASON tháng để "đầu" và "cuối" khác "giữa mùa".
+ */
+const SHOULDER_MIN_SEASON = 3
+function seasonEdges(months) {
+    const set = new Set(months || [])
+    if (set.size >= 12) return { start: [], end: [] }
+    const prev = x => (x === 1 ? 12 : x - 1)
+    const next = x => (x === 12 ? 1 : x + 1)
+    const start = []
+    const end = []
+    for (const m of set) {
+        if (set.has(prev(m))) continue
+        let len = 1
+        let last = m
+        while (set.has(next(last))) { last = next(last); len++ }
+        if (len >= SHOULDER_MIN_SEASON) { start.push(m); end.push(last) }
+    }
+    return { start, end }
+}
+const shoulderDestinations = m => DESTINATIONS
+    .map(d => { const e = seasonEdges(d.bestMonths); return [d, e.start.includes(m) ? 'start' : e.end.includes(m) ? 'end' : ''] })
+    .filter(([, edge]) => edge)
+    .sort((a, b) => b[0].rating - a[0].rating)
+
+function monthShoulderHtml(m) {
+    const list = shoulderDestinations(m)
+    if (!list.length) return ''
+    return `
+                    <section class="guide-section" id="trai-mua">
+                        <h2 class="guide-section__title">${t('Đi trái mùa: đầu hoặc cuối mùa đẹp')}</h2>
+                        <p>${t('Tháng {m} là tháng đầu hoặc cuối mùa đẹp của các điểm dưới đây (theo thời điểm đẹp Việt Travel ghi cho từng nơi). Đi lúc này thời tiết vẫn hợp, lại giãn bớt khách khỏi giữa mùa – nhẹ hơn cho điểm đến và cho bạn. Tránh trùng nghỉ Tết, 30/4 – 1/5, 2/9 nếu muốn vắng.', { m: monthLabel(m) })}</p>
+                        <ul class="guide-section__list">
+                            ${list.map(([d, edge]) => `<li><a href="${destinationUrl(d.id)}"><strong>${d.name}</strong></a> – <em>${edge === 'start' ? t('đầu mùa') : t('cuối mùa')}</em>. ${t('Thời điểm đẹp: {time}.', { time: d.bestTime })}</li>`).join('')}
+                        </ul>
+                    </section>`
+}
 const monthEvents = m => EVENTS.filter(e => eventInMonth(e, m)).sort((a, b) => eventMonths(a)[0] - eventMonths(b)[0])
 
 function monthTitle(m) {
@@ -188,7 +226,7 @@ function monthPage(m) {
         <div class="guide container">
             <aside class="guide__toc">
                 <strong>${t('Theo miền')}</strong>
-                <ol>${byRegion.map(([r, list]) => `<li><a href="#${REGION_SLUGS[r]}">${REGIONS[r]} (${list.length})</a></li>`).join('')}${events.length ? `<li><a href="#le-hoi">${t('Lễ hội & lưu ý')}</a></li>` : ''}</ol>
+                <ol>${byRegion.map(([r, list]) => `<li><a href="#${REGION_SLUGS[r]}">${REGIONS[r]} (${list.length})</a></li>`).join('')}${shoulderDestinations(m).length ? `<li><a href="#trai-mua">${t('Đi trái mùa')}</a></li>` : ''}${events.length ? `<li><a href="#le-hoi">${t('Lễ hội & lưu ý')}</a></li>` : ''}</ol>
             </aside>
             <article class="guide__body">
                 ${byRegion.map(([r, list]) => `
@@ -199,6 +237,7 @@ function monthPage(m) {
                         </ul>
                     </section>
                 `).join('')}
+                ${monthShoulderHtml(m)}
                 ${events.length ? `
                     <section class="guide-section" id="le-hoi">
                         <h2 class="guide-section__title">${t('Lễ hội & lưu ý trong tháng {m}', { m: monthLabel(m) })}</h2>

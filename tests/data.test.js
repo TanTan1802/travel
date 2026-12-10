@@ -1283,3 +1283,47 @@ test('tuần 2 bền vững: cờ "không khai thác động vật" khớp lịc
     assert.match(read('tieu-chi-badge/index.html'), /Không khai thác động vật[\s\S]*Nhóm nhỏ/)
     assert.match(read('sitemap.xml'), /\/ben-vung\//)
 })
+
+test('tuần 3 bền vững: badge cộng đồng / chứng nhận theo chỗ ở còn hiệu lực, bộ lọc chỉ hiện khi đủ 3, đi trái mùa', () => {
+    const vm = require('vm')
+    const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const src = read('assets/js/components.js')
+    const start = src.indexOf('const CERT_SCHEMES')
+    const code = src.slice(start, src.indexOf('function destinationCard(', start))
+    const cert = (scheme, verifiedAt) => ({ scheme, verifiedAt, proof: 'https://example.org/x', verifiedBy: 'Việt Travel' })
+    const PLACES = {
+        'sa-pa': { stays: [{ type: 'homestay', name: 'Nhà A', certifications: [cert('cong-dong', '2026-10')] }] },
+        'hoi-an': { stays: [{ type: 'hotel', name: 'KS B', certifications: [cert('green-key', '2026-06'), cert('cong-dong', '2025-01')] }] },
+    }
+    const ctx = { PLACES, LANG: 'vi', t: (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) }
+    vm.createContext(ctx)
+    vm.runInContext(`const placesOf = id => PLACES[id] || null; const pickLang = p => (Array.isArray(p) ? p[0] : p);
+        ${code}; Object.assign(this, { destGreen, destinationBadges })`, ctx)
+    const today = new Date(2026, 11, 3)
+    assert.deepEqual({ ...ctx.destGreen('sa-pa', today) }, { certified: '', community: '2027-09' })
+    assert.deepEqual({ ...ctx.destGreen('hoi-an', today) }, { certified: '2027-05', community: '' }, 'đánh giá cộng đồng quá 12 tháng bị bỏ')
+    assert.deepEqual({ ...ctx.destGreen('ha-noi', today) }, { certified: '', community: '' })
+    /* Dữ liệu sinh sẵn (trang không nạp PLACES): tháng đã qua thì coi như hết */
+    const ctx2 = { DEST_GREEN: { 'sa-pa': { community: '2026-11' }, 'hoi-an': { certified: '2027-05' } }, LANG: 'vi', t: s => s }
+    vm.createContext(ctx2)
+    vm.runInContext(`const placesOf = () => null; const pickLang = p => p; ${code}; Object.assign(this, { destGreen })`, ctx2)
+    assert.equal(ctx2.destGreen('sa-pa', today).community, '')
+    assert.equal(ctx2.destGreen('hoi-an', today).certified, '2027-05')
+    /* Badge trên thẻ điểm đến */
+    const badges = ctx.destinationBadges({ id: 'sa-pa' }).join('')
+    assert.match(badges, /Có lựa chọn cộng đồng/)
+    /* Hiện chưa có đối tác xác minh: DEST_GREEN rỗng, ô lọc chỉ bật khi ≥ 3 điểm đến */
+    assert.match(read('assets/js/data/dest-costs.js'), /const DEST_GREEN = \{/)
+    assert.match(read('assets/js/home.js'), /GREEN_FILTER_MIN = 3/)
+    assert.match(read('index.html'), /<label class="month-filter month-filter--eco" hidden>\s*<i class="ri-community-line"><\/i>\s*<select id="green-filter"/)
+    assert.match(read('tieu-chi-badge/index.html'), /Có lựa chọn cộng đồng[\s\S]*Chỗ ở có chứng nhận/)
+    /* Đi trái mùa: Sa Pa (9 – 11) là đầu mùa tháng 9, cuối mùa tháng 11, không có ở tháng 10; Ninh Bình (5 – 6) quá ngắn */
+    const section = m => (read(`thang/${m}/index.html`).match(/<section class="guide-section" id="trai-mua">[\s\S]*?<\/section>/) || [''])[0]
+    assert.match(section(9), /Sa Pa<\/strong><\/a> – <em>đầu mùa/)
+    assert.match(section(11), /Sa Pa<\/strong><\/a> – <em>cuối mùa/)
+    assert.doesNotMatch(section(10), /Sa Pa</)
+    assert.doesNotMatch(section(5) + section(6), /Ninh Bình</)
+    assert.match(section(11), /Buôn Ma Thuột<\/strong><\/a> – <em>đầu mùa/, 'mùa vòng qua năm (11 – 3)')
+    assert.match(section(3), /Buôn Ma Thuột<\/strong><\/a> – <em>cuối mùa/)
+    assert.match(read('en/thang/9/index.html'), /Travel off-peak/)
+})
