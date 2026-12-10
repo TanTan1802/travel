@@ -77,6 +77,7 @@ const SCRIPTS = [
     'assets/js/trek-render.js',
     'assets/js/data/tours.js',
     'assets/js/tour-render.js',
+    'assets/js/data/trust.js',
     'assets/js/legal-render.js',
     'assets/js/compare-render.js',
 ]

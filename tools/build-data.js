@@ -56,6 +56,10 @@ const DATASETS = {
         vars: { updated: 'GUIDE_UPDATED', guides: 'GUIDES' },
         doc: 'Cẩm nang du lịch: mỗi bài có slug (đường dẫn cam-nang/<slug>/), icon Remix, tiêu đề, tóm tắt, các mục\n * (đoạn văn, danh sách hoặc bảng tự sinh: months / calendar) và điểm đến liên quan. Trang do assets/js/guide-render.js dựng.',
     },
+    trust: {
+        vars: { updated: 'TRUST_UPDATED', about: 'TRUST_ABOUT', commitments: 'TRUST_COMMITMENTS', badgeRules: 'TRUST_BADGE_RULES', hub: 'TRUST_HUB' },
+        doc: 'Văn bản trang Về Việt Travel, Cam kết, quy tắc badge và trang Bền vững (sửa được trong trang quản trị).\n * Chỗ giữ {dest} {tours} {link:<slug>} {issues} {privacy}… do assets/js/legal-render.js điền lúc build.',
+    },
     /* Không bắt buộc: chưa có data/routes.json thì ROUTES = null (trình lập kế hoạch ước tính theo đường chim bay) */
     routes: {
         whole: 'ROUTES',
@@ -237,6 +241,27 @@ function guideChecks(data) {
     return errors
 }
 
+/* Trang tin cậy: chỉ dùng chỗ giữ đã biết, link tới trang tin cậy có thật, trải nghiệm không ở tương lai */
+const TRUST_SLUGS = ['ben-vung', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']
+const TRUST_TOKENS = ['dest', 'tours', 'treks', 'guides', 'events', 'issues', 'privacy']
+function trustChecks(data) {
+    const errors = []
+    const dests = new Set(data.destinations.destinations.map(d => d.id))
+    const thisMonth = new Date().toISOString().slice(0, 7)
+    const { about, commitments, badgeRules, hub } = data.trust
+    const texts = [...about, ...commitments].flatMap(s => [s.title, ...s.items.flatMap(x => (Array.isArray(x) ? [x] : [x.affiliate, x.noAffiliate]))])
+        .concat(badgeRules, hub.does, hub.notYet, hub.experiences.flatMap(x => [x.title, x.text]))
+    texts.flat().forEach(text => [...text.matchAll(/\{([^}]*)\}/g)].forEach(([tok, inner]) => {
+        const link = inner.match(/^link:(.+)$/)
+        if (link ? !TRUST_SLUGS.includes(link[1]) : !TRUST_TOKENS.includes(inner)) errors.push(`trust: chỗ giữ ${tok} không hợp lệ trong "${text.slice(0, 50)}…"`)
+    }))
+    hub.experiences.forEach(x => {
+        if (x.dest && !dests.has(x.dest)) errors.push(`trust.hub.experiences · ${x.title[0]}: điểm đến ${x.dest} không tồn tại`)
+        if (x.month > thisMonth) errors.push(`trust.hub.experiences · ${x.title[0]}: tháng ${x.month} ở tương lai`)
+    })
+    return errors
+}
+
 function loadAndValidate() {
     const ajv = createValidator()
     const data = {}
@@ -255,7 +280,7 @@ function loadAndValidate() {
         data[name] = json
     }
     if (!errors.length) errors.push(...crossChecks(data))
-    if (!errors.length) errors.push(...trekChecks(data), ...guideChecks(data), ...tourChecks(data))
+    if (!errors.length) errors.push(...trekChecks(data), ...guideChecks(data), ...tourChecks(data), ...trustChecks(data))
 
     /* Giao diện & mùa: tools/build.js đọc thẳng data/site.json (trình duyệt không cần cả file) */
     const site = readJson(path.join(DATA_DIR, 'site.json'))
