@@ -1327,3 +1327,25 @@ test('tuần 3 bền vững: badge cộng đồng / chứng nhận theo chỗ �
     assert.match(section(3), /Buôn Ma Thuột<\/strong><\/a> – <em>cuối mùa/)
     assert.match(read('en/thang/9/index.html'), /Travel off-peak/)
 })
+
+test('tuần 4 bền vững: bài Đi tàu & Đi trái mùa từ dữ liệu, hộp Đi có trách nhiệm, bộ đếm tắt khi chưa cấu hình', () => {
+    const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const rail = JSON.parse(read('assets/js/data/dest-costs.js').match(/const DEST_RAIL = (.*)/)[1])
+    const tau = read('cam-nang/di-tau-khap-viet-nam/index.html')
+    const rows = tau.match(/<table class="compare-table">[\s\S]*?<\/table>/)[0].match(/<tr>\s*<th scope="row">/g)
+    assert.equal(rows.length, Object.keys(rail).length, 'mỗi điểm có ga một dòng')
+    assert.match(tau, /Lào Cai<\/td>/)
+    assert.match(tau, /kg CO₂e<\/td>/)
+    const traiMua = read('cam-nang/di-trai-mua/index.html')
+    assert.equal((traiMua.match(/#trai-mua">Tháng/g) || []).length, 12)
+    assert.match(traiMua, /Tháng chín<\/a><\/th>\s*<td>[^<]*<a[^>]*>Sa Pa<\/a>|Tháng 9<\/a><\/th>\s*<td>[\s\S]*?Sa Pa/)
+    /* Hộp cuối mọi bài cẩm nang */
+    const { guides } = JSON.parse(read('data/guides.json'))
+    for (const g of guides) assert.match(read(`cam-nang/${g.slug}/index.html`), /class="responsible-box"[\s\S]*href="ben-vung\/index.html"|class="responsible-box"[\s\S]*ben-vung\/index.html/, g.slug)
+    assert.match(read('en/cam-nang/di-tau-khap-viet-nam/index.html'), /Travel responsibly|Đi có trách nhiệm/)
+    /* Đo lường: tắt mặc định, chính sách bảo mật chỉ nói khi bật */
+    const cfg = read('assets/js/config.js')
+    assert.match(cfg, /metricsEndpoint: ''/)
+    assert.doesNotMatch(read('chinh-sach-bao-mat/index.html'), /Đếm lượt dùng tính năng xanh/)
+    assert.match(read('assets/js/main.js'), /metric\('train-switch'\)/)
+})

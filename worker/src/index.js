@@ -4,9 +4,14 @@
  */
 import Anthropic from '@anthropic-ai/sdk'
 import { handleRequest, corsHeaders } from './handler.js'
+import { handleMetric } from './metrics.js'
 
 export default {
     async fetch(request, env) {
+        if (new URL(request.url).pathname === '/metric') {
+            const cors = { ...corsHeaders(request, env), 'access-control-allow-methods': 'GET, POST, OPTIONS' }
+            return handleMetric(request, env, cors)
+        }
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY })
         try {
             return await handleRequest(request, env, client)

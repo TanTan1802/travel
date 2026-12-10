@@ -20,6 +20,13 @@ const SITE_CONFIG = {
     assistantEndpoint: '',
 
     /*
+     * Đếm số lần dùng tính năng xanh (bấm badge, dùng bộ lọc xanh, đổi chặng sang tàu) – chỉ cộng dồn theo tháng,
+     * không gửi trang, IP hay mã người dùng. URL dạng "https://<worker trợ lý>/metric" (xem worker/README.md).
+     * Để trống: không gửi gì.
+     */
+    metricsEndpoint: '',
+
+    /*
      * Bình luận qua Giscus (lưu trong GitHub Discussions của repo).
      * 1. Bật Discussions cho repo và cài app https://github.com/apps/giscus
      * 2. Vào https://giscus.app, nhập repo → copy data-repo-id, data-category, data-category-id vào đây.

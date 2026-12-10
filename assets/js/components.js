@@ -124,6 +124,17 @@ function destinationBadges(d) {
     ].filter(Boolean)
 }
 
+/*
+ * Đếm tổng hợp lượt dùng tính năng xanh: chỉ gửi tên sự kiện (không trang, không mã người dùng) tới
+ * SITE_CONFIG.metricsEndpoint; để trống thì không gửi. text/plain để không cần preflight CORS.
+ */
+const METRIC_EVENTS = ['badge', 'green-filter', 'train-switch']
+function trackMetric(e) {
+    const url = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.metricsEndpoint
+    if (!url || !METRIC_EVENTS.includes(e) || typeof navigator === 'undefined' || !navigator.sendBeacon) return false
+    try { return navigator.sendBeacon(url, new Blob([JSON.stringify({ e })], { type: 'text/plain' })) } catch { return false }
+}
+
 /* Thẻ chỉ hiện tối đa 2 badge, phần còn lại gộp thành "+n" */
 const BADGES_ON_CARD = 2
 const badgeRow = (badges, cls) => (badges.length ? `<div class="${cls}">${badges.slice(0, BADGES_ON_CARD).join('')}${badges.length > BADGES_ON_CARD ? `<span class="eco-badge eco-badge--more">+${badges.length - BADGES_ON_CARD}</span>` : ''}</div>` : '')

@@ -31,6 +31,10 @@ function privacySections({ analytics }) {
             P('Site dùng Cloudflare Web Analytics để đếm lượt xem: trang được xem, trang dẫn tới, quốc gia, loại thiết bị và trình duyệt – ở dạng tổng hợp.', 'The site uses Cloudflare Web Analytics to count visits: pages viewed, referring site, country, device and browser type – in aggregate.'),
             P('Công cụ này không dùng cookie, không lưu dấu vân tay trình duyệt và không theo dõi bạn qua các site khác.', 'It sets no cookies, does no browser fingerprinting and does not track you across other sites.'),
         ]]] : []),
+        ...(cfg.metricsEndpoint ? [[P('Đếm lượt dùng tính năng xanh', 'Counting use of green features'), [
+            P('Khi bạn bấm badge bền vững, dùng bộ lọc đi tàu / ít CO₂ / chỗ ở xanh hoặc đổi chặng sang tàu, trình duyệt gửi đúng tên hành động đó tới máy chủ của Việt Travel để cộng vào số đếm của tháng.', 'When you click a sustainability badge, use the train / low-CO₂ / green-stay filters or switch a leg to the train, your browser sends just the name of that action to Viet Travel’s server, which adds it to the month’s count.'),
+            P('Không gửi trang bạn đang xem, không lưu địa chỉ IP, thời điểm hay bất cứ mã nào gắn với bạn – chỉ có con số tổng.', 'The page you are on is not sent, and no IP address, timestamp or identifier is stored – only the totals.'),
+        ]]] : []),
         [P('Vị trí của bạn', 'Your location'), [
             P('Nút "Gần tôi" xin quyền vị trí để xếp điểm đến theo khoảng cách. Việc tính toán diễn ra trên máy bạn; vị trí không được gửi đi hay lưu lại. Bạn có thể từ chối mà vẫn dùng site bình thường.', 'The "Near me" button asks for your location to sort destinations by distance. The calculation happens on your device; your location is never sent or stored. You can decline and still use the site.'),
         ]],

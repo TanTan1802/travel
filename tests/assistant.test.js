@@ -85,3 +85,25 @@ test('dữ liệu cho trợ lý (worker/src/knowledge.js) khớp dữ liệu hi�
     assert.equal(knowledge, knowledgeText(), 'knowledge.js cũ – chạy npm run build')
     assert.ok(!/\d{4}-\d{2}-\d{2}T/.test(file), 'không chứa thời điểm build (để prompt caching dùng lại được)')
 })
+
+test('bộ đếm tính năng xanh: chỉ nhận sự kiện cho phép, cộng theo tháng, không lưu gì khác', async () => {
+    const { handleMetric } = await import('../worker/src/metrics.js')
+    const store = new Map()
+    const env = { METRICS: { get: async k => store.get(k) ?? null, put: async (k, v) => { store.set(k, v) } } }
+    const now = new Date(Date.UTC(2026, 11, 10))
+    const post = body => new Request('https://w.example/metric', { method: 'POST', headers: { 'content-type': 'text/plain' }, body })
+    assert.equal((await handleMetric(post('{"e":"badge"}'), env, {}, now)).status, 204)
+    await handleMetric(post('{"e":"badge"}'), env, {}, now)
+    await handleMetric(post('{"e":"train-switch"}'), env, {}, now)
+    assert.equal((await handleMetric(post('{"e":"x"}'), env, {}, now)).status, 400)
+    assert.equal((await handleMetric(post('không phải json'), env, {}, now)).status, 400)
+    assert.deepEqual([...store.entries()], [['2026-12:badge', '2'], ['2026-12:train-switch', '1']])
+    const res = await handleMetric(new Request('https://w.example/metric'), env, {}, now)
+    const body = await res.json()
+    assert.equal(body.enabled, true)
+    assert.deepEqual(body.counts['2026-12'], { badge: 2, 'green-filter': 0, 'train-switch': 1 })
+    assert.deepEqual(body.counts['2026-11'], { badge: 0, 'green-filter': 0, 'train-switch': 0 })
+    /* Chưa gắn KV: nhận nhưng không làm gì */
+    assert.equal((await handleMetric(post('{"e":"badge"}'), {}, {}, now)).status, 204)
+    assert.equal((await (await handleMetric(new Request('https://w.example/metric'), {}, {}, now)).json()).enabled, false)
+})

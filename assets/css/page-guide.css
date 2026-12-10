@@ -1213,3 +1213,53 @@ body.dark-theme .month-nav__prevnext a {
 #chua-co .guide-section__list {
   margin-bottom: 1rem;
 }
+
+/* Hộp "Đi có trách nhiệm" cuối bài cẩm nang */
+.responsible-box {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--eco-border);
+  border-radius: var(--radius, 1rem);
+  background-color: var(--eco-bg);
+}
+
+.responsible-box__title {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .75rem;
+  font-size: var(--h3-font-size);
+  color: var(--title-color);
+}
+
+.responsible-box__title i {
+  color: var(--eco-color);
+}
+
+.responsible-box__list {
+  display: grid;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.responsible-box__list li {
+  display: flex;
+  gap: .5rem;
+  align-items: flex-start;
+}
+
+.responsible-box__list i {
+  margin-top: .2rem;
+  color: var(--eco-color);
+}
+
+.responsible-box__more {
+  margin-top: .75rem;
+  font-size: var(--small-font-size);
+}
+
+.responsible-box__more a {
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}

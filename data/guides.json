@@ -1,6 +1,6 @@
 {
   "$schema": "./schema/guides.schema.json",
-  "updated": "2026-11",
+  "updated": "2026-12",
   "guides": [
     {
       "slug": "thoi-diem-du-lich",
@@ -878,6 +878,144 @@
         "nha-trang",
         "da-nang",
         "da-lat"
+      ]
+    },
+    {
+      "slug": "di-tau-khap-viet-nam",
+      "icon": "ri-train-line",
+      "title": [
+        "Đi tàu khắp Việt Nam",
+        "Travelling Vietnam by train"
+      ],
+      "summary": [
+        "Những điểm đến đi tàu tới được, thời gian và lượng CO₂ khi đi tàu từ Hà Nội, TP. Hồ Chí Minh, cách chọn chỗ và mua vé.",
+        "Destinations you can reach by train, journey times and CO₂ from Hanoi and Ho Chi Minh City, and how to choose seats and buy tickets."
+      ],
+      "sections": [
+        {
+          "heading": [
+            "Vì sao nên đi tàu",
+            "Why take the train"
+          ],
+          "paragraphs": [
+            [
+              "Trên cùng một quãng đường, tàu hỏa phát thải ít hơn máy bay nhiều lần (bảng dưới ghi con số cụ thể). Tàu chạy dọc tuyến Thống Nhất qua nhiều điểm đến miền Trung, ngắm cảnh đèo Hải Vân, ven biển – và chuyến tàu đêm giường nằm thay được một đêm phòng.",
+              "Over the same distance a train emits several times less than a plane (the table below gives the figures). The North–South line passes many central destinations and coastal scenery such as the Hai Van Pass – and a sleeper night train replaces a night in a hotel."
+            ]
+          ]
+        },
+        {
+          "heading": [
+            "Điểm đến đi tàu tới được",
+            "Destinations reachable by train"
+          ],
+          "widget": "rail"
+        },
+        {
+          "heading": [
+            "Chọn chỗ và mua vé",
+            "Choosing a seat and buying tickets"
+          ],
+          "list": [
+            [
+              "Chặng ban ngày: ghế mềm điều hòa là đủ. Chặng đêm: giường nằm khoang 4 (yên tĩnh hơn) hoặc khoang 6 (rẻ hơn).",
+              "Daytime legs: an air-conditioned soft seat is enough. Overnight: a 4-berth cabin (quieter) or 6-berth (cheaper)."
+            ],
+            [
+              "Mua vé trên dsvn.vn hoặc tại ga; vé ghi tên hành khách nên mang giấy tờ tùy thân khớp tên khi lên tàu.",
+              "Buy on dsvn.vn or at the station; tickets carry the passenger's name, so bring matching ID when boarding."
+            ],
+            [
+              "Dịp Tết, lễ 30/4 – 1/5, 2/9 và hè vé hết sớm – đặt trước càng sớm càng tốt.",
+              "Around Tet, 30 April – 1 May, 2 September and in summer tickets sell out early – book as far ahead as you can."
+            ]
+          ]
+        },
+        {
+          "heading": [
+            "Kết hợp tàu với xe, tàu cao tốc",
+            "Combining the train with road and boat"
+          ],
+          "list": [
+            [
+              "Sa Pa: tàu Hà Nội – Lào Cai rồi đi xe lên núi.",
+              "Sa Pa: train from Hanoi to Lao Cai, then a road transfer up the mountain."
+            ],
+            [
+              "Đảo (Lý Sơn, Phú Quý): tàu tới ga gần cảng nhất trong bảng, rồi lên tàu cao tốc ra đảo.",
+              "Islands (Ly Son, Phu Quy): train to the station nearest the port in the table, then a speedboat."
+            ],
+            [
+              "Lên kế hoạch nhiều điểm: trang kế hoạch tự gợi ý tàu cho chặng có ga và ghi CO₂ từng chặng.",
+              "Multi-stop trips: the planner suggests the train where there is a station and shows CO₂ for each leg."
+            ]
+          ]
+        }
+      ],
+      "related": [
+        "sa-pa",
+        "hue",
+        "da-nang",
+        "nha-trang"
+      ]
+    },
+    {
+      "slug": "di-trai-mua",
+      "icon": "ri-calendar-check-line",
+      "title": [
+        "Đi trái mùa: đầu và cuối mùa đẹp",
+        "Travel off-peak: the start and end of the best season"
+      ],
+      "summary": [
+        "Tháng nào là đầu hoặc cuối mùa đẹp của từng điểm đến – đi lúc thời tiết vẫn hợp mà giãn bớt khách khỏi giữa mùa.",
+        "Which months open or close each destination's best season – go while the weather is still good and spread visitors away from mid-season."
+      ],
+      "sections": [
+        {
+          "heading": [
+            "Đi trái mùa là gì",
+            "What travelling off-peak means here"
+          ],
+          "paragraphs": [
+            [
+              "Mỗi điểm đến có một mùa đẹp kéo dài vài tháng. Việt Travel gợi ý tháng đầu và tháng cuối của mùa đó: thời tiết đã hoặc vẫn hợp đi, và chuyến đi của bạn góp phần giãn khách khỏi giữa mùa – nhẹ hơn cho môi trường và người dân nơi đó.",
+              "Every destination has a best season lasting a few months. Viet Travel suggests its first and last months: the weather is already or still good, and your trip helps spread visitors away from mid-season – easier on the environment and on local people."
+            ]
+          ]
+        },
+        {
+          "heading": [
+            "Lịch đi trái mùa 12 tháng",
+            "Off-peak calendar for the year"
+          ],
+          "widget": "shoulder"
+        },
+        {
+          "heading": [
+            "Mẹo để đi vắng hơn",
+            "Tips for a quieter trip"
+          ],
+          "list": [
+            [
+              "Tránh trùng nghỉ Tết, 30/4 – 1/5, 2/9 và hè học sinh nếu muốn vắng – xem bài Lịch nghỉ lễ.",
+              "Avoid Tet, 30 April – 1 May, 2 September and the school summer holidays if you want it quiet – see the public holidays guide."
+            ],
+            [
+              "Đi ngày thường, về trước cuối tuần.",
+              "Travel on weekdays and leave before the weekend."
+            ],
+            [
+              "Đầu và cuối mùa thời tiết có thể thất thường – xem dự báo trên trang điểm đến trước ngày đi và chừa một ngày dự phòng.",
+              "Weather can be changeable at the start and end of a season – check the forecast on the destination page before you go and keep a spare day."
+            ]
+          ]
+        }
+      ],
+      "related": [
+        "sa-pa",
+        "da-lat",
+        "phu-quoc",
+        "hoi-an"
       ]
     }
   ]

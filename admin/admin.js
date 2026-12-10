@@ -1444,7 +1444,7 @@ function toursTabs() {
 }
 
 /*==================== CẨM NANG (data/guides.json) ====================*/
-const GUIDE_WIDGETS = { '': 'Không có', calendar: 'Lịch du lịch 12 tháng (tự sinh)', months: 'Điểm đến đẹp theo từng tháng (tự sinh)' }
+const GUIDE_WIDGETS = { '': 'Không có', calendar: 'Lịch du lịch 12 tháng (tự sinh)', months: 'Điểm đến đẹp theo từng tháng (tự sinh)', budget: 'Điểm đến dưới 5 triệu (tự sinh)', family: 'Tour hợp gia đình (tự sinh)', rail: 'Điểm đến đi tàu được (tự sinh)', shoulder: 'Lịch đi trái mùa (tự sinh)' }
 const emptySection = () => ({ heading: emptyPair(), paragraphs: [], list: [], widget: '' })
 
 function toEditableGuides(data) {
@@ -2103,6 +2103,23 @@ async function loadTraffic() {
         </div>`
 }
 
+/* Tính năng xanh: số đếm tổng hợp theo tháng từ Worker /metric (SITE_CONFIG.metricsEndpoint) */
+const GREEN_METRICS = { badge: 'lần bấm badge bền vững', 'green-filter': 'lần dùng bộ lọc xanh', 'train-switch': 'lần đổi chặng sang tàu' }
+async function loadGreenMetrics() {
+    const url = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.metricsEndpoint
+    if (!url) return '<p class="muted small">Chưa bật. Làm theo mục "Đếm lượt dùng tính năng xanh" trong <code>worker/README.md</code> rồi đặt <code>metricsEndpoint</code> trong <code>assets/js/config.js</code>.</p>'
+    try {
+        const res = await fetch(url, { cache: 'no-store' })
+        const body = await res.json()
+        if (!body.enabled) return '<p class="muted small">Worker chưa gắn KV <code>METRICS</code> – xem <code>worker/README.md</code>.</p>'
+        return Object.entries(body.counts).map(([month, c]) => `
+            <h3>Tháng ${esc(month.slice(5))}/${esc(month.slice(0, 4))}</h3>
+            <div class="traffic__tiles">${Object.entries(GREEN_METRICS).map(([k, label]) => `<div class="traffic__tile"><strong>${fmtNum(c[k])}</strong><span>${label}</span></div>`).join('')}</div>`).join('')
+    } catch (err) {
+        return `<p class="muted small">Không tải được số liệu: ${esc(err.message)}</p>`
+    }
+}
+
 /*==================== CHỈ SỐ DỮ LIỆU ====================*/
 function monthsAgo(ym) {
     if (!YM_RE.test(ym || '')) return 0
@@ -2540,6 +2557,10 @@ function renderDashboard() {
             <div class="card__head"><h2>Người xem 30 ngày</h2><span class="muted small" id="traffic-updated"></span></div>
             <div id="dash-traffic"><p class="muted small"><span class="spin"></span> Đang tải số liệu…</p></div>
         </section>
+        <section class="card traffic">
+            <div class="card__head"><h2>Tính năng xanh</h2><span class="muted small">số đếm tổng hợp, không theo dõi cá nhân</span></div>
+            <div id="dash-green"><p class="muted small"><span class="spin"></span> Đang tải…</p></div>
+        </section>
         <section class="card">
             <div class="card__head"><h2>Tình trạng site</h2><a href="https://github.com/${REPO}/actions/workflows/kiem-tra-site.yml" target="_blank" rel="noopener">Lịch sử ↗</a></div>
             <div id="dash-health"><p class="muted small"><span class="spin"></span> Đang tải kết quả kiểm tra…</p></div>
@@ -2551,6 +2572,7 @@ function renderDashboard() {
     refreshPrs('dash-prs')
     loadSiteHealth().then(html => { const box = $('#dash-health'); if (box) box.innerHTML = html })
     loadTraffic().then(html => { const box = $('#dash-traffic'); if (box) box.innerHTML = html })
+    loadGreenMetrics().then(html => { const box = $('#dash-green'); if (box) box.innerHTML = html })
     loadPhotos().then(renderShellCount).catch(() => {})
 }
 
