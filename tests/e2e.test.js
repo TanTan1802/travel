@@ -1320,3 +1320,86 @@ test('trang Bền vững / tin cậy: nội dung lấy từ data/trust.json, đi
     trust.hub.does.forEach(p => assert.ok(html('ben-vung/index.html').includes(p[0])))
     assert.equal(html('ben-vung/index.html').includes('id="trai-nghiem"'), trust.hub.experiences.length > 0)
 })
+
+test('bền vững – phần còn lại: chuyến đi xanh + so sánh trước/sau, dải Khám phá, lọc CO₂ Đà Nẵng, lọc tour xanh, badge trong tìm kiếm, ô Cẩm nang, tiêu chí Eco', async () => {
+    /* Lên kế hoạch: % quãng đường bằng tàu, bấm đổi → bảng trước / sau, hoàn tác về như cũ; bản chữ có CO₂ */
+    const plan = await openPage('ke-hoach/index.html?p=ha-noi.2,hue.2,da-nang.2')
+    const p = plan.page
+    await p.waitForSelector('.planner__green')
+    const pct = () => p.textContent('.planner__green').then(s => Number(s.match(/(\d+)%/)[1]))
+    const before = await pct()
+    await p.click('.planner__green [data-action="all-train"]')
+    await p.waitForSelector('.train-compare')
+    const cells = await p.$$eval('.train-compare tbody tr', rows => rows.map(r => [...r.querySelectorAll('td')].map(td => td.textContent.trim())))
+    assert.equal(cells.length, 3)
+    assert.equal(cells[2][0], `${before}%`)
+    assert.ok(Number(cells[2][1].replace('%', '')) > before, 'sau khi đổi, % đi tàu tăng')
+    assert.equal(await pct(), Number(cells[2][1].replace('%', '')))
+    await p.click('[data-action="undo-train"]')
+    assert.equal(await p.$('.train-compare'), null)
+    assert.equal(await pct(), before)
+    const text = await p.evaluate(() => planAsText(planner.plan))
+    assert.match(text, /Phát thải khi di chuyển: .+ \/ người/)
+    assert.match(text, /Cách tính: http.+cach-tinh-chi-phi\/index\.html#co2/)
+    assert.deepEqual(plan.errors, [])
+    await plan.close()
+
+    /* Trang chủ: dải giới thiệu; bấm số điểm đi tàu bật bộ lọc; lọc Ít CO₂ từ Đà Nẵng */
+    const home = await openPage('index.html')
+    const h = home.page
+    await h.waitForSelector('#explore-intro:not([hidden])')
+    const rail = await h.evaluate(() => DESTINATIONS.filter(d => railStationOf(d.id)).length)
+    assert.match(await h.textContent('#explore-intro'), new RegExp(`${rail} điểm đi tàu được`))
+    assert.ok(await h.$('#explore-intro a[href*="tieu-chi-badge/"]'))
+    await h.click('#explore-intro [data-rail-on]')
+    assert.equal(await h.getAttribute('#rail-filter', 'aria-pressed'), 'true')
+    assert.equal(await h.getAttribute('#dest-grid', 'data-results'), String(rail))
+    await h.click('#rail-filter')
+    await h.selectOption('#co2-filter', 'da-nang')
+    const dn = await h.evaluate(() => Object.values(DEST_CO2).filter(v => v[2] > 0 && v[2] <= CO2_MAX_KG).length)
+    assert.ok(dn >= 3)
+    assert.equal(await h.getAttribute('#dest-grid', 'data-results'), String(dn))
+    assert.deepEqual(home.errors, [])
+    await home.close()
+
+    /* Tour: lọc Tour xanh */
+    const tour = await openPage('tour/index.html')
+    await tour.page.waitForSelector('#tour-filter:not([hidden])')
+    const visible = () => tour.page.$$eval('[data-tour-style]', c => c.filter(x => !x.hidden).length)
+    const all = await visible()
+    await tour.page.selectOption('#tour-filter [name="green"]', 'animal')
+    const animal = await tour.page.$$eval('[data-tour-green]', c => c.filter(x => x.dataset.tourGreen.split(' ').includes('animal')).length)
+    assert.equal(await visible(), animal)
+    assert.ok(animal > 0 && animal < all)
+    assert.deepEqual(tour.errors, [])
+    await tour.close()
+
+    /* Tìm kiếm: icon badge cạnh kết quả; trang Cẩm nang có ô Du lịch bền vững */
+    const guide = await openPage('cam-nang/index.html')
+    const g = guide.page
+    assert.ok(await g.$('.guides__eco[href*="ben-vung/"]'))
+    await g.keyboard.press('/')
+    await g.waitForSelector('.search:not([hidden])')
+    await g.fill('.search__input', 'Huế')
+    await g.waitForSelector('.search__item')
+    assert.ok(await g.$('.search__item .search__badges i[aria-label="Đi tàu được"]'), 'Huế có ga tàu → icon Đi tàu được')
+    assert.deepEqual(guide.errors, [])
+    await guide.close()
+
+    /* Tiêu chí badge: tiêu chí Eco và Cộng đồng lấy từ data/trust.json */
+    const fs = require('fs')
+    const path = require('path')
+    const trust = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/trust.json'), 'utf8'))
+    const html = fs.readFileSync(path.join(__dirname, '..', 'tieu-chi-badge/index.html'), 'utf8')
+    assert.match(html, new RegExp(`Đạt ít nhất 3/${trust.selfCriteria.eco.length} tiêu chí`))
+    trust.selfCriteria.eco.concat(trust.selfCriteria.community).forEach(x => assert.ok(html.includes(x[0]), x[0]))
+})
+
+test('Khám phá: ô lọc chỗ ở xanh ẩn hẳn khi chưa đủ dữ liệu', async () => {
+    const { page, errors, close } = await openPage('index.html')
+    const label = await page.$('#green-filter')
+    const hidden = await label.evaluate(el => el.parentElement.hidden)
+    assert.equal(await label.evaluate(el => getComputedStyle(el.parentElement).display === 'none'), hidden)
+    assert.deepEqual(errors, [])
+    await close()
+})

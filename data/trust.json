@@ -193,6 +193,44 @@
       "Businesses wanting to be assessed, or anyone who finds a badge no longer accurate: open an Issue at {issues} with evidence."
     ]
   ],
+  "selfCriteria": {
+    "eco": [
+      [
+        "Không dùng đồ nhựa dùng một lần trong phòng (chai nước, bàn chải, túi…).",
+        "No single-use plastics in rooms (water bottles, toothbrushes, bags…)."
+      ],
+      [
+        "Có xử lý nước thải hoặc phân loại rác.",
+        "Treats wastewater or sorts its waste."
+      ],
+      [
+        "Dùng năng lượng tái tạo (ví dụ điện mặt trời, nước nóng năng lượng mặt trời).",
+        "Uses renewable energy (for example solar power or solar water heating)."
+      ],
+      [
+        "Ít nhất 50% thực phẩm mua tại địa phương.",
+        "At least 50% of food is bought locally."
+      ],
+      [
+        "Giới hạn số khách để không quá tải nơi ở và cộng đồng xung quanh.",
+        "Limits guest numbers so the place and the surrounding community are not overloaded."
+      ]
+    ],
+    "community": [
+      [
+        "Chủ hoặc người vận hành là người địa phương.",
+        "The owner or operator is a local person."
+      ],
+      [
+        "Có giấy phép hộ kinh doanh hoặc là hợp tác xã.",
+        "Holds a household business licence or is a cooperative."
+      ],
+      [
+        "Việt Travel xác minh trực tiếp hoặc qua gọi video, ghi tháng xác minh.",
+        "Verified by Viet Travel in person or by video call, with the month of verification recorded."
+      ]
+    ]
+  },
   "hub": {
     "does": [
       [

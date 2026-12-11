@@ -57,7 +57,7 @@ const DATASETS = {
         doc: 'Cẩm nang du lịch: mỗi bài có slug (đường dẫn cam-nang/<slug>/), icon Remix, tiêu đề, tóm tắt, các mục\n * (đoạn văn, danh sách hoặc bảng tự sinh: months / calendar) và điểm đến liên quan. Trang do assets/js/guide-render.js dựng.',
     },
     trust: {
-        vars: { updated: 'TRUST_UPDATED', about: 'TRUST_ABOUT', commitments: 'TRUST_COMMITMENTS', badgeRules: 'TRUST_BADGE_RULES', hub: 'TRUST_HUB' },
+        vars: { updated: 'TRUST_UPDATED', about: 'TRUST_ABOUT', commitments: 'TRUST_COMMITMENTS', badgeRules: 'TRUST_BADGE_RULES', selfCriteria: 'TRUST_SELF_CRITERIA', hub: 'TRUST_HUB' },
         doc: 'Văn bản trang Về Việt Travel, Cam kết, quy tắc badge và trang Bền vững (sửa được trong trang quản trị).\n * Chỗ giữ {dest} {tours} {link:<slug>} {issues} {privacy}… do assets/js/legal-render.js điền lúc build.',
     },
     /* Không bắt buộc: chưa có data/routes.json thì ROUTES = null (trình lập kế hoạch ước tính theo đường chim bay) */
@@ -250,7 +250,7 @@ function trustChecks(data) {
     const thisMonth = new Date().toISOString().slice(0, 7)
     const { about, commitments, badgeRules, hub } = data.trust
     const texts = [...about, ...commitments].flatMap(s => [s.title, ...s.items.flatMap(x => (Array.isArray(x) ? [x] : [x.affiliate, x.noAffiliate]))])
-        .concat(badgeRules, hub.does, hub.notYet, hub.experiences.flatMap(x => [x.title, x.text]))
+        .concat(badgeRules, data.trust.selfCriteria.eco, data.trust.selfCriteria.community, hub.does, hub.notYet, hub.experiences.flatMap(x => [x.title, x.text]))
     texts.flat().forEach(text => [...text.matchAll(/\{([^}]*)\}/g)].forEach(([tok, inner]) => {
         const link = inner.match(/^link:(.+)$/)
         if (link ? !TRUST_SLUGS.includes(link[1]) : !TRUST_TOKENS.includes(inner)) errors.push(`trust: chỗ giữ ${tok} không hợp lệ trong "${text.slice(0, 50)}…"`)

@@ -524,11 +524,11 @@ function initBudgetFilter() {
 }
 
 /*
- * "Ít CO₂": cách đi ít phát thải nhất từ Hà Nội / TP.HCM ≤ CO2_MAX_KG / người, một chiều (DEST_CO2 sinh khi build theo
+ * "Ít CO₂": cách đi ít phát thải nhất từ Hà Nội / TP.HCM / Đà Nẵng ≤ CO2_MAX_KG / người, một chiều (DEST_CO2 sinh khi build theo
  * hệ số đã công bố; điểm chỉ có số liệu tính một phần – có đoạn tàu thủy – không được tính là "ít CO₂").
  */
 const CO2_MAX_KG = 15
-const CO2_HUB_INDEX = { 'ha-noi': 0, 'sai-gon': 1 }
+const CO2_HUB_INDEX = { 'ha-noi': 0, 'sai-gon': 1, 'da-nang': 2 }
 function lowCo2(id) {
     if (!exploreState.co2) return true
     const kg = typeof DEST_CO2 !== 'undefined' && DEST_CO2[id] ? DEST_CO2[id][CO2_HUB_INDEX[exploreState.co2]] : null
@@ -542,6 +542,7 @@ function initCo2Filter() {
         ['', t('CO₂ khi đến: mọi mức')],
         ['ha-noi', t('Ít CO₂ từ Hà Nội (≤ {kg} kg)', { kg: CO2_MAX_KG })],
         ['sai-gon', t('Ít CO₂ từ TP.HCM (≤ {kg} kg)', { kg: CO2_MAX_KG })],
+        ['da-nang', t('Ít CO₂ từ Đà Nẵng (≤ {kg} kg)', { kg: CO2_MAX_KG })],
     ].map(([v, label]) => `<option value="${v}">${label}</option>`).join('')
     select.title = t('CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)')
     select.addEventListener('change', () => {
@@ -602,6 +603,17 @@ function initRecent() {
     })
 }
 
+/* Dải giới thiệu trên lưới: số điểm đến · số điểm đi tàu được (bấm = bật lọc) · Badge là gì? */
+function initExploreIntro() {
+    const box = document.getElementById('explore-intro')
+    if (!box) return
+    const rail = DESTINATIONS.filter(d => railStationOf(d.id)).length
+    box.innerHTML = `<span>${t('{n} điểm đến', { n: DESTINATIONS.length })}</span>
+        <a href="?rail=1#place" data-rail-on><i class="ri-train-line"></i> ${t('{n} điểm đi tàu được', { n: rail })}</a>
+        <a href="${SITE_ROOT}${LANG_PREFIX}tieu-chi-badge/index.html"><i class="ri-shield-check-line"></i> ${t('Badge là gì?')}</a>`
+    box.hidden = false
+}
+
 function initExplore() {
     const params = new URLSearchParams(location.search)
     if (REGIONS[params.get('region')]) exploreState.region = params.get('region')
@@ -629,6 +641,7 @@ function initExplore() {
     initMonthFilter()
     initRecent()
     initBudgetFilter()
+    initExploreIntro()
     initRailFilter()
     initCo2Filter()
     initGreenFilter()

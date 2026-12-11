@@ -124,13 +124,17 @@ function tourBadges(tp) {
     ].filter(Boolean)
 }
 
+/* Tiêu chí xanh của tour cho bộ lọc: rail = bắt đầu nơi có ga tàu, animal = đã rà không khai thác động vật */
+const tourGreenKeys = tp => [railStationOf(tourStops(tp)[0].id) && 'rail', tp.animalFree === true && 'animal'].filter(Boolean)
+const TOUR_GREEN_MIN = 3
+
 function tourCard(tp) {
     const style = tourStyle(tp)
     const d = getDestination(tp.dest)
     const { total } = tourCost(tp)
     const stops = tourStops(tp)
     return `
-        <div class="dest-card-wrap" data-tour-style="${tp.style}" data-tour-days="${tp.days}" data-tour-region="${d.region}" data-tour-months="${tourBestMonths(tp).join(' ')}">
+        <div class="dest-card-wrap" data-tour-style="${tp.style}" data-tour-days="${tp.days}" data-tour-region="${d.region}" data-tour-months="${tourBestMonths(tp).join(' ')}" data-tour-green="${tourGreenKeys(tp).join(' ')}">
             <a href="${tourUrl(tp.id)}" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="${wikiAttr(tourImages(tp))}" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="${pickLang(tp.name)}" class="dest-card__img" loading="lazy">
@@ -172,6 +176,8 @@ function tourFilterHtml(tours) {
             ${select('days', t('Số ngày'), [opt('1', t('Trong ngày')), opt('2', t('2 ngày 1 đêm')), opt('3', t('3 ngày trở lên'))].join(''))}
             ${select('region', t('Miền'), regions.map(r => opt(r, REGIONS[r])).join(''))}
             ${select('month', t('Tháng đi'), Array.from({ length: 12 }, (_, i) => opt(i + 1, t('Tháng {m}', { m: monthLabel(i + 1) }))).join(''))}
+            ${(green => (green.length ? select('green', t('Tour xanh'), green.map(([k, label]) => opt(k, label)).join('')) : ''))([['rail', t('Đi tàu được')], ['animal', t('Không khai thác động vật')]]
+                .filter(([k]) => tours.filter(x => tourGreenKeys(x).includes(k)).length >= TOUR_GREEN_MIN))}
             <p class="trek-filter__count" aria-live="polite" data-template="${t('{count} tour phù hợp')}"></p>
         </form>
         <p class="trek-filter__empty" hidden>${t('Không có tour nào phù hợp – thử bỏ bớt điều kiện.')}</p>`

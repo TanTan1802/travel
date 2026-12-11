@@ -16,6 +16,15 @@
         guide: ['ri-book-open-line', t('Cẩm nang')],
         page: ['ri-compass-3-line', t('Trang')],
     }
+    /* Badge xanh trong chỉ mục (x.b) – chỉ hiện icon, tên đầy đủ ở title / aria-label */
+    const BADGES = {
+        rail: ['ri-train-line', t('Đi tàu được')],
+        animal: ['ri-bear-smile-line', t('Không khai thác động vật')],
+        community: ['ri-community-line', t('Có lựa chọn cộng đồng')],
+        certified: ['ri-shield-check-line', t('Chỗ ở có chứng nhận')],
+    }
+    const badgeIcons = b => ((b || []).filter(k => BADGES[k]).length
+        ? `<span class="search__badges">${b.filter(k => BADGES[k]).map(k => `<i class="${BADGES[k][0]}" title="${BADGES[k][1]}" role="img" aria-label="${BADGES[k][1]}"></i>`).join('')}</span>` : '')
     const BONUS = { dest: 3, tour: 2, food: 1, trek: 1, guide: 0, page: 0 }
     let index = null
     let results = []
@@ -81,7 +90,7 @@
                 <li role="option" id="search-opt-${i}" aria-selected="${i === active}">
                     <a href="${SITE_ROOT}${x.u}" class="search__item">
                         <i class="${TYPES[x.t][0]}" aria-hidden="true"></i>
-                        <span><strong>${x.n}</strong><small>${TYPES[x.t][1]} · ${x.s}</small></span>
+                        <span><strong>${x.n}${badgeIcons(x.b)}</strong><small>${TYPES[x.t][1]} · ${x.s}</small></span>
                     </a>
                 </li>`).join('')
             : q ? `<li class="search__empty">${t('Không tìm thấy – thử tên khác, viết không dấu hoặc ít từ hơn.')}</li>` : ''

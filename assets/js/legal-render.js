@@ -142,6 +142,8 @@ const aboutSections = () => trustSections(TRUST_ABOUT)
 const commitmentSections = () => trustSections(TRUST_COMMITMENTS)
 
 /* Mô tả từng loại chứng nhận / badge (khóa trùng CERT_SCHEMES trong components.js) */
+/* Badge Eco: số tiêu chí tối thiểu trong TRUST_SELF_CRITERIA.eco (data/trust.json) */
+const ECO_MIN = 3
 const CERT_INFO = {
     'travelife': ['Chương trình chứng nhận bền vững quốc tế cho công ty lữ hành và cơ sở lưu trú. Lữ hành có các bậc Engaged → Partner → Certified; lưu trú đạt chuẩn được chứng nhận Gold và đánh giá lại định kỳ.', 'International sustainability certification for tour operators and accommodation. Tour operators progress Engaged → Partner → Certified; accommodation that meets the standard is certified Gold and re-audited periodically.'],
     'green-key': ['Nhãn sinh thái quốc tế cho cơ sở lưu trú của Foundation for Environmental Education (FEE); tra cứu cơ sở đạt chuẩn trên greenkey.global.', 'International eco-label for accommodation run by the Foundation for Environmental Education (FEE); certified properties are listed on greenkey.global.'],
@@ -149,7 +151,7 @@ const CERT_INFO = {
     'vita-green': ['Chứng nhận VITA Green của Hiệp hội Du lịch Việt Nam cho điểm đến, cơ sở lưu trú, lữ hành và ăn uống.', 'The VITA Green label from the Vietnam Tourism Association for destinations, accommodation, tour operators and restaurants.'],
     'tinh-da-nang': ['Bộ tiêu chí cơ sở lưu trú du lịch xanh do TP. Đà Nẵng công bố.', 'The green tourist accommodation criteria published by Da Nang city.'],
     'cong-dong': ['Việt Travel đánh giá: cơ sở do người dân địa phương sở hữu hoặc điều hành, phần lớn tiền khách trả ở lại cộng đồng (thuê người địa phương, mua nguyên liệu tại chỗ).', 'Assessed by Viet Travel: owned or run by local people, with most of what guests pay staying in the community (local staff, locally sourced supplies).'],
-    'eco': ['Việt Travel đánh giá: có biện pháp cụ thể và bằng chứng về giảm rác thải nhựa, tiết kiệm nước và năng lượng.', 'Assessed by Viet Travel: concrete, evidenced measures to cut plastic waste and save water and energy.'],
+    'eco': ['Việt Travel đánh giá: đạt ít nhất 3 trong 5 tiêu chí Eco (mục "Tiêu chí Việt Travel tự đánh giá" bên dưới), mỗi tiêu chí có ảnh hoặc ghi chú làm bằng chứng.', 'Assessed by Viet Travel: meets at least 3 of the 5 Eco criteria (see "Criteria Viet Travel assesses" below), each backed by a photo or note as evidence.'],
 }
 
 function badgeCriteriaHtml() {
@@ -180,6 +182,13 @@ function badgeCriteriaHtml() {
                 ${row(ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), self: true }), P('Tour: Việt Travel đã rà từng ngày trong lịch trình – không vườn thú, không cưỡi voi, ngựa hay xem biểu diễn động vật. Lịch trình có điểm như vậy thì ghi rõ "chưa đạt"; tour chưa rà xong thì không ghi gì.', 'Tours: Viet Travel has checked every day of the itinerary – no zoos, no elephant or horse rides, no animal shows. Itineraries that include one are marked "not met"; tours not yet checked show nothing.'))}
                 ${row(ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), self: true }), P(`Tour: đơn vị tổ chức xác nhận tối đa ${SMALL_GROUP_MAX} khách mỗi đoàn. Tour tự túc trên Việt Travel không có badge này.`, `Tours: the operator confirms a maximum of ${SMALL_GROUP_MAX} guests per group. Self-guided itineraries on Viet Travel do not carry this badge.`))}
             </ul>
+        </section>
+        <section class="guide-section" id="tu-danh-gia">
+            <h2 class="guide-section__title">${P('Tiêu chí Việt Travel tự đánh giá', 'Criteria Viet Travel assesses')}</h2>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES.eco.icon, label: pickLang(CERT_SCHEMES.eco.name), self: true })} ${P(`Đạt ít nhất ${ECO_MIN}/${TRUST_SELF_CRITERIA.eco.length} tiêu chí`, `Meets at least ${ECO_MIN} of ${TRUST_SELF_CRITERIA.eco.length} criteria`)}</h3>
+            <ol class="guide-section__list">${TRUST_SELF_CRITERIA.eco.map(x => `<li>${trustText(x)}</li>`).join('')}</ol>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES['cong-dong'].icon, label: pickLang(CERT_SCHEMES['cong-dong'].name), self: true })} ${P('Cần đạt tất cả', 'Must meet all')}</h3>
+            <ul class="guide-section__list">${TRUST_SELF_CRITERIA.community.map(x => `<li>${trustText(x)}</li>`).join('')}</ul>
         </section>
         <section class="guide-section">
             <h2 class="guide-section__title">${P('Quy tắc hiển thị', 'Display rules')}</h2>
