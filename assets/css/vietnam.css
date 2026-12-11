@@ -650,6 +650,22 @@ body.page-detail {
   font-weight: var(--font-semi-bold);
 }
 
+.search__item .search__badges {
+  display: inline;
+  margin-left: .4rem;
+}
+
+.search__item .search__badges i {
+  margin: 0;
+  color: var(--eco-color, var(--first-color));
+  font-size: .9em;
+  vertical-align: -.1em;
+}
+
+.search__item .search__badges i + i {
+  margin-left: .25rem;
+}
+
 .search__item small {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1895,6 +1911,37 @@ body.dark-theme .book-link:hover {
 }
 
 /*=============== CẨM NANG ===============*/
+.guides__eco {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--eco-color, var(--first-color));
+  border-radius: .75rem;
+  background-color: var(--eco-bg, var(--container-color));
+  color: var(--text-color);
+}
+
+.guides__eco > i:first-child {
+  font-size: 1.75rem;
+  color: var(--eco-color, var(--first-color));
+}
+
+.guides__eco span {
+  display: grid;
+  flex: 1;
+  gap: .15rem;
+}
+
+.guides__eco strong {
+  color: var(--title-color);
+}
+
+.guides__eco small {
+  font-size: var(--small-font-size);
+}
+
 .guides__grid {
   display: grid;
   gap: 1.25rem;

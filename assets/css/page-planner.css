@@ -1334,3 +1334,57 @@ body.dark-theme .offline-status {
   flex-basis: 100%;
   padding-left: 1.35rem;
 }
+
+.planner__green-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* So sánh trước / sau khi đổi chặng sang tàu (trong ô tổng chi phí nền màu) */
+.train-compare {
+  margin-top: .5rem;
+  padding: .65rem .75rem;
+  border-radius: .5rem;
+  background: hsla(0, 0%, 100%, .12);
+  font-size: var(--smaller-font-size);
+}
+
+.train-compare__title {
+  margin-bottom: .35rem;
+  font-weight: var(--font-semi-bold);
+}
+
+.train-compare__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.planner__cost .train-compare__table th,
+.planner__cost .train-compare__table td {
+  padding: .2rem .35rem;
+  font-size: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__cost .train-compare__table th[scope="row"] {
+  text-align: left;
+  font-weight: 400;
+}
+
+.train-compare .btn-link {
+  margin-top: .35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

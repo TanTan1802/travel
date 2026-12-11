@@ -89,7 +89,7 @@ const EXPORTS = ['costPairs', 'costPage', 'costTitle', 'costDescription', 'costF
     'festivalPage', 'festivalTitle', 'festivalGroups', 'festivalEventsLd', 'destinationSeoTitle', 'destinationSeoDescription',
     'routePairs', 'routePage', 'routeTitle', 'routeDescription', 'routeFaq', 'EVENTS', 'EVENT_TYPES',
     'TREKS', 'trekHubPage', 'trekHubTitle', 'trekPage', 'trekTitle', 'trekDescription', 'trekFaq', 'getDestination',
-    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From', 'destGreen']
+    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From', 'destGreen', 'railStationOf', 'tourGreenKeys']
 
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const write = (rel, content) => {
@@ -1132,14 +1132,18 @@ function buildSearchIndex(lang) {
     const items = []
     for (const d of site.DESTINATIONS) {
         const url = folder(destPath(lang, d.id))
-        items.push({ t: 'dest', n: d.name, s: `${d.province} · ${site.REGIONS[d.region]}`, u: url,
+        /* b: badge xanh (tối đa 2 icon cạnh kết quả) – cùng điều kiện với badge trên thẻ */
+        const green = site.destGreen(d.id)
+        const b = [green.certified && 'certified', green.community && 'community', site.railStationOf(d.id) && 'rail'].filter(Boolean).slice(0, 2)
+        items.push({ t: 'dest', n: d.name, s: `${d.province} · ${site.REGIONS[d.region]}`, u: url, ...(b.length ? { b } : {}),
             k: kw(d.name, d.province, d.tagline, d.categories.map(c => site.CATEGORIES[c]), d.foods.map(f => f.name)) })
         items.push({ t: 'food', n: site.t('{name}: ăn gì?', { name: d.name }), s: d.foods.slice(0, 4).map(f => f.name).join(', '), u: `${url}#food`,
             k: kw(d.name, d.province, d.foods.map(f => f.name), 'an gi am thuc mon ngon dac san food eat what to eat', site.t('ăn gì')) })
     }
     for (const tp of site.TOUR_PACKAGES) {
         const nights = tp.days - 1
-        items.push({ t: 'tour', n: site.pickLang(tp.name), s: `${site.tourStopNames(tp)} · ${site.tourDaysText(tp)} · ${site.priceRange(site.tourCost(tp).total)}`, u: folder(tourPath(lang, tp.id)),
+        const b = site.tourGreenKeys(tp).slice(0, 2)
+        items.push({ t: 'tour', n: site.pickLang(tp.name), s: `${site.tourStopNames(tp)} · ${site.tourDaysText(tp)} · ${site.priceRange(site.tourCost(tp).total)}`, u: folder(tourPath(lang, tp.id)), ...(b.length ? { b } : {}),
             k: kw(tp.name, site.tourStopNames(tp), site.pickLang(site.TOUR_STYLES[tp.style].label), `${tp.days}ngay ${nights} dem ${tp.days}n${nights}d tour combo`, site.tourDaysText(tp)) })
     }
     for (const tr of site.TREKS) {
@@ -1220,8 +1224,8 @@ function main() {
     for (const lang of Object.keys(LANGS)) write(`assets/js/data/search-${lang}.json`, JSON.stringify(buildSearchIndex(lang)))
     /* Chi phí 3 ngày 2 đêm / người [tiết kiệm, thoải mái] cho bộ lọc ngân sách ở trang chủ (trang chủ không nạp giá phòng) */
     const costSite = loadSite('vi', '')
-    const CO2_HUBS = ['ha-noi', 'sai-gon']
-    write('assets/js/data/dest-costs.js', `/* Sinh bởi tools/build.js – chi phí 3 ngày 2 đêm / người [tiết kiệm, thoải mái], cùng cách tính tripCost */\nconst DEST_COSTS = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, ['saving', 'comfort'].map(tier => costSite.tripCost(d.id, 3, tier).total)])))}\n/* Ga tàu hỏa gần điểm đến – badge và bộ lọc "Đi tàu được" */\nconst DEST_RAIL = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.filter(d => costSite.PLACES[d.id] && costSite.PLACES[d.id].rail).map(d => [d.id, costSite.PLACES[d.id].rail])))}\n/* CO₂e / người thấp nhất từ Hà Nội, TP.HCM (kg, một chiều; null = chỉ có phương án tính một phần) – bộ lọc "Ít CO₂" */\nconst DEST_CO2 = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, CO2_HUBS.map(h => costSite.minCo2From(h, d.id))])))}\n/* Chỗ ở xanh còn hiệu lực tới tháng (YYYY-MM): certified = chứng nhận bên thứ ba, community = đánh giá Cộng đồng – badge và bộ lọc */\nconst DEST_GREEN = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, costSite.destGreen(d.id)]).map(([id, g]) => [id, Object.fromEntries(Object.entries(g).filter(([, v]) => v))]).filter(([, g]) => Object.keys(g).length)))}\n`)
+    const CO2_HUBS = ['ha-noi', 'sai-gon', 'da-nang']
+    write('assets/js/data/dest-costs.js', `/* Sinh bởi tools/build.js – chi phí 3 ngày 2 đêm / người [tiết kiệm, thoải mái], cùng cách tính tripCost */\nconst DEST_COSTS = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, ['saving', 'comfort'].map(tier => costSite.tripCost(d.id, 3, tier).total)])))}\n/* Ga tàu hỏa gần điểm đến – badge và bộ lọc "Đi tàu được" */\nconst DEST_RAIL = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.filter(d => costSite.PLACES[d.id] && costSite.PLACES[d.id].rail).map(d => [d.id, costSite.PLACES[d.id].rail])))}\n/* CO₂e / người thấp nhất từ Hà Nội, TP.HCM, Đà Nẵng (kg, một chiều; null = chỉ có phương án tính một phần) – bộ lọc "Ít CO₂" */\nconst DEST_CO2 = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, CO2_HUBS.map(h => costSite.minCo2From(h, d.id))])))}\n/* Chỗ ở xanh còn hiệu lực tới tháng (YYYY-MM): certified = chứng nhận bên thứ ba, community = đánh giá Cộng đồng – badge và bộ lọc */\nconst DEST_GREEN = ${JSON.stringify(Object.fromEntries(costSite.DESTINATIONS.map(d => [d.id, costSite.destGreen(d.id)]).map(([id, g]) => [id, Object.fromEntries(Object.entries(g).filter(([, v]) => v))]).filter(([, g]) => Object.keys(g).length)))}\n`)
     bundles.forEach((code, rel) => write(rel, code))
     pruneBundles([...bundles.keys()])
     write('sitemap.xml', buildSitemap(loadSite('vi', '')))

@@ -1852,6 +1852,8 @@ function toEditableTrust(d) {
         about: toEditableTrustSections(d.about),
         commitments: toEditableTrustSections(d.commitments),
         badgeRules: d.badgeRules.map(p => [...p]),
+        eco: d.selfCriteria.eco.map(p => [...p]),
+        community: d.selfCriteria.community.map(p => [...p]),
         does: d.hub.does.map(p => [...p]),
         notYet: d.hub.notYet.map(p => [...p]),
         experiences: d.hub.experiences.map(x => ({ title: [...x.title], text: [...x.text], month: x.month, dest: x.dest || '', by: x.by || '' })),
@@ -1868,6 +1870,7 @@ function fromEditableTrust(e) {
         about: fromEditableTrustSections(e.about),
         commitments: fromEditableTrustSections(e.commitments),
         badgeRules: e.badgeRules.map(trimPair),
+        selfCriteria: { eco: e.eco.map(trimPair), community: e.community.map(trimPair) },
         hub: {
             does: e.does.map(trimPair),
             notYet: e.notYet.map(trimPair),
@@ -1878,7 +1881,7 @@ function fromEditableTrust(e) {
         },
     }
     /* Đổi nội dung thì tự cập nhật tháng hiển thị "Cập nhật: tháng …" */
-    const same = JSON.stringify(body) === JSON.stringify({ about: old.about, commitments: old.commitments, badgeRules: old.badgeRules, hub: old.hub })
+    const same = JSON.stringify(body) === JSON.stringify({ about: old.about, commitments: old.commitments, badgeRules: old.badgeRules, selfCriteria: old.selfCriteria, hub: old.hub })
     return { $schema: old.$schema, updated: same ? old.updated : MONTH(), ...body }
 }
 
@@ -1902,6 +1905,10 @@ function validateTrust(d) {
     sections('Cam kết', d.commitments)
     if (!d.badgeRules.length) e.push('Quy tắc badge: cần ít nhất một dòng')
     d.badgeRules.forEach((p, i) => pair(`Quy tắc badge ${i + 1}`, p))
+    if (d.selfCriteria.eco.length < 3) e.push('Quy tắc badge – tiêu chí Eco: cần ít nhất 3 tiêu chí (badge yêu cầu đạt 3)')
+    d.selfCriteria.eco.forEach((p, i) => pair(`Quy tắc badge – tiêu chí Eco ${i + 1}`, p))
+    if (!d.selfCriteria.community.length) e.push('Quy tắc badge – điều kiện Cộng đồng: cần ít nhất một dòng')
+    d.selfCriteria.community.forEach((p, i) => pair(`Quy tắc badge – điều kiện Cộng đồng ${i + 1}`, p))
     if (!d.hub.does.length) e.push('Bền vững – Việt Travel làm gì: cần ít nhất một dòng')
     d.hub.does.forEach((p, i) => pair(`Bền vững – Việt Travel làm gì ${i + 1}`, p))
     d.hub.notYet.forEach((p, i) => pair(`Bền vững – Điều chưa có ${i + 1}`, p))
@@ -1952,7 +1959,10 @@ function trustTabs() {
     return {
         about: { label: 'Về Việt Travel', fields: () => [note('Trang <a href="../ve-chung-toi/" target="_blank" rel="noopener">Về Việt Travel ↗</a>. Số điểm đến, tour… tự đếm khi build.'), trustSectionsField('about', 'Các mục')] },
         commitments: { label: 'Cam kết', fields: () => [note('Trang <a href="../cam-ket/" target="_blank" rel="noopener">Cam kết ↗</a>. Chỉ ghi điều site thật sự làm.'), trustSectionsField('commitments', 'Các cam kết')] },
-        rules: { label: 'Quy tắc badge', fields: () => [note('Mục "Quy tắc hiển thị" ở trang <a href="../tieu-chi-badge/" target="_blank" rel="noopener">Tiêu chí badge ↗</a>. Bảng badge phía trên tự sinh từ danh sách chứng nhận.'), pairList(['trust', 'badgeRules'], 'Quy tắc', 'Thêm quy tắc')] },
+        rules: { label: 'Quy tắc badge', fields: () => [note('Mục "Quy tắc hiển thị" ở trang <a href="../tieu-chi-badge/" target="_blank" rel="noopener">Tiêu chí badge ↗</a>. Bảng badge phía trên tự sinh từ danh sách chứng nhận.'),
+            pairList(['trust', 'eco'], 'Tiêu chí Eco (badge cần đạt ít nhất 3)', 'Thêm tiêu chí'),
+            pairList(['trust', 'community'], 'Điều kiện badge Cộng đồng (cần đạt tất cả)', 'Thêm điều kiện'),
+            pairList(['trust', 'badgeRules'], 'Quy tắc hiển thị', 'Thêm quy tắc')] },
         hub: { label: 'Bền vững', fields: () => [
             note('Trang <a href="../ben-vung/" target="_blank" rel="noopener">Bền vững ↗</a>. Danh sách ga tàu, nơi ít CO₂ và tour xanh tự tính từ dữ liệu – ở đây chỉ sửa phần chữ.'),
             pairList(['trust', 'does'], 'Việt Travel làm gì', 'Thêm dòng'),
@@ -2189,7 +2199,7 @@ const MODES = {
         view: '<a class="btn btn--ghost btn--sm" href="../ben-vung/" target="_blank" rel="noopener">Trang Bền vững ↗</a>',
         pr: w => {
             const old = state.data.trust
-            const parts = [['about', 'Về Việt Travel'], ['commitments', 'Cam kết'], ['badgeRules', 'quy tắc badge']].filter(([k]) => JSON.stringify(old[k]) !== JSON.stringify(w[k])).map(([, l]) => l)
+            const parts = [['about', 'Về Việt Travel'], ['commitments', 'Cam kết'], ['badgeRules', 'quy tắc badge'], ['selfCriteria', 'tiêu chí tự đánh giá']].filter(([k]) => JSON.stringify(old[k]) !== JSON.stringify(w[k])).map(([, l]) => l)
             if (JSON.stringify({ ...old.hub, experiences: [] }) !== JSON.stringify({ ...w.hub, experiences: [] })) parts.push('Bền vững')
             const added = w.hub.experiences.length - old.hub.experiences.length
             if (JSON.stringify(old.hub.experiences) !== JSON.stringify(w.hub.experiences)) parts.push(added > 0 ? `thêm ${added} trải nghiệm thật` : 'trải nghiệm thật')

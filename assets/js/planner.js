@@ -71,6 +71,7 @@ function planTotals(plan) {
         dests, legs, days, stay, stopCosts, breakdown, total, origin, outbound, inbound, people,
         co2: moves.reduce((sum, l) => sum + l.co2, 0),
         co2Partial: moves.some(l => l.co2Partial),
+        trainKm: moves.filter(l => l.mode === 'train').reduce((sum, l) => sum + l.km, 0),
         km: km + (outbound ? outbound.km : 0) + (inbound ? inbound.km : 0),
         transport: transport + originCost,
         groupTotal: groupCost(total, stayPerPerson, people),
@@ -378,7 +379,9 @@ function renderSummary(plan, totals) {
             <span>${t('Chi phí ước tính / người')}</span>
             <strong>${formatVnd(totals.total)}</strong>
             <small>${plan.tier === 'comfort' ? t('Khách sạn 3–4 sao, nhà hàng, Grab') : t('Homestay, ăn quán địa phương, xe máy')}</small>
-            ${totals.co2 > 0 ? `<p class="planner__co2"><i class="ri-leaf-line"></i> ${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` · ${t('chưa gồm đoạn tàu ra đảo')}` : ''} · <a href="${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html#co2">${t('Cách tính')}</a></p>` : ''}
+            ${totals.km > 0 ? (swap => `<p class="planner__co2 planner__green"><i class="ri-train-line"></i> ${t('Chuyến đi xanh: {pct}% quãng đường bằng tàu', { pct: trainShare(totals) })}${swap.length ? ` · <button type="button" class="planner__green-btn" data-action="all-train">${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}</button>` : ''}</p>`)(trainSwitchable(totals)) : ''}
+            ${totals.co2 > 0 ? `<p class="planner__co2"><i class="ri-leaf-line"></i> ${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` · ${t('chưa gồm đoạn tàu ra đảo')}` : ''} · <a href="${CO2_URL()}">${t('Cách tính')}</a></p>` : ''}
+            ${renderTrainCompare()}
             <p class="planner__group" id="planner-group"><i class="ri-group-line"></i> ${t('Cả nhóm {n} người: {total}', { n: totals.people, total: formatVnd(totals.groupTotal) })}${totals.people === 1 ? ` · ${t('ở một mình trả trọn giá phòng')}` : totals.people % 2 ? ` · ${t('lẻ người nên tính thêm 1 phòng')}` : ''}</p>
         </div>
         ${plan.style ? `
@@ -822,6 +825,34 @@ function loadDestData(ids) {
 
 /*---------- Cập nhật ----------*/
 /*---------- Thanh tóm tắt cố định (điện thoại) ----------*/
+/* % quãng đường đi giữa các điểm bằng tàu hỏa */
+const trainShare = totals => {
+    const all = totals.km
+    return all > 0 ? Math.round((totals.trainKm / all) * 100) : 0
+}
+const CO2_URL = () => `${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html#co2`
+
+/* So sánh trước / sau khi bấm "Đi tàu" – giữ tới lần thay đổi kế hoạch tiếp theo */
+function renderTrainCompare() {
+    const c = planner.trainCompare
+    if (!c) return ''
+    const row = (label, a, b) => `<tr><th scope="row">${label}</th><td>${a}</td><td>${b}</td></tr>`
+    const co2 = x => (x.co2 > 0 ? co2Text(x.co2) : '—')
+    return `
+        <div class="train-compare" role="status">
+            <p class="train-compare__title"><i class="ri-train-line"></i> ${t('Đã đổi {n} chặng sang tàu hỏa', { n: c.n })}</p>
+            <table class="train-compare__table">
+                <thead><tr><td></td><th scope="col">${t('Trước')}</th><th scope="col">${t('Sau')}</th></tr></thead>
+                <tbody>
+                    ${row(t('Chi phí ước tính / người'), formatVnd(c.before.total), formatVnd(c.after.total))}
+                    ${row(t('CO₂ / người'), co2(c.before), co2(c.after))}
+                    ${row(t('Quãng đường bằng tàu'), `${trainShare(c.before)}%`, `${trainShare(c.after)}%`)}
+                </tbody>
+            </table>
+            <button type="button" class="btn-link" data-action="undo-train"><i class="ri-arrow-go-back-line"></i> ${t('Hoàn tác')}</button>
+        </div>`
+}
+
 /* Chặng đi được bằng tàu hỏa nhưng đang chọn phương tiện khác */
 const trainSwitchable = totals => [...totals.legs, totals.outbound, totals.inbound]
     .filter(leg => leg && leg.mode !== 'train' && leg.options.some(o => o.mode === 'train'))
@@ -888,6 +919,7 @@ function renderPlanner() {
 
 function commit(plan, { scroll = false } = {}) {
     planner.plan = plan
+    planner.trainCompare = null
     TripPlan.save(plan)
     history.replaceState(null, '', plan.stops.length ? planToQuery(plan) : location.pathname)
     renderPlanner()
@@ -920,6 +952,10 @@ function planAsText(plan) {
         `${t('{n} ngày', { n: totals.days })} · ~${totals.km} km · ${t('Chi phí ước tính / người')}: ${formatVnd(totals.total)} (${plan.tier === 'comfort' ? t('Thoải mái') : t('Tiết kiệm')})`,
         t('Cả nhóm {n} người: {total}', { n: totals.people, total: formatVnd(totals.groupTotal) }),
     ]
+    if (totals.co2 > 0) {
+        lines.push(`${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` (${t('chưa gồm đoạn tàu ra đảo')})` : ''} · ${t('Chuyến đi xanh: {pct}% quãng đường bằng tàu', { pct: trainShare(totals) })}`)
+        lines.push(`${t('Cách tính')}: ${new URL(CO2_URL(), location.href).href}`)
+    }
     if (totals.origin) lines.push(`${t('Xuất phát từ')}: ${totals.origin.name}`)
     if (plan.month) lines.push(`${t('Tháng khởi hành')}: ${t('Tháng {m}', { m: monthLabel(plan.month) })}`)
     planDays(plan, totals).forEach((item, i) => {
@@ -991,12 +1027,15 @@ function handlePlannerClick(e) {
             const swap = trainSwitchable(before)
             const next = { ...plan, modes: { ...(plan.modes || {}), ...Object.fromEntries(swap.map(leg => [leg.key, 'train'])) } }
             const after = planTotals(next)
-            const diff = after.total - before.total
-            const saved = Math.round(before.co2 - after.co2)
-            showToast(t('Đã chọn tàu hỏa cho {n} chặng · chi phí {change}', { n: swap.length, change: `${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${formatVnd(Math.abs(diff))}` })
-                + (saved >= 1 ? ` · ${t('bớt {co2}', { co2: co2Text(saved) })}` : ''))
-            return commit(next)
+            commit(next)
+            planner.trainCompare = { n: swap.length, before, after, prev: plan }
+            renderPlanner()
+            const box = document.querySelector('.train-compare')
+            if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+            return
         }
+        case 'undo-train':
+            return planner.trainCompare && commit(planner.trainCompare.prev)
         case 'copy-text':
             return copyText(planAsText(plan), t('Đã sao chép lịch trình dạng chữ'))
         case 'print':

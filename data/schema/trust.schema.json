@@ -4,35 +4,122 @@
   "title": "Nội dung trang tin cậy",
   "description": "Văn bản trang Về Việt Travel, Cam kết, quy tắc hiển thị badge và trang Bền vững. Số liệu (số điểm đến, ga tàu, CO₂…) vẫn tính từ dữ liệu lúc build. Chỗ giữ trong câu: {dest} {tours} {treks} {guides} {events} = số lượng; {link:<slug>} = link trang tin cậy; {issues} = link GitHub Issues; {privacy} = link Chính sách bảo mật.",
   "type": "object",
-  "required": ["updated", "about", "commitments", "badgeRules", "hub"],
+  "required": [
+    "updated",
+    "about",
+    "commitments",
+    "badgeRules",
+    "selfCriteria",
+    "hub"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "updated": { "description": "Tháng cập nhật các trang tin cậy", "$ref": "common.schema.json#/$defs/yearMonth" },
-    "about": { "description": "Trang Về Việt Travel", "$ref": "#/$defs/sections" },
-    "commitments": { "description": "Trang Cam kết", "$ref": "#/$defs/sections" },
-    "badgeRules": { "description": "Mục Quy tắc hiển thị ở trang Tiêu chí badge", "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/pair" } },
+    "$schema": {
+      "type": "string"
+    },
+    "updated": {
+      "description": "Tháng cập nhật các trang tin cậy",
+      "$ref": "common.schema.json#/$defs/yearMonth"
+    },
+    "about": {
+      "description": "Trang Về Việt Travel",
+      "$ref": "#/$defs/sections"
+    },
+    "commitments": {
+      "description": "Trang Cam kết",
+      "$ref": "#/$defs/sections"
+    },
+    "badgeRules": {
+      "description": "Mục Quy tắc hiển thị ở trang Tiêu chí badge",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/pair"
+      }
+    },
+    "selfCriteria": {
+      "description": "Tiêu chí badge Việt Travel tự đánh giá (trang Tiêu chí badge)",
+      "type": "object",
+      "required": [
+        "eco",
+        "community"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "eco": {
+          "description": "Tiêu chí Eco – cần đạt ít nhất ECO_MIN (3) tiêu chí",
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "common.schema.json#/$defs/pair"
+          }
+        },
+        "community": {
+          "description": "Điều kiện badge Cộng đồng – cần đạt tất cả",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/pair"
+          }
+        }
+      }
+    },
     "hub": {
       "description": "Trang Bền vững (ben-vung/)",
       "type": "object",
-      "required": ["does", "notYet", "experiences"],
+      "required": [
+        "does",
+        "notYet",
+        "experiences"
+      ],
       "additionalProperties": false,
       "properties": {
-        "does": { "description": "Mục Việt Travel làm gì", "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/pair" } },
-        "notYet": { "description": "Mục Điều chưa có – ghi thật điều chưa làm được", "type": "array", "items": { "$ref": "common.schema.json#/$defs/pair" } },
+        "does": {
+          "description": "Mục Việt Travel làm gì",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/pair"
+          }
+        },
+        "notYet": {
+          "description": "Mục Điều chưa có – ghi thật điều chưa làm được",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/pair"
+          }
+        },
         "experiences": {
           "description": "Trải nghiệm thật đã đi (chỉ ghi chuyến có thật). Trống thì không hiện mục.",
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["title", "text", "month"],
+            "required": [
+              "title",
+              "text",
+              "month"
+            ],
             "properties": {
-              "title": { "$ref": "common.schema.json#/$defs/pair" },
-              "text": { "$ref": "common.schema.json#/$defs/pair" },
-              "month": { "description": "Tháng đi", "$ref": "common.schema.json#/$defs/yearMonth" },
-              "dest": { "description": "Điểm đến (tùy chọn)", "$ref": "common.schema.json#/$defs/id" },
-              "by": { "description": "Người viết (tùy chọn)", "type": "string", "minLength": 1 }
+              "title": {
+                "$ref": "common.schema.json#/$defs/pair"
+              },
+              "text": {
+                "$ref": "common.schema.json#/$defs/pair"
+              },
+              "month": {
+                "description": "Tháng đi",
+                "$ref": "common.schema.json#/$defs/yearMonth"
+              },
+              "dest": {
+                "description": "Điểm đến (tùy chọn)",
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "by": {
+                "description": "Người viết (tùy chọn)",
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         }
@@ -46,23 +133,37 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["title", "items"],
+        "required": [
+          "title",
+          "items"
+        ],
         "properties": {
-          "title": { "$ref": "common.schema.json#/$defs/pair" },
+          "title": {
+            "$ref": "common.schema.json#/$defs/pair"
+          },
           "items": {
             "type": "array",
             "minItems": 1,
             "items": {
               "anyOf": [
-                { "$ref": "common.schema.json#/$defs/pair" },
+                {
+                  "$ref": "common.schema.json#/$defs/pair"
+                },
                 {
                   "description": "Câu đổi theo việc có bật mã đối tác (affiliate) hay không",
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["affiliate", "noAffiliate"],
+                  "required": [
+                    "affiliate",
+                    "noAffiliate"
+                  ],
                   "properties": {
-                    "affiliate": { "$ref": "common.schema.json#/$defs/pair" },
-                    "noAffiliate": { "$ref": "common.schema.json#/$defs/pair" }
+                    "affiliate": {
+                      "$ref": "common.schema.json#/$defs/pair"
+                    },
+                    "noAffiliate": {
+                      "$ref": "common.schema.json#/$defs/pair"
+                    }
                   }
                 }
               ]

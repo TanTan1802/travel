@@ -69,6 +69,7 @@ function setupCardFilter(form, kind, first) {
                 && (!f.days || (f.days === '3' ? days >= 3 : days === Number(f.days)))
                 && (!f.region || d[attr('region')] === f.region)
                 && (!f.month || d[attr('months')].split(' ').includes(f.month))
+                && (!f.green || (d[attr('green')] || '').split(' ').includes(f.green))
             card.hidden = !ok
             if (ok) shown++
         })

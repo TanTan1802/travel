@@ -42,6 +42,11 @@ function guidesIndexPage() {
             </div>
         </section>
         <section class="section container">
+            ${typeof trustUrl === 'function' ? `<a href="${trustUrl('ben-vung')}" class="guides__eco">
+                <i class="ri-plant-line" aria-hidden="true"></i>
+                <span><strong>${t('Du lịch bền vững')}</strong><small>${t('Điểm đến đi tàu được, nơi ít phát thải, tour không khai thác động vật và tiêu chí badge minh bạch.')}</small></span>
+                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </a>` : ''}
             <div class="guides__grid">${GUIDES.map(guideCard).join('')}</div>
         </section>
     `
