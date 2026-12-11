@@ -161,8 +161,11 @@ function tourCard(tp) {
     `
 }
 
+/* Số ngày ngắn nhất / dài nhất của các tour – tiêu đề trang Tour lấy từ dữ liệu */
+const tourDayRange = () => { const d = tourList().map(x => x.days); return { min: Math.min(...d), max: Math.max(...d) } }
+
 function tourHubTitle() {
-    return t('Tour & combo du lịch Việt Nam: lịch trình 1 – 4 ngày, chi phí ước tính')
+    return t('Tour & combo du lịch Việt Nam: lịch trình {min} – {max} ngày, chi phí ước tính', tourDayRange())
 }
 
 function tourFilterHtml(tours) {
@@ -196,7 +199,7 @@ function tourHubPage() {
                 ${breadcrumbHtml([[t('Trang chủ'), homeUrl()]])}
                 <span class="guide-hero__icon"><i class="ri-suitcase-3-line"></i></span>
                 <h1 class="planner-hero__title">${tourHubTitle()}</h1>
-                <p class="planner-hero__text">${t('{count} tour trọn gói từ 1 đến 4 ngày: lịch trình từng ngày, điểm tham quan kèm giá vé, chi phí ước tính và link đặt phòng.', { count: tours.length })}</p>
+                <p class="planner-hero__text">${t('{count} tour trọn gói từ {min} đến {max} ngày: lịch trình từng ngày, điểm tham quan kèm giá vé, chi phí ước tính và link đặt phòng.', { count: tours.length, ...tourDayRange() })}</p>
             </div>
         </section>
 

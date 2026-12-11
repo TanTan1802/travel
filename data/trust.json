@@ -165,8 +165,8 @@
           "Prices are indicative and dated; the cost formulas are public on {link:cach-tinh-chi-phi}. Errors are fixed when reported."
         ],
         [
-          "Khi có đối tác, Việt Travel sẽ công bố định kỳ: số đối tác đã xác minh, số badge bị thu hồi và tỉ lệ doanh thu đến từ đối tác có badge.",
-          "Once there are partners, Viet Travel will publish regularly: how many partners were verified, how many badges were withdrawn and the share of revenue from badged partners."
+          "Việt Travel công bố định kỳ tại {link:minh-bach}: số đối tác đã xác minh, số badge bị ẩn hoặc thu hồi, và tỉ lệ doanh thu đến từ đối tác có badge khi có doanh thu.",
+          "Viet Travel publishes regularly on the {link:minh-bach}: how many partners are verified, how many badges were hidden or withdrawn, and the share of revenue from badged partners once there is revenue."
         ]
       ]
     }

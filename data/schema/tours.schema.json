@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "tours.schema.json",
   "title": "Tour & combo",
-  "description": "Gói tour 1 – 4 ngày ở một điểm đến. Lịch trình trỏ tới điểm tham quan trong sights.json (theo tên tiếng Việt) để tự lấy giá vé, giờ mở cửa; chi phí tính lúc build. Chuỗi hai ngôn ngữ [tiếng Việt, English].",
+  "description": "Gói tour 1 – 7 ngày, một hoặc nhiều điểm đến (tour liên tuyến). Lịch trình trỏ tới điểm tham quan trong sights.json (theo tên tiếng Việt) để tự lấy giá vé, giờ mở cửa; chi phí tính lúc build. Chuỗi hai ngôn ngữ [tiếng Việt, English].",
   "type": "object",
   "required": [
     "styles",

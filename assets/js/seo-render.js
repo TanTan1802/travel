@@ -419,14 +419,15 @@ function festivalPage() {
 }
 
 /* Schema.org Event cho lễ hội có ngày cụ thể (ngày dương cố định hoặc ngày âm có nguồn) – lần diễn ra tới tính từ today */
-function festivalEventsLd(pageUrl, today) {
+/* destId: chỉ lễ hội diễn ra ở điểm đến đó (trang điểm đến) – bỏ sự kiện toàn quốc để không lặp trên 39 trang */
+function festivalEventsLd(pageUrl, today, destId = '') {
     const place = e => (e.where === 'all'
         ? [{ '@type': 'Place', name: t('Việt Nam'), address: { '@type': 'PostalAddress', addressCountry: 'VN' } }]
         : e.where.map(getDestination).filter(Boolean).map(d => ({
             '@type': 'Place', name: d.name,
             address: { '@type': 'PostalAddress', addressRegion: d.province, addressCountry: 'VN' },
         })))
-    return EVENTS.filter(e => e.type === 'festival').map(e => [e, eventNextDates(e, today)]).filter(([, r]) => r).map(([e, r]) => {
+    return EVENTS.filter(e => e.type === 'festival' && (!destId || (e.where !== 'all' && e.where.includes(destId)))).map(e => [e, eventNextDates(e, today)]).filter(([, r]) => r).map(([e, r]) => {
         const loc = place(e)
         return {
             '@type': 'Event',
@@ -626,6 +627,22 @@ function costPage(d, n) {
 
 const costHubTitle = () => t('Chi phí du lịch {count} điểm đến Việt Nam', { count: DESTINATIONS.filter(d => costLengths(d.id).length).length })
 
+/*
+ * Bảng chi phí tải về (CSV) cho báo chí / blogger – sinh khi build cạnh trang chi-phi/, cùng số liệu với bảng trên trang.
+ * Có BOM để Excel đọc đúng tiếng Việt; số tiền là số nguyên VND (không định dạng) để tính toán được.
+ */
+const COST_CSV = 'chi-phi-du-lich-viet-nam.csv'
+function costCsv(siteUrl) {
+    const cell = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v))
+    const lengths = TOUR_LENGTHS
+    const head = [t('Điểm đến'), t('Tỉnh / thành'), t('Miền'),
+        ...lengths.flatMap(n => [`${tourLabel(n)} – ${t('Tiết kiệm')} (VND)`, `${tourLabel(n)} – ${t('Thoải mái')} (VND)`]), t('Chi tiết')]
+    const rows = DESTINATIONS.filter(d => costLengths(d.id).length).map(d => [d.name, d.province, REGIONS[d.region],
+        ...lengths.flatMap(n => (costLengths(d.id).includes(n) ? [tripCost(d.id, n, 'saving').total, tripCost(d.id, n, 'comfort').total] : ['', ''])),
+        `${siteUrl}${destinationUrl(d.id).replace(SITE_ROOT, '').replace(/index\.html$/, '')}`])
+    return `\ufeff${[head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')}\r\n`
+}
+
 function costHubPage() {
     const lengths = TOUR_LENGTHS
     const rows = DESTINATIONS.filter(d => costLengths(d.id).length)
@@ -657,6 +674,8 @@ function costHubPage() {
                     </div>
                     <p class="budget__note">${t('Mức tiết kiệm → mức thoải mái, mỗi người. Bấm số tiền để xem chi tiết từng khoản và vé khứ hồi.')}
                         <a href="${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html">${t('Cách tính chi phí')}</a></p>
+                    <p class="budget__note"><a href="${COST_CSV}" download class="book-link"><i class="ri-download-2-line"></i> ${t('Tải bảng số liệu (CSV)')}</a>
+                        ${t('Dùng lại thoải mái, vui lòng ghi nguồn Việt Travel kèm link trang này.')}</p>
                 </section>
             </article>
         </div>
