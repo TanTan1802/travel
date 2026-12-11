@@ -4,7 +4,7 @@ link: https://viet-travel.congtan5918.workers.dev/ (bản sao: https://tantan180
 Website du lịch khám phá danh lam thắng cảnh Việt Nam.
 
 ## Tính năng
-- **Trang chủ** (mẫu `home.html` → build ra `index.html`): 38 danh lam thắng cảnh trên cả 3 miền, tìm kiếm thông minh,
+- **Trang chủ** (mẫu `home.html` → build ra `index.html`): 39 điểm đến trên cả 3 miền, tìm kiếm thông minh,
   lọc theo vùng miền / loại hình / yêu thích, xem dạng **danh sách hoặc bản đồ**.
 - **Landing page động** (`destination.html?id=<mã-điểm-đến>`): khi bấm vào một điểm đến, trang được
   tạo tự động từ dữ liệu, gồm ảnh bìa, thông tin nhanh, tổng quan, thư viện ảnh (có lightbox),
@@ -200,13 +200,20 @@ Sinh tự động khi build từ dữ liệu sẵn có (5 ngôn ngữ, có trong
 | `diem-den/<id>/gia-ve/` | Bảng **giá vé & giờ mở cửa** mọi điểm tham quan của điểm đến, xếp theo ngày lịch trình; mỗi điểm có anchor riêng (`#hang-sung-sot`) và dữ liệu `TouristAttraction`. Trang điểm đến có liên kết tới đây. |
 | `thang/<1–12>/` | **Tháng N nên đi đâu**: điểm đến đúng mùa theo miền, lễ hội & lưu ý thời tiết của tháng. Nút "Tháng nào đi đâu?" ở trang chủ trỏ tới tháng hiện tại; bảng 12 tháng trong cẩm nang có liên kết. |
 | `chu-de/<loại hình \| miền>/` | Điểm đến theo **chủ đề** (biển đảo, núi rừng, di sản, thành phố, hang động) và theo **miền**. |
+| `chi-phi/` | **Chi phí du lịch 39 điểm đến**: bảng chi phí / người 3 – 4 – 5 ngày (tiết kiệm → thoải mái), xếp từ rẻ đến đắt. Có nút **Tải bảng số liệu (CSV)** (`chi-phi/chi-phi-du-lich-viet-nam.csv`, mỗi ngôn ngữ một file, có BOM để Excel đọc đúng tiếng Việt) – dùng lại thoải mái, ghi nguồn kèm link. |
+| `chi-phi/<id>-<n>-ngay/` | Chi phí từng khoản (lưu trú, ăn uống, đi lại, vé) của một điểm đến cho 3 / 4 / 5 ngày. |
+| `duong-di/<hà-nội \| đà-nẵng \| sài-gòn>-<id>/` | **Từ Hà Nội / Đà Nẵng / Sài Gòn đi X bằng gì**: phương tiện, thời gian, giá vé, CO₂ từng cách đi. |
+| `le-hoi/` | **Lịch lễ hội & sự kiện** theo tháng (từ `data/events.json`, đổi âm lịch → dương lịch); lễ hội có ngày lần tới có JSON-LD `Event`. |
+| `so-sanh/` | **So sánh 2 – 3 điểm đến**: chi phí, mùa đẹp, đường đi cạnh nhau. |
 
 - Một trang cho mỗi điểm đến thay vì mỗi điểm tham quan một trang: mỗi điểm chỉ có vài dòng (giá, giờ, địa chỉ) nên gộp lại
   thành trang đầy đủ tốt hơn cho SEO (tránh "nội dung mỏng"), vẫn tìm được từng điểm qua anchor.
 - Lời giới thiệu theo tháng/chủ đề ở `MONTH_NOTES`, `THEME_INTROS` (song ngữ). Trang cẩm nang có khối "Khám phá theo tháng & chủ đề".
+- Trang điểm đến cũng có JSON-LD `Event` cho lễ hội **của riêng điểm đó** đã có ngày lần tới (lễ hội cả nước không gắn vào từng điểm;
+  lễ hội mới chỉ có tháng thì không có `Event` – nhập ngày trong trang quản trị khi ban tổ chức công bố).
 
 ## Tour & combo (`tour/`, dữ liệu `data/tours.json`)
-- Gói 1 – 4 ngày ở một điểm đến, theo phong cách (nghỉ dưỡng, gia đình, biển đảo, núi rừng, văn hóa). Trang tổng `tour/` có
+- Gói 1 – 7 ngày, một hoặc nhiều điểm đến (tiêu đề và lời giới thiệu trang tổng tự lấy khoảng ngày ngắn nhất – dài nhất từ dữ liệu), theo phong cách (nghỉ dưỡng, gia đình, biển đảo, núi rừng, văn hóa). Trang tổng `tour/` có
   bộ lọc phong cách / số ngày / miền / tháng đi; trang từng tour `tour/<id>/`: lịch trình từng ngày, chi phí, đặt phòng, mùa đẹp.
 - Lịch trình **trỏ tới điểm tham quan trong `data/sights.json`** (tên tiếng Việt) nên giá vé, giờ mở cửa, địa chỉ luôn khớp
   trang điểm đến; `npm run build` báo lỗi nếu tên không tồn tại, số ngày lệch, loại lưu trú điểm đến không có.
@@ -241,7 +248,7 @@ Sinh tự động khi build từ dữ liệu sẵn có (5 ngôn ngữ, có trong
   có **danh sách đồ tick được** (nhớ trên máy người xem, khóa `trek-gear:<id>`) và nút **In danh sách** (chỉ in phần này).
 - Trang điểm đến có mục "Trekking quanh đây" (theo `near`), trang tháng có "Trekking đẹp tháng N" (theo `bestMonths`); menu có mục Trekking.
 - Thêm cung: thêm phần tử vào `data/treks.json` (schema `treks.schema.json`; `plan` phải đủ `days` ngày) rồi `npm run build`.
-  Số liệu (km, phí, quy định) ghi theo khoảng và ghi rõ "tham khảo"; cập nhật `updated` khi kiểm tra lại. Trang quản trị chưa sửa được mục này.
+  Số liệu (km, phí, quy định) ghi theo khoảng và ghi rõ "tham khảo"; cập nhật `updated` khi kiểm tra lại. Sửa được trong trang quản trị (mục **Trekking**).
 
 ## Quán ăn, lưu trú & đặt chỗ (`data/places.json`)
 
@@ -317,6 +324,30 @@ npm test                          # = npm run test:data && npm run test:e2e
 - Workflow `.github/workflows/test.yml` chạy toàn bộ cho mỗi pull request và mỗi lần đẩy lên `main`, đồng thời báo lỗi nếu quên `npm run build` sau khi sửa dữ liệu
   (PR từ trang quản trị – nhánh `admin/*` – được `admin-build.yml` tự build và kiểm tra).
 
+## Du lịch bền vững & trang tin cậy
+
+Nguyên tắc: **chỉ ghi điều có bằng chứng**. Chưa có dữ liệu thì không gắn badge, không đoán – và nói rõ là chưa có.
+
+- **Badge chỗ ở** (`data/places.json`, sửa ở mục quản trị **Đối tác xanh**): chứng nhận bền vững (theo `CERT_SCHEMES`, có ngày hết hạn)
+  hoặc đánh giá "Cộng đồng". Badge tự ẩn khi chứng nhận hết hạn hoặc quá 12 tháng chưa xác minh lại. Bộ lọc "chỗ ở xanh" chỉ hiện khi
+  có từ 3 chỗ ở đạt trở lên.
+- **Tour** (`data/tours.json`): cờ `animalFree` (true = lịch trình đã rà, không khai thác động vật; false = có điểm nuôi nhốt / cưỡi /
+  biểu diễn – trang tour ghi "chưa đạt"; bỏ trống = chưa rà, không ghi gì), badge **Nhóm nhỏ** chỉ khi có số khách tối đa
+  (`SMALL_GROUP_MAX`). Thẻ tour có badge, trang tour có CO₂ và hộp ✓/✗ "Tour này bền vững ở đâu?"; trang tổng có bộ lọc **Tour xanh**.
+- **CO₂ & đi tàu**: CO₂ từng cách đi ở trang đường đi, trình lập kế hoạch (dòng xanh, so sánh trước/sau khi đổi chặng sang tàu, có hoàn
+  tác; có trong bản "Sao chép dạng chữ") và tour. Trang chủ có dải "Đi xanh" và bộ lọc **Ít CO₂** từ Hà Nội / Đà Nẵng / TP.HCM (≤ 15 kg CO₂e / người, một chiều).
+- **Cẩm nang sinh từ dữ liệu**: "Đi tàu khắp Việt Nam" (mỗi điểm có ga một dòng) và "Đi trái mùa" (đầu / cuối mùa đẹp từng tháng);
+  cuối mọi bài cẩm nang có hộp "Đi có trách nhiệm".
+- **Trang tin cậy** (`assets/js/legal-render.js` → `TRUST_PAGES`, nội dung chữ ở `data/trust.json`, sửa ở mục quản trị
+  **Trang tin cậy & Bền vững**): `ben-vung/` (trang tổng), `ve-chung-toi/`, `cam-ket/`, `tieu-chi-badge/` (kèm tự đánh giá tiêu chí
+  Eco / Cộng đồng), `minh-bach/`, `cach-tinh-chi-phi/`. Trong chữ dùng `{link:<slug>}` để trỏ sang trang khác.
+- **Báo cáo minh bạch** (`minh-bach/`, hàm `transparencyHtml`): tự tính lại mỗi lần build – số đối tác có chứng nhận / đánh giá còn
+  hiệu lực, chứng nhận hết hạn trong 2 tháng tới, badge đã tự ẩn; số tour đã rà động vật / chưa đạt / chưa rà, tour Nhóm nhỏ; số điểm
+  đến đi tàu tới được; nguồn thu (theo trạng thái `affiliate` trong `config.js`). Lịch sử thay đổi xem ở commit của `data/places.json`,
+  `data/tours.json` trên GitHub.
+- **Đếm lượt dùng tính năng xanh** (`metricsEndpoint` trong `config.js`, mặc định tắt): chỉ cộng dồn theo tháng số lần bấm badge, dùng
+  bộ lọc xanh, đổi chặng sang tàu – không gửi trang, IP hay mã người dùng. Chính sách bảo mật chỉ nhắc mục này khi đã bật.
+
 ## Trang quản trị dữ liệu (`/admin/`)
 Sửa hoặc thêm điểm đến ngay trên trình duyệt, không cần cài gì: mở `https://viet-travel.congtan5918.workers.dev/admin/`.
 
@@ -349,6 +380,12 @@ Sửa hoặc thêm điểm đến ngay trên trình duyệt, không cần cài g
   ＋ Thêm tour, ↑ ↓, Xóa tour; kiểm tra trước giống lúc build.
 - **Cẩm nang** (`data/guides.json`): tab Chung (tháng cập nhật) + mỗi bài một tab – đường dẫn, biểu tượng, tiêu đề, tóm tắt,
   các mục (đoạn văn, danh sách, bảng tự sinh "lịch 12 tháng" / "đẹp theo tháng"), điểm đến liên quan. ＋ Thêm bài, ↑ ↓, Xóa bài.
+- **Trang tin cậy & Bền vững** (`#/trust`, `data/trust.json`): chữ của các trang tin cậy (về chúng tôi, cam kết, "điều chưa có",
+  tiêu chí badge, tự đánh giá Eco / Cộng đồng, báo cáo minh bạch…), song ngữ Việt – Anh.
+- **Đối tác xanh** (`#/partners`): chỗ ở có chứng nhận (chương trình, ngày hết hạn, link bằng chứng) hoặc đánh giá "Cộng đồng".
+- **Cấu hình tính năng** (`#/config`): điền các khóa trong `assets/js/config.js` (form nhận tin, báo sai, trợ lý, đếm tính năng xanh,
+  mã affiliate, Giscus) – chỉ thay đúng dòng giá trị, giữ nguyên chú thích; để trống = tắt tính năng.
+- Tab **Tour** đánh dấu ✓ / ⚠ / ? cho mục "không khai thác động vật"; **Lễ hội & sự kiện** báo "⚠ chưa có ngày" cho lễ hội chỉ có tháng.
 - **Cảng tàu & đường sắt** (`data/places.json` → `transport`): cảng tàu ra đảo (đảo, tên, tọa độ, giờ tàu chạy, giá vé) và
   đường sắt (giá vé đ/km, các tuyến, mỗi dòng "Tên ga: km"). Chặn xóa ga mà điểm đến nào đó còn dùng làm ga gần nhất.
 - **Ảnh người đọc**: các Issue "Gửi ảnh" hiện kèm ảnh, gợi ý sẵn điểm đến. **Duyệt & đăng** → bình luận duyệt vào Issue,
