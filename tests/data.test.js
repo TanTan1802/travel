@@ -1349,3 +1349,29 @@ test('tuần 4 bền vững: bài Đi tàu & Đi trái mùa từ dữ liệu, h�
     assert.doesNotMatch(read('chinh-sach-bao-mat/index.html'), /Đếm lượt dùng tính năng xanh/)
     assert.match(read('assets/js/main.js'), /metric\('train-switch'\)/)
 })
+
+test('4 việc: khoảng ngày tour lấy từ dữ liệu, schema Event trên trang điểm đến, CSV chi phí, báo cáo minh bạch', () => {
+    const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const { tours } = JSON.parse(read('data/tours.json'))
+    const days = tours.map(x => x.days)
+    assert.match(read('tour/index.html'), new RegExp(`<title>[^<]*${Math.min(...days)} – ${Math.max(...days)} ngày`))
+    /* Event chỉ cho lễ hội có ngày ở đúng điểm đến, không gắn lễ hội cả nước */
+    const ld = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { const j = JSON.parse(m[1]); return j['@graph'] || [j].flat() })
+    const evs = DESTINATIONS.flatMap(d => ld(read(`diem-den/${d.id}/index.html`)).filter(x => x['@type'] === 'Event'))
+    assert.ok(evs.length > 0, 'không trang điểm đến nào có Event')
+    for (const e of evs) assert.ok(e.startDate && e.location, 'Event thiếu ngày / địa điểm')
+    /* CSV: mỗi điểm đến một dòng, số nguyên VND, link tuyệt đối */
+    const csv = read('chi-phi/chi-phi-du-lich-viet-nam.csv')
+    assert.ok(csv.startsWith('﻿'), 'thiếu BOM cho Excel')
+    const lines = csv.trim().split('\r\n')
+    assert.equal(lines.length - 1, DESTINATIONS.length)
+    assert.equal(lines[0].split(',').length, 3 + site.TOUR_LENGTHS.length * 2 + 1)
+    for (const l of lines.slice(1)) assert.match(l, new RegExp(`(,\\d+){${site.TOUR_LENGTHS.length * 2}},${siteRe}diem-den/[a-z-]+/$`), l)
+    assert.match(read('chi-phi/index.html'), /href="chi-phi-du-lich-viet-nam.csv" download/)
+    assert.match(read('en/chi-phi/chi-phi-du-lich-viet-nam.csv'), /^﻿Destination,/)
+    /* Báo cáo minh bạch: số liệu tính từ dữ liệu */
+    const mb = read('minh-bach/index.html')
+    const free = tours.filter(x => x.animalFree === true).length
+    assert.ok(mb.includes(`<strong>${free}/${tours.length}</strong>`), 'số tour không khai thác động vật lệch dữ liệu')
+    assert.match(read('cam-ket/index.html'), /href="\.\.\/minh-bach\/index.html"/)
+})

@@ -43,7 +43,7 @@ const LANGS = {
  * và hreflang để công cụ tìm kiếm không coi là trang trùng lặp mỏng. Dịch xong mục nào thì bỏ khỏi danh sách.
  */
 const PARTIAL_LANGS = ['ko', 'zh', 'ja']
-const UNTRANSLATED_DIRS = ['cam-nang', 'le-hoi', 'thang', 'tour', 'trekking', 'chinh-sach-bao-mat', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'ben-vung']
+const UNTRANSLATED_DIRS = ['cam-nang', 'le-hoi', 'thang', 'tour', 'trekking', 'chinh-sach-bao-mat', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'ben-vung', 'minh-bach']
 const isUntranslated = rel => {
     const [lang, dir] = rel.split('/')
     return PARTIAL_LANGS.includes(lang) && UNTRANSLATED_DIRS.includes(dir)
@@ -89,7 +89,7 @@ const EXPORTS = ['costPairs', 'costPage', 'costTitle', 'costDescription', 'costF
     'festivalPage', 'festivalTitle', 'festivalGroups', 'festivalEventsLd', 'destinationSeoTitle', 'destinationSeoDescription',
     'routePairs', 'routePage', 'routeTitle', 'routeDescription', 'routeFaq', 'EVENTS', 'EVENT_TYPES',
     'TREKS', 'trekHubPage', 'trekHubTitle', 'trekPage', 'trekTitle', 'trekDescription', 'trekFaq', 'getDestination',
-    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From', 'destGreen', 'railStationOf', 'tourGreenKeys']
+    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From', 'destGreen', 'railStationOf', 'tourGreenKeys', 'tourDayRange', 'costCsv', 'COST_CSV']
 
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const write = (rel, content) => {
@@ -401,6 +401,12 @@ function guideLd(site, lang, guide, rel, description) {
     ]
 }
 
+/* Lễ hội có ngày cụ thể (lần tới) ở điểm đến này – Event trỏ về trang Lễ hội (bản ko / zh / ja chưa dịch thì dùng bản tiếng Anh) */
+function destEventsLd(site, d, lang) {
+    const fest = isUntranslated(festivalPath(lang)) ? festivalPath('en') : festivalPath(lang)
+    return site.festivalEventsLd(pageUrl(fest), BUILD_DAY, d.id)
+}
+
 function headTags(site, d, lang) {
     const rel = destPath(lang, d.id)
     const url = pageUrl(rel)
@@ -430,7 +436,7 @@ function headTags(site, d, lang) {
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        ${ldScript([jsonLd, breadcrumbLd([[site.t('Trang chủ'), homePath(lang)], [d.name, rel]]), faqLd(site, d, lang)])}
+        ${ldScript([jsonLd, breadcrumbLd([[site.t('Trang chủ'), homePath(lang)], [d.name, rel]]), faqLd(site, d, lang), ...destEventsLd(site, d, lang)])}
     `
 }
 
@@ -754,7 +760,7 @@ function explorePages(template, lang) {
     const tourHubSite = loadSite(lang, rootFor(tourPath(lang)))
     pages.push([tourPath(lang), () => buildContentPage(tourTemplate, lang, l => tourPath(l), tourHubSite, {
         title: tourHubSite.tourHubTitle(),
-        description: tourHubSite.t('{count} tour trọn gói từ 1 đến 4 ngày: lịch trình từng ngày, điểm tham quan kèm giá vé, chi phí ước tính và link đặt phòng.', { count: tourHubSite.TOUR_PACKAGES.length }),
+        description: tourHubSite.t('{count} tour trọn gói từ {min} đến {max} ngày: lịch trình từng ngày, điểm tham quan kèm giá vé, chi phí ước tính và link đặt phòng.', { count: tourHubSite.TOUR_PACKAGES.length, ...tourHubSite.tourDayRange() }),
         main: tourHubSite.tourHubPage(),
         image: ogImage(tourHubSite, tourHubSite.getDestination('phu-quoc') || tourHubSite.DESTINATIONS[0]),
         jsonLd: [{ '@type': 'ItemList', name: tourHubSite.tourHubTitle(),
@@ -1182,7 +1188,7 @@ function main() {
     fs.rmSync(path.join(ROOT, THEME_DIR), { recursive: true, force: true })
     fs.rmSync(path.join(ROOT, FESTIVAL_DIR), { recursive: true, force: true })
     /* Trang trekking / tour đã xóa khỏi dữ liệu không còn sót lại trên site */
-    for (const dir of ['trekking', 'tour', 'chinh-sach-bao-mat', 'so-sanh', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'ben-vung', 'chi-phi']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true })
+    for (const dir of ['trekking', 'tour', 'chinh-sach-bao-mat', 'so-sanh', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'ben-vung', 'minh-bach', 'chi-phi']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true })
     fs.rmSync(path.join(ROOT, DEST_DATA_DIR), { recursive: true, force: true })
     /* Bundle JS / CSS cũ không xóa ở đây: pruneBundles() giữ lại vài thế hệ gần nhất (xem dưới) */
 
@@ -1211,6 +1217,9 @@ function main() {
             write(rel, bundleScripts(build(), rootFor(rel), site))
             explore++
         }
+        /* Bảng chi phí tải về (CSV) cạnh trang chi-phi/ */
+        const costCsvSite = loadSite(lang, rootFor(costPath(lang)))
+        write(costPath(lang).replace('index.html', costCsvSite.COST_CSV), costCsvSite.costCsv(SITE_URL))
     }
 
     /* Liên kết trong thông báo theo mùa phải trỏ tới trang có thật */

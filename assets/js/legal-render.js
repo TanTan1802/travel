@@ -100,6 +100,8 @@ const TRUST_PAGES = [
         description: ['Những điều Việt Travel cam kết: không theo dõi, badge không bán được, link thương mại luôn ghi rõ, ưu tiên cách đi ít phát thải.', 'What Viet Travel commits to: no tracking, badges that cannot be bought, clearly labelled commercial links, lower-emission travel first.'] },
     { slug: 'tieu-chi-badge', icon: 'ri-shield-check-line', title: ['Tiêu chí badge bền vững', 'Sustainability badge criteria'],
         description: ['Ý nghĩa từng badge trên Việt Travel, ai cấp, cách xác minh và khi nào badge bị ẩn.', 'What each badge on Viet Travel means, who issues it, how it is verified and when it is hidden.'] },
+    { slug: 'minh-bach', icon: 'ri-file-chart-line', title: ['Báo cáo minh bạch', 'Transparency report'],
+        description: ['Số đối tác đã xác minh, chứng nhận sắp hết hạn hoặc đã ẩn, tour đã rà soát và nguồn thu – tự tính từ dữ liệu mỗi lần cập nhật site.', 'Verified partners, certificates expiring or hidden, reviewed tours and revenue sources – calculated from the data on every site update.'] },
     { slug: 'cach-tinh-chi-phi', icon: 'ri-calculator-line', title: ['Cách tính chi phí', 'How costs are estimated'],
         description: ['Công thức Việt Travel dùng để ước tính chi phí lưu trú, ăn uống, vé tham quan, đi lại giữa các điểm đến và lượng CO₂ khi di chuyển.', 'The formulas Viet Travel uses to estimate accommodation, food, tickets, travel between destinations and the CO₂ from getting around.'] },
 ]
@@ -244,7 +246,7 @@ function costMethodSections() {
 function trustPage(slug) {
     const info = trustInfo(slug)
     const sections = { 've-chung-toi': aboutSections, 'cam-ket': commitmentSections, 'cach-tinh-chi-phi': costMethodSections }[slug]
-    const body = slug === 'ben-vung' ? sustainabilityHubHtml() : sections
+    const body = slug === 'ben-vung' ? sustainabilityHubHtml() : slug === 'minh-bach' ? transparencyHtml() : sections
         ? sections().map(([title, items, id]) => `
             <section class="guide-section"${id ? ` id="${id}"` : ''}>
                 <h2 class="guide-section__title">${trustText(title)}</h2>
@@ -348,6 +350,76 @@ function sustainabilityHubHtml() {
                 <li><a href="${trustUrl('cach-tinh-chi-phi')}#co2">${t('Cách tính CO₂')}</a> – ${P('nguồn hệ số, công thức và giới hạn.', 'factor source, formula and limits.')}</li>
                 <li><a href="${trustUrl('tieu-chi-badge')}">${t('Tiêu chí badge')}</a> – ${P('ai cấp, cách xác minh, khi nào badge bị ẩn.', 'who issues them, how they are verified, when they are hidden.')}</li>
                 <li><a href="${trustUrl('cam-ket')}">${t('Cam kết của Việt Travel')}</a></li>
+            </ul>
+        </section>
+    `
+}
+
+/*
+ * Trang /minh-bach/: số liệu tính từ dữ liệu lúc build (places.json → chứng nhận của chỗ ở có tên, tours.json → cờ đã rà).
+ * Không ghi con số nào không có trong dữ liệu; phần chưa có số liệu ghi rõ "chưa có".
+ */
+const SOON_MONTHS = 2
+function transparencyHtml(today = new Date()) {
+    const P = (vi, en) => pickLang([vi, en])
+    const now = today.getFullYear() * 12 + today.getMonth()
+    const ym = n => `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, '0')}`
+    /* Mọi chứng nhận của chỗ ở có tên (đối tác) */
+    const certs = DESTINATIONS.flatMap(d => ((placesOf(d.id) || {}).stays || []).filter(st => st.name)
+        .flatMap(st => (st.certifications || []).filter(c => CERT_SCHEMES[c.scheme]).map(c => ({ d, st, c, until: monthNumber(certUntil(c)) }))))
+    const active = certs.filter(x => activeCertifications([x.c], today).length)
+    const partners = new Set(active.map(x => `${x.d.id}|${x.st.name}`))
+    const soon = active.filter(x => x.until - now < SOON_MONTHS)
+    const hidden = certs.filter(x => monthNumber(x.c.verifiedAt) <= now && !activeCertifications([x.c], today).length)
+    const tours = tourList()
+    const checked = tours.filter(x => x.animalFree === true).length
+    const captive = tours.filter(x => x.animalFree === false).length
+    const small = tours.filter(x => x.groupMax && x.groupMax <= SMALL_GROUP_MAX).length
+    const rail = DESTINATIONS.filter(d => railStationOf(d.id)).length
+    const historyUrl = file => `https://github.com/${(typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.giscus && SITE_CONFIG.giscus.repo) || 'TanTan1802/travel'}/commits/main/${file}`
+    const stat = (num, label) => `<li class="transparency__stat"><strong>${num}</strong><span>${label}</span></li>`
+    const certRow = x => `<li>${x.st.name} · <a href="${destinationUrl(x.d.id)}">${x.d.name}</a> · ${pickLang(CERT_SCHEMES[x.c.scheme].name)} – ${P('hiện tới', 'shown until')} ${monthYear(ym(x.until))}</li>`
+    return `
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Đối tác & badge', 'Partners & badges')}</h2>
+            <ul class="transparency__stats">
+                ${stat(partners.size, P('đối tác có chứng nhận hoặc đánh giá còn hiệu lực', 'partners with a valid certificate or assessment'))}
+                ${stat(soon.length, P(`chứng nhận hết hiệu lực trong ${SOON_MONTHS} tháng tới`, `certificates expiring in the next ${SOON_MONTHS} months`))}
+                ${stat(hidden.length, P('badge đã tự ẩn vì quá 12 tháng chưa xác minh lại hoặc chứng nhận hết hạn', 'badges hidden automatically: not re-checked for 12 months or certificate expired'))}
+            </ul>
+            ${active.length ? `<ul class="guide-section__list">${active.map(certRow).join('')}</ul>`
+                : `<p>${P('Chưa có đối tác nào được xác minh. Việt Travel chỉ gắn badge khi có bằng chứng, nên các con số trên đang là 0.', 'No partner has been verified yet. Viet Travel only adds badges with evidence, so the figures above are 0.')}</p>`}
+            <p>${partners.size || hidden.length
+                ? P(`Mọi lần thêm, gia hạn hay gỡ chứng nhận đều nằm trong ${extLink(historyUrl('data/places.json'), 'lịch sử thay đổi dữ liệu chỗ ở')} – kể cả badge bị thu hồi khi có phản ánh có cơ sở.`, `Every certificate added, renewed or removed is in the ${extLink(historyUrl('data/places.json'), 'accommodation data history')} – including badges withdrawn after a substantiated report.`)
+                : P('Chưa có badge nào nên chưa có trường hợp thu hồi.', 'There are no badges yet, so none has been withdrawn.')}</p>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Tour', 'Tours')}</h2>
+            <ul class="transparency__stats">
+                ${stat(`${checked}/${tours.length}`, P('tour đã rà lịch trình: không khai thác động vật', 'tours checked: no animal exploitation'))}
+                ${stat(captive, P('tour có điểm nuôi nhốt, cưỡi hoặc biểu diễn động vật (ghi rõ "chưa đạt" trên trang tour)', 'tours that include captive animals, rides or shows (marked "not met" on the tour page)'))}
+                ${stat(tours.length - checked - captive, P('tour chưa rà xong – không ghi gì cho tới khi rà', 'tours not yet checked – nothing shown until they are'))}
+                ${stat(small, P('tour có badge Nhóm nhỏ (cần đơn vị tổ chức xác nhận)', 'tours with the Small group badge (needs operator confirmation)'))}
+            </ul>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Đi lại', 'Getting around')}</h2>
+            <ul class="transparency__stats">
+                ${stat(`${rail}/${DESTINATIONS.length}`, P('điểm đến đi tàu tới được', 'destinations reachable by train'))}
+            </ul>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Nguồn thu', 'Revenue')}</h2>
+            <p>${typeof affiliateActive === 'function' && affiliateActive()
+                ? P('Một số link đặt chỗ có mã giới thiệu. Tỉ lệ doanh thu đến từ đối tác có badge sẽ được công bố ở đây khi có đủ số liệu một quý.', 'Some booking links carry a referral code. The share of revenue from badged partners will be published here once a full quarter of figures is available.')
+                : P('Hiện Việt Travel không có quảng cáo, không có link mã giới thiệu và không nhận tiền từ đối tác, nên chưa có doanh thu để báo cáo.', 'Viet Travel currently has no ads, no referral links and takes no money from partners, so there is no revenue to report.')}</p>
+        </section>
+        <section class="guide-section">
+            <h2 class="guide-section__title">${P('Cách lập báo cáo', 'How this report is made')}</h2>
+            <ul class="guide-section__list">
+                <li>${P(`Số liệu tính lại mỗi lần site được cập nhật, theo ${pageLink('tieu-chi-badge')}.`, `Figures are recalculated on every site update, following the ${pageLink('tieu-chi-badge')}.`)}</li>
+                <li>${P(`Dữ liệu gốc công khai: ${extLink(historyUrl('data/places.json'), 'chỗ ở & chứng nhận')}, ${extLink(historyUrl('data/tours.json'), 'tour')}.`, `Source data is public: ${extLink(historyUrl('data/places.json'), 'accommodation & certificates')}, ${extLink(historyUrl('data/tours.json'), 'tours')}.`)}</li>
+                <li>${P(`Thấy số liệu chưa đúng: mở một Issue tại ${extLink(issuesUrl())}.`, `Spotted a wrong figure? Open an Issue at ${extLink(issuesUrl())}.`)}</li>
             </ul>
         </section>
     `

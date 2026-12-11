@@ -1839,9 +1839,9 @@ function greenDashboardHtml() {
 
 /* Các loại dữ liệu không phải điểm đến: cách mở, kiểm tra, lưu và tab của từng loại */
 /*==================== TRANG TIN CẬY & BỀN VỮNG (data/trust.json) ====================*/
-const TRUST_SLUGS = { 'ben-vung': 'Bền vững', 've-chung-toi': 'Về Việt Travel', 'cam-ket': 'Cam kết', 'tieu-chi-badge': 'Tiêu chí badge', 'cach-tinh-chi-phi': 'Cách tính chi phí' }
+const TRUST_SLUGS = { 'ben-vung': 'Bền vững', 've-chung-toi': 'Về Việt Travel', 'cam-ket': 'Cam kết', 'tieu-chi-badge': 'Tiêu chí badge', 'cach-tinh-chi-phi': 'Cách tính chi phí', 'minh-bach': 'Báo cáo minh bạch' }
 const TRUST_TOKENS = ['dest', 'tours', 'treks', 'guides', 'events', 'issues', 'privacy']
-const TRUST_HELP = 'Chỗ giữ trong câu (giữ nguyên cả hai bản): {dest} {tours} {treks} {guides} {events} = số lượng tự đếm · {link:cam-ket} = link trang tin cậy (ve-chung-toi, cam-ket, tieu-chi-badge, cach-tinh-chi-phi, ben-vung) · {issues} = link báo lỗi GitHub · {privacy} = link Chính sách bảo mật.'
+const TRUST_HELP = 'Chỗ giữ trong câu (giữ nguyên cả hai bản): {dest} {tours} {treks} {guides} {events} = số lượng tự đếm · {link:cam-ket} = link trang tin cậy (ve-chung-toi, cam-ket, tieu-chi-badge, cach-tinh-chi-phi, ben-vung, minh-bach) · {issues} = link báo lỗi GitHub · {privacy} = link Chính sách bảo mật.'
 
 const toEditableTrustSections = list => list.map(sec => ({
     title: [...sec.title],
@@ -2149,7 +2149,7 @@ const MODES = {
     },
     tours: {
         route: '/tours', label: 'Tour & combo', firstTab: 'u0',
-        desc: 'Gói tour 1 – 4 ngày: điểm đến, phong cách, lưu trú, lịch trình chọn từ điểm tham quan có sẵn – chi phí tự tính trên site.',
+        desc: 'Gói tour 1 – 7 ngày, một hoặc nhiều điểm đến: điểm đến, phong cách, lưu trú, lịch trình chọn từ điểm tham quan có sẵn – chi phí tự tính trên site.',
         open: () => ({ tours: toEditableTours(state.data.tours) }),
         working: b => fromEditableTours(b.tours), validate: validateTours, files: buildToursFiles, tabs: toursTabs,
         errorTab: msg => { const m = msg.match(/^Tour (\d+)/); return m ? `u${Number(m[1]) - 1}` : 'u0' },

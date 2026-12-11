@@ -242,7 +242,7 @@ function guideChecks(data) {
 }
 
 /* Trang tin cậy: chỉ dùng chỗ giữ đã biết, link tới trang tin cậy có thật, trải nghiệm không ở tương lai */
-const TRUST_SLUGS = ['ben-vung', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']
+const TRUST_SLUGS = ['ben-vung', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'minh-bach']
 const TRUST_TOKENS = ['dest', 'tours', 'treks', 'guides', 'events', 'issues', 'privacy']
 function trustChecks(data) {
     const errors = []
