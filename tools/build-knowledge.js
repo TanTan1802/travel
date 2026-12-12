@@ -49,7 +49,7 @@ function destinationBlock(d) {
         'Lịch trình gợi ý (tour 3/4 ngày = 3/4 ngày đầu):',
         ...plan.days.map((day, i) => `- Ngày ${i + 1} – ${day.title}: sáng ${day.morning} Chiều ${day.afternoon} Tối ${day.evening}`),
         'Điểm tham quan (giá vé người lớn · giờ mở cửa · địa chỉ):',
-        ...sights.map(s => `- ${vi(s.name)}: ${range(s.price)} · ${hours(s.hours)} · ${s.address}${s.note ? ` (${vi(s.note)})` : ''}${s.duration ? ` · nên dành ${vi(s.duration)}` : ''}${s.about ? `. ${vi(s.about)}` : ''}${s.guide ? ` Cách đi: ${s.guide.map(vi).join(' ')}` : ''}`),
+        ...sights.map(s => `- ${vi(s.name)}: ${range(s.price)} · ${hours(s.hours)} · ${s.address}${s.note ? ` (${vi(s.note)})` : ''}${s.duration ? ` · nên dành ${vi(s.duration)}` : ''}${s.about ? `. ${vi(s.about)}` : ''}`),
         'Quán ăn (món · giá/người · địa chỉ):',
         ...places.eats.map(e => `- ${e.name}: ${vi(e.dish)} · ${range(e.price)} · ${e.address}`),
         'Quán cà phê / nước:',
