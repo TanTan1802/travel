@@ -781,7 +781,9 @@
     "Tải bảng số liệu (CSV)": "데이터 다운로드 (CSV)",
     "Dùng lại thoải mái, vui lòng ghi nguồn Việt Travel kèm link trang này.": "자유롭게 재사용하되, 이 페이지 링크와 함께 Viet Travel을 출처로 밝혀 주세요.",
     "Tỉnh / thành": "성 / 시",
-    "Chi tiết": "상세"
+    "Chi tiết": "상세",
+    "Giới thiệu & cách tham quan": "소개 및 관람 방법",
+    "nên dành {time}": "{time} 소요 권장"
   },
   "html": {
     "Vùng miền": "지역",

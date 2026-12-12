@@ -393,6 +393,10 @@ Sửa hoặc thêm điểm đến ngay trên trình duyệt, không cần cài g
   (`tools/approve-photo.js` → `add-photo.js`), build, test, đẩy lên main rồi đóng Issue. **Từ chối** → gửi lời cảm ơn + lý do, đóng Issue.
 - **Sửa**: danh sách điểm đến (tìm theo tên/tỉnh) → các tab Thông tin chung, Ảnh (xem trước ảnh Wikimedia Commons),
   Ẩm thực & hoạt động, Lịch trình 5 ngày, Quán & lưu trú, Điểm tham quan, Bản dịch (en bắt buộc; ko/zh/ja tùy chọn).
+  Tab **Điểm tham quan** có thêm 3 ô tùy chọn cho từng điểm: **Giới thiệu** (`about`), **Thời gian nên dành** (`duration`) và
+  **Hướng dẫn tham quan từng bước** (`guide`, tối đa 10 bước) – đều 2 thứ tiếng; trang điểm đến, trang giá vé và trang tour hiện
+  thành mục gập "Giới thiệu & cách tham quan" dưới điểm đó. Cùng tên điểm ở nhiều điểm đến (vd. Cầu Rồng) thì sửa ở từng điểm đến.
+  Tab **Bản dịch** sửa được cả sáng / chiều / tối của lịch trình tiếng Hàn, Trung, Nhật.
   Trang kiểm tra trước các lỗi thường gặp (thiếu quán, thiếu ngày, bản dịch dở dang…).
 - **Lưu thành Pull Request**: tạo nhánh `admin/<mã>-<thời gian>` chỉ đổi đúng các file `data/*.json` liên quan.
   Workflow `admin-build.yml` tự build lại trang, chạy toàn bộ test rồi commit phần đã build vào PR và báo trạng thái

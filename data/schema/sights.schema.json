@@ -30,6 +30,15 @@
                 "oneOf": [{ "$ref": "common.schema.json#/$defs/vnd" }, { "$ref": "common.schema.json#/$defs/range" }]
               },
               "note": { "$ref": "common.schema.json#/$defs/pair" },
+              "about": { "description": "Giới thiệu ngắn, lời văn gần gũi: điểm này có gì, vì sao nên ghé (2 – 4 câu)", "$ref": "common.schema.json#/$defs/pair" },
+              "duration": { "description": "Thời gian nên dành, vd. [\"1 – 1,5 giờ\", \"1 – 1.5 hours\"]", "$ref": "common.schema.json#/$defs/pair" },
+              "guide": {
+                "description": "Hướng dẫn tham quan từng bước, theo thứ tự đi (lối vào, đi đâu trước, nên xem gì, lưu ý)",
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": { "$ref": "common.schema.json#/$defs/pair" }
+              },
               "hours": {
                 "description": "Giờ mở cửa: 'all' = mở cả ngày, chuỗi giờ hoặc [vi, en]",
                 "oneOf": [{ "type": "string", "minLength": 1 }, { "$ref": "common.schema.json#/$defs/pair" }]

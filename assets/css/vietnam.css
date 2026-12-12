@@ -2399,6 +2399,68 @@ body.dark-theme .sight__price--free {
   font-style: italic;
 }
 
+/* Giới thiệu & cách tham quan (gập lại) */
+.sight__guide {
+  margin-top: .35rem;
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+}
+
+.sight__guide summary {
+  display: block;
+  cursor: pointer;
+  font-weight: var(--font-semi-bold);
+  color: var(--first-color-text);
+  list-style: none;
+}
+
+.sight__guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.sight__guide summary i {
+  margin-right: .2rem;
+  vertical-align: -.1em;
+}
+
+.sight__guide summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: .3rem;
+  font-size: .8em;
+  transition: transform .2s;
+}
+
+.sight__guide[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.sight__duration {
+  font-weight: normal;
+  color: var(--text-color-light);
+}
+
+.sight__about {
+  margin: .5rem 0 .4rem;
+  line-height: 1.6;
+}
+
+.sight__steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  line-height: 1.6;
+}
+
+.sight__steps li {
+  margin-bottom: .3rem;
+}
+
+.sight__steps li::marker {
+  color: var(--first-color-text);
+  font-weight: var(--font-semi-bold);
+}
+
 @media print {
   .sight {
     break-inside: avoid;

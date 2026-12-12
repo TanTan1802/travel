@@ -291,6 +291,7 @@ function tourSightHtml(s, key = '', on = true) {
                 ${s.address ? `<a href="${mapsSearchUrl(s.address)}" target="_blank" rel="noopener"><i class="ri-map-pin-line"></i> ${s.address}</a>` : ''}
                 ${high >= TICKET_LINK_MIN ? `<a href="${ticketSearchUrl(s.name[1] || s.name[0])}" target="_blank" rel="noopener nofollow${affiliateActive() ? ' sponsored' : ''}"><i class="ri-coupon-3-line"></i> ${t('Tìm vé online')}</a>` : ''}
             </span>
+            ${sightGuideHtml(s)}
         </li>`
 }
 

@@ -285,6 +285,10 @@ function cleanBundle(b) {
     b.sights = b.sights.map(list => list.filter(s => filled(s.name?.[0]) || filled(s.name?.[1])).map(s => {
         const out = { at: s.at || 'm', name: s.name.map(trim), price: cleanPrice(s.price) }
         if (s.note && (filled(s.note[0]) || filled(s.note[1]))) out.note = s.note.map(trim)
+        if (s.about && (filled(s.about[0]) || filled(s.about[1]))) out.about = s.about.map(trim)
+        if (s.duration && (filled(s.duration[0]) || filled(s.duration[1]))) out.duration = s.duration.map(trim)
+        const guide = (s.guide || []).filter(x => filled(x?.[0]) || filled(x?.[1])).map(x => x.map(trim))
+        if (guide.length) out.guide = guide
         out.hours = trim(s.hours) || 'all'
         out.address = trim(s.address)
         if (s.cafe && filled(s.cafe.name)) out.cafe = { name: trim(s.cafe.name), drink: (s.cafe.drink || ['', '']).map(trim), price: (s.cafe.price || [0, 0]).map(Number) }
@@ -312,9 +316,10 @@ function exportTranslation(b, lang) {
         return o
     }))
     allOrNone('activities', t.activities.slice(0, v.activities.length).map(a => ({ title: trim(a.title), desc: trim(a.desc) })))
+    /* ko / zh / ja: sáng / chiều / tối là tùy chọn – chỉ ghi ô đã dịch (trước đây bị bỏ mất khi lưu) */
     const days = t.days.slice(0, b.plan.days.length).map(d => (lang === 'en'
         ? { title: trim(d.title), morning: trim(d.morning), afternoon: trim(d.afternoon), evening: trim(d.evening) }
-        : { title: trim(d.title) }))
+        : Object.fromEntries(['title', 'morning', 'afternoon', 'evening'].filter(k => k === 'title' || filled(d[k])).map(k => [k, trim(d[k])]))))
     return { dest: out, days: days.some(d => Object.values(d).some(filled)) ? days : null }
 }
 
@@ -369,6 +374,9 @@ function validate(b) {
         list.forEach(s => {
             need(pairFilled(s.name) && filled(s.address) && filled(s.hours), `Điểm tham quan ngày ${i + 1}: "${s.name[0] || '?'}" thiếu tên (2 thứ tiếng), địa chỉ hoặc giờ mở cửa`)
             if (Array.isArray(s.price)) need(s.price[0] >= 0 && s.price[0] < s.price[1], `Điểm tham quan ngày ${i + 1}: "${s.name[0]}" giá thấp phải < giá cao`)
+            ;['about', 'duration'].forEach(k => { if (s[k]) need(pairFilled(s[k]), `Điểm tham quan ngày ${i + 1}: "${s.name[0]}" – ${k === 'about' ? 'giới thiệu' : 'thời gian nên dành'} cần đủ 2 thứ tiếng`) })
+            ;(s.guide || []).forEach((x, j) => need(pairFilled(x), `Điểm tham quan ngày ${i + 1}: "${s.name[0]}" – bước ${j + 1} của hướng dẫn cần đủ 2 thứ tiếng`))
+            need(!s.guide || s.guide.length <= 10, `Điểm tham quan ngày ${i + 1}: "${s.name[0]}" – hướng dẫn tối đa 10 bước`)
             if (s.cafe) {
                 cafes++
                 need(pairFilled(s.cafe.drink) && priceOk(s.cafe.price), `Điểm tham quan ngày ${i + 1}: quán cạnh "${s.name[0]}" thiếu đồ uống (2 thứ tiếng) hoặc giá`)
@@ -2391,6 +2399,10 @@ const TABS = {
                     { type: 'pair', path: ['sights', day, i, 'name'], label: 'Tên điểm' },
                     { type: 'price', path: ['sights', day, i, 'price'], label: 'Giá vé (VND, 0 = miễn phí)' },
                     { type: 'pair', path: ['sights', day, i, 'note'], label: 'Ghi chú (tùy chọn)' },
+                    { type: 'pair', path: ['sights', day, i, 'about'], label: 'Giới thiệu (tùy chọn) – điểm này có gì, vì sao nên ghé, viết như đang kể cho bạn bè', multiline: true },
+                    { type: 'pair', path: ['sights', day, i, 'duration'], label: 'Thời gian nên dành (tùy chọn), vd. 1 – 1,5 giờ' },
+                    pairList(['sights', day, i, 'guide'], 'Hướng dẫn tham quan từng bước (tùy chọn)', 'Thêm bước',
+                        'Theo thứ tự đi: vào cổng nào, xem gì trước, góc chụp đẹp, lưu ý trang phục / giờ đông. Chỉ ghi điều đã kiểm chứng; mỗi bước 1 – 2 câu, tối đa 10 bước.'),
                     { type: 'group', fields: [
                         { type: 'text', path: ['sights', day, i, 'cafe', 'name'], label: 'Quán nước gần đó (tùy chọn)' },
                         { type: 'range', path: ['sights', day, i, 'cafe', 'price'], label: 'Giá đồ uống (VND)' },
@@ -2444,11 +2456,11 @@ const TABS = {
                 { type: 'html', html: '<h3>Lịch trình</h3>' },
                 ...state.bundle.plan.days.flatMap((d, i) => [
                     { type: 'text', path: [...base, 'days', i, 'title'], label: `Ngày ${i + 1}`, src: d.title },
-                    ...(lang === 'en' ? [{ type: 'group', cols: 3, fields: [
+                    ...([{ type: 'group', cols: 3, fields: [
                         { type: 'textarea', path: [...base, 'days', i, 'morning'], label: 'Sáng', src: d.morning },
                         { type: 'textarea', path: [...base, 'days', i, 'afternoon'], label: 'Chiều', src: d.afternoon },
                         { type: 'textarea', path: [...base, 'days', i, 'evening'], label: 'Tối', src: d.evening },
-                    ] }] : []),
+                    ] }]),
                 ]),
             ]
             return fields
