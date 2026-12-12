@@ -14,6 +14,32 @@
             "Thường đã gồm trong giá du thuyền",
             "Usually included in cruise prices"
           ],
+          "about": [
+            "Vịnh Hạ Long là di sản thiên nhiên thế giới UNESCO với hàng nghìn đảo đá vôi nhô lên giữa làn nước xanh. Đi theo tuyến 1 – 2, bạn sẽ ghé những điểm quen thuộc nhất như hang Sửng Sốt, đảo Ti Tốp và hang Luồn.",
+            "Ha Long Bay is a UNESCO World Natural Heritage site, with thousands of limestone islands rising from green water. Routes 1 – 2 take in the best-known stops such as Sung Sot Cave, Ti Top Island and Luon Cave."
+          ],
+          "duration": [
+            "cả ngày (hoặc nghỉ đêm trên du thuyền)",
+            "a full day (or overnight on a cruise)"
+          ],
+          "guide": [
+            [
+              "Chọn trước: đi trong ngày (khoảng 4 – 6 giờ trên vịnh) hay ngủ đêm trên du thuyền; nhiều du thuyền đã gồm vé vịnh trong giá – hỏi cho rõ.",
+              "Decide first: a day trip (about 4 – 6 hours on the bay) or a night on a cruise; many cruises already include the bay ticket – check."
+            ],
+            [
+              "Nếu tự đi, mua vé và thuê tàu ở cảng Tuần Châu, chỉ đi tàu có giấy phép và áo phao đầy đủ.",
+              "If going independently, buy tickets and charter a boat at Tuan Chau port; use only licensed boats with life jackets."
+            ],
+            [
+              "Lên tàu, ngồi boong ngoài để ngắm hòn Gà Chọi và các đảo đá khi tàu chạy qua.",
+              "Once aboard, sit on the outer deck to see Ga Choi (Fighting Cocks) islet and the other karsts as you pass."
+            ],
+            [
+              "Mùa bão (khoảng tháng 7 – 9) tàu có thể bị cấm ra vịnh; xem dự báo và hỏi chính sách hoàn tiền khi đặt.",
+              "In storm season (about July – September) boats may be banned from sailing; check the forecast and the refund policy when booking."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Cảng tàu khách quốc tế Tuần Châu, Hạ Long",
           "cafe": {
@@ -40,6 +66,32 @@
             "Gồm trong vé vịnh",
             "Included in the bay ticket"
           ],
+          "about": [
+            "Hang Sửng Sốt trên đảo Bồ Hòn là một trong những hang rộng và đẹp nhất vịnh Hạ Long. Bên trong có nhiều khoang lớn với thạch nhũ đủ hình thù – đúng như cái tên, nhiều người \"sửng sốt\" khi bước vào.",
+            "Sung Sot (\"Surprise\") Cave on Bo Hon Island is one of the largest and most beautiful caves in Ha Long Bay. Its vast chambers are full of oddly shaped stalactites – many visitors really are surprised when they walk in."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Từ bến, leo một đoạn bậc đá lên cửa hang – đi chậm, nắm tay vịn.",
+              "From the jetty, climb a flight of stone steps to the entrance – go slowly and use the handrail."
+            ],
+            [
+              "Đi theo lối có đèn qua các khoang hang; hướng dẫn viên sẽ chỉ các khối đá theo tên gọi dân gian.",
+              "Follow the lit path through the chambers; guides point out rock formations by their folk names."
+            ],
+            [
+              "Ra cửa sau, dừng ở điểm ngắm nhìn xuống vịnh với những con tàu neo đậu – góc chụp rất đẹp.",
+              "At the exit, stop at the lookout over the bay and its moored boats – a great photo spot."
+            ],
+            [
+              "Nền hang có thể trơn: đi giày đế bám, không chạm tay vào thạch nhũ.",
+              "The floor can be slippery: wear grippy shoes and do not touch the formations."
+            ]
+          ],
           "hours": "07:30–17:00",
           "address": "Đảo Bồ Hòn, vịnh Hạ Long",
           "updated": "2026-09"
@@ -57,6 +109,32 @@
           "note": [
             "Mỗi người, ~45 phút",
             "Per person, ~45 min"
+          ],
+          "about": [
+            "Hang Luồn là vòm đá thấp dẫn vào một áng nước kín, bốn bề vách núi. Chèo kayak hoặc ngồi đò nan len qua cửa hang, bạn sẽ thấy một \"hồ\" nước lặng yên giữa vịnh – có lúc còn gặp đàn khỉ trên vách đá.",
+            "Luon Cave is a low rock arch leading into an enclosed lagoon ringed by cliffs. Paddle a kayak or ride a bamboo boat through the arch and you find a still \"lake\" in the middle of the bay – sometimes with monkeys on the cliffs."
+          ],
+          "duration": [
+            "khoảng 45 phút",
+            "about 45 minutes"
+          ],
+          "guide": [
+            [
+              "Mặc áo phao, để điện thoại trong túi chống nước trước khi xuống kayak.",
+              "Put on a life jacket and keep your phone in a waterproof pouch before getting into the kayak."
+            ],
+            [
+              "Cúi thấp người khi qua vòm hang, chèo chậm và giữ khoảng cách với thuyền khác.",
+              "Duck low under the arch, paddle slowly and keep your distance from other boats."
+            ],
+            [
+              "Nếu gặp khỉ, ngắm từ xa và không cho ăn.",
+              "If you see monkeys, watch from a distance and do not feed them."
+            ],
+            [
+              "Chưa quen chèo thì chọn đò nan có người chèo – vẫn vào được áng.",
+              "Not confident paddling? Choose a rowed bamboo boat – it still goes into the lagoon."
+            ]
           ],
           "hours": "08:00–16:30",
           "address": "Hang Luồn, vịnh Hạ Long",
@@ -86,6 +164,32 @@
             "Gồm trong vé vịnh tuyến 2",
             "Included in the route 2 bay ticket"
           ],
+          "about": [
+            "Đảo Ti Tốp mang tên nhà du hành vũ trụ Liên Xô Gherman Titov, người từng đến đây cùng Chủ tịch Hồ Chí Minh năm 1962. Đảo có bãi tắm nhỏ hình vầng trăng và đỉnh núi nhìn bao quát vịnh – một trong những tầm nhìn đẹp nhất Hạ Long.",
+            "Ti Top Island is named after Soviet cosmonaut Gherman Titov, who visited with President Ho Chi Minh in 1962. It has a small crescent beach and a summit with one of the best panoramic views over Ha Long Bay."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Leo lên đỉnh trước khi tắm (khoảng 400 bậc) – lúc sáng sớm hoặc chiều mát sẽ đỡ mệt.",
+              "Climb to the top before swimming (about 400 steps) – early morning or late afternoon is easier."
+            ],
+            [
+              "Trên đỉnh có chòi ngắm cảnh, chụp ảnh toàn cảnh vịnh rồi xuống.",
+              "Take panoramic photos from the summit pavilion, then head down."
+            ],
+            [
+              "Tắm biển ở khu có phao giới hạn; có chỗ thay đồ và tắm nước ngọt.",
+              "Swim inside the buoyed area; there are changing rooms and freshwater showers."
+            ],
+            [
+              "Giờ cao điểm rất đông: canh giờ tàu về và hẹn điểm tập trung với nhóm.",
+              "It gets very busy at peak times: keep an eye on your boat time and agree a meeting point."
+            ]
+          ],
           "hours": "07:30–17:00",
           "address": "Đảo Ti Tốp, vịnh Hạ Long",
           "cafe": {
@@ -112,6 +216,28 @@
             "Chèo đò ~100.000đ/người",
             "Rowing boat ~100,000đ per person"
           ],
+          "about": [
+            "Cửa Vạn từng là làng chài nổi lớn trên vịnh Hạ Long. Nhiều hộ dân đã lên bờ định cư, nhưng bạn vẫn có thể ngồi đò nan do người làng chèo, đi giữa những ngôi nhà nổi và đảo đá để hiểu cuộc sống trên mặt nước.",
+            "Cua Van was once a large floating fishing village in Ha Long Bay. Many families have since moved ashore, but you can still ride a bamboo boat rowed by locals among floating houses and karsts to learn about life on the water."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Từ tàu lớn chuyển sang đò nan, mặc áo phao được phát.",
+              "Transfer from your main boat to a bamboo boat and wear the life jacket provided."
+            ],
+            [
+              "Hỏi người chèo về nghề chài, nuôi cá lồng – họ thường sẵn lòng kể chuyện.",
+              "Ask your rower about fishing and fish farming – they are usually happy to chat."
+            ],
+            [
+              "Hỏi trước khi chụp ảnh nhà dân và người làng.",
+              "Ask before photographing homes and villagers."
+            ]
+          ],
           "hours": "08:00–16:30",
           "address": "Vịnh Hạ Long (tuyến 2)",
           "updated": "2026-09"
@@ -123,6 +249,28 @@
             "Sun World Ha Long – Sun Wheel"
           ],
           "price": 200000,
+          "about": [
+            "Vòng quay Mặt Trời là vòng quay khổng lồ trên đồi Ba Đèo, thuộc khu Sun World Hạ Long ở Bãi Cháy. Ngồi trong cabin lên cao, bạn nhìn thấy cả vịnh, cầu Bãi Cháy và thành phố – đẹp nhất lúc hoàng hôn và khi lên đèn.",
+            "The Sun Wheel is a giant Ferris wheel on Ba Deo hill in Sun World Ha Long, Bai Chay. From the cabins you can see the bay, Bai Chay Bridge and the city – best at sunset and after dark."
+          ],
+          "duration": [
+            "1 – 2 giờ (kết hợp cáp treo)",
+            "1 – 2 hours (with the cable car)"
+          ],
+          "guide": [
+            [
+              "Đi cáp treo Nữ Hoàng từ Bãi Cháy lên đồi Ba Đèo, vòng quay ở ngay trên đỉnh đồi.",
+              "Take the Queen Cable Car from Bai Chay up Ba Deo hill; the wheel is at the top."
+            ],
+            [
+              "Lên vòng quay khoảng 30 phút trước hoàng hôn để thấy cả trời sáng lẫn lúc lên đèn.",
+              "Board about 30 minutes before sunset to see the bay in daylight and lit up."
+            ],
+            [
+              "Kiểm tra giờ hoạt động và vé gộp (cáp treo + vòng quay) trước khi mua.",
+              "Check opening times and combo tickets (cable car + wheel) before buying."
+            ]
+          ],
           "hours": "14:00–22:00",
           "address": "Công viên Sun World, Bãi Cháy",
           "cafe": {
@@ -147,6 +295,28 @@
             "Quang Ninh Museum"
           ],
           "price": 40000,
+          "about": [
+            "Bảo tàng Quảng Ninh là tòa nhà phủ kính đen nổi bật bên bờ biển Hồng Gai. Bên trong kể về thiên nhiên, lịch sử, văn hóa vùng mỏ và biển đảo Quảng Ninh – rất hợp cho buổi sáng mưa hoặc khi muốn hiểu thêm về Hạ Long.",
+            "Quang Ninh Museum is a striking black-glass building on the Hong Gai waterfront. Inside it covers the nature, history, mining culture and islands of Quang Ninh – ideal for a rainy morning or to understand Ha Long better."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Bắt đầu từ tầng trên cùng rồi đi dần xuống theo các chủ đề.",
+              "Start at the top floor and work your way down through the themes."
+            ],
+            [
+              "Dành thời gian cho khu tái hiện đời sống thợ mỏ – nét riêng của Quảng Ninh.",
+              "Spend time in the section recreating coal miners' lives – unique to Quang Ninh."
+            ],
+            [
+              "Ra ngoài chụp ảnh tòa nhà phản chiếu trời và biển, nhất là buổi chiều.",
+              "Step outside to photograph the building reflecting sky and sea, especially in the afternoon."
+            ]
+          ],
           "hours": "08:00–17:00",
           "address": "Trần Quốc Nghiễn, Hồng Gai, Hạ Long",
           "cafe": {
@@ -173,6 +343,28 @@
             "Khứ hồi, người lớn",
             "Return, adult"
           ],
+          "about": [
+            "Cáp treo Nữ Hoàng nối Bãi Cháy với đồi Ba Đèo, cabin hai tầng lướt qua vịnh Cửa Lục. Trên đỉnh đồi là khu vui chơi, vườn Nhật và vòng quay Mặt Trời.",
+            "The Queen Cable Car links Bai Chay with Ba Deo hill in double-deck cabins gliding over Cua Luc Bay. At the top are the amusement park, a Japanese garden and the Sun Wheel."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Lên tầng trên của cabin và đứng gần cửa kính để ngắm vịnh khi cáp chạy.",
+              "Go to the upper deck of the cabin and stand by the windows for bay views."
+            ],
+            [
+              "Trên đồi, dạo vườn Nhật rồi đi vòng quay Mặt Trời.",
+              "At the top, stroll the Japanese garden and then ride the Sun Wheel."
+            ],
+            [
+              "Xem giờ chuyến cáp cuối để không bị kẹt lại trên đồi.",
+              "Check the time of the last cable car down so you are not stranded."
+            ]
+          ],
           "hours": "09:00–22:00",
           "address": "Ga Hạ Long Park, Bãi Cháy",
           "cafe": {
@@ -195,6 +387,28 @@
             "Ha Long 1 Market"
           ],
           "price": 0,
+          "about": [
+            "Chợ Hạ Long 1 ở Hồng Gai là chợ lớn của thành phố, nổi tiếng với hải sản tươi và đồ khô. Đây là chỗ người địa phương mua chả mực, mực khô, sá sùng làm quà.",
+            "Ha Long Market 1 in Hong Gai is the city's main market, known for fresh seafood and dried goods. Locals come here for squid cakes, dried squid and peanut worms as gifts."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi buổi sáng khi hàng tươi nhất; chiều muộn nhiều sạp đã dọn.",
+              "Go in the morning when produce is freshest; many stalls pack up by late afternoon."
+            ],
+            [
+              "Hỏi giá vài sạp, cân lại khi mua hàng theo kg.",
+              "Compare prices at a few stalls and check the weight when buying by the kilo."
+            ],
+            [
+              "Mua chả mực mang về thì nhờ hút chân không, đóng đá.",
+              "For squid cakes to take home, ask for vacuum packing and ice."
+            ]
+          ],
           "hours": "05:00–19:00",
           "address": "Đường Cột Đồng Hồ, Bạch Đằng, Hạ Long",
           "updated": "2026-09"
@@ -215,6 +429,32 @@
             "Gồm phí vịnh, ăn trưa",
             "Includes bay fee and lunch"
           ],
+          "about": [
+            "Vịnh Lan Hạ phía đông nam đảo Cát Bà có cảnh đảo đá giống Hạ Long nhưng thường vắng hơn, nước trong và nhiều bãi cát nhỏ. Tour thuyền kết hợp kayak là cách thư thả nhất để khám phá.",
+            "Lan Ha Bay, south-east of Cat Ba Island, has karst scenery like Ha Long but is usually quieter, with clear water and small sandy coves. A boat tour with kayaking is the most relaxed way to explore."
+          ],
+          "duration": [
+            "cả ngày (khoảng 08:00 – 16:00)",
+            "a full day (about 8am – 4pm)"
+          ],
+          "guide": [
+            [
+              "Đặt tour ở thị trấn Cát Bà trước một ngày, hỏi đã gồm phí vịnh, kayak, ăn trưa chưa.",
+              "Book in Cat Ba town the day before and check whether the bay fee, kayaks and lunch are included."
+            ],
+            [
+              "Ra bến Bèo đúng giờ; mang kem chống nắng, mũ và đồ bơi mặc sẵn bên trong.",
+              "Be at Ben Beo pier on time; bring sunscreen, a hat and wear swimwear underneath."
+            ],
+            [
+              "Khi chèo kayak, đi theo nhóm và hướng dẫn viên, không tách ra vào hang một mình.",
+              "When kayaking, stay with the group and guide; do not paddle into caves alone."
+            ],
+            [
+              "Không xả rác xuống vịnh; mang chai nước dùng lại.",
+              "Do not drop rubbish in the bay; bring a refillable bottle."
+            ]
+          ],
           "hours": "08:00–16:00",
           "address": "Bến Bèo, thị trấn Cát Bà",
           "updated": "2026-09"
@@ -229,6 +469,28 @@
           "note": [
             "Gồm trong tour",
             "Included in the tour"
+          ],
+          "about": [
+            "Ba Trái Đào là ba bãi cát nhỏ nằm cạnh nhau trên một đảo ở vịnh Lan Hạ, nhìn từ trên cao giống ba trái đào. Nước trong, êm – nơi tour thường dừng cho khách tắm biển.",
+            "Ba Trai Dao (\"Three Peaches\") is a set of three small adjoining beaches on an island in Lan Ha Bay, said to look like three peaches from above. The water is clear and calm – tours often stop here for a swim."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Tắm ở khu nước nông gần bờ, để ý giờ tàu rời bãi.",
+              "Swim in the shallows near the shore and keep track of when the boat leaves."
+            ],
+            [
+              "Có đường mòn ngắn lên điểm cao nhìn ba bãi – đi giày, không đi dép trơn.",
+              "A short trail leads to a viewpoint over the three beaches – wear shoes, not slippery sandals."
+            ],
+            [
+              "Bãi nhỏ, không có nhiều bóng mát: mang mũ và nước.",
+              "The beaches are small with little shade: bring a hat and water."
+            ]
           ],
           "hours": "09:00–16:00",
           "address": "Vịnh Lan Hạ, Cát Bà",
@@ -261,6 +523,32 @@
             "Vé 40.000đ + cáp treo khứ hồi 2 chặng",
             "40,000đ entry + return cable car (2 legs)"
           ],
+          "about": [
+            "Yên Tử là núi thiêng, nơi vua Trần Nhân Tông tu hành và lập nên Thiền phái Trúc Lâm. Đường lên đỉnh chùa Đồng đi qua rừng trúc, tháp cổ và nhiều chùa nhỏ – vừa là cuộc hành hương, vừa là chuyến leo núi đẹp.",
+            "Yen Tu is a sacred mountain where King Tran Nhan Tong lived as a monk and founded the Truc Lam school of Zen. The way up to Dong (Bronze) Pagoda on the summit passes bamboo forest, old stupas and small temples – both a pilgrimage and a beautiful climb."
+          ],
+          "duration": [
+            "nửa ngày đến cả ngày",
+            "half to a full day"
+          ],
+          "guide": [
+            [
+              "Xuất phát sớm; mua vé thắng cảnh và vé cáp treo ở khu Giải Oan.",
+              "Start early; buy the site ticket and cable car tickets at the Giai Oan area."
+            ],
+            [
+              "Đi cáp treo hai chặng, sau đó leo bậc đá lên chùa Đồng trên đỉnh – đoạn cuối khá dốc.",
+              "Ride the two cable car sections, then climb stone steps to Dong Pagoda at the top – the last stretch is steep."
+            ],
+            [
+              "Mang áo khoác mỏng: đỉnh núi lạnh, nhiều sương và gió.",
+              "Bring a light jacket: the summit is cool, misty and windy."
+            ],
+            [
+              "Mùa lễ hội đầu năm âm lịch rất đông – đi ngày thường sẽ dễ chịu hơn nhiều.",
+              "The early lunar-year festival season is very crowded – weekdays are far more pleasant."
+            ]
+          ],
           "hours": "06:00–17:00",
           "address": "Thượng Yên Công, Uông Bí",
           "cafe": {
@@ -283,6 +571,28 @@
             "Truc Lam Yen Tu Zen Monastery"
           ],
           "price": 0,
+          "about": [
+            "Thiền viện Trúc Lâm Yên Tử nằm dưới chân núi, giữa rừng và hồ nước, với các công trình gỗ trang nghiêm. Không gian yên tĩnh, rất hợp để chậm lại sau chuyến leo núi.",
+            "Truc Lam Yen Tu Zen Monastery sits at the foot of the mountain among forest and lakes, with stately wooden halls. It is a calm place to slow down after the climb."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi bộ qua cổng tam quan, theo bậc lên chánh điện.",
+              "Walk through the triple gate and up the steps to the main hall."
+            ],
+            [
+              "Ăn mặc kín đáo, giữ yên lặng – đây là nơi tu tập.",
+              "Dress modestly and keep quiet – this is a place of practice."
+            ],
+            [
+              "Dạo quanh hồ phía trước thiền viện, ngắm núi Yên Tử phía sau.",
+              "Stroll around the lake in front and look up at Yen Tu mountain behind."
+            ]
+          ],
           "hours": "06:00–18:00",
           "address": "Khu Lân, Thượng Yên Công, Uông Bí",
           "cafe": {
@@ -309,6 +619,32 @@
             "Cat Cat village – Tien Sa falls"
           ],
           "price": 150000,
+          "about": [
+            "Cát Cát là bản của người H'Mông nằm dưới thung lũng ngay sát thị trấn Sa Pa, có suối, cầu treo, guồng nước và thác Tiên Sa. Đường xuống bản lát đá, hai bên là nhà sàn bán thổ cẩm và đồ thủ công.",
+            "Cat Cat is a H'Mong village in the valley just below Sa Pa town, with a stream, suspension bridge, water wheels and Tien Sa waterfall. A paved path winds down past houses selling brocade and crafts."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi bộ từ trung tâm thị trấn xuống cổng bản, mua vé ở cổng.",
+              "Walk from the town centre down to the village gate and buy your ticket there."
+            ],
+            [
+              "Theo đường vòng một chiều: xuống dốc, qua thác Tiên Sa, cầu treo rồi lên phía cổng ra.",
+              "Follow the one-way loop: downhill, past Tien Sa waterfall, over the suspension bridge and up to the exit."
+            ],
+            [
+              "Đường dốc và có thể trơn khi mưa; mỏi chân thì đi xe ôm lên lại thị trấn (hỏi giá trước).",
+              "The path is steep and slippery after rain; if tired, take a motorbike taxi back to town (agree the price first)."
+            ],
+            [
+              "Hỏi trước khi chụp ảnh người dân, nhất là trẻ em; không cho kẹo trẻ em.",
+              "Ask before photographing people, especially children, and do not hand out sweets."
+            ]
+          ],
           "hours": "06:00–18:00",
           "address": "Bản Cát Cát, Sa Pa",
           "cafe": {
@@ -331,6 +667,28 @@
             "Sa Pa Stone Church"
           ],
           "price": 0,
+          "about": [
+            "Nhà thờ đá Sa Pa do người Pháp xây từ đầu thế kỷ 20, nằm ngay quảng trường trung tâm. Buổi tối, khi nhà thờ lên đèn và sương xuống, đây là góc ảnh quen thuộc nhất của thị trấn.",
+            "Sa Pa's Stone Church was built by the French in the early 20th century and stands on the central square. In the evening, when it is lit up and the mist rolls in, it is the town's most familiar photo spot."
+          ],
+          "duration": [
+            "20 – 30 phút",
+            "20 – 30 minutes"
+          ],
+          "guide": [
+            [
+              "Ghé lúc chạng vạng để thấy nhà thờ lên đèn.",
+              "Come at dusk to see the church lit up."
+            ],
+            [
+              "Nếu vào bên trong khi có lễ, đi nhẹ, nói khẽ và không chụp ảnh bằng đèn flash.",
+              "If you go inside during mass, move quietly and do not use flash."
+            ],
+            [
+              "Kết hợp dạo quảng trường và chợ đêm ngay cạnh.",
+              "Combine it with the square and the night market next door."
+            ]
+          ],
           "hours": "all",
           "address": "Quảng trường trung tâm Sa Pa",
           "updated": "2026-09"
@@ -342,6 +700,28 @@
             "Sa Pa night market"
           ],
           "price": 0,
+          "about": [
+            "Chợ đêm Sa Pa là nơi ăn đồ nướng, uống rượu táo mèo cho ấm người và mua thổ cẩm, khăn len giữa cái lạnh vùng cao.",
+            "Sa Pa night market is the place for grilled skewers, a warming glass of wild apple wine and some brocade or woollen scarves in the mountain chill."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Mặc ấm – tối Sa Pa lạnh hơn ban ngày nhiều, nhất là mùa đông.",
+              "Dress warmly – Sa Pa nights are much colder than the days, especially in winter."
+            ],
+            [
+              "Hỏi giá đồ nướng trước khi gọi, nhiều sạp tính theo xiên.",
+              "Ask prices before ordering grilled food; many stalls charge per skewer."
+            ],
+            [
+              "Mua thổ cẩm thì xem kỹ đường may, mặc cả vui vẻ.",
+              "Check the stitching on brocade and bargain with a smile."
+            ]
+          ],
           "hours": "18:00–23:00",
           "address": "Phố Thạch Sơn, Sa Pa",
           "updated": "2026-09"
@@ -361,6 +741,32 @@
           "note": [
             "Khứ hồi, chưa gồm tàu leo núi Mường Hoa",
             "Return; Muong Hoa funicular not included"
+          ],
+          "about": [
+            "Fansipan cao 3.143 m, được gọi là \"nóc nhà Đông Dương\". Cáp treo đưa bạn vượt thung lũng Mường Hoa lên gần đỉnh, rồi đi bộ hoặc đi tàu leo núi thêm một đoạn để chạm cột mốc trên đỉnh, nơi thường có biển mây.",
+            "Fansipan, at 3,143 m, is known as \"the roof of Indochina\". The cable car carries you over Muong Hoa valley to near the summit, then a walk or funicular takes you to the marker at the top, often above a sea of clouds."
+          ],
+          "duration": [
+            "nửa ngày",
+            "half a day"
+          ],
+          "guide": [
+            [
+              "Đi sớm khi trời trong và chưa đông; từ thị trấn có thể đi tàu leo núi Mường Hoa tới ga cáp treo (vé riêng).",
+              "Go early when skies are clearer and queues shorter; from town you can take the Muong Hoa funicular to the cable car station (separate ticket)."
+            ],
+            [
+              "Mặc áo ấm, khăn, mũ len: trên đỉnh lạnh hơn thị trấn nhiều và gió mạnh.",
+              "Wear a warm coat, scarf and hat: the summit is much colder than town and windy."
+            ],
+            [
+              "Từ ga đến, chọn leo khoảng 600 bậc đá (qua chùa, tượng Phật) hoặc đi tàu leo núi lên đỉnh.",
+              "From the top station, either climb about 600 stone steps (past temples and a Buddha statue) or take the funicular to the summit."
+            ],
+            [
+              "Độ cao lớn: đi chậm, nghỉ khi thấy khó thở; người có bệnh tim mạch nên cân nhắc.",
+              "It is high altitude: move slowly and rest if short of breath; people with heart conditions should take care."
+            ]
           ],
           "hours": "07:30–17:30",
           "address": "Ga Hoàng Liên, đường Nguyễn Chí Thanh, Sa Pa",
@@ -384,6 +790,28 @@
             "Silver Waterfall"
           ],
           "price": 20000,
+          "about": [
+            "Thác Bạc đổ từ vách núi cao xuống như dải lụa trắng, nằm ngay bên quốc lộ 4D trên đường lên đèo Ô Quy Hồ. Đây là điểm dừng chân ngắn rất đáng ghé.",
+            "Silver Waterfall pours down a high cliff like a white ribbon, right beside Highway 4D on the way to O Quy Ho Pass. It is a short stop well worth making."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Gửi xe ở bãi cạnh đường, mua vé rồi đi bộ theo bậc lên cầu ngắm thác.",
+              "Park by the road, buy a ticket and walk up the steps to the viewing bridge."
+            ],
+            [
+              "Mùa mưa (khoảng tháng 6 – 9) thác nhiều nước và đẹp nhất.",
+              "In the rainy season (about June – September) the falls are fullest and most impressive."
+            ],
+            [
+              "Bậc đá ướt và trơn: đi chậm, nắm tay vịn.",
+              "The steps are wet and slippery: go slowly and hold the rail."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "QL4D, cách Sa Pa 12 km",
           "cafe": {
@@ -406,6 +834,28 @@
             "O Quy Ho pass – Heaven's Gate"
           ],
           "price": 0,
+          "about": [
+            "Ô Quy Hồ là một trong những con đèo đẹp và dài nhất miền Bắc, nối Sa Pa với Lai Châu. Đứng ở Cổng Trời trên đỉnh đèo, bạn nhìn xuống những khúc cua uốn lượn và dãy Hoàng Liên Sơn – hoàng hôn ở đây rất đẹp.",
+            "O Quy Ho is one of northern Vietnam's longest and most beautiful passes, linking Sa Pa with Lai Chau. From Heaven's Gate at the top you look down on hairpin bends and the Hoang Lien Son range – sunsets here are stunning."
+          ],
+          "duration": [
+            "1 – 2 giờ (cả đi lại)",
+            "1 – 2 hours (including the ride)"
+          ],
+          "guide": [
+            [
+              "Đi buổi chiều, kết hợp thác Bạc, rồi lên Cổng Trời ngắm hoàng hôn.",
+              "Go in the afternoon, stop at Silver Waterfall, then head up to Heaven's Gate for sunset."
+            ],
+            [
+              "Chỉ dừng ở điểm ngắm có chỗ đỗ, không dừng giữa khúc cua.",
+              "Stop only at viewpoints with parking, never on a bend."
+            ],
+            [
+              "Sương mù và gió lạnh đến rất nhanh: mang áo ấm, đi xe chậm, bật đèn khi có sương.",
+              "Fog and cold wind roll in fast: bring warm layers, ride slowly and use headlights in mist."
+            ]
+          ],
           "hours": "all",
           "address": "QL4D, Sa Pa – Lai Châu",
           "updated": "2026-09"
@@ -422,6 +872,32 @@
           "note": [
             "Phí tham quan bản",
             "Village entry fee"
+          ],
+          "about": [
+            "Cung đi bộ Lao Chải – Tả Van chạy dọc thung lũng Mường Hoa, giữa ruộng bậc thang và bản của người H'Mông, Giáy. Mùa lúa xanh (khoảng tháng 6 – 7) và lúa chín (khoảng tháng 9) là đẹp nhất.",
+            "The Lao Chai – Ta Van walk runs along Muong Hoa valley through rice terraces and H'Mong and Giay villages. It is loveliest when the rice is green (about June – July) and golden (about September)."
+          ],
+          "duration": [
+            "4 – 6 giờ",
+            "4 – 6 hours"
+          ],
+          "guide": [
+            [
+              "Nên đi cùng người dẫn đường địa phương – vừa an toàn, vừa giúp bạn hiểu cuộc sống bản làng.",
+              "Go with a local guide – it is safer and helps you understand village life."
+            ],
+            [
+              "Mua vé tham quan bản ở trạm, đi giày leo núi bám tốt vì đường đất trơn khi mưa.",
+              "Buy the village entry at the checkpoint and wear grippy hiking shoes – dirt paths are slippery after rain."
+            ],
+            [
+              "Ăn trưa ở Lao Chải hoặc Tả Van, có thể nghỉ homestay nếu muốn ở lại.",
+              "Have lunch in Lao Chai or Ta Van; stay at a homestay if you want to linger."
+            ],
+            [
+              "Đi trên bờ ruộng thì cẩn thận, không giẫm vào lúa; hỏi trước khi chụp ảnh người dân.",
+              "Walk carefully on paddy dikes without trampling rice, and ask before photographing people."
+            ]
           ],
           "hours": "07:00–17:00",
           "address": "Thung lũng Mường Hoa, Sa Pa",
@@ -445,6 +921,28 @@
             "Ta Van brocade stalls"
           ],
           "price": 0,
+          "about": [
+            "Ở bản Tả Van, bạn có thể xem phụ nữ người H'Mông, Dao nhuộm chàm, thêu và dệt thổ cẩm bằng tay. Mỗi tấm vải mất nhiều ngày công, nên mua tận tay người làm là cách ủng hộ trực tiếp.",
+            "In Ta Van village you can watch H'Mong and Dao women dye with indigo, embroider and weave brocade by hand. Each piece takes days, so buying from the maker supports them directly."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Ghé nhà dân có treo vải trước cửa, chào hỏi trước khi vào.",
+              "Drop in at houses with fabric hanging outside, and say hello before entering."
+            ],
+            [
+              "Nhờ chủ nhà chỉ cách nhuộm chàm – tay bạn có thể dính màu xanh vài ngày.",
+              "Ask your host to show you indigo dyeing – your hands may stay blue for a few days."
+            ],
+            [
+              "Mặc cả nhẹ nhàng; đồ thêu tay sẽ đắt hơn đồ in máy.",
+              "Bargain gently; hand-embroidered pieces cost more than machine prints."
+            ]
+          ],
           "hours": "08:00–18:00",
           "address": "Bản Tả Van, Sa Pa",
           "cafe": {
@@ -469,6 +967,28 @@
             "Ta Phin village & cave"
           ],
           "price": 70000,
+          "about": [
+            "Tả Phìn là bản của người Dao đỏ và H'Mông, nổi tiếng với nghề thêu và bài thuốc tắm lá. Gần bản có hang Tả Phìn với nhiều thạch nhũ, đi kèm một buổi dạo bản rất trọn vẹn.",
+            "Ta Phin is a Red Dao and H'Mong village known for embroidery and herbal baths. Nearby Ta Phin Cave has plenty of stalactites, making a well-rounded visit with a village walk."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi xe máy hoặc taxi từ thị trấn ra bản, mua vé ở cổng.",
+              "Ride or take a taxi from town to the village and buy tickets at the gate."
+            ],
+            [
+              "Vào hang mang theo đèn pin hoặc dùng đèn điện thoại; nền hang có chỗ trơn.",
+              "Bring a torch or use your phone light in the cave; the floor is slippery in places."
+            ],
+            [
+              "Dạo bản, ghé nhà người Dao đỏ xem thêu – nhiều người sẽ mời mua, bạn có thể từ chối lịch sự.",
+              "Walk the village and visit Red Dao homes to see embroidery – you will be offered items and can politely decline."
+            ]
+          ],
           "hours": "07:00–17:30",
           "address": "Xã Tả Phìn, Sa Pa",
           "cafe": {
@@ -494,6 +1014,28 @@
             150000,
             250000
           ],
+          "about": [
+            "Tắm lá thuốc là bài thuốc truyền thống của người Dao đỏ, nấu từ nhiều loại lá rừng. Ngâm mình trong thùng gỗ nước nóng sau một ngày đi bộ giúp người nhẹ nhõm, ấm áp hẳn.",
+            "The herbal bath is a traditional Red Dao remedy brewed from many forest leaves. Soaking in a hot wooden tub after a day of walking leaves you warm and relaxed."
+          ],
+          "duration": [
+            "khoảng 30 – 45 phút",
+            "about 30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Ngâm sau khi đã đi bộ xong và nghỉ một lúc, không ngâm khi đói hoặc vừa ăn no.",
+              "Soak after your walk and a short rest – not on an empty or very full stomach."
+            ],
+            [
+              "Ngâm từng đợt 10 – 15 phút, ra ngoài nghỉ, uống nước rồi ngâm tiếp.",
+              "Soak in 10 – 15 minute rounds, step out, drink water, then soak again."
+            ],
+            [
+              "Người có huyết áp cao, bệnh tim hoặc đang mang thai nên hỏi ý kiến trước.",
+              "Anyone with high blood pressure, heart problems or pregnancy should check first."
+            ]
+          ],
           "hours": "09:00–22:00",
           "address": "Bản Tả Phìn, Sa Pa",
           "cafe": {
@@ -518,6 +1060,28 @@
             "Bac Ha Sunday market"
           ],
           "price": 0,
+          "about": [
+            "Chợ phiên Bắc Hà họp sáng Chủ nhật, là một trong những chợ vùng cao lớn và rực rỡ nhất miền Bắc. Người H'Mông Hoa và các dân tộc khác mặc trang phục sặc sỡ xuống chợ mua bán, có cả khu chợ trâu.",
+            "Bac Ha market is held on Sunday mornings and is one of the biggest, most colourful highland markets in the north. Flower H'Mong and other ethnic groups come in bright dress to trade, and there is even a buffalo market."
+          ],
+          "duration": [
+            "2 – 3 giờ (chưa kể đường đi)",
+            "2 – 3 hours (plus travel)"
+          ],
+          "guide": [
+            [
+              "Từ Sa Pa đi xe khoảng 2,5 – 3 giờ: khởi hành rất sớm để kịp chợ đông nhất vào buổi sáng.",
+              "It is about 2.5 – 3 hours by road from Sa Pa: leave very early to catch the busiest morning hours."
+            ],
+            [
+              "Đi một vòng khu thổ cẩm, khu ăn uống (thắng cố, rượu ngô) rồi ra chợ trâu.",
+              "Loop through the brocade section, the food stalls (thang co stew, corn wine) and then the buffalo market."
+            ],
+            [
+              "Hỏi trước khi chụp ảnh cận mặt; chợ đông nên giữ đồ cẩn thận.",
+              "Ask before taking close-up portraits; it is crowded, so watch your belongings."
+            ]
+          ],
           "hours": [
             "Sáng Chủ nhật 06:00–13:00",
             "Sunday 6am–1pm"
@@ -543,6 +1107,28 @@
             "Hoang A Tuong mansion"
           ],
           "price": 20000,
+          "about": [
+            "Dinh Hoàng A Tưởng ở thị trấn Bắc Hà là dinh thự của dòng họ thủ lĩnh người Tày từng cai quản vùng này đầu thế kỷ 20, kiến trúc pha trộn Pháp và Á Đông.",
+            "Hoang A Tuong Mansion in Bac Ha town was the residence of a Tay ruling family who governed the area in the early 20th century, built in a blend of French and Asian styles."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Ghé sau khi tan chợ phiên, dinh nằm ngay trong thị trấn.",
+              "Visit after the Sunday market – the mansion is right in town."
+            ],
+            [
+              "Để ý sân trong, các ô cửa và họa tiết pha trộn Đông – Tây.",
+              "Notice the inner courtyard, the windows and the mix of Eastern and Western motifs."
+            ],
+            [
+              "Đọc các bảng giới thiệu để hiểu lịch sử vùng Bắc Hà.",
+              "Read the information panels to learn about Bac Ha's history."
+            ]
+          ],
           "hours": "07:30–17:00",
           "address": "Thị trấn Bắc Hà, Lào Cai",
           "updated": "2026-09"
@@ -560,6 +1146,28 @@
           "note": [
             "Mùa hoa tháng 2, quả tháng 5 – 6",
             "Blossom in Feb, fruit May – Jun"
+          ],
+          "about": [
+            "Bắc Hà nổi tiếng với mận Tam Hoa. Mùa xuân (khoảng tháng 2) hoa mận nở trắng cả đồi; mùa hè (khoảng tháng 5 – 6) quả chín, bạn có thể vào vườn hái và mua mận tươi.",
+            "Bac Ha is known for Tam Hoa plums. In spring (around February) white blossom covers the hills; in summer (around May – June) the fruit ripens and you can pick and buy fresh plums in the orchards."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Hỏi chủ vườn giá vào cửa và giá mận theo kg trước khi hái.",
+              "Ask the owner about the entry fee and price per kilo before picking."
+            ],
+            [
+              "Chỉ hái quả chín, không bẻ cành.",
+              "Pick only ripe fruit and do not break branches."
+            ],
+            [
+              "Ngoài mùa hoa và mùa quả, vườn khá bình thường – nên xem trước thời điểm.",
+              "Outside blossom and fruit seasons the orchards are fairly plain – check the timing first."
+            ]
           ],
           "hours": "07:00–17:00",
           "address": "Xã Bản Phố, Bắc Hà",
@@ -591,6 +1199,32 @@
             "Trang phục lịch sự, không mang máy ảnh vào",
             "Dress modestly; no cameras inside"
           ],
+          "about": [
+            "Lăng Chủ tịch Hồ Chí Minh nằm trên quảng trường Ba Đình – nơi Bác đọc Tuyên ngôn Độc lập năm 1945. Viếng lăng là trải nghiệm trang nghiêm, có quy định rõ ràng về trang phục và cách ứng xử.",
+            "President Ho Chi Minh's Mausoleum stands on Ba Dinh Square, where he read the Declaration of Independence in 1945. Visiting is a solemn experience with clear rules on dress and behaviour."
+          ],
+          "duration": [
+            "1 – 1,5 giờ (kể cả xếp hàng)",
+            "1 – 1.5 hours (including the queue)"
+          ],
+          "guide": [
+            [
+              "Đến sớm, trước 8 giờ, vì hàng người xếp dài và lăng chỉ mở buổi sáng; lăng cũng đóng vài tháng mỗi năm để bảo trì – kiểm tra trước.",
+              "Arrive early, before 8am – queues are long and the mausoleum only opens in the morning; it also closes for maintenance for a few months each year, so check first."
+            ],
+            [
+              "Mặc quần dài hoặc váy qua gối, áo có tay; gửi máy ảnh, túi lớn ở điểm gửi đồ trước khi qua cửa an ninh.",
+              "Wear trousers or a skirt below the knee and sleeved tops; leave cameras and large bags at the deposit point before security."
+            ],
+            [
+              "Đi thành hàng đôi, giữ im lặng, không đút tay túi quần, không chụp ảnh bên trong.",
+              "Walk in pairs in silence, keep hands out of pockets and take no photos inside."
+            ],
+            [
+              "Ra khỏi lăng, đi tiếp sang khu Phủ Chủ tịch, nhà sàn Bác Hồ và chùa Một Cột ngay cạnh.",
+              "Afterwards continue to the Presidential Palace grounds, Ho Chi Minh's stilt house and the One Pillar Pagoda next door."
+            ]
+          ],
           "hours": [
             "07:30–10:30, nghỉ thứ Hai & thứ Sáu",
             "7:30–10:30am, closed Mon & Fri"
@@ -605,6 +1239,28 @@
             "One Pillar Pagoda"
           ],
           "price": 0,
+          "about": [
+            "Chùa Một Cột được dựng từ thời vua Lý Thái Tông (năm 1049), có hình bông sen vươn lên từ mặt hồ trên một cột đá duy nhất. Chùa nhỏ nhưng là biểu tượng văn hóa lâu đời của Hà Nội.",
+            "The One Pillar Pagoda dates back to King Ly Thai Tong's reign (1049) and is shaped like a lotus rising from a pond on a single stone pillar. It is small but one of Hanoi's oldest cultural symbols."
+          ],
+          "duration": [
+            "15 – 20 phút",
+            "15 – 20 minutes"
+          ],
+          "guide": [
+            [
+              "Ghé ngay sau khi viếng lăng – chùa nằm sát khu di tích.",
+              "Visit right after the mausoleum – it is just beside the memorial area."
+            ],
+            [
+              "Lên bậc thang nhỏ để thắp hương nếu muốn, đi một chiều lên xuống vì lối hẹp.",
+              "Climb the small stairway to light incense if you wish; it is narrow, so go up and down in turn."
+            ],
+            [
+              "Chụp ảnh từ phía trước hồ để thấy trọn dáng bông sen.",
+              "Photograph it from the front of the pond to capture the lotus shape."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Phố Chùa Một Cột, Ba Đình",
           "updated": "2026-09"
@@ -616,6 +1272,32 @@
             "Temple of Literature"
           ],
           "price": 70000,
+          "about": [
+            "Văn Miếu được dựng năm 1070 để thờ Khổng Tử, và Quốc Tử Giám (1076) được xem là trường đại học đầu tiên của Việt Nam. Hàng bia tiến sĩ đặt trên lưng rùa đá đã được UNESCO ghi danh là Di sản tư liệu thế giới.",
+            "The Temple of Literature was founded in 1070 to honour Confucius, and the Imperial Academy (1076) is considered Vietnam's first university. Its doctoral steles on stone turtles are listed in UNESCO's Memory of the World register."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Vào từ cổng chính phố Quốc Tử Giám, đi lần lượt qua 5 lớp sân theo trục giữa.",
+              "Enter from the main gate on Quoc Tu Giam Street and walk through the five courtyards along the central axis."
+            ],
+            [
+              "Dừng ở Khuê Văn Các – biểu tượng của Hà Nội – rồi đến khu bia tiến sĩ; rùa đá đã được rào, không chạm vào.",
+              "Stop at Khue Van Cac, a symbol of Hanoi, then the doctoral steles; the stone turtles are fenced off, so do not touch."
+            ],
+            [
+              "Kết thúc ở khu Thái Học phía sau, nơi thờ các vị vua và thầy Chu Văn An.",
+              "Finish in the Thai Hoc area at the back, which honours kings and the teacher Chu Van An."
+            ],
+            [
+              "Mùa thi, nhiều sĩ tử đến cầu may – đi sáng sớm để tránh đông.",
+              "During exam season many students come to pray for luck – go early to avoid crowds."
+            ]
+          ],
           "hours": "08:00–17:00",
           "address": "58 Quốc Tử Giám, Đống Đa",
           "cafe": {
@@ -638,6 +1320,28 @@
             "Hoan Kiem Lake – The Huc bridge"
           ],
           "price": 0,
+          "about": [
+            "Hồ Hoàn Kiếm gắn với truyền thuyết vua Lê Lợi trả gươm cho rùa thần, là trái tim của Hà Nội. Tháp Rùa giữa hồ, cầu Thê Húc đỏ thắm và hàng liễu rủ ven bờ làm nên khung cảnh quen thuộc nhất thủ đô.",
+            "Hoan Kiem Lake, linked to the legend of King Le Loi returning a magic sword to a golden turtle, is the heart of Hanoi. Turtle Tower in the lake, the red The Huc Bridge and weeping willows make the city's most familiar scene."
+          ],
+          "duration": [
+            "1 giờ",
+            "1 hour"
+          ],
+          "guide": [
+            [
+              "Đi bộ một vòng quanh hồ (khoảng 1,7 km), sáng sớm sẽ thấy người Hà Nội tập thể dục rất vui.",
+              "Walk a loop of the lake (about 1.7 km); early morning you will see locals exercising."
+            ],
+            [
+              "Dừng ở bờ phía tây để chụp Tháp Rùa, rồi sang phía đông bắc qua cầu Thê Húc vào đền Ngọc Sơn.",
+              "Stop on the west shore to photograph Turtle Tower, then cross The Huc Bridge in the north-east to Ngoc Son Temple."
+            ],
+            [
+              "Tối thứ Sáu đến Chủ nhật, các phố quanh hồ thành phố đi bộ – đông vui, có biểu diễn đường phố.",
+              "From Friday to Sunday evening the streets around the lake become a pedestrian zone with street performances."
+            ]
+          ],
           "hours": "all",
           "address": "Phố Đinh Tiên Hoàng, Hoàn Kiếm",
           "updated": "2026-09"
@@ -649,6 +1353,28 @@
             "Ngoc Son Temple"
           ],
           "price": 50000,
+          "about": [
+            "Đền Ngọc Sơn nằm trên đảo Ngọc ở hồ Hoàn Kiếm, nối với bờ bằng cầu Thê Húc. Đền thờ Văn Xương Đế Quân và Đức Thánh Trần, bên trong còn trưng bày tiêu bản một cụ rùa lớn từng sống ở hồ.",
+            "Ngoc Son Temple sits on Jade Island in Hoan Kiem Lake, reached by The Huc Bridge. It honours Van Xuong (god of literature) and General Tran Hung Dao, and displays a preserved giant turtle that once lived in the lake."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng, đi qua Tháp Bút, Đài Nghiên rồi qua cầu Thê Húc.",
+              "Buy tickets at the gate, pass the Pen Tower and Ink Slab, then cross The Huc Bridge."
+            ],
+            [
+              "Vào chính điện, đi tiếp đến gian trưng bày tiêu bản rùa.",
+              "Visit the main hall, then the room with the preserved turtle."
+            ],
+            [
+              "Cầu rất đông vào buổi tối và cuối tuần; buổi sáng chụp ảnh cầu đẹp và thoáng hơn.",
+              "The bridge is crowded in the evening and at weekends; mornings are better for photos."
+            ]
+          ],
           "hours": "08:00–18:00",
           "address": "Hồ Hoàn Kiếm, Hoàn Kiếm",
           "cafe": {
@@ -674,6 +1400,28 @@
             150000,
             200000
           ],
+          "about": [
+            "Múa rối nước là nghệ thuật dân gian của các làng quê đồng bằng sông Hồng: con rối gỗ \"diễn\" trên mặt nước, kể chuyện làng quê, lễ hội và truyền thuyết, có dàn nhạc dân tộc đệm trực tiếp.",
+            "Water puppetry is a folk art from Red River Delta villages: wooden puppets perform on water, telling stories of rural life, festivals and legends, with a live traditional orchestra."
+          ],
+          "duration": [
+            "khoảng 1 giờ",
+            "about 1 hour"
+          ],
+          "guide": [
+            [
+              "Mua vé trước một ngày hoặc vài giờ trước suất diễn, nhất là cuối tuần.",
+              "Buy tickets a day or a few hours ahead, especially at weekends."
+            ],
+            [
+              "Đến sớm 15 phút; hàng ghế giữa, gần sân khấu nhìn rõ nhất.",
+              "Arrive 15 minutes early; middle rows near the stage have the best view."
+            ],
+            [
+              "Cuối buổi, nghệ nhân thường ra chào sau tấm mành – ở lại vỗ tay nhé.",
+              "At the end the puppeteers often come out from behind the screen – stay to applaud."
+            ]
+          ],
           "hours": [
             "Suất 15:00 – 20:00 mỗi ngày",
             "Shows 3pm – 8pm daily"
@@ -688,6 +1436,28 @@
             "Ta Hien beer street"
           ],
           "price": 0,
+          "about": [
+            "Tạ Hiện là con phố nhỏ trong khu phố cổ, buổi tối kín ghế nhựa, bia hơi và đồ nhậu, đông vui nhất là cuối tuần. Đây là chỗ để ngồi xem phố, gặp bạn bè bốn phương.",
+            "Ta Hien is a small Old Quarter street that fills with plastic stools, draught beer and snacks in the evening, liveliest at weekends. Come to people-watch and meet travellers from everywhere."
+          ],
+          "duration": [
+            "1 – 2 giờ",
+            "1 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đến sau 19 giờ, chọn quán đông khách, hỏi giá trước khi gọi đồ.",
+              "Arrive after 7pm, choose a busy place and ask prices before ordering."
+            ],
+            [
+              "Giữ ví, điện thoại cẩn thận khi phố đông.",
+              "Keep your wallet and phone safe when it is crowded."
+            ],
+            [
+              "Đi uống có trách nhiệm: không lái xe sau khi uống bia rượu.",
+              "Drink responsibly: do not ride or drive after drinking."
+            ]
+          ],
           "hours": "17:00–24:00",
           "address": "Phố Tạ Hiện, Hoàn Kiếm",
           "updated": "2026-09"
@@ -708,6 +1478,28 @@
             "Mỗi xe ~1 giờ, thỏa thuận trước",
             "Per cyclo ~1 h, agree the price first"
           ],
+          "about": [
+            "Ngồi xích lô dạo phố cổ là cách thong thả để ngắm những con phố mang tên nghề cũ như Hàng Bạc, Hàng Mã, Hàng Đường… trong lúc người đạp xe kể chuyện phố phường.",
+            "A cyclo ride through the Old Quarter is a leisurely way to see streets named after old trades – Hang Bac (silver), Hang Ma (paper goods), Hang Duong (sugar)… – while your driver tells stories."
+          ],
+          "duration": [
+            "khoảng 1 giờ",
+            "about 1 hour"
+          ],
+          "guide": [
+            [
+              "Thỏa thuận rõ giá, thời gian và lộ trình trước khi lên xe (giá trên trang là tham khảo mỗi xe).",
+              "Agree the price, duration and route before you get in (the price here is an indicative per-cyclo rate)."
+            ],
+            [
+              "Nhờ dừng ở vài điểm như chợ Đồng Xuân, nhà cổ Mã Mây để xuống xem.",
+              "Ask to stop at places like Dong Xuan Market or the Ma May heritage house to look around."
+            ],
+            [
+              "Giữ túi xách phía trong lòng, không cầm điện thoại chìa ra ngoài đường.",
+              "Keep bags on your lap and do not hold your phone out over the road."
+            ]
+          ],
           "hours": "08:00–22:00",
           "address": "Xuất phát quanh hồ Hoàn Kiếm",
           "updated": "2026-09"
@@ -719,6 +1511,28 @@
             "Dong Xuan Market"
           ],
           "price": 0,
+          "about": [
+            "Chợ Đồng Xuân là chợ có mái lớn nhất khu phố cổ, có từ cuối thế kỷ 19. Trong chợ bán đủ thứ từ vải vóc, đồ khô đến quà lưu niệm; xung quanh là hàng ăn vặt hấp dẫn.",
+            "Dong Xuan is the Old Quarter's largest covered market, dating from the late 19th century. Inside you will find everything from fabric and dried goods to souvenirs, with tempting snack stalls around it."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi buổi sáng khi chợ nhộn nhịp; nhiều sạp tầng trên bán sỉ.",
+              "Go in the morning when it is busiest; many upstairs stalls sell wholesale."
+            ],
+            [
+              "Ra khu ăn uống quanh chợ thử bún, nem, chè.",
+              "Try noodles, spring rolls and sweet soups at the food stalls around the market."
+            ],
+            [
+              "Hỏi giá vài sạp và mặc cả nhẹ nhàng; giữ túi phía trước.",
+              "Compare a few stalls, bargain gently and keep your bag in front."
+            ]
+          ],
           "hours": "06:00–18:00",
           "address": "Phố Đồng Xuân, Hoàn Kiếm",
           "cafe": {
@@ -741,6 +1555,28 @@
             "Hoa Lo Prison"
           ],
           "price": 50000,
+          "about": [
+            "Nhà tù Hỏa Lò do người Pháp xây cuối thế kỷ 19 để giam giữ những người Việt Nam yêu nước; sau này còn giam phi công Mỹ, được gọi vui là \"Hà Nội Hilton\". Phần còn lại hôm nay là di tích kể về một giai đoạn lịch sử nặng nề.",
+            "Hoa Lo Prison was built by the French in the late 19th century to hold Vietnamese patriots; it later held American pilots, who nicknamed it the \"Hanoi Hilton\". The remaining section is now a memorial to a difficult chapter of history."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng; nếu có thuyết minh tự động, nên thuê để hiểu kỹ từng khu.",
+              "Buy tickets at the gate; if an audio guide is offered, it is worth taking."
+            ],
+            [
+              "Đi theo lối chỉ dẫn qua khu giam giữ, phòng biệt giam, rồi đến phần trưng bày về giai đoạn sau.",
+              "Follow the route through the cells and solitary confinement, then the exhibits on the later period."
+            ],
+            [
+              "Một số hình ảnh khá nặng nề – cân nhắc khi đi cùng trẻ nhỏ.",
+              "Some displays are harrowing – consider this if visiting with young children."
+            ]
+          ],
           "hours": "08:00–17:00",
           "address": "1 Hỏa Lò, Hoàn Kiếm",
           "updated": "2026-09"
@@ -755,6 +1591,28 @@
           "note": [
             "Chỉ vào qua các quán cà phê cho phép",
             "Enter only via the permitted cafés"
+          ],
+          "about": [
+            "Phố đường tàu là đoạn đường sắt chạy sát nhà dân trong ngõ nhỏ, nổi tiếng vì cảnh tàu lướt qua chỉ cách quán cà phê vài bước chân. Do lo ngại an toàn, việc tụ tập trên đường ray đã bị hạn chế.",
+            "Train Street is a stretch of railway squeezed between houses in a narrow lane, famous for trains passing just steps from café tables. Because of safety concerns, gathering on the tracks has been restricted."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Chỉ vào qua các quán cà phê được phép mở cửa, ngồi trong quán và nghe theo chủ quán.",
+              "Enter only through cafés that are allowed to open, stay seated inside and follow the owner's instructions."
+            ],
+            [
+              "Khi tàu sắp đến, lùi sát vào trong, không đứng hay ngồi trên ray, không thò tay hay điện thoại ra ngoài.",
+              "When a train is coming, step well back – never stand or sit on the tracks, and keep hands and phones inside."
+            ],
+            [
+              "Giờ tàu không cố định – hỏi quán, và đừng tiếc nếu lần này không gặp tàu.",
+              "Train times vary – ask the café, and do not worry if you miss one."
+            ]
           ],
           "hours": "all",
           "address": "Ngõ 224 Lê Duẩn, Đống Đa",
@@ -782,6 +1640,28 @@
             "Ngắm bên ngoài; tour bên trong ~400.000đ",
             "Free outside; guided tour inside ~400,000đ"
           ],
+          "about": [
+            "Nhà hát Lớn Hà Nội do người Pháp xây, hoàn thành năm 1911, lấy cảm hứng từ nhà hát Opéra Garnier ở Paris. Mặt tiền màu vàng nhạt, ban công và vòm cột rất đẹp khi lên đèn buổi tối.",
+            "Hanoi Opera House was built by the French and completed in 1911, inspired by the Palais Garnier in Paris. Its pale yellow façade, balconies and columns are lovely when lit at night."
+          ],
+          "duration": [
+            "20 – 30 phút (ngắm bên ngoài)",
+            "20 – 30 minutes (outside)"
+          ],
+          "guide": [
+            [
+              "Chụp ảnh từ quảng trường Cách mạng Tháng Tám phía trước, đẹp nhất lúc chiều tối.",
+              "Photograph it from August Revolution Square in front – best at dusk."
+            ],
+            [
+              "Muốn vào bên trong, đặt tour tham quan hoặc mua vé một buổi biểu diễn.",
+              "To see inside, book a guided tour or buy a ticket for a performance."
+            ],
+            [
+              "Kết hợp dạo phố Tràng Tiền, ăn kem Tràng Tiền gần đó.",
+              "Combine it with a stroll down Trang Tien Street and its famous ice cream."
+            ]
+          ],
           "hours": "all",
           "address": "1 Tràng Tiền, Hoàn Kiếm",
           "updated": "2026-09"
@@ -793,6 +1673,28 @@
             "West Lake – Tay Ho temple"
           ],
           "price": 0,
+          "about": [
+            "Hồ Tây là hồ lớn nhất Hà Nội, buổi chiều hoàng hôn trên mặt hồ rất đẹp. Phủ Tây Hồ trên một bán đảo nhỏ thờ Mẫu Liễu Hạnh, quanh phủ có nhiều quán bánh tôm, ốc nổi tiếng.",
+            "West Lake is Hanoi's largest lake and sunsets over the water are beautiful. Tay Ho Shrine on a small peninsula honours the Mother Goddess Lieu Hanh, surrounded by stalls famous for shrimp fritters and snails."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đến trước hoàng hôn, đi dọc đường Thanh Niên (ghé chùa Trấn Quốc nếu kịp giờ mở cửa).",
+              "Arrive before sunset and walk along Thanh Nien Road (visit Tran Quoc Pagoda if it is still open)."
+            ],
+            [
+              "Vào phủ Tây Hồ: ăn mặc kín đáo, ngày rằm, mùng một rất đông người lễ.",
+              "At Tay Ho Shrine dress modestly; it is very busy on the 1st and 15th of the lunar month."
+            ],
+            [
+              "Ngồi quán ven hồ ăn bánh tôm Hồ Tây và ngắm hồ lên đèn.",
+              "Sit at a lakeside stall for West Lake shrimp fritters as the lights come on."
+            ]
+          ],
           "hours": "all",
           "address": "Đường Thanh Niên – Đặng Thai Mai, Tây Hồ",
           "updated": "2026-09"
@@ -812,6 +1714,32 @@
           "note": [
             "Tự nặn và vẽ gốm",
             "Throw and paint your own piece"
+          ],
+          "about": [
+            "Bát Tràng là làng gốm nổi tiếng ven sông Hồng với nghề làm gốm hàng trăm năm. Đến đây bạn được tự tay nặn và vẽ gốm trên bàn xoay – trẻ con người lớn đều mê.",
+            "Bat Trang is a famous pottery village on the Red River with centuries of ceramic tradition. You can shape and paint your own piece on the wheel – a hit with children and adults alike."
+          ],
+          "duration": [
+            "nửa ngày",
+            "half a day"
+          ],
+          "guide": [
+            [
+              "Đi taxi, xe máy hoặc xe buýt từ trung tâm (khoảng 15 km).",
+              "Go by taxi, motorbike or bus from the centre (about 15 km)."
+            ],
+            [
+              "Dạo chợ gốm trước để xem các kiểu men, rồi vào một xưởng nhận nặn gốm.",
+              "Browse the pottery market first to see the glazes, then join a workshop for pottery-making."
+            ],
+            [
+              "Sản phẩm tự làm cần nung – hỏi xưởng có gửi về khách sạn không, hoặc lấy phôi chưa nung.",
+              "Your piece needs firing – ask if the workshop can deliver it to your hotel, or take it unfired."
+            ],
+            [
+              "Mua gốm thì nhờ gói kỹ chống vỡ.",
+              "Ask for careful packing when buying ceramics."
+            ]
           ],
           "hours": "08:00–17:30",
           "address": "Xã Bát Tràng, Gia Lâm",
@@ -835,6 +1763,28 @@
             "Vietnam Museum of Ethnology"
           ],
           "price": 40000,
+          "about": [
+            "Bảo tàng Dân tộc học giới thiệu đời sống, trang phục, nghề thủ công của 54 dân tộc Việt Nam. Khu vườn ngoài trời có nhà thật của nhiều dân tộc như nhà rông Ba Na, nhà dài Ê Đê – bạn có thể bước vào bên trong.",
+            "The Vietnam Museum of Ethnology presents the lives, clothing and crafts of Vietnam's 54 ethnic groups. Its outdoor garden has real houses such as a Ba Na communal house and an Ede longhouse that you can step inside."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Xem tòa nhà trưng bày chính (Trống Đồng) trước để có cái nhìn tổng quan.",
+              "Start with the main exhibition building (Bronze Drum) for an overview."
+            ],
+            [
+              "Ra khu vườn kiến trúc ngoài trời, leo lên nhà rông, nhà sàn – đi chậm vì cầu thang dốc.",
+              "Head out to the outdoor architecture garden and climb into the communal and stilt houses – stairs are steep, so take care."
+            ],
+            [
+              "Cuối tuần có thể có biểu diễn múa rối nước trong khuôn viên – hỏi lịch ở quầy vé. Bảo tàng nghỉ thứ Hai.",
+              "At weekends there may be water puppet shows on site – check at the ticket desk. Closed on Mondays."
+            ]
+          ],
           "hours": [
             "08:30–17:30, nghỉ thứ Hai",
             "8:30am–5:30pm, closed Mon"
@@ -869,6 +1819,32 @@
             "Vé thắng cảnh + đò khứ hồi",
             "Entry + return boat"
           ],
+          "about": [
+            "Chùa Hương là quần thể chùa, đền trong núi đá vôi ở Mỹ Đức. Hành trình bắt đầu bằng chuyến đò thong thả trên suối Yến giữa núi non và ruộng lúa, rồi lên động Hương Tích – được mệnh danh \"Nam thiên đệ nhất động\".",
+            "Perfume Pagoda is a complex of temples set in limestone mountains in My Duc. The journey starts with a peaceful boat ride along Yen Stream between hills and rice fields, then up to Huong Tich Cave, called \"the finest cave under the southern sky\"."
+          ],
+          "duration": [
+            "cả ngày",
+            "a full day"
+          ],
+          "guide": [
+            [
+              "Xuất phát từ Hà Nội sớm (khoảng 60 km, 1,5 – 2 giờ đi xe); mua vé thắng cảnh và vé đò ở bến Đục.",
+              "Leave Hanoi early (about 60 km, 1.5 – 2 hours by road); buy the site and boat tickets at Duc wharf."
+            ],
+            [
+              "Ngồi đò khoảng 1 giờ đến bến Trò, ghé chùa Thiên Trù rồi lên Hương Tích bằng cáp treo hoặc đi bộ.",
+              "Ride the boat for about an hour to Tro wharf, visit Thien Tru Pagoda, then go up to Huong Tich by cable car or on foot."
+            ],
+            [
+              "Mùa lễ hội (từ tháng Giêng đến tháng Ba âm lịch) cực kỳ đông – đi ngày thường hoặc ngoài mùa sẽ thư thả hơn.",
+              "Festival season (lunar January to March) is extremely crowded – weekdays or off-season are much calmer."
+            ],
+            [
+              "Mang áo mưa mỏng, giày đế bám; ăn mặc kín đáo khi vào chùa.",
+              "Bring a light raincoat and grippy shoes, and dress modestly in the temples."
+            ]
+          ],
           "hours": "06:00–18:00",
           "address": "Bến Đục, Hương Sơn, Mỹ Đức",
           "cafe": {
@@ -898,6 +1874,28 @@
             "Một chiều / khứ hồi",
             "One way / return"
           ],
+          "about": [
+            "Cáp treo đưa bạn từ khu chùa Thiên Trù lên gần động Hương Tích, tiết kiệm nhiều sức so với leo bộ đường núi, đồng thời ngắm được cả thung lũng.",
+            "The cable car lifts you from the Thien Tru area up near Huong Tich Cave, saving a long mountain climb and giving views over the valley."
+          ],
+          "duration": [
+            "1 – 2 giờ (cả tham quan động)",
+            "1 – 2 hours (including the cave)"
+          ],
+          "guide": [
+            [
+              "Có thể đi cáp lên rồi đi bộ xuống (đường dốc, trơn khi mưa) hoặc mua vé khứ hồi.",
+              "You can ride up and walk down (steep and slippery in rain) or buy a return ticket."
+            ],
+            [
+              "Từ ga cáp, đi bộ thêm một đoạn bậc xuống miệng động Hương Tích.",
+              "From the top station, walk down a flight of steps to the mouth of Huong Tich Cave."
+            ],
+            [
+              "Trong động đông người thắp hương: giữ đồ cẩn thận, để ý bậc đá ướt.",
+              "The cave is busy with worshippers: keep an eye on belongings and the wet steps."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Chùa Thiên Trù, Hương Sơn",
           "cafe": {
@@ -922,6 +1920,28 @@
             "Duong Lam ancient village"
           ],
           "price": 20000,
+          "about": [
+            "Đường Lâm là làng cổ với những ngôi nhà, tường xây bằng đá ong, cổng làng và đình Mông Phụ cổ kính. Đây còn được gọi là \"đất hai vua\" – quê hương của Phùng Hưng và Ngô Quyền.",
+            "Duong Lam is an ancient village of laterite-stone houses and walls, old village gates and the historic Mong Phu communal house. It is called \"the land of two kings\" – birthplace of Phung Hung and Ngo Quyen."
+          ],
+          "duration": [
+            "nửa ngày",
+            "half a day"
+          ],
+          "guide": [
+            [
+              "Từ Hà Nội đi xe khoảng 1 – 1,5 giờ (khoảng 45 km), mua vé ở cổng làng.",
+              "It is about 1 – 1.5 hours (around 45 km) from Hanoi; buy tickets at the village gate."
+            ],
+            [
+              "Thuê xe đạp hoặc đi bộ theo các ngõ đá ong, ghé đình Mông Phụ và vài nhà cổ mở cửa.",
+              "Rent a bike or walk the laterite lanes, visiting Mong Phu communal house and the old houses open to visitors."
+            ],
+            [
+              "Thử chè lam, kẹo dồi – đặc sản làng; nhà cổ có người ở, xin phép trước khi vào.",
+              "Try che lam and keo doi sweets, local specialities; the old houses are lived in, so ask before entering."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Đường Lâm, Sơn Tây",
           "cafe": {
@@ -944,6 +1964,32 @@
             "Ba Vi National Park – Upper Temple"
           ],
           "price": 60000,
+          "about": [
+            "Vườn quốc gia Ba Vì có rừng thông, rừng nguyên sinh và nhiều di tích như đền Thượng trên đỉnh thờ Tản Viên Sơn Thánh. Không khí mát hơn Hà Nội rõ rệt, nhiều hôm mây phủ cả đỉnh núi.",
+            "Ba Vi National Park has pine and primary forest and sites such as Thuong Temple at the top, dedicated to the mountain god Tan Vien. It is noticeably cooler than Hanoi, and clouds often wrap the summit."
+          ],
+          "duration": [
+            "nửa ngày đến cả ngày",
+            "half to a full day"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng vườn, đi xe lên cốt cao trên núi theo đường đèo.",
+              "Buy tickets at the park gate and drive up the winding road to the higher levels."
+            ],
+            [
+              "Từ bãi đỗ, leo bậc đá lên đền Thượng – dốc và dài, đi chậm, mang nước.",
+              "From the car park, climb the stone steps to Thuong Temple – long and steep, so take water and go slowly."
+            ],
+            [
+              "Ghé thêm nhà thờ đổ cũ thời Pháp hoặc rừng thông trên đường xuống.",
+              "On the way down, stop at the ruined French-era church or the pine forest."
+            ],
+            [
+              "Trên núi hay mưa, sương: mang áo khoác, xem dự báo trước.",
+              "Rain and mist are common up top: bring a jacket and check the forecast."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Tản Lĩnh, Ba Vì",
           "cafe": {
@@ -974,6 +2020,32 @@
             "Gồm đò 2–3 giờ",
             "Includes a 2–3 h boat ride"
           ],
+          "about": [
+            "Tràng An là quần thể danh thắng được UNESCO công nhận di sản thế giới kép (văn hóa và thiên nhiên) năm 2014. Ngồi đò len qua những hang nước xuyên núi, giữa núi đá vôi và ruộng nước, là trải nghiệm đáng nhớ nhất Ninh Bình.",
+            "Trang An is a UNESCO mixed cultural and natural World Heritage site, inscribed in 2014. Being rowed through water caves under the mountains, among limestone peaks and flooded fields, is Ninh Binh's most memorable experience."
+          ],
+          "duration": [
+            "2,5 – 3 giờ",
+            "2.5 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé ở bến, chọn một trong các tuyến (mỗi tuyến qua các hang và đền khác nhau); đò thường chở 4 – 5 khách.",
+              "Buy tickets at the wharf and choose a route (each passes different caves and temples); boats usually carry 4 – 5 people."
+            ],
+            [
+              "Mặc áo phao, ngồi yên khi qua hang thấp, cúi đầu theo nhắc nhở của người chèo.",
+              "Wear a life jacket, sit still through low caves and duck when the rower tells you."
+            ],
+            [
+              "Mang mũ, nước, kem chống nắng – trên sông ít bóng mát. Tiền tip cho người chèo là tùy bạn.",
+              "Bring a hat, water and sunscreen – there is little shade. Tipping the rower is up to you."
+            ],
+            [
+              "Sáng sớm vắng và mát hơn nhiều so với buổi trưa.",
+              "Early morning is much quieter and cooler than midday."
+            ]
+          ],
           "hours": "07:00–16:00",
           "address": "Trường Yên, Hoa Lư",
           "cafe": {
@@ -999,6 +2071,28 @@
           "note": [
             "Miễn vé chùa; xe điện khứ hồi",
             "Free entry; return electric cart"
+          ],
+          "about": [
+            "Chùa Bái Đính là quần thể chùa rất lớn trên sườn núi, với hành lang La Hán dài, tháp chuông và nhiều tượng Phật đồng lớn. Gần đó còn có chùa Bái Đính cổ nhỏ, yên tĩnh trong hang núi.",
+            "Bai Dinh is a vast pagoda complex on a hillside, with long corridors of arhat statues, a bell tower and many huge bronze Buddhas. Nearby, the small old Bai Dinh pagoda sits quietly in a mountain cave."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Gửi xe ở bãi rồi đi xe điện vào khu chùa (vé xe điện khứ hồi).",
+              "Park, then take the electric shuttle to the pagoda complex (round-trip shuttle ticket)."
+            ],
+            [
+              "Đi theo hành lang La Hán lên dần các điện chính, cuối cùng là tháp chuông nhìn toàn cảnh.",
+              "Walk up the arhat corridors through the main halls, ending at the bell tower for the view."
+            ],
+            [
+              "Khuôn viên rất rộng: mang giày thoải mái, ăn mặc kín vai, gối.",
+              "The grounds are huge: wear comfortable shoes and cover shoulders and knees."
+            ]
           ],
           "hours": "06:00–18:00",
           "address": "Gia Sinh, Gia Viễn",
@@ -1031,6 +2125,28 @@
             "Vé + đò (~150.000đ/thuyền 2 người)",
             "Entry + boat (~150,000đ per 2-person boat)"
           ],
+          "about": [
+            "Tam Cốc – \"ba hang\" – là đoạn sông Ngô Đồng uốn quanh núi đá vôi và ruộng lúa, thường được gọi là \"Hạ Long trên cạn\". Cuối tháng 5 – đầu tháng 6, lúa chín vàng hai bên sông đẹp như tranh. Gần đó là chùa Bích Động nép trong vách núi.",
+            "Tam Coc – \"three caves\" – is a stretch of the Ngo Dong River winding past limestone peaks and paddy fields, often called \"Ha Long Bay on land\". In late May – early June the rice turns gold along the banks. Nearby, Bich Dong Pagoda is tucked into the cliffs."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé và vé đò ở bến Tam Cốc; mỗi đò thường chở 2 khách.",
+              "Buy entry and boat tickets at Tam Coc wharf; boats usually take 2 passengers."
+            ],
+            [
+              "Đò đi qua ba hang rồi quay lại; ở điểm quay đầu có thuyền bán hàng – bạn có thể từ chối lịch sự nếu không muốn mua.",
+              "The boat passes three caves and turns back; at the turning point vendors may approach – you can politely decline."
+            ],
+            [
+              "Sau đó đạp xe khoảng 2 km tới chùa Bích Động, leo bậc lên các tầng chùa trong vách núi.",
+              "Afterwards cycle about 2 km to Bich Dong Pagoda and climb up to its levels in the cliff."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Văn Lâm, Ninh Hải, Hoa Lư",
           "cafe": {
@@ -1053,6 +2169,28 @@
             "Hoa Lu ancient capital"
           ],
           "price": 20000,
+          "about": [
+            "Hoa Lư là kinh đô của Việt Nam thời Đinh và Tiền Lê (thế kỷ 10). Hai ngôi đền thờ vua Đinh Tiên Hoàng và vua Lê Đại Hành với kiến trúc gỗ chạm khắc tinh xảo là phần còn lại nổi bật nhất.",
+            "Hoa Lu was Vietnam's capital under the Dinh and Early Le dynasties (10th century). The two temples to King Dinh Tien Hoang and King Le Dai Hanh, with finely carved woodwork, are its most striking remains."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng, vào đền vua Đinh trước rồi đi bộ sang đền vua Lê gần đó.",
+              "Buy tickets at the gate, visit King Dinh's temple first, then walk to King Le's temple nearby."
+            ],
+            [
+              "Để ý sập đá chạm rồng trước đền vua Đinh và các mảng chạm gỗ bên trong.",
+              "Look for the carved stone dragon dais in front of King Dinh's temple and the woodcarvings inside."
+            ],
+            [
+              "Khỏe chân thì leo núi Mã Yên phía đối diện để nhìn toàn cảnh cố đô.",
+              "If you have the energy, climb Ma Yen hill opposite for a view over the old capital."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Trường Yên, Hoa Lư",
           "cafe": {
@@ -1075,6 +2213,32 @@
             "Mua Cave viewpoint"
           ],
           "price": 100000,
+          "about": [
+            "Hang Múa nổi tiếng với đường leo khoảng 500 bậc đá lên đỉnh núi, nơi có tượng rồng đá uốn lượn. Từ trên cao nhìn xuống là toàn cảnh Tam Cốc với dòng sông, ruộng lúa và núi đá vôi.",
+            "Hang Mua is famous for a climb of about 500 stone steps to a summit with a winding stone dragon. From the top you look down over the whole of Tam Coc – river, rice fields and limestone peaks."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đi sáng sớm hoặc khoảng 1 – 1,5 giờ trước hoàng hôn để tránh nắng và có ánh sáng đẹp.",
+              "Go early morning or about 1 – 1.5 hours before sunset to avoid the heat and get the best light."
+            ],
+            [
+              "Leo chậm, nghỉ ở các chòi giữa đường; đỉnh nhỏ và đá sắc – đi giày, không đi dép.",
+              "Climb slowly and rest at the shelters on the way; the summit is small and rocky – wear shoes, not flip-flops."
+            ],
+            [
+              "Tháng 5 – 7 có đầm sen nở dưới chân núi – xuống rồi ghé chụp ảnh.",
+              "From May to July the lotus pond at the foot of the hill is in bloom – stop for photos on the way down."
+            ],
+            [
+              "Mang đủ nước; trên đỉnh không có chỗ mua.",
+              "Carry enough water; nothing is sold at the top."
+            ]
+          ],
           "hours": "06:00–19:00",
           "address": "Khê Hạ, Ninh Xuân, Hoa Lư",
           "updated": "2026-09"
@@ -1091,6 +2255,28 @@
           "note": [
             "Vé + đò",
             "Entry + boat"
+          ],
+          "about": [
+            "Đầm Vân Long là khu bảo tồn đất ngập nước yên bình, nước trong như gương phản chiếu núi đá. Đây là nơi sinh sống của loài voọc mông trắng quý hiếm, và nhiều loài chim nước.",
+            "Van Long Lagoon is a peaceful wetland reserve where clear water mirrors the limestone hills. It is home to the rare Delacour's langur and many water birds."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé và đi đò tre ở bến; đò chạy chậm, không động cơ nên rất yên tĩnh.",
+              "Buy tickets and board a bamboo boat at the wharf; the rowed boats are slow and very quiet."
+            ],
+            [
+              "Nhờ người chèo chỉ chỗ có thể thấy voọc trên vách núi – mang ống nhòm nếu có.",
+              "Ask the rower where you might spot langurs on the cliffs – bring binoculars if you have them."
+            ],
+            [
+              "Giữ im lặng, không ném đồ xuống nước để không làm động vật hoảng sợ.",
+              "Keep quiet and throw nothing into the water so as not to disturb wildlife."
+            ]
           ],
           "hours": "07:00–17:00",
           "address": "Gia Vân, Gia Viễn",
@@ -1114,6 +2300,28 @@
             "Thung Nham bird park"
           ],
           "price": 100000,
+          "about": [
+            "Vườn chim Thung Nham là khu sinh thái có hàng nghìn con chim về đậu mỗi chiều. Ngồi đò ngắm đàn chim bay về tổ lúc hoàng hôn là trải nghiệm rất riêng.",
+            "Thung Nham Bird Park is an eco-area where thousands of birds come to roost each evening. Watching them fly home from a boat at dusk is a special experience."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đến vào chiều muộn – chim về đông nhất trước khi trời tối.",
+              "Arrive in the late afternoon – the most birds return just before dark."
+            ],
+            [
+              "Đi đò ra khu vườn chim, giữ yên lặng và không dùng đèn flash.",
+              "Take the boat out to the roosting area, keep quiet and avoid flash."
+            ],
+            [
+              "Mang mũ: chim bay qua đầu rất nhiều.",
+              "Wear a hat – many birds fly overhead."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Ninh Hải, Hoa Lư",
           "cafe": {
@@ -1138,6 +2346,28 @@
             "Phat Diem stone cathedral"
           ],
           "price": 0,
+          "about": [
+            "Nhà thờ đá Phát Diệm được xây cuối thế kỷ 19 bằng đá và gỗ, mang dáng dấp đình chùa Việt Nam chứ không giống nhà thờ châu Âu. Đây là một công trình Công giáo độc đáo bậc nhất cả nước.",
+            "Phat Diem Cathedral was built in the late 19th century from stone and wood, looking more like a Vietnamese pagoda or communal house than a European church. It is one of the country's most unusual Catholic buildings."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đi từ thành phố Ninh Bình khoảng 1 giờ xe về phía nam.",
+              "It is about an hour's drive south of Ninh Binh city."
+            ],
+            [
+              "Bắt đầu từ Phương Đình (tháp chuông) phía trước, rồi vào nhà thờ lớn với hàng cột gỗ lim.",
+              "Start at Phuong Dinh, the bell tower in front, then enter the main church with its ironwood columns."
+            ],
+            [
+              "Dạo các nhà nguyện nhỏ và hang đá xung quanh; nhà thờ vẫn hành lễ – ăn mặc kín đáo, giữ trật tự.",
+              "Walk round the small chapels and grotto; services are still held, so dress modestly and keep quiet."
+            ]
+          ],
           "hours": "08:00–17:00",
           "address": "Thị trấn Phát Diệm, Kim Sơn",
           "cafe": {
@@ -1160,6 +2390,28 @@
             "Kim Son sedge-weaving village"
           ],
           "price": 0,
+          "about": [
+            "Kim Sơn là vùng trồng cói và đan cói lâu đời. Ghé làng, bạn xem người dân phơi cói, dệt chiếu, đan túi, giỏ – và mua món quà thủ công nhẹ, dễ mang.",
+            "Kim Son has a long tradition of growing and weaving sedge. In the village you can watch people dry sedge, weave mats and make bags and baskets – and buy light, easy-to-carry handicrafts."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Kết hợp ngay sau khi tham quan nhà thờ Phát Diệm.",
+              "Combine it with your visit to Phat Diem Cathedral."
+            ],
+            [
+              "Hỏi người dân cho xem các bước đan – chào hỏi trước khi chụp ảnh.",
+              "Ask to see the weaving process, and greet people before taking photos."
+            ],
+            [
+              "Mua trực tiếp ở hộ làm nghề để người đan được hưởng nhiều hơn.",
+              "Buy directly from weaving households so more goes to the makers."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Kim Sơn, Ninh Bình",
           "cafe": {
@@ -1182,6 +2434,28 @@
             "Tam Coc night street"
           ],
           "price": 0,
+          "about": [
+            "Buổi tối, con phố nhỏ ở Tam Cốc lên đèn với nhà hàng, quán bia và tiệm nhỏ – nơi thử dê núi, cơm cháy Ninh Bình và ngồi nghỉ sau một ngày tham quan.",
+            "In the evening the little street in Tam Coc lights up with restaurants, bars and shops – the place to try mountain goat and crispy rice, and unwind after a day out."
+          ],
+          "duration": [
+            "1 – 2 giờ",
+            "1 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Dạo một vòng trước rồi chọn quán đông khách.",
+              "Take a stroll first, then pick a busy place."
+            ],
+            [
+              "Hỏi giá dê theo đĩa hay theo kg trước khi gọi.",
+              "Ask whether goat is priced per plate or per kilo before ordering."
+            ],
+            [
+              "Đường làng tối: mang đèn nếu đạp xe về homestay.",
+              "Village roads are dark: bring a light if cycling back to your homestay."
+            ]
+          ],
           "hours": "18:00–23:00",
           "address": "Đường Tam Cốc, Ninh Hải",
           "updated": "2026-09"
@@ -1198,6 +2472,32 @@
           "note": [
             "Trung tâm cứu hộ linh trưởng, cây chò nghìn năm",
             "Primate rescue centre, thousand-year-old tree"
+          ],
+          "about": [
+            "Cúc Phương là vườn quốc gia đầu tiên của Việt Nam, với rừng nguyên sinh, cây chò nghìn năm và Trung tâm cứu hộ thú linh trưởng nguy cấp. Khoảng tháng 4 – 5 có mùa bướm bay rợp đường.",
+            "Cuc Phuong is Vietnam's first national park, with primary forest, a thousand-year-old cho tree and the Endangered Primate Rescue Center. Around April – May, butterflies fill the roads."
+          ],
+          "duration": [
+            "nửa ngày đến cả ngày",
+            "half to a full day"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng, ghé Trung tâm cứu hộ linh trưởng trước (gần cổng, có giờ tham quan theo đợt).",
+              "Buy tickets at the gate and visit the Primate Rescue Center first (near the entrance, with set tour times)."
+            ],
+            [
+              "Lái xe vào trung tâm vườn rồi đi bộ đường mòn tới cây chò nghìn năm.",
+              "Drive into the centre of the park, then walk the trail to the thousand-year-old tree."
+            ],
+            [
+              "Đi giày kín, mang thuốc chống côn trùng và đề phòng vắt vào mùa mưa.",
+              "Wear closed shoes, bring insect repellent and watch for leeches in the rainy season."
+            ],
+            [
+              "Không bẻ cây, không cho động vật ăn, mang rác ra khỏi rừng.",
+              "Do not break plants or feed animals, and carry your rubbish out."
+            ]
           ],
           "hours": "07:00–17:00",
           "address": "Cúc Phương, Nho Quan",
@@ -1224,6 +2524,28 @@
           "note": [
             "Gồm trong vé VQG",
             "Included in the park ticket"
+          ],
+          "about": [
+            "Động Người Xưa trong vườn quốc gia Cúc Phương là nơi các nhà khảo cổ tìm thấy dấu tích người tiền sử. Động nằm trên sườn núi, đi bộ một đoạn bậc đá ngắn là tới.",
+            "The Cave of Prehistoric Man in Cuc Phuong National Park is where archaeologists found traces of prehistoric people. It sits on a hillside, a short climb up stone steps."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Kết hợp trên đường vào trung tâm vườn quốc gia.",
+              "Visit it on the way into the centre of the national park."
+            ],
+            [
+              "Mang đèn pin, đi chậm vì nền động gồ ghề.",
+              "Bring a torch and go slowly – the cave floor is uneven."
+            ],
+            [
+              "Không chạm, không viết vẽ lên vách động.",
+              "Do not touch or write on the cave walls."
+            ]
           ],
           "hours": "07:00–17:00",
           "address": "VQG Cúc Phương, Nho Quan",
@@ -4883,6 +6205,28 @@
             "Xuan Huong lake – Lam Vien square"
           ],
           "price": 0,
+          "about": [
+            "Hồ Xuân Hương nằm ngay giữa trung tâm Đà Lạt, xung quanh là thông và đồi cỏ. Gần đó, quảng trường Lâm Viên có hai công trình kính lớn hình bông dã quỳ và nụ atiso – biểu tượng mới của thành phố.",
+            "Xuan Huong Lake lies in the middle of Da Lat, ringed by pines and grassy slopes. Nearby, Lam Vien Square features two large glass structures shaped like a wild sunflower and an artichoke bud – the city's newer landmarks."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đi bộ hoặc đạp xe đôi một vòng hồ (khoảng 5 km) vào sáng sớm khi sương còn trên mặt nước.",
+              "Walk or ride a tandem bike around the lake (about 5 km) early in the morning while mist still lies on the water."
+            ],
+            [
+              "Ghé quảng trường Lâm Viên chụp ảnh bông dã quỳ, nhìn ra hồ.",
+              "Stop at Lam Vien Square for photos of the sunflower dome with the lake behind."
+            ],
+            [
+              "Ngồi cà phê ven hồ ngắm người Đà Lạt tập thể dục – rất \"chill\".",
+              "Sit at a lakeside café and watch locals exercising – very relaxing."
+            ]
+          ],
           "hours": "all",
           "address": "Trần Quốc Toản, Đà Lạt",
           "cafe": {
@@ -4909,6 +6253,28 @@
             "Vé tàu khứ hồi; vào ga ~10.000đ",
             "Return train; station entry ~10,000đ"
           ],
+          "about": [
+            "Ga Đà Lạt được người Pháp xây những năm 1930 theo phong cách Art Deco, với ba mái nhọn gợi hình mái nhà rông và đỉnh Langbiang. Từ ga, chuyến tàu cổ chạy khoảng 7 km tới Trại Mát qua đồi thông và vườn rau.",
+            "Da Lat Railway Station was built by the French in the 1930s in Art Deco style, its three pointed gables echoing communal-house roofs and the Langbiang peaks. From here a vintage train runs about 7 km to Trai Mat past pine hills and vegetable gardens."
+          ],
+          "duration": [
+            "khoảng 2 giờ (cả đi và về)",
+            "about 2 hours (return trip)"
+          ],
+          "guide": [
+            [
+              "Mua vé tàu ở ga, hỏi giờ chuyến – tàu chỉ chạy khi đủ khách, nên đến sớm.",
+              "Buy train tickets at the station and ask for departure times – trains run only when there are enough passengers, so come early."
+            ],
+            [
+              "Chụp ảnh mặt tiền nhà ga và các toa tàu cũ trước giờ lên tàu.",
+              "Photograph the station façade and old carriages before boarding."
+            ],
+            [
+              "Tới Trại Mát, đi bộ vài phút sang chùa Linh Phước, rồi về bằng chuyến tàu sau.",
+              "At Trai Mat, walk a few minutes to Linh Phuoc Pagoda, then return on a later train."
+            ]
+          ],
           "hours": [
             "Chuyến 07:45 – 16:00",
             "Trains 7:45am – 4pm"
@@ -4934,6 +6300,28 @@
             "Linh Phuoc Pagoda"
           ],
           "price": 0,
+          "about": [
+            "Chùa Linh Phước còn gọi là chùa Ve Chai vì được khảm bằng hàng nghìn mảnh sành sứ, chai lọ. Nổi bật là con rồng dài khảm ve chai và tháp chuông nhiều tầng.",
+            "Linh Phuoc Pagoda is nicknamed the \"bottle pagoda\" because it is decorated with thousands of pieces of broken pottery and glass. Highlights are the long mosaic dragon and the multi-storey bell tower."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Từ ga Trại Mát đi bộ vài phút là tới.",
+              "It is a few minutes' walk from Trai Mat station."
+            ],
+            [
+              "Xem con rồng ve chai ở sân trước, rồi vào chánh điện và leo tháp chuông nhìn ra xung quanh.",
+              "See the bottle dragon in the front courtyard, then the main hall, and climb the bell tower for the view."
+            ],
+            [
+              "Ăn mặc kín đáo, giữ yên lặng, không chạm vào các mảnh khảm.",
+              "Dress modestly, keep quiet and do not touch the mosaics."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "120 Tự Phước, Trại Mát",
           "updated": "2026-09"
@@ -4945,6 +6333,28 @@
             "Da Lat night market"
           ],
           "price": 0,
+          "about": [
+            "Chợ đêm Đà Lạt quanh khu chợ trung tâm là nơi ăn bánh tráng nướng, uống sữa đậu nành nóng và mua áo len, đặc sản giữa cái se lạnh của phố núi.",
+            "Da Lat night market around the central market is the place for grilled rice paper, hot soy milk, woollens and local specialities in the cool mountain air."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Mặc áo ấm – tối Đà Lạt khá lạnh.",
+              "Wear warm layers – Da Lat evenings are chilly."
+            ],
+            [
+              "Thử bánh tráng nướng, bánh căn, sữa đậu nành; hỏi giá trước khi gọi.",
+              "Try grilled rice paper, banh can and soy milk; ask prices before ordering."
+            ],
+            [
+              "Mua mứt, atiso, dâu tây sấy thì so giá vài sạp; giữ đồ cẩn thận khi đông.",
+              "For candied fruit, artichoke tea or dried strawberries, compare a few stalls; watch your belongings in the crowd."
+            ]
+          ],
           "hours": "17:00–23:00",
           "address": "Nguyễn Thị Minh Khai, Đà Lạt",
           "updated": "2026-09"
@@ -4958,6 +6368,32 @@
             "Cau Dat tea hills"
           ],
           "price": 50000,
+          "about": [
+            "Đồi chè Cầu Đất trải dài những luống chè xanh mướt trên đồi cao, nơi có nhà máy chè từ thời Pháp (1927). Sáng sớm, sương và mây bồng bềnh trên đồi chè rất đẹp.",
+            "Cau Dat tea hills roll out in green rows on high slopes, home to a tea factory from the French era (1927). Early in the morning, mist and clouds drift over the tea – beautiful."
+          ],
+          "duration": [
+            "1,5 – 2 giờ (chưa kể đường đi)",
+            "1.5 – 2 hours (plus travel)"
+          ],
+          "guide": [
+            [
+              "Đi từ trung tâm khá xa (khoảng 1 giờ xe); muốn săn mây thì xuất phát trước bình minh.",
+              "It is fairly far from the centre (about an hour by road); leave before dawn if you want clouds."
+            ],
+            [
+              "Đi bộ theo lối giữa các luống chè, không giẫm lên cây chè.",
+              "Walk the paths between the rows without stepping on the tea bushes."
+            ],
+            [
+              "Ghé khu nhà máy, thử trà nóng và mua trà làm quà.",
+              "Visit the factory area, try hot tea and buy some to take home."
+            ],
+            [
+              "Mang áo khoác: sáng sớm trên đồi rất lạnh và nhiều gió.",
+              "Bring a jacket: early mornings on the hills are cold and windy."
+            ]
+          ],
           "hours": "06:00–17:00",
           "address": "Xuân Trường, Đà Lạt",
           "cafe": {
@@ -4987,6 +6423,28 @@
             "Tự hái, tính theo kg",
             "Pick your own, priced per kg"
           ],
+          "about": [
+            "Nhiều vườn dâu ở Đà Lạt cho khách vào tự hái dâu tây, tính tiền theo cân. Hái xong ăn ngay hoặc mang về – trẻ con đặc biệt thích.",
+            "Many strawberry gardens in Da Lat let you pick your own and pay by weight. Eat them straight away or take them home – children love it."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Hỏi rõ giá vào vườn và giá dâu theo kg trước khi hái.",
+              "Check the entry fee and the price per kilo before picking."
+            ],
+            [
+              "Hái nhẹ tay, chỉ lấy quả đỏ đều, không giẫm lên luống.",
+              "Pick gently, take only fully red berries and keep off the beds."
+            ],
+            [
+              "Rửa sạch trước khi ăn; muốn mang đi xa thì chọn quả hơi cứng và để hộp thoáng.",
+              "Wash before eating; for travelling, choose firmer berries and use a ventilated box."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Thái Phiên / Vạn Thành, Đà Lạt",
           "updated": "2026-09"
@@ -4998,6 +6456,28 @@
             "Hydrangea garden"
           ],
           "price": 30000,
+          "about": [
+            "Vườn cẩm tú cầu ở Trại Mát là những luống hoa xanh, tím, hồng to tròn nở kín lối đi – góc chụp ảnh được yêu thích của Đà Lạt.",
+            "The hydrangea gardens at Trai Mat are full of big round blue, purple and pink blooms lining the paths – a favourite photo spot in Da Lat."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng vườn; buổi sáng nắng nhẹ chụp ảnh đẹp nhất.",
+              "Buy a ticket at the garden gate; soft morning light is best for photos."
+            ],
+            [
+              "Chụp ảnh trên lối đi, không ngồi hay nằm đè lên hoa.",
+              "Take photos from the paths, without sitting or lying on the flowers."
+            ],
+            [
+              "Kết hợp cùng chùa Linh Phước và ga Trại Mát gần đó.",
+              "Combine with Linh Phuoc Pagoda and Trai Mat station nearby."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Trại Mát, Đà Lạt",
           "cafe": {
@@ -5022,6 +6502,28 @@
             "Valley of Love"
           ],
           "price": 250000,
+          "about": [
+            "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, đồi thông và nhiều vườn hoa, tiểu cảnh để chụp ảnh. Thích hợp cho cặp đôi và gia đình muốn dạo chơi nhẹ nhàng.",
+            "The Valley of Love is a park with Da Thien Lake, pine hills and many flower gardens and photo spots. It suits couples and families looking for an easy outing."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đi sáng sớm hoặc chiều muộn để tránh các đoàn khách lớn.",
+              "Go early morning or late afternoon to avoid large tour groups."
+            ],
+            [
+              "Đi theo lối dạo quanh hồ, có thể đạp vịt hoặc đi xe điện nếu mỏi chân.",
+              "Follow the lakeside paths; pedal boats and electric carts are there if your legs tire."
+            ],
+            [
+              "Các dịch vụ như cưỡi ngựa, xe điện tính tiền riêng – hỏi giá trước.",
+              "Extras like horse rides and carts cost extra – ask prices first."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "7 Mai Anh Đào, Đà Lạt",
           "updated": "2026-09"
@@ -5033,6 +6535,28 @@
             "Tuyen Lam lake"
           ],
           "price": 0,
+          "about": [
+            "Hồ Tuyền Lâm là hồ lớn nhất Đà Lạt, nước xanh giữa rừng thông bạt ngàn. Buổi sáng sương trên hồ, chèo kayak hoặc ngồi ven hồ nghe gió thông là cách nghỉ ngơi thật sự.",
+            "Tuyen Lam is Da Lat's largest lake, its blue water set among endless pines. On misty mornings, kayaking or sitting by the shore listening to the wind in the pines is true rest."
+          ],
+          "duration": [
+            "1 – 2 giờ",
+            "1 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đến sáng sớm để thấy sương; có thể thuê kayak hoặc thuyền ở các bến quanh hồ.",
+              "Come early for the mist; kayaks and boats can be hired at jetties around the lake."
+            ],
+            [
+              "Mặc áo phao khi chèo, không ra giữa hồ khi gió lớn.",
+              "Wear a life jacket when paddling and stay near the shore in strong wind."
+            ],
+            [
+              "Kết hợp lên Thiền viện Trúc Lâm trên đồi nhìn xuống hồ.",
+              "Combine with Truc Lam Zen Monastery on the hill above the lake."
+            ]
+          ],
           "hours": "all",
           "address": "Tuyền Lâm, Đà Lạt",
           "cafe": {
@@ -5062,6 +6586,32 @@
             "Vé 50.000đ; máng trượt ~200.000đ",
             "50,000đ entry; coaster ~200,000đ"
           ],
+          "about": [
+            "Thác Datanla nằm trong rừng trên đèo Prenn. Điểm hấp dẫn nhất là máng trượt (xe trượt ống) lao qua rừng thông xuống chân thác – vui và khá phấn khích.",
+            "Datanla Falls lies in the forest on Prenn Pass. The big attraction is the alpine coaster that races through the pines down to the foot of the falls – fun and exhilarating."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé cổng và vé máng trượt (khứ hồi) ở quầy.",
+              "Buy the entry ticket and a return coaster ticket at the desk."
+            ],
+            [
+              "Nghe hướng dẫn: thắt dây an toàn, kéo cần để phanh, giữ khoảng cách với xe phía trước.",
+              "Listen to the briefing: fasten your belt, pull the lever to brake and keep a gap from the car ahead."
+            ],
+            [
+              "Xuống tới chân thác, đi bộ ra các điểm ngắm; đá ướt rất trơn.",
+              "At the bottom, walk to the viewpoints; wet rocks are very slippery."
+            ],
+            [
+              "Trẻ nhỏ, người có vấn đề tim mạch, cột sống nên hỏi quy định trước khi đi máng trượt.",
+              "Young children and people with heart or back problems should check the rules before riding."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Đèo Prenn, Đà Lạt",
           "updated": "2026-09"
@@ -5079,6 +6629,32 @@
           "note": [
             "Một chiều / khứ hồi; thiền viện miễn phí",
             "One way / return; monastery free"
+          ],
+          "about": [
+            "Cáp treo Robin đưa bạn từ đồi Robin trên đèo Prenn băng qua rừng thông xuống Thiền viện Trúc Lâm bên hồ Tuyền Lâm. Thiền viện yên tĩnh, nhiều hoa và cây cảnh, nhìn xuống hồ rất đẹp.",
+            "The Robin cable car carries you from Robin Hill on Prenn Pass over the pine forest to Truc Lam Zen Monastery above Tuyen Lam Lake. The monastery is calm, full of flowers and has lovely views over the lake."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé ở ga cáp treo đồi Robin (một chiều hoặc khứ hồi).",
+              "Buy tickets at the Robin Hill station (one-way or return)."
+            ],
+            [
+              "Ngồi cabin ngắm rừng thông và thành phố; xuống ga, đi bộ vài phút vào thiền viện.",
+              "Enjoy the pine forest and city views from the cabin; from the lower station it is a short walk to the monastery."
+            ],
+            [
+              "Thiền viện là nơi tu tập: ăn mặc kín đáo, giữ im lặng, không vào khu vực dành cho tu sĩ.",
+              "It is a place of practice: dress modestly, keep quiet and stay out of monks' areas."
+            ],
+            [
+              "Đi bộ xuống bờ hồ Tuyền Lâm phía dưới nếu còn thời gian.",
+              "Walk down to Tuyen Lam Lake below if you have time."
+            ]
           ],
           "hours": "07:30–17:00",
           "address": "Đèo Prenn, Đà Lạt",
@@ -5111,6 +6687,32 @@
             "Vé 50.000đ + jeep lên đỉnh",
             "50,000đ entry + jeep to the top"
           ],
+          "about": [
+            "Langbiang là dãy núi cao ở Lạc Dương, gắn với truyền thuyết tình yêu của chàng K'Lang và nàng H'Biang. Xe jeep đưa bạn lên đỉnh Radar để ngắm toàn cảnh thung lũng và thành phố Đà Lạt phía xa.",
+            "Langbiang is a high mountain range in Lac Duong, linked to the love legend of K'Lang and H'Biang. A jeep takes you up to Radar peak for sweeping views over the valleys and Da Lat in the distance."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé cổng và vé xe jeep ở chân núi; xe thường đi theo nhóm, ghép khách cho rẻ.",
+              "Buy the entry and jeep tickets at the foot of the mountain; jeeps run in groups, so sharing is cheaper."
+            ],
+            [
+              "Trên đỉnh Radar, đi dạo các điểm ngắm, chụp ảnh thung lũng.",
+              "At Radar peak, wander between viewpoints and photograph the valley."
+            ],
+            [
+              "Thích leo núi thì có đường bộ lên đỉnh cao hơn – nên đi cùng người dẫn đường và xuất phát sớm.",
+              "Hikers can walk to a higher summit – go with a guide and start early."
+            ],
+            [
+              "Trên cao gió lạnh: mang áo khoác.",
+              "It is cold and windy up top: bring a jacket."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Lạc Dương, Lâm Đồng",
           "cafe": {
@@ -5137,6 +6739,28 @@
             "Kayak, cưỡi ngựa tính thêm",
             "Kayak and horse riding extra"
           ],
+          "about": [
+            "Làng Cù Lần là khu du lịch sinh thái giữa rừng thông và suối ở Lạc Dương, với nhà gỗ mộc mạc, hồ và đồi cỏ. Có thể chèo kayak, cưỡi ngựa hoặc chỉ đi dạo giữa thiên nhiên.",
+            "Cu Lan Village is an eco-tourism area among pine forest and streams in Lac Duong, with rustic wooden houses, a lake and grassy hills. Kayak, ride a horse or simply walk in nature."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi xe khoảng 30 – 40 phút từ trung tâm; mua vé ở cổng.",
+              "It is about 30 – 40 minutes by road from the centre; buy tickets at the gate."
+            ],
+            [
+              "Các hoạt động như kayak, cưỡi ngựa tính thêm – hỏi giá trước.",
+              "Activities like kayaking and horse riding cost extra – ask prices first."
+            ],
+            [
+              "Mang giày đi bộ, thuốc chống côn trùng; không xả rác xuống suối.",
+              "Bring walking shoes and insect repellent, and keep the stream clean."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Lạc Dương, Lâm Đồng",
           "cafe": {
@@ -5162,6 +6786,28 @@
             150000,
             250000
           ],
+          "about": [
+            "Không gian văn hóa cồng chiêng Tây Nguyên được UNESCO ghi danh là di sản văn hóa phi vật thể. Buổi tối bên đống lửa, nghệ nhân người K'Ho biểu diễn cồng chiêng, múa xoang, mời khách uống rượu cần và cùng nhảy.",
+            "The Space of Gong Culture in the Central Highlands is recognised by UNESCO as Intangible Cultural Heritage. Around an evening campfire, K'Ho performers play gongs, dance and invite guests to share rice wine through bamboo straws and join the dance."
+          ],
+          "duration": [
+            "khoảng 1,5 – 2 giờ",
+            "about 1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Đặt chỗ trước qua khách sạn hoặc khu du lịch; hỏi giá đã gồm xe đưa đón, đồ ăn chưa.",
+              "Book ahead through your hotel or the venue; ask whether transport and food are included."
+            ],
+            [
+              "Mặc ấm – ngồi ngoài trời buổi tối ở Lạc Dương khá lạnh.",
+              "Dress warmly – evenings outdoors in Lac Duong are cold."
+            ],
+            [
+              "Thoải mái nhập vòng xoang khi được mời; uống rượu cần vừa phải và không tự lái xe về.",
+              "Feel free to join the dance circle when invited; go easy on the rice wine and do not drive back."
+            ]
+          ],
           "hours": "19:30–21:30",
           "address": "Khu du lịch Langbiang, Lạc Dương",
           "updated": "2026-09"
@@ -5175,6 +6821,28 @@
             "Bao Dai Palace III"
           ],
           "price": 40000,
+          "about": [
+            "Dinh III là biệt điện mùa hè của vua Bảo Đại, xây những năm 1930 trên đồi thông. Bên trong còn giữ phòng làm việc, phòng ngủ, đồ nội thất – giúp bạn hình dung cuộc sống của vị vua cuối cùng.",
+            "Palace III was Emperor Bao Dai's summer residence, built in the 1930s on a pine-covered hill. Its offices, bedrooms and furniture are preserved, giving a glimpse into the life of Vietnam's last emperor."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng, đi theo lối tham quan tầng trệt rồi lên tầng trên.",
+              "Buy tickets at the gate and follow the route through the ground floor, then upstairs."
+            ],
+            [
+              "Một số phòng yêu cầu mang bao giày hoặc không chạm vào đồ – làm theo bảng hướng dẫn.",
+              "Some rooms require shoe covers or no touching – follow the signs."
+            ],
+            [
+              "Ra vườn phía trước chụp ảnh tòa dinh giữa rừng thông.",
+              "Step into the front garden to photograph the palace among the pines."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Triệu Việt Vương, Đà Lạt",
           "updated": "2026-09"
@@ -5186,6 +6854,28 @@
             "Chicken Church"
           ],
           "price": 0,
+          "about": [
+            "Nhà thờ chính tòa Đà Lạt được người dân gọi thân mật là nhà thờ Con Gà vì có con gà trống bằng đồng trên đỉnh tháp chuông. Nhà thờ màu hồng nhạt, kiến trúc Pháp, được xây trong khoảng 1931 – 1942.",
+            "Da Lat Cathedral is affectionately called the \"Chicken Church\" after the bronze rooster on top of its bell tower. The pale pink French-style church was built between about 1931 and 1942."
+          ],
+          "duration": [
+            "20 – 30 phút",
+            "20 – 30 minutes"
+          ],
+          "guide": [
+            [
+              "Chụp ảnh từ phía đối diện đường Trần Phú để thấy trọn tháp chuông.",
+              "Photograph it from across Tran Phu Street to fit the whole bell tower."
+            ],
+            [
+              "Nếu vào bên trong ngoài giờ lễ, đi nhẹ, nói khẽ; trong giờ lễ chỉ nên đứng phía sau.",
+              "If you go inside outside mass times, move quietly; during mass, stay at the back."
+            ],
+            [
+              "Kết hợp đi bộ sang khu chợ và hồ Xuân Hương gần đó.",
+              "Combine it with a walk to the market and Xuan Huong Lake nearby."
+            ]
+          ],
           "hours": "all",
           "address": "Trần Phú, Đà Lạt",
           "updated": "2026-09"
@@ -5197,6 +6887,28 @@
             "Crazy House"
           ],
           "price": 120000,
+          "about": [
+            "Biệt thự Hằng Nga, quen gọi là Nhà Điên, do kiến trúc sư Đặng Việt Nga thiết kế với những hình khối uốn lượn như thân cây, hang động, mạng nhện. Vừa là công trình nghệ thuật, vừa là nhà nghỉ có phòng cho khách thuê.",
+            "Hang Nga Villa, better known as the Crazy House, was designed by architect Dang Viet Nga with flowing forms like tree trunks, caves and spider webs. It is both an art piece and a guesthouse with rooms to rent."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé ở cổng; đi theo các mũi tên qua cầu, cầu thang và đường hầm nối các khối nhà.",
+              "Buy tickets at the gate and follow the arrows over bridges, stairs and tunnels linking the buildings."
+            ],
+            [
+              "Lối đi hẹp, lan can thấp: trông trẻ nhỏ cẩn thận, không leo qua rào.",
+              "Paths are narrow with low railings: watch young children and do not climb barriers."
+            ],
+            [
+              "Một số phòng có khách đang ở – chỉ xem các phòng mở cửa cho tham quan.",
+              "Some rooms are occupied by guests – only enter rooms open to visitors."
+            ]
+          ],
           "hours": "08:30–19:00",
           "address": "3 Huỳnh Thúc Kháng, Đà Lạt",
           "cafe": {
@@ -5219,6 +6931,28 @@
             "Van Thanh flower village"
           ],
           "price": 0,
+          "about": [
+            "Làng hoa Vạn Thành là nơi trồng hoa lâu đời của Đà Lạt, với nhà kính và luống hoa nhiều màu. Đến đây để thấy hoa Đà Lạt được trồng ra sao và mua hoa tươi giá tại vườn.",
+            "Van Thanh flower village is one of Da Lat's oldest flower-growing areas, with greenhouses and colourful beds. Come to see how Da Lat's flowers are grown and buy fresh blooms at farm prices."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi buổi sáng, khi người làng đang chăm hoa, cắt hoa.",
+              "Go in the morning when villagers are tending and cutting flowers."
+            ],
+            [
+              "Nhà kính là tài sản riêng: xin phép trước khi vào, không tự hái hoa.",
+              "Greenhouses are private: ask before entering and never pick flowers yourself."
+            ],
+            [
+              "Mua hoa thì nhờ bó giấy báo, để chỗ mát nếu mang đi xa.",
+              "If you buy flowers, ask for them wrapped in paper and keep them cool on the journey."
+            ]
+          ],
           "hours": "all",
           "address": "Vạn Thành, Đà Lạt",
           "cafe": {
@@ -5247,6 +6981,28 @@
           "note": [
             "Mùa hồng tháng 9 – 12",
             "Persimmon season Sep – Dec"
+          ],
+          "about": [
+            "Mùa hồng ở Đà Lạt (khoảng tháng 9 – 12) là lúc những vườn hồng trĩu quả màu cam. Nhiều nhà còn làm hồng treo gió – treo từng chùm hồng phơi cho ngọt dẻo.",
+            "Persimmon season in Da Lat (about September – December) brings orchards heavy with orange fruit. Many families also make wind-dried persimmons, hanging them in rows until sweet and chewy."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Chỉ nên đi đúng mùa hồng; ngoài mùa vườn không có gì đặc biệt.",
+              "Go only in persimmon season; out of season there is little to see."
+            ],
+            [
+              "Hỏi giá vào vườn và giá hồng trước khi hái, chỉ hái theo hướng dẫn của chủ vườn.",
+              "Check the entry fee and fruit price before picking, and follow the owner's guidance."
+            ],
+            [
+              "Mua hồng treo gió làm quà – để nơi khô thoáng.",
+              "Buy wind-dried persimmons as gifts – keep them somewhere dry and airy."
+            ]
           ],
           "hours": "07:00–17:00",
           "address": "Trại Mát / Xuân Thọ, Đà Lạt",
