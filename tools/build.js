@@ -937,6 +937,9 @@ const monoPair = lang => pair => (Array.isArray(pair) && pair.length === 2 && pa
 const monoSights = (days, lang, one = monoPair(lang)) => days.map(list => list.map(s => ({
     ...s,
     ...(s.note ? { note: one(s.note) } : {}),
+    ...(s.about ? { about: one(s.about) } : {}),
+    ...(s.duration ? { duration: one(s.duration) } : {}),
+    ...(s.guide ? { guide: s.guide.map(one) } : {}),
     ...(s.cafe ? { cafe: { ...s.cafe, drink: one(s.cafe.drink) } } : {}),
 })))
 const monoPlaces = (p, lang, one = monoPair(lang)) => ({

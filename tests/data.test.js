@@ -1375,3 +1375,22 @@ test('4 việc: khoảng ngày tour lấy từ dữ liệu, schema Event trên t
     assert.ok(mb.includes(`<strong>${free}/${tours.length}</strong>`), 'số tour không khai thác động vật lệch dữ liệu')
     assert.match(read('cam-ket/index.html'), /href="\.\.\/minh-bach\/index.html"/)
 })
+
+test('giới thiệu & hướng dẫn tham quan: đủ 2 thứ tiếng, hiện trên trang điểm đến, giá vé và bản tiếng Anh', () => {
+    const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+    const { sights } = JSON.parse(read('data/sights.json'))
+    const withGuide = Object.entries(sights).flatMap(([id, days]) => days.flat().filter(s => s.about || s.guide).map(s => [id, s]))
+    assert.ok(withGuide.length > 0)
+    for (const [id, s] of withGuide) {
+        for (const pair of [s.about, s.duration, ...(s.guide || [])].filter(Boolean)) assert.ok(pair[0] && pair[1], `${id} · ${s.name[0]} thiếu bản dịch`)
+        assert.ok(!s.guide || s.guide.length <= 10, `${id} · ${s.name[0]}: quá 10 bước`)
+    }
+    const [id, s] = withGuide.find(([, x]) => x.about && x.guide)
+    const esc = x => x.replace(/&/g, '&amp;').replace(/'/g, '&#39;')
+    for (const [page, k] of [[`diem-den/${id}/index.html`, 0], [`diem-den/${id}/gia-ve/index.html`, 0], [`en/diem-den/${id}/index.html`, 1]]) {
+        const html = read(page)
+        assert.match(html, /<details class="sight__guide">/, page)
+        assert.ok(html.includes(s.about[k]) || html.includes(esc(s.about[k])), `${page} thiếu giới thiệu ${s.name[0]}`)
+    }
+    assert.match(read(`diem-den/${id}/index.html`), /<ol class="sight__steps">(\s*<li>[^<]+<\/li>){2,}/)
+})

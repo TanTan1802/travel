@@ -2196,6 +2196,36 @@
             "Hue Imperial City – Noon Gate, Forbidden City"
           ],
           "price": 200000,
+          "about": [
+            "Đại Nội là hoàng thành của triều Nguyễn – triều đại phong kiến cuối cùng của Việt Nam – nằm trong Quần thể di tích Cố đô Huế được UNESCO công nhận năm 1993. Đi qua Ngọ Môn, điện Thái Hòa, Thế Miếu, bạn sẽ hình dung được cung đình xưa vận hành thế nào, dù nhiều công trình đã mất trong chiến tranh và đang được phục dựng.",
+            "The Imperial City was the seat of the Nguyen dynasty – Vietnam's last royal dynasty – and is part of the Complex of Hue Monuments, a UNESCO World Heritage site since 1993. Walking through Ngo Mon Gate, Thai Hoa Palace and The Mieu Temple, you can picture how the court once worked, though many buildings were lost in the war and are being restored."
+          ],
+          "duration": [
+            "2,5 – 3 giờ",
+            "2.5 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Mua vé ở quầy trước Ngọ Môn (đường 23 Tháng 8). Nếu đi nhiều lăng, hỏi vé gộp nhiều điểm sẽ tiết kiệm hơn.",
+              "Buy tickets at the booth in front of Ngo Mon Gate (23 Thang 8 Street). If you plan to visit several tombs, ask about combined tickets, which save money."
+            ],
+            [
+              "Đi qua Ngọ Môn, lên lầu Ngũ Phụng nhìn xuống kỳ đài và sông Hương, rồi vào điện Thái Hòa – nơi đặt ngai vàng.",
+              "Go through Ngo Mon, climb to Ngu Phung pavilion for views over the flag tower and Perfume River, then enter Thai Hoa Palace, home of the throne."
+            ],
+            [
+              "Tiếp tục vào khu Tử Cấm Thành, sau đó rẽ sang Thế Miếu và Hiển Lâm Các để xem Cửu Đỉnh – chín chiếc đỉnh đồng lớn của triều Nguyễn.",
+              "Continue into the Forbidden Purple City, then head to The Mieu and Hien Lam Pavilion to see the Nine Dynastic Urns, the Nguyen dynasty's great bronze urns."
+            ],
+            [
+              "Khuôn viên rộng và ít bóng mát: đi sáng sớm, mang nước, mũ, giày đi bộ; có xe điện nếu bạn mỏi chân.",
+              "The grounds are big with little shade: go early, bring water, a hat and walking shoes; electric carts are available if your feet get tired."
+            ],
+            [
+              "Thuê hướng dẫn viên, hoặc thuê máy thuyết minh tự động nếu quầy vé có, sẽ giúp bạn hiểu sâu hơn rất nhiều.",
+              "A guide, or an audio guide if the ticket desk offers one, makes the visit far richer."
+            ]
+          ],
           "hours": "07:00–17:30",
           "address": "23 Tháng 8, Thuận Hòa, Huế",
           "cafe": {
@@ -2218,6 +2248,36 @@
             "Thien Mu Pagoda"
           ],
           "price": 0,
+          "about": [
+            "Chùa Thiên Mụ nằm trên đồi Hà Khê bên bờ sông Hương, được chúa Nguyễn Hoàng cho dựng năm 1601. Tháp Phước Duyên bảy tầng là hình ảnh quen thuộc của Huế; trong chùa còn giữ chiếc xe ô tô gắn với Hòa thượng Thích Quảng Đức.",
+            "Thien Mu Pagoda stands on Ha Khe hill above the Perfume River and was founded by Lord Nguyen Hoang in 1601. Its seven-storey Phuoc Duyen tower is an icon of Hue; the grounds also hold the car linked to the monk Thich Quang Duc."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi xe hoặc đạp xe dọc bờ sông Hương về phía Kim Long (khoảng 4 – 5 km từ trung tâm), hoặc ngồi thuyền rồng từ bến Tòa Khâm.",
+              "Ride or cycle along the Perfume River towards Kim Long (about 4 – 5 km from the centre), or take a dragon boat from Toa Kham wharf."
+            ],
+            [
+              "Chụp tháp Phước Duyên từ sân trước, rồi đi qua cổng tam quan vào chánh điện.",
+              "Photograph Phuoc Duyen tower from the front terrace, then pass through the triple gate to the main hall."
+            ],
+            [
+              "Đi tiếp ra vườn phía sau – yên tĩnh, có vườn thông và nơi đặt chiếc xe lịch sử.",
+              "Carry on to the quiet gardens at the back, with pine trees and the historic car."
+            ],
+            [
+              "Chùa đang có chư tăng tu hành: ăn mặc kín vai, gối; nói nhỏ, không chụp ảnh khi đang lễ.",
+              "Monks live and practise here: cover shoulders and knees, speak softly and do not photograph during ceremonies."
+            ],
+            [
+              "Chiều muộn ngồi ở bậc thềm nhìn ra sông Hương là lúc đẹp nhất.",
+              "Late afternoon, sitting on the steps above the river, is the loveliest time."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Kim Long, Huế",
           "updated": "2026-09"
@@ -2229,6 +2289,32 @@
             "Minh Mang Tomb"
           ],
           "price": 150000,
+          "about": [
+            "Lăng Minh Mạng được xem là một trong những lăng tẩm cân đối và trang nghiêm nhất ở Huế. Các công trình nối nhau trên một trục thẳng, xen giữa là hồ nước và rừng thông – đi chậm sẽ thấy rất thư thái.",
+            "Minh Mang's Tomb is regarded as one of the most balanced and stately tombs in Hue. Its buildings line up along a single axis, separated by lakes and pine woods – take it slowly and it feels very calm."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Lăng cách trung tâm khá xa (về phía thượng nguồn sông Hương); nên đi xe máy, taxi hoặc kết hợp đi thuyền.",
+              "The tomb is quite far upstream on the Perfume River; go by motorbike, taxi or combine it with a boat trip."
+            ],
+            [
+              "Cổng chính Đại Hồng Môn thường đóng; khách vào bằng cổng hai bên rồi đi theo trục chính.",
+              "The main Dai Hong Mon gate usually stays closed; visitors enter through the side gates and follow the central axis."
+            ],
+            [
+              "Đi lần lượt: sân chầu, Bi Đình, điện Sùng Ân, rồi qua cầu trên hồ tới Minh Lâu – chỗ đứng ngắm toàn cảnh đẹp nhất.",
+              "Walk in order: the courtyard, stele pavilion, Sung An Temple, then over the lake bridges to Minh Lau pavilion for the best view."
+            ],
+            [
+              "Mang nước và thuốc chống muỗi, nhất là chiều mát gần hồ.",
+              "Bring water and mosquito repellent, especially near the lakes in the late afternoon."
+            ]
+          ],
           "hours": "07:00–17:30",
           "address": "Hương Thọ, Hương Trà",
           "cafe": {
@@ -2254,6 +2340,28 @@
             100000,
             150000
           ],
+          "about": [
+            "Ngồi thuyền rồng trôi trên sông Hương, nghe các nghệ sĩ hát ca Huế với đàn tranh, đàn nguyệt là một buổi tối rất \"Huế\": chậm rãi, sâu lắng và nhiều cảm xúc.",
+            "Drifting down the Perfume River on a dragon boat while musicians perform ca Hue (Hue folk songs) with zither and moon lute is a quintessential Hue evening – slow, gentle and moving."
+          ],
+          "duration": [
+            "khoảng 1 giờ",
+            "about 1 hour"
+          ],
+          "guide": [
+            [
+              "Ra bến Tòa Khâm (đường Lê Lợi) trước giờ diễn; có thể mua vé ở bến hoặc đặt qua khách sạn.",
+              "Go to Toa Kham wharf (Le Loi Street) before the show; buy tickets at the wharf or through your hotel."
+            ],
+            [
+              "Chọn ghế gần các nghệ sĩ để nghe rõ; nhiều thuyền có giới thiệu ngắn về từng bài.",
+              "Sit near the musicians to hear clearly; many boats briefly introduce each song."
+            ],
+            [
+              "Hoa đăng được bán trên thuyền là tùy chọn – bạn có thể chỉ ngồi nghe mà không thả.",
+              "Floating lanterns are sold on board but optional – you can just listen without releasing one."
+            ]
+          ],
           "hours": "19:00–21:00",
           "address": "Bến Tòa Khâm, Lê Lợi, Huế",
           "updated": "2026-09"
@@ -2267,6 +2375,32 @@
             "Khai Dinh Tomb"
           ],
           "price": 150000,
+          "about": [
+            "Lăng Khải Định nằm trên sườn núi Châu Chữ, xây bằng bê tông với phong cách pha trộn Đông – Tây khá lạ mắt. Điểm nhấn là cung Thiên Định, nơi tường và trần được ghép bằng mảnh sành sứ, thủy tinh lấp lánh.",
+            "Khai Dinh's Tomb sits on the slope of Chau Chu mountain, built of concrete in an unusual mix of Eastern and Western styles. The highlight is Thien Dinh Palace, whose walls and ceilings are covered in glittering ceramic and glass mosaics."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Lăng có hơn 100 bậc thang dẫn lên: đi chậm, nghỉ ở từng tầng sân và ngoảnh lại nhìn thung lũng.",
+              "More than 100 steps lead up to the tomb: take your time, rest on each terrace and look back over the valley."
+            ],
+            [
+              "Ở sân chầu, để ý hàng tượng quan văn, quan võ, voi ngựa bằng đá.",
+              "In the honour courtyard, notice the rows of stone mandarins, elephants and horses."
+            ],
+            [
+              "Vào cung Thiên Định ngắm tranh ghép sành sứ; không chạm tay lên tường.",
+              "Enter Thien Dinh Palace to see the mosaics; please do not touch the walls."
+            ],
+            [
+              "Có thể gộp với lăng Tự Đức và làng hương Thủy Xuân trong cùng buổi vì nằm cùng hướng.",
+              "Combine it with Tu Duc's Tomb and Thuy Xuan incense village in one trip – they lie in the same direction."
+            ]
+          ],
           "hours": "07:00–17:30",
           "address": "Thủy Bằng, Hương Thủy",
           "updated": "2026-09"
@@ -2278,6 +2412,28 @@
             "Tu Duc Tomb"
           ],
           "price": 150000,
+          "about": [
+            "Lăng Tự Đức (Khiêm Lăng) giống một khu vườn thơ mộng hơn là một lăng mộ: hồ Lưu Khiêm, nhà thủy tạ, rừng thông. Vua Tự Đức từng đến đây đọc sách, làm thơ khi còn sống.",
+            "Tu Duc's Tomb (Khiem Lang) feels more like a poetic garden than a tomb, with Luu Khiem lake, a waterside pavilion and pine trees. Emperor Tu Duc came here to read and write poetry during his lifetime."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Vào cổng, đi men hồ Lưu Khiêm tới thủy tạ Xung Khiêm – nơi vua ngồi ngắm cảnh, làm thơ.",
+              "From the gate, walk along Luu Khiem lake to Xung Khiem pavilion, where the king sat to compose poems."
+            ],
+            [
+              "Tiếp tục qua khu điện thờ Hòa Khiêm, rồi đi theo lối sỏi tới Bi Đình và khu mộ phía sau.",
+              "Continue through Hoa Khiem Temple, then follow the gravel path to the stele pavilion and the tomb behind."
+            ],
+            [
+              "Lăng rộng, nhiều bóng cây: buổi sáng hoặc chiều mát đi bộ rất dễ chịu.",
+              "The grounds are large and shady: morning or late afternoon walks are very pleasant."
+            ]
+          ],
           "hours": "07:00–17:30",
           "address": "Thủy Xuân, Huế",
           "cafe": {
@@ -2300,6 +2456,28 @@
             "Thuy Xuan incense village"
           ],
           "price": 0,
+          "about": [
+            "Làng hương Thủy Xuân nằm gần lăng Tự Đức, rực rỡ với những bó chân nhang nhuộm đỏ, vàng, tím xòe ra phơi nắng. Đây là góc chụp ảnh rất được yêu thích ở Huế, và bạn còn được xem người làng se nhang bằng tay.",
+            "Thuy Xuan incense village, near Tu Duc's Tomb, glows with fanned-out bundles of red, yellow and purple incense sticks drying in the sun. It is a favourite photo spot in Hue, and you can watch villagers rolling incense by hand."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Ghé trên đường đi lăng Tự Đức hoặc lăng Khải Định; các sạp nằm ngay ven đường.",
+              "Stop on the way to Tu Duc's or Khai Dinh's tomb; the stalls line the road."
+            ],
+            [
+              "Hỏi trước khi chụp ảnh ở sạp; nhiều nơi mong bạn mua một bó nhang hoặc quà nhỏ để ủng hộ.",
+              "Ask before photographing a stall; many hope you will buy a bundle of incense or a small gift in return."
+            ],
+            [
+              "Thử se nhang cùng người làng – nhanh, vui và là món quà kỷ niệm đặc biệt.",
+              "Try rolling incense with the villagers – quick, fun and a special souvenir."
+            ]
+          ],
           "hours": "07:00–18:00",
           "address": "Thủy Xuân, Huế",
           "updated": "2026-09"
@@ -2311,6 +2489,32 @@
             "Dong Ba Market"
           ],
           "price": 0,
+          "about": [
+            "Chợ Đông Ba là chợ lớn và lâu đời nhất Huế, nằm cạnh cầu Trường Tiền. Đây là nơi để ăn món Huế bình dân, mua mè xửng, tôm chua, nón lá và cảm nhận nhịp sống hằng ngày của người Huế.",
+            "Dong Ba Market is Hue's biggest and oldest market, beside Truong Tien Bridge. Come for everyday Hue food, sesame candy, pickled shrimp, conical hats and a feel for local life."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đi buổi sáng khi chợ tấp nập và đồ ăn còn nóng.",
+              "Go in the morning when the market is busiest and the food is fresh."
+            ],
+            [
+              "Tìm khu hàng ăn trong chợ để thử bún bò, bánh bèo, bánh lọc ngay tại chỗ.",
+              "Find the food section inside to try bun bo, banh beo and banh loc on the spot."
+            ],
+            [
+              "Mua đặc sản thì hỏi giá vài sạp, trả giá nhẹ nhàng, nhờ gói kỹ nếu đi máy bay.",
+              "For specialities, compare a few stalls, bargain gently and ask for careful packing if flying."
+            ],
+            [
+              "Chợ đông và lối đi hẹp: đeo túi phía trước, giữ điện thoại cẩn thận.",
+              "It is crowded with narrow aisles: wear your bag in front and keep your phone safe."
+            ]
+          ],
           "hours": "06:00–19:00",
           "address": "2 Trần Hưng Đạo, Huế",
           "cafe": {
@@ -2339,6 +2543,32 @@
             "Đò ngắm đầm ~100.000đ/người",
             "Lagoon boat ~100,000đ per person"
           ],
+          "about": [
+            "Đầm Chuồn là một phần của hệ đầm phá Tam Giang – Cầu Hai, vùng đầm phá lớn nhất Đông Nam Á. Bình minh hay hoàng hôn trên đầm, với những hàng chà, nò sáo bắt cá và thuyền nhỏ, đẹp như tranh.",
+            "Chuon Lagoon is part of the Tam Giang – Cau Hai lagoon system, the largest in Southeast Asia. Sunrise or sunset over the water, with fish traps, stake nets and small boats, looks like a painting."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi từ trung tâm Huế ra Phú An khoảng 30 – 40 phút; muốn chụp bình minh thì xuất phát rất sớm.",
+              "It takes about 30 – 40 minutes from central Hue to Phu An; leave very early for sunrise."
+            ],
+            [
+              "Thuê đò ngắm đầm (hỏi giá và thời gian trước), nhờ người chèo đưa tới gần các nò sáo.",
+              "Hire a boat for the lagoon (agree price and time first) and ask the boatman to take you near the fish traps."
+            ],
+            [
+              "Ăn sáng hoặc ăn trưa hải sản đầm tại các quán chòi trên mặt nước.",
+              "Have breakfast or lunch with lagoon seafood at the stilted huts on the water."
+            ],
+            [
+              "Mang mũ, kem chống nắng và áo khoác mỏng – trên đầm gió nhiều.",
+              "Bring a hat, sunscreen and a light jacket – it is windy on the lagoon."
+            ]
+          ],
           "hours": "all",
           "address": "Phú An, Phú Vang",
           "cafe": {
@@ -2361,6 +2591,28 @@
             "Phuoc Tich ancient village"
           ],
           "price": 0,
+          "about": [
+            "Làng cổ Phước Tích bên dòng Ô Lâu có nghề gốm truyền thống và nhiều nhà rường cổ bằng gỗ. Làng yên tĩnh, ít khách, rất hợp để đi bộ chậm và trò chuyện với người làng.",
+            "Phuoc Tich ancient village on the O Lau River has a pottery tradition and many old wooden \"ruong\" houses. It is quiet, rarely crowded and perfect for slow walks and chats with villagers."
+          ],
+          "duration": [
+            "1,5 – 2 giờ (chưa kể đường đi)",
+            "1.5 – 2 hours (plus travel)"
+          ],
+          "guide": [
+            [
+              "Làng cách trung tâm Huế khoảng 40 km về phía bắc; nên đi xe máy, ô tô hoặc kết hợp trên đường ra Quảng Trị.",
+              "The village is about 40 km north of Hue; go by motorbike or car, or combine it with a trip towards Quang Tri."
+            ],
+            [
+              "Đi bộ theo đường làng dọc bờ sông, ghé vài nhà rường đang mở cửa đón khách.",
+              "Walk the village lanes along the river and drop into the ruong houses open to visitors."
+            ],
+            [
+              "Nhà rường là nhà có người ở: xin phép trước khi vào và chụp ảnh.",
+              "The ruong houses are lived in: ask before entering or taking photos."
+            ]
+          ],
           "hours": "all",
           "address": "Phong Hòa, Phong Điền",
           "updated": "2026-09"
@@ -2372,6 +2624,28 @@
             "Thuan An beach"
           ],
           "price": 0,
+          "about": [
+            "Biển Thuận An là bãi biển gần trung tâm Huế nhất, nơi người Huế hay ra tắm vào mùa hè. Chiều về ăn hải sản tươi bên biển là thú vui đơn giản mà dễ chịu.",
+            "Thuan An is the closest beach to central Hue, where locals swim in summer. An afternoon swim followed by fresh seafood by the sea is a simple pleasure."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi xe khoảng 30 phút từ trung tâm; gửi xe ở bãi gần lối xuống biển.",
+              "It is about 30 minutes by road from the centre; park near the beach path."
+            ],
+            [
+              "Chỉ tắm ở khu có cứu hộ; mùa đông (khoảng tháng 10 – 2) biển động, chỉ nên dạo bờ.",
+              "Swim only where lifeguards are on duty; in winter (about October – February) the sea is rough, so just stroll."
+            ],
+            [
+              "Hỏi giá hải sản theo cân trước khi gọi món.",
+              "Ask the price per kilo of seafood before ordering."
+            ]
+          ],
           "hours": "all",
           "address": "Thuận An, Huế",
           "cafe": {
@@ -2396,6 +2670,32 @@
             "Bach Ma National Park – Do Quyen falls"
           ],
           "price": 60000,
+          "about": [
+            "Vườn quốc gia Bạch Mã có rừng nhiệt đới xanh mát, những biệt thự cũ thời Pháp trên đỉnh núi và thác Đỗ Quyên đổ dài giữa vách đá. Mùa xuân, hoa đỗ quyên nở dọc lối đi rất đẹp.",
+            "Bach Ma National Park has lush tropical forest, old French-era villas near the summit and the long Do Quyen waterfall dropping down a cliff face. In spring, rhododendrons bloom along the trails."
+          ],
+          "duration": [
+            "nửa ngày đến cả ngày",
+            "half to a full day"
+          ],
+          "guide": [
+            [
+              "Mua vé ở trung tâm du khách tại cổng vườn; hỏi cách lên đỉnh (xe của vườn hoặc phương tiện được phép) và giờ xe về.",
+              "Buy tickets at the visitor centre at the park gate; ask how to get up the mountain (park transport or permitted vehicles) and when the last ride back is."
+            ],
+            [
+              "Xuống thác Đỗ Quyên phải đi hàng trăm bậc đá dốc: đi giày bám tốt, mang nước, đi chậm khi trở lên.",
+              "Reaching Do Quyen waterfall means hundreds of steep stone steps: wear grippy shoes, carry water and take the climb back slowly."
+            ],
+            [
+              "Lên Vọng Hải Đài ngắm toàn cảnh nếu trời quang; trên đỉnh lạnh và hay có sương, nhớ mang áo khoác.",
+              "Go up to Vong Hai Dai viewpoint if it is clear; the summit is cool and often misty, so bring a jacket."
+            ],
+            [
+              "Đi đúng lối mòn, không hái hoa bẻ cành, mang rác xuống núi.",
+              "Stay on marked trails, do not pick plants and carry your rubbish back down."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Thị trấn Phú Lộc, Huế",
           "cafe": {
@@ -2418,6 +2718,28 @@
             "Lang Co bay"
           ],
           "price": 0,
+          "about": [
+            "Lăng Cô là vịnh biển cát trắng nằm dưới chân đèo Hải Vân, là thành viên Câu lạc bộ những vịnh biển đẹp nhất thế giới. Phía sau là đầm Lập An yên ả, hoàng hôn trên đầm rất đẹp.",
+            "Lang Co is a white-sand bay at the foot of the Hai Van Pass and a member of the World's Most Beautiful Bays Club. Behind it lies calm Lap An lagoon, lovely at sunset."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Tắm biển buổi chiều, sau đó chạy xe sang đầm Lập An ngắm hoàng hôn.",
+              "Swim in the afternoon, then ride over to Lap An lagoon for sunset."
+            ],
+            [
+              "Thử hàu và hải sản đầm Lập An ở các quán ven đầm, hỏi giá trước.",
+              "Try oysters and lagoon seafood at the lakeside restaurants; check prices first."
+            ],
+            [
+              "Mùa đông biển động, nên chỉ dạo bờ và ngắm cảnh.",
+              "The sea is rough in winter, so stick to walks and views."
+            ]
+          ],
           "hours": "all",
           "address": "Lăng Cô, Phú Lộc",
           "cafe": {
@@ -2442,6 +2764,32 @@
             "Hai Van pass – Hai Van Gate"
           ],
           "price": 0,
+          "about": [
+            "Đèo Hải Vân nằm giữa Huế và Đà Nẵng, một bên núi, một bên biển – được ví là \"thiên hạ đệ nhất hùng quan\". Trên đỉnh đèo có cổng Hải Vân Quan cổ và tầm nhìn bao quát vịnh Lăng Cô, vịnh Đà Nẵng.",
+            "The Hai Van Pass runs between Hue and Da Nang, mountains on one side and sea on the other – long called \"the most majestic pass under heaven\". At the top stands the old Hai Van Gate, with views over Lang Co Bay and Da Nang Bay."
+          ],
+          "duration": [
+            "1 – 2 giờ (cả đi lại)",
+            "1 – 2 hours (including the ride)"
+          ],
+          "guide": [
+            [
+              "Đi đường đèo (không đi hầm) bằng xe máy hoặc ô tô; đường nhiều khúc cua, chạy chậm và về số thấp khi xuống dốc.",
+              "Take the pass road (not the tunnel) by motorbike or car; it is very winding, so go slowly and use low gear downhill."
+            ],
+            [
+              "Dừng ở các điểm ngắm cảnh có chỗ đỗ an toàn, không dừng giữa khúc cua.",
+              "Stop only at viewpoints with safe parking, never in the middle of a bend."
+            ],
+            [
+              "Trên đỉnh, đi bộ lên Hải Vân Quan ngắm cả hai phía vịnh.",
+              "At the top, walk up to the Hai Van Gate to see the bays on both sides."
+            ],
+            [
+              "Đỉnh đèo hay có gió mạnh và sương: mang áo khoác, tránh đi khi mưa to.",
+              "It is often windy and foggy at the top: bring a jacket and avoid the pass in heavy rain."
+            ]
+          ],
           "hours": "all",
           "address": "Đỉnh đèo Hải Vân",
           "cafe": {
@@ -2464,6 +2812,28 @@
             "My Khe beach"
           ],
           "price": 0,
+          "about": [
+            "Mỹ Khê là bãi biển dài, cát mịn ngay trong thành phố Đà Nẵng. Sáng sớm người dân ra tắm, tập thể dục rất vui; chiều tối là lúc dạo biển và ăn hải sản.",
+            "My Khe is a long, soft-sand beach right in Da Nang city. Early morning is lively with locals swimming and exercising; evenings are for strolls and seafood."
+          ],
+          "duration": [
+            "1,5 – 3 giờ",
+            "1.5 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi sáng sớm (khoảng 5 – 7 giờ) hoặc chiều muộn để tránh nắng gắt.",
+              "Go early (about 5 – 7am) or late afternoon to avoid the strong sun."
+            ],
+            [
+              "Chỉ tắm ở khu có cờ và chòi cứu hộ; khi cờ đỏ thì không xuống nước.",
+              "Swim only between flags near lifeguard towers; do not go in when the red flag is up."
+            ],
+            [
+              "Có nhà tắm nước ngọt và chỗ gửi đồ dọc biển, thường thu phí nhỏ.",
+              "There are freshwater showers and lockers along the beach, usually for a small fee."
+            ]
+          ],
           "hours": "all",
           "address": "Võ Nguyên Giáp, Đà Nẵng",
           "updated": "2026-09"
@@ -2475,6 +2845,32 @@
             "Linh Ung Pagoda, Son Tra"
           ],
           "price": 0,
+          "about": [
+            "Chùa Linh Ứng nằm trên bán đảo Sơn Trà, nổi bật với tượng Phật Bà Quan Âm cao khoảng 67 m nhìn ra vịnh Đà Nẵng. Khuôn viên rộng, nhiều cây xanh, đứng ở sân chùa nhìn về thành phố rất đẹp.",
+            "Linh Ung Pagoda on the Son Tra peninsula is known for its Lady Buddha statue, about 67 m tall, looking out over Da Nang Bay. The grounds are large and green, with a beautiful view back to the city."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi xe máy hoặc taxi theo đường lên bán đảo Sơn Trà; chạy chậm vì đường dốc và cua.",
+              "Go by motorbike or taxi up the Son Tra road; drive slowly on the steep bends."
+            ],
+            [
+              "Viếng chánh điện, rồi ra tượng Phật Bà và đi vòng ngắm vịnh.",
+              "Visit the main hall, then the Lady Buddha statue, and walk round for the bay views."
+            ],
+            [
+              "Ăn mặc kín vai, gối (chùa có cho mượn áo choàng), nói nhỏ.",
+              "Cover shoulders and knees (the pagoda lends robes) and speak softly."
+            ],
+            [
+              "Trên Sơn Trà có voọc chà vá chân nâu và khỉ hoang dã: ngắm từ xa, không cho ăn.",
+              "Son Tra is home to wild red-shanked doucs and macaques: watch from a distance and do not feed them."
+            ]
+          ],
           "hours": "06:00–21:30",
           "address": "Bãi Bụt, Sơn Trà, Đà Nẵng",
           "cafe": {
@@ -2497,6 +2893,32 @@
             "Dragon Bridge"
           ],
           "price": 0,
+          "about": [
+            "Cầu Rồng bắc qua sông Hàn ở Đà Nẵng, có hình con rồng vàng uốn lượn. Tối thứ Bảy và Chủ nhật lúc 21 giờ, đầu rồng phun lửa rồi phun nước – một màn trình diễn vui nhộn được rất nhiều người chờ xem.",
+            "The Dragon Bridge spans the Han River in Da Nang, shaped like a golden dragon. At 9pm on Saturdays and Sundays the dragon's head breathes fire and then water – a fun show that draws big crowds."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Đến trước 21 giờ khoảng 15 – 20 phút để chọn chỗ đứng gần đầu rồng (phía bờ đông sông Hàn).",
+              "Arrive 15 – 20 minutes before 9pm to find a spot near the dragon's head (on the east bank of the Han River)."
+            ],
+            [
+              "Đứng quá gần sẽ bị ướt khi rồng phun nước – thích thì cứ thử, không thì lùi ra xa một chút.",
+              "Stand too close and you will get soaked when it sprays water – go for it if you like, or step back a little."
+            ],
+            [
+              "Ngày thường không có phun lửa nhưng cầu vẫn đổi màu đèn đẹp, có thể ngắm từ bờ sông Bạch Đằng.",
+              "On weekdays there is no fire show, but the bridge still changes colour and looks lovely from Bach Dang riverside."
+            ],
+            [
+              "Rất đông người và xe: giữ đồ cẩn thận, để ý trẻ nhỏ.",
+              "It gets very busy with people and traffic: watch your belongings and young children."
+            ]
+          ],
           "hours": [
             "Phun lửa 21:00 thứ Bảy, Chủ nhật",
             "Fire show 9pm Sat & Sun"
@@ -2777,6 +3199,32 @@
             "Gồm cáp treo, Fantasy Park; buffet trưa tính riêng",
             "Includes cable car and Fantasy Park; lunch buffet extra"
           ],
+          "about": [
+            "Bà Nà Hills nằm trên núi cao hơn 1.400 m, đi lên bằng cáp treo xuyên qua mây. Điểm nổi tiếng nhất là Cầu Vàng với đôi bàn tay đá khổng lồ nâng cây cầu – nơi gần như ai cũng muốn chụp một tấm ảnh.",
+            "Ba Na Hills sits on a mountain over 1,400 m high, reached by cable car through the clouds. The star attraction is the Golden Bridge, held up by a pair of giant stone hands – the photo almost everyone wants."
+          ],
+          "duration": [
+            "gần cả ngày",
+            "most of a day"
+          ],
+          "guide": [
+            [
+              "Đến ga cáp treo sớm, ngay lúc mở cửa, để tránh xếp hàng dài và có Cầu Vàng còn vắng.",
+              "Get to the cable car station at opening time to avoid long queues and see the Golden Bridge before the crowds."
+            ],
+            [
+              "Đi Cầu Vàng trước tiên, sau đó mới tới Làng Pháp, vườn hoa và khu vui chơi.",
+              "Visit the Golden Bridge first, then move on to the French Village, gardens and Fantasy Park."
+            ],
+            [
+              "Trên núi lạnh và hay đổi thời tiết: mang áo khoác mỏng, ô hoặc áo mưa, kể cả khi dưới chân núi nắng.",
+              "It is cooler up top and the weather changes fast: bring a light jacket and umbrella or raincoat, even if it is sunny below."
+            ],
+            [
+              "Xem lại vé đã gồm những gì (cáp treo, buffet hay không) để chủ động bữa trưa.",
+              "Check what your ticket includes (cable car, buffet or not) so you can plan lunch."
+            ]
+          ],
           "hours": "07:00–22:00",
           "address": "Hòa Ninh, Hòa Vang",
           "cafe": {
@@ -2827,6 +3275,28 @@
             "My Khe beach"
           ],
           "price": 0,
+          "about": [
+            "Mỹ Khê là bãi biển dài, cát mịn ngay trong thành phố Đà Nẵng. Sáng sớm người dân ra tắm, tập thể dục rất vui; chiều tối là lúc dạo biển và ăn hải sản.",
+            "My Khe is a long, soft-sand beach right in Da Nang city. Early morning is lively with locals swimming and exercising; evenings are for strolls and seafood."
+          ],
+          "duration": [
+            "1,5 – 3 giờ",
+            "1.5 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đi sáng sớm (khoảng 5 – 7 giờ) hoặc chiều muộn để tránh nắng gắt.",
+              "Go early (about 5 – 7am) or late afternoon to avoid the strong sun."
+            ],
+            [
+              "Chỉ tắm ở khu có cờ và chòi cứu hộ; khi cờ đỏ thì không xuống nước.",
+              "Swim only between flags near lifeguard towers; do not go in when the red flag is up."
+            ],
+            [
+              "Có nhà tắm nước ngọt và chỗ gửi đồ dọc biển, thường thu phí nhỏ.",
+              "There are freshwater showers and lockers along the beach, usually for a small fee."
+            ]
+          ],
           "hours": "all",
           "address": "Võ Nguyên Giáp, Sơn Trà",
           "updated": "2026-09"
@@ -2838,6 +3308,32 @@
             "Linh Ung Pagoda, Son Tra"
           ],
           "price": 0,
+          "about": [
+            "Chùa Linh Ứng nằm trên bán đảo Sơn Trà, nổi bật với tượng Phật Bà Quan Âm cao khoảng 67 m nhìn ra vịnh Đà Nẵng. Khuôn viên rộng, nhiều cây xanh, đứng ở sân chùa nhìn về thành phố rất đẹp.",
+            "Linh Ung Pagoda on the Son Tra peninsula is known for its Lady Buddha statue, about 67 m tall, looking out over Da Nang Bay. The grounds are large and green, with a beautiful view back to the city."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi xe máy hoặc taxi theo đường lên bán đảo Sơn Trà; chạy chậm vì đường dốc và cua.",
+              "Go by motorbike or taxi up the Son Tra road; drive slowly on the steep bends."
+            ],
+            [
+              "Viếng chánh điện, rồi ra tượng Phật Bà và đi vòng ngắm vịnh.",
+              "Visit the main hall, then the Lady Buddha statue, and walk round for the bay views."
+            ],
+            [
+              "Ăn mặc kín vai, gối (chùa có cho mượn áo choàng), nói nhỏ.",
+              "Cover shoulders and knees (the pagoda lends robes) and speak softly."
+            ],
+            [
+              "Trên Sơn Trà có voọc chà vá chân nâu và khỉ hoang dã: ngắm từ xa, không cho ăn.",
+              "Son Tra is home to wild red-shanked doucs and macaques: watch from a distance and do not feed them."
+            ]
+          ],
           "hours": "06:00–21:30",
           "address": "Bãi Bụt, Sơn Trà",
           "cafe": {
@@ -2897,6 +3393,32 @@
             "Dragon Bridge"
           ],
           "price": 0,
+          "about": [
+            "Cầu Rồng bắc qua sông Hàn ở Đà Nẵng, có hình con rồng vàng uốn lượn. Tối thứ Bảy và Chủ nhật lúc 21 giờ, đầu rồng phun lửa rồi phun nước – một màn trình diễn vui nhộn được rất nhiều người chờ xem.",
+            "The Dragon Bridge spans the Han River in Da Nang, shaped like a golden dragon. At 9pm on Saturdays and Sundays the dragon's head breathes fire and then water – a fun show that draws big crowds."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Đến trước 21 giờ khoảng 15 – 20 phút để chọn chỗ đứng gần đầu rồng (phía bờ đông sông Hàn).",
+              "Arrive 15 – 20 minutes before 9pm to find a spot near the dragon's head (on the east bank of the Han River)."
+            ],
+            [
+              "Đứng quá gần sẽ bị ướt khi rồng phun nước – thích thì cứ thử, không thì lùi ra xa một chút.",
+              "Stand too close and you will get soaked when it sprays water – go for it if you like, or step back a little."
+            ],
+            [
+              "Ngày thường không có phun lửa nhưng cầu vẫn đổi màu đèn đẹp, có thể ngắm từ bờ sông Bạch Đằng.",
+              "On weekdays there is no fire show, but the bridge still changes colour and looks lovely from Bach Dang riverside."
+            ],
+            [
+              "Rất đông người và xe: giữ đồ cẩn thận, để ý trẻ nhỏ.",
+              "It gets very busy with people and traffic: watch your belongings and young children."
+            ]
+          ],
           "hours": [
             "Phun lửa 21:00 thứ Bảy, Chủ nhật",
             "Fire show 9pm Sat & Sun"
@@ -2946,6 +3468,28 @@
             "Lang Co bay"
           ],
           "price": 0,
+          "about": [
+            "Lăng Cô là vịnh biển cát trắng nằm dưới chân đèo Hải Vân, là thành viên Câu lạc bộ những vịnh biển đẹp nhất thế giới. Phía sau là đầm Lập An yên ả, hoàng hôn trên đầm rất đẹp.",
+            "Lang Co is a white-sand bay at the foot of the Hai Van Pass and a member of the World's Most Beautiful Bays Club. Behind it lies calm Lap An lagoon, lovely at sunset."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Tắm biển buổi chiều, sau đó chạy xe sang đầm Lập An ngắm hoàng hôn.",
+              "Swim in the afternoon, then ride over to Lap An lagoon for sunset."
+            ],
+            [
+              "Thử hàu và hải sản đầm Lập An ở các quán ven đầm, hỏi giá trước.",
+              "Try oysters and lagoon seafood at the lakeside restaurants; check prices first."
+            ],
+            [
+              "Mùa đông biển động, nên chỉ dạo bờ và ngắm cảnh.",
+              "The sea is rough in winter, so stick to walks and views."
+            ]
+          ],
           "hours": "all",
           "address": "Lăng Cô, Phú Lộc, Huế",
           "updated": "2026-09"
@@ -2994,6 +3538,32 @@
           "note": [
             "Mỗi người",
             "Per person"
+          ],
+          "about": [
+            "Rừng dừa nước Bảy Mẫu ở xã Cẩm Thanh, cách phố cổ một quãng đạp xe. Bạn ngồi thuyền thúng len lỏi giữa những rặng dừa nước, xem người chèo \"múa thúng\" xoay tròn, thử câu cua – vui nhất là đi theo nhóm.",
+            "Bay Mau nipa palm forest in Cam Thanh is a short bike ride from the old town. You glide through the palms in a round basket boat, watch the boatmen spin their boats and try crab fishing – most fun in a group."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đạp xe hoặc đi xe máy từ phố cổ ra Cẩm Thanh, đường phẳng và có đồng lúa hai bên.",
+              "Cycle or ride from the old town to Cam Thanh along a flat road through rice fields."
+            ],
+            [
+              "Hỏi rõ giá thúng đã gồm những gì (vé vào, người chèo, thời gian) trước khi lên; giá trên trang này là mỗi người, tham khảo.",
+              "Check what the basket boat price includes (entry, boatman, time) before boarding; the price here is per person and indicative."
+            ],
+            [
+              "Mặc áo phao được phát, giữ điện thoại trong túi chống nước vì thúng xoay khá mạnh.",
+              "Wear the life jacket provided and keep your phone in a waterproof pouch – the spinning gets lively."
+            ],
+            [
+              "Nên đi buổi chiều mát; tiền tip cho người chèo là tùy bạn, không bắt buộc.",
+              "A cooler afternoon is best; tipping the boatman is up to you, not required."
+            ]
           ],
           "hours": "07:00–17:30",
           "address": "Cẩm Thanh, Hội An",
@@ -3050,6 +3620,32 @@
             "Đò ~150.000đ/thuyền",
             "Boat ~150,000đ per boat"
           ],
+          "about": [
+            "Khi phố lên đèn, sông Hoài lấp lánh đèn lồng và hoa đăng. Bạn có thể ngồi đò dạo một vòng trên sông, ngắm phố cổ từ dưới nước – đây là khoảnh khắc nhiều người nhớ nhất về Hội An.",
+            "When the lanterns come on, the Hoai River glows with lanterns and floating candles. Take a short boat ride and see the old town from the water – a moment many visitors remember most."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Ra bến sông Hoài sau khoảng 18 giờ, khi trời vừa tối là đẹp nhất.",
+              "Head to the Hoai River bank after about 6pm – just after dusk is prettiest."
+            ],
+            [
+              "Hỏi giá đò trước khi lên (thường tính theo thuyền, đi chung sẽ rẻ hơn) và thời gian đi.",
+              "Agree the boat price and duration before boarding (usually per boat, so sharing is cheaper)."
+            ],
+            [
+              "Hoa đăng giấy cuối cùng vẫn trôi xuống sông. Nếu muốn nhẹ nhàng với dòng sông, bạn có thể chỉ ngồi đò ngắm mà không thả.",
+              "Paper lanterns do end up in the river. If you would like to go easy on it, simply enjoy the boat ride without releasing one."
+            ],
+            [
+              "Buổi tối bến rất đông: giữ ví, điện thoại cẩn thận và để ý bậc lên xuống đò.",
+              "The bank is crowded at night: watch your belongings and mind the steps on and off the boat."
+            ]
+          ],
           "hours": "17:30–22:00",
           "address": "Bến sông Hoài, Hội An",
           "updated": "2026-09"
@@ -3069,6 +3665,36 @@
           "note": [
             "Gồm cano, phí đảo, lặn, ăn trưa",
             "Includes boat, island fee, snorkelling, lunch"
+          ],
+          "about": [
+            "Cù Lao Chàm là cụm đảo ngoài khơi Hội An, được UNESCO công nhận là Khu dự trữ sinh quyển thế giới. Nước trong, san hô và cá nhiều màu khiến chuyến lặn ống thở ở đây rất đáng nhớ.",
+            "Cu Lao Cham is a cluster of islands off Hoi An, recognised by UNESCO as a World Biosphere Reserve. Clear water, coral and colourful fish make snorkelling here memorable."
+          ],
+          "duration": [
+            "cả ngày (khoảng 08:00 – 15:00)",
+            "full day (about 8am – 3pm)"
+          ],
+          "guide": [
+            [
+              "Đặt tour trước một ngày và hỏi đã gồm những gì (cano, phí tham quan đảo, đồ lặn, ăn trưa, đón khách sạn).",
+              "Book a day ahead and check what is included (speedboat, island fee, snorkel gear, lunch, hotel pickup)."
+            ],
+            [
+              "Cano chạy khá xóc; ai dễ say sóng nên uống thuốc chống say trước khi đi.",
+              "The speedboat ride is bumpy; if you get seasick, take medication beforehand."
+            ],
+            [
+              "Khi lặn, không chạm hay đứng lên san hô, không cho cá ăn.",
+              "When snorkelling, do not touch or stand on the coral and do not feed the fish."
+            ],
+            [
+              "Đảo hạn chế túi ni lông: mang chai nước và túi vải của mình.",
+              "The islands restrict plastic bags: bring your own water bottle and cloth bag."
+            ],
+            [
+              "Mùa mưa bão (khoảng tháng 9 – 12) tàu có thể ngừng chạy – xem thông báo trước khi đặt.",
+              "In the stormy season (about September – December) boats may be suspended – check before booking."
+            ]
           ],
           "hours": [
             "Tàu đi ~08:00",
@@ -3114,6 +3740,32 @@
             "Người Việt 80.000đ; vào 5 điểm tùy chọn",
             "80,000đ for Vietnamese; entry to 5 sites"
           ],
+          "about": [
+            "Phố cổ Hội An là di sản thế giới UNESCO, nơi những dãy nhà gỗ mái ngói rêu phong vẫn còn người ở và buôn bán. Vé phố cổ vừa là vé vào các điểm như nhà cổ, hội quán, bảo tàng, vừa là cách bạn góp phần giữ gìn khu phố.",
+            "Hoi An Old Town is a UNESCO World Heritage site where rows of old wooden shophouses are still lived in and traded from. The Old Town ticket gets you into sites such as old houses, assembly halls and museums, and helps fund the town's upkeep."
+          ],
+          "duration": [
+            "nửa ngày",
+            "half a day"
+          ],
+          "guide": [
+            [
+              "Mua vé ở quầy vé đầu phố (đường Nguyễn Thị Minh Khai, Trần Phú, Bạch Đằng…). Giữ vé trong túi: mỗi điểm sẽ xé một cuống.",
+              "Buy your ticket at a booth on the edge of the old town (Nguyen Thi Minh Khai, Tran Phu, Bach Dang…). Keep it handy: each site tears off one stub."
+            ],
+            [
+              "Vé gồm 5 cuống, tức là vào được 5 điểm tùy chọn. Nên chọn trước: Chùa Cầu, một hội quán (Phúc Kiến), một nhà cổ (Tấn Ký) và một bảo tàng nhỏ.",
+              "The ticket has 5 stubs, so you choose 5 sites. Plan ahead: the Japanese Bridge, one assembly hall (Phuc Kien), one old house (Tan Ky) and a small museum."
+            ],
+            [
+              "Đi bộ là cách hay nhất. Buổi sáng sớm phố vắng và mát, rất hợp để chụp ảnh; trưa nắng gắt thì nghỉ trong quán cà phê.",
+              "Walking is the best way around. Early morning is quiet and cool, great for photos; at midday take a break in a café."
+            ],
+            [
+              "Khu phố cổ hạn chế xe máy vào một số giờ, nên gửi xe ở bãi ven phố rồi đi bộ vào.",
+              "Motorbikes are restricted in the old town at certain hours, so park on the edge and walk in."
+            ]
+          ],
           "hours": "07:00–21:30",
           "address": "Quầy vé Nguyễn Thị Minh Khai, Hội An",
           "updated": "2026-09"
@@ -3128,6 +3780,32 @@
           "note": [
             "Dùng vé phố cổ",
             "Uses the Old Town ticket"
+          ],
+          "about": [
+            "Chùa Cầu là cây cầu gỗ có mái che do thương nhân Nhật Bản dựng từ khoảng đầu thế kỷ 17, và là biểu tượng của Hội An – bạn sẽ thấy nó trên tờ tiền 20.000 đồng. Hai đầu cầu có tượng khỉ và tượng chó, giữa cầu là một ngôi miếu nhỏ.",
+            "The Japanese Covered Bridge is a roofed wooden bridge built by Japanese merchants around the early 17th century and the symbol of Hoi An – it is pictured on the 20,000 dong note. Statues of monkeys and dogs guard the two ends, with a small shrine in the middle."
+          ],
+          "duration": [
+            "15 – 30 phút",
+            "15 – 30 minutes"
+          ],
+          "guide": [
+            [
+              "Đến trước 8 giờ sáng để chụp ảnh cầu khi phố còn vắng; đứng chụp từ bờ sông phía đường Nguyễn Thị Minh Khai để thấy trọn mái cầu.",
+              "Come before 8am for photos while the street is quiet; shoot from the riverbank on Nguyen Thi Minh Khai to get the whole roof in frame."
+            ],
+            [
+              "Đi qua cầu từ đầu này sang đầu kia, để ý tượng khỉ ở một đầu và tượng chó ở đầu còn lại.",
+              "Walk across from one end to the other and spot the monkey statues at one end and the dog statues at the other."
+            ],
+            [
+              "Ghé miếu nhỏ giữa cầu – đây là nơi thờ, nên nói nhỏ và không ngồi lên lan can.",
+              "Stop at the little shrine in the middle – it is a place of worship, so keep your voice down and do not sit on the railings."
+            ],
+            [
+              "Buổi tối cầu lên đèn rất đẹp; có thể quay lại ngắm từ bên ngoài sau khi thả hoa đăng.",
+              "The bridge is lit up beautifully at night; come back to see it from outside after the lantern boat."
+            ]
           ],
           "hours": "08:00–21:00",
           "address": "Trần Phú, Hội An",
@@ -3155,6 +3833,32 @@
             "Dùng vé phố cổ",
             "Uses the Old Town ticket"
           ],
+          "about": [
+            "Hội quán Phúc Kiến là nơi sinh hoạt của cộng đồng người Hoa gốc Phúc Kiến, thờ Thiên Hậu Thánh Mẫu – vị thần che chở người đi biển. Cổng tam quan sặc sỡ, những vòng nhang xoắn treo lơ lửng và mùi trầm khiến nơi này rất \"có không khí\".",
+            "Phuc Kien Assembly Hall was the meeting place of the Fujian Chinese community and is dedicated to Thien Hau, goddess and protector of seafarers. The colourful triple gate, hanging coils of incense and the scent of sandalwood give it a strong atmosphere."
+          ],
+          "duration": [
+            "20 – 30 phút",
+            "20 – 30 minutes"
+          ],
+          "guide": [
+            [
+              "Đưa cuống vé ở cổng, đi qua sân có hòn non bộ và hồ cá.",
+              "Hand over a ticket stub at the gate and walk through the courtyard with its rockery and fish pond."
+            ],
+            [
+              "Vào chánh điện xem tượng Thiên Hậu và mô hình thuyền buồm – nhắc lại hành trình vượt biển của người Hoa đến Hội An.",
+              "In the main hall see the statue of Thien Hau and the model junk – a reminder of the Chinese merchants' sea voyage to Hoi An."
+            ],
+            [
+              "Ngẩng lên nhìn những vòng nhang xoắn: mỗi vòng có thẻ ghi lời cầu nguyện, cháy được nhiều ngày.",
+              "Look up at the incense coils: each carries a tag with a prayer and burns for days."
+            ],
+            [
+              "Đây là nơi thờ tự đang hoạt động: ăn mặc kín đáo, không chạm vào đồ thờ.",
+              "This is an active place of worship: dress modestly and do not touch the altars."
+            ]
+          ],
           "hours": "07:00–17:30",
           "address": "46 Trần Phú, Hội An",
           "updated": "2026-09"
@@ -3169,6 +3873,32 @@
           "note": [
             "Dùng vé phố cổ",
             "Uses the Old Town ticket"
+          ],
+          "about": [
+            "Nhà cổ Tấn Ký là ngôi nhà của một gia đình thương nhân, đã qua nhiều thế hệ và đến nay con cháu vẫn ở. Kiến trúc pha trộn Việt – Hoa – Nhật, nhiều câu đối khảm xà cừ, và trên tường còn ghi mốc nước của những trận lụt lớn.",
+            "Tan Ky Old House belongs to a merchant family that has lived here for generations and still does. Its architecture blends Vietnamese, Chinese and Japanese styles, with mother-of-pearl inlaid couplets and flood-level marks from major floods on the wall."
+          ],
+          "duration": [
+            "15 – 20 phút",
+            "15 – 20 minutes"
+          ],
+          "guide": [
+            [
+              "Đưa cuống vé ở cửa; thường có người nhà giới thiệu ngắn (tiếng Việt, tiếng Anh) – cứ hỏi nếu bạn tò mò.",
+              "Hand over a ticket stub at the door; a family member usually gives a short introduction (Vietnamese, English) – feel free to ask questions."
+            ],
+            [
+              "Để ý kết cấu gỗ: nhà sâu, có giếng trời ở giữa giúp thoáng mát; mặt trước bán hàng, phía sau thông ra sông.",
+              "Notice the timber frame: a deep house with a central courtyard for light and air; the front was the shop and the back opened onto the river."
+            ],
+            [
+              "Tìm các vạch đánh dấu mực nước lụt trên cột và tường – cho thấy sức sống bền bỉ của phố cổ mùa nước nổi.",
+              "Find the flood-level marks on the pillars and walls – a sign of how the town lives with the flood season."
+            ],
+            [
+              "Nhà nhỏ và đông vào giờ cao điểm; đi sớm hoặc cuối chiều sẽ dễ chịu hơn.",
+              "The house is small and gets crowded; early morning or late afternoon is more comfortable."
+            ]
           ],
           "hours": "08:00–18:00",
           "address": "101 Nguyễn Thái Học, Hội An",
@@ -3187,6 +3917,32 @@
           "note": [
             "Mỗi người",
             "Per person"
+          ],
+          "about": [
+            "Rừng dừa nước Bảy Mẫu ở xã Cẩm Thanh, cách phố cổ một quãng đạp xe. Bạn ngồi thuyền thúng len lỏi giữa những rặng dừa nước, xem người chèo \"múa thúng\" xoay tròn, thử câu cua – vui nhất là đi theo nhóm.",
+            "Bay Mau nipa palm forest in Cam Thanh is a short bike ride from the old town. You glide through the palms in a round basket boat, watch the boatmen spin their boats and try crab fishing – most fun in a group."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đạp xe hoặc đi xe máy từ phố cổ ra Cẩm Thanh, đường phẳng và có đồng lúa hai bên.",
+              "Cycle or ride from the old town to Cam Thanh along a flat road through rice fields."
+            ],
+            [
+              "Hỏi rõ giá thúng đã gồm những gì (vé vào, người chèo, thời gian) trước khi lên; giá trên trang này là mỗi người, tham khảo.",
+              "Check what the basket boat price includes (entry, boatman, time) before boarding; the price here is per person and indicative."
+            ],
+            [
+              "Mặc áo phao được phát, giữ điện thoại trong túi chống nước vì thúng xoay khá mạnh.",
+              "Wear the life jacket provided and keep your phone in a waterproof pouch – the spinning gets lively."
+            ],
+            [
+              "Nên đi buổi chiều mát; tiền tip cho người chèo là tùy bạn, không bắt buộc.",
+              "A cooler afternoon is best; tipping the boatman is up to you, not required."
+            ]
           ],
           "hours": "07:00–17:30",
           "address": "Cẩm Thanh, Hội An",
@@ -3217,6 +3973,32 @@
             "Đò ~150.000đ/thuyền",
             "Boat ~150,000đ per boat"
           ],
+          "about": [
+            "Khi phố lên đèn, sông Hoài lấp lánh đèn lồng và hoa đăng. Bạn có thể ngồi đò dạo một vòng trên sông, ngắm phố cổ từ dưới nước – đây là khoảnh khắc nhiều người nhớ nhất về Hội An.",
+            "When the lanterns come on, the Hoai River glows with lanterns and floating candles. Take a short boat ride and see the old town from the water – a moment many visitors remember most."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Ra bến sông Hoài sau khoảng 18 giờ, khi trời vừa tối là đẹp nhất.",
+              "Head to the Hoai River bank after about 6pm – just after dusk is prettiest."
+            ],
+            [
+              "Hỏi giá đò trước khi lên (thường tính theo thuyền, đi chung sẽ rẻ hơn) và thời gian đi.",
+              "Agree the boat price and duration before boarding (usually per boat, so sharing is cheaper)."
+            ],
+            [
+              "Hoa đăng giấy cuối cùng vẫn trôi xuống sông. Nếu muốn nhẹ nhàng với dòng sông, bạn có thể chỉ ngồi đò ngắm mà không thả.",
+              "Paper lanterns do end up in the river. If you would like to go easy on it, simply enjoy the boat ride without releasing one."
+            ],
+            [
+              "Buổi tối bến rất đông: giữ ví, điện thoại cẩn thận và để ý bậc lên xuống đò.",
+              "The bank is crowded at night: watch your belongings and mind the steps on and off the boat."
+            ]
+          ],
           "hours": "17:30–22:00",
           "address": "Bến sông Hoài, Hội An",
           "updated": "2026-09"
@@ -3228,6 +4010,28 @@
             "Nguyen Hoang night market"
           ],
           "price": 0,
+          "about": [
+            "Chợ đêm Nguyễn Hoàng nằm bên kia cầu An Hội, rực rỡ đèn lồng và hàng quán. Đây là chỗ để dạo, ăn vặt và mua quà nhỏ như đèn lồng, túi vải.",
+            "Nguyen Hoang night market sits across An Hoi Bridge, bright with lanterns and stalls. Come to stroll, snack and pick up small souvenirs like lanterns and cloth bags."
+          ],
+          "duration": [
+            "45 phút – 1 giờ",
+            "45 minutes – 1 hour"
+          ],
+          "guide": [
+            [
+              "Đi bộ qua cầu An Hội từ phố cổ, chợ bắt đầu ngay đầu cầu.",
+              "Walk over An Hoi Bridge from the old town; the market starts right at the bridge."
+            ],
+            [
+              "Ăn thử vài món vặt rồi mới chọn chỗ ngồi ăn tối, để dạ dày còn chỗ cho cao lầu.",
+              "Graze on a few snacks before choosing a dinner spot, so you still have room for cao lau."
+            ],
+            [
+              "Mua đèn lồng thì hỏi giá vài sạp và trả giá nhẹ nhàng; đèn lồng gấp được sẽ dễ mang về hơn.",
+              "For lanterns, compare a few stalls and bargain gently; foldable ones are easier to carry home."
+            ]
+          ],
           "hours": "17:00–22:30",
           "address": "Nguyễn Hoàng, An Hội",
           "updated": "2026-09"
@@ -3247,6 +4051,32 @@
           "note": [
             "Gồm đi chợ, nấu và ăn trưa",
             "Includes market visit, cooking and lunch"
+          ],
+          "about": [
+            "Làng rau Trà Quế nổi tiếng với rau thơm trồng theo cách truyền thống, bón bằng rong rêu vớt từ sông. Một buổi học nấu ăn ở đây thường gồm đi chợ, ra vườn rau, tự tay làm vài món Hội An rồi ngồi ăn trưa – vừa vui vừa no.",
+            "Tra Que village is known for herbs grown the traditional way, fertilised with river algae. A cooking class here usually includes a market visit, time in the gardens, making a few Hoi An dishes yourself and eating them for lunch."
+          ],
+          "duration": [
+            "khoảng 4 – 5 giờ (trọn buổi sáng)",
+            "about 4 – 5 hours (a full morning)"
+          ],
+          "guide": [
+            [
+              "Đặt lớp trước một ngày, hỏi rõ có đón ở khách sạn không và lớp có món chay nếu bạn cần.",
+              "Book a day ahead and check whether hotel pickup is included and if vegetarian dishes are available."
+            ],
+            [
+              "Ở vườn, thử cùng người làng xới đất, tưới rau – nhớ mang mũ và kem chống nắng.",
+              "In the gardens, try hoeing and watering with the villagers – bring a hat and sunscreen."
+            ],
+            [
+              "Khi nấu, hỏi công thức để về nhà làm lại; nhiều lớp phát công thức in sẵn.",
+              "Ask for the recipes while cooking; many classes hand out printed copies."
+            ],
+            [
+              "Mua ít rau thơm hoặc đồ khô của làng là cách hay để ủng hộ người trồng.",
+              "Buying some herbs or dried goods from the village is a nice way to support the growers."
+            ]
           ],
           "hours": "08:00–13:00",
           "address": "Cẩm Hà, Hội An",
@@ -3274,6 +4104,32 @@
             "Gửi xe ~10.000đ; ghế dù miễn phí nếu gọi đồ",
             "Parking ~10,000đ; free loungers if you order"
           ],
+          "about": [
+            "An Bàng là bãi biển gần phố cổ nhất, cát mịn và nhiều quán ven biển có ghế dù. Ghé đây buổi chiều để tắm biển, nằm nghe sóng và ăn hải sản nhẹ là một cách nghỉ ngơi rất \"Hội An\".",
+            "An Bang is the closest beach to the old town, with soft sand and beach bars offering sunbeds. An afternoon swim, a nap to the sound of the waves and some seafood is a very Hoi An way to unwind."
+          ],
+          "duration": [
+            "2 – 3 giờ",
+            "2 – 3 hours"
+          ],
+          "guide": [
+            [
+              "Đạp xe hoặc đi xe máy từ phố cổ ra biển, khoảng 4 – 5 km; gửi xe ở bãi gần lối xuống biển.",
+              "Cycle or ride the 4 – 5 km from the old town and leave your bike at a car park near the beach path."
+            ],
+            [
+              "Nhiều quán cho ngồi ghế dù miễn phí nếu bạn gọi đồ uống – hỏi trước cho chắc.",
+              "Many bars let you use sunbeds for free if you order drinks – ask first to be sure."
+            ],
+            [
+              "Chỉ tắm ở khu có cứu hộ và cờ báo; mùa gió (khoảng tháng 10 – 2) sóng to, nên chỉ dạo bờ.",
+              "Swim only where there are lifeguards and flags; in the windy season (about October – February) waves are big, so just stroll."
+            ],
+            [
+              "Mang túi đựng rác của mình về – bãi biển sạch là nhờ mọi người.",
+              "Take your rubbish back with you – a clean beach is everyone's job."
+            ]
+          ],
           "hours": "all",
           "address": "Cẩm An, Hội An",
           "cafe": {
@@ -3299,6 +4155,28 @@
             600000,
             1200000
           ],
+          "about": [
+            "Ký ức Hội An là chương trình biểu diễn ngoài trời quy mô lớn với hàng trăm diễn viên, kể lại lịch sử thương cảng Hội An qua ánh sáng, âm nhạc và vũ đạo bên sông Thu Bồn.",
+            "Hoi An Memories is a large outdoor show with hundreds of performers, telling the story of Hoi An's trading port through light, music and dance by the Thu Bon River."
+          ],
+          "duration": [
+            "khoảng 1 giờ (chưa kể đi lại)",
+            "about 1 hour (plus travel)"
+          ],
+          "guide": [
+            [
+              "Mua vé trước, nhất là cuối tuần; giá khác nhau theo hạng ghế. Show nghỉ thứ Hai.",
+              "Buy tickets ahead, especially at weekends; prices vary by seat class. No show on Mondays."
+            ],
+            [
+              "Đến sớm 20 – 30 phút để tìm chỗ và dạo khu công viên trước giờ diễn.",
+              "Arrive 20 – 30 minutes early to find your seat and walk around the park."
+            ],
+            [
+              "Sân khấu ngoài trời: mang áo khoác mỏng, và áo mưa nếu trời có thể mưa.",
+              "It is an outdoor stage: bring a light jacket, and a raincoat if rain is possible."
+            ]
+          ],
           "hours": [
             "19:30–20:30, nghỉ thứ Hai",
             "7:30–8:30pm, closed Mon"
@@ -3318,6 +4196,36 @@
           "note": [
             "Nên đến lúc mở cửa để tránh nắng",
             "Arrive at opening to beat the heat"
+          ],
+          "about": [
+            "Mỹ Sơn là quần thể đền tháp của vương quốc Chăm Pa nằm trong thung lũng giữa núi, được UNESCO công nhận di sản thế giới năm 1999. Những ngọn tháp gạch đỏ dù đã đổ vỡ nhiều qua thời gian và chiến tranh vẫn toát lên vẻ huyền bí rất riêng.",
+            "My Son is a complex of Champa temple towers in a valley ringed by mountains, a UNESCO World Heritage site since 1999. Though many red-brick towers were damaged by time and war, the place keeps a quiet, mysterious feel."
+          ],
+          "duration": [
+            "2,5 – 3 giờ (chưa kể đường đi)",
+            "2.5 – 3 hours (plus travel)"
+          ],
+          "guide": [
+            [
+              "Đi từ Hội An thật sớm để đến lúc vừa mở cửa: vắng, mát và nắng đẹp cho ảnh.",
+              "Leave Hoi An early to arrive at opening time: fewer people, cooler air and soft light."
+            ],
+            [
+              "Mua vé ở cổng, rồi đi xe điện vào khu đền (đã gồm trong vé) và đi bộ một đoạn ngắn.",
+              "Buy your ticket at the gate, then take the electric shuttle (included) and walk a short way to the temples."
+            ],
+            [
+              "Đi theo các nhóm tháp có bảng chỉ dẫn; ghé nhà trưng bày gần cổng để hiểu về người Chăm trước khi vào.",
+              "Follow the signed tower groups; stop at the exhibition house near the gate to learn about the Cham before you go in."
+            ],
+            [
+              "Hỏi giờ biểu diễn múa Chăm ở quầy vé – thường có vài suất trong ngày.",
+              "Ask at the ticket desk for the Cham dance times – there are usually a few shows a day."
+            ],
+            [
+              "Không trèo lên tháp, mang nước, mũ và giày đi bộ thoải mái.",
+              "Do not climb the towers; bring water, a hat and comfortable walking shoes."
+            ]
           ],
           "hours": "06:00–17:00",
           "address": "Duy Phú, Duy Xuyên",
@@ -3341,6 +4249,28 @@
             "Thanh Ha pottery village"
           ],
           "price": 35000,
+          "about": [
+            "Làng gốm Thanh Hà có nghề gốm truyền thống hàng trăm năm bên bờ sông Thu Bồn. Bạn có thể xem nghệ nhân chuốt gốm bằng bàn xoay và tự tay nặn thử một món nhỏ mang về.",
+            "Thanh Ha pottery village has made pottery by the Thu Bon River for centuries. Watch artisans throw pots on the wheel and try shaping a small piece to take home."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đạp xe về phía tây phố cổ khoảng 3 km; mua vé vào làng ở cổng.",
+              "Cycle about 3 km west of the old town and buy the village entry at the gate."
+            ],
+            [
+              "Ghé một xưởng gốm đang làm, hỏi nghệ nhân cho thử ngồi bàn xoay.",
+              "Drop into a working studio and ask to have a go at the wheel."
+            ],
+            [
+              "Mua sản phẩm trực tiếp ở xưởng là cách tốt để ủng hộ nghề; gốm dễ vỡ, nhờ gói kỹ.",
+              "Buying straight from the workshop supports the craft; pottery is fragile, so ask for careful wrapping."
+            ]
+          ],
           "hours": "08:00–17:30",
           "address": "Phạm Phán, Thanh Hà, Hội An",
           "cafe": {
@@ -3367,6 +4297,28 @@
             "Đò qua sông ~30.000đ",
             "River ferry ~30,000đ"
           ],
+          "about": [
+            "Làng mộc Kim Bồng nằm bên kia sông Thu Bồn, nơi những người thợ đã góp tay dựng nên nhiều ngôi nhà gỗ ở phố cổ. Đến đây để xem chạm khắc gỗ, đóng thuyền và cảm nhận nhịp sống làng quê yên bình.",
+            "Kim Bong carpentry village lies across the Thu Bon River; its craftsmen helped build many of the old town's wooden houses. Come to see wood carving, boat building and a slower village rhythm."
+          ],
+          "duration": [
+            "1 – 1,5 giờ",
+            "1 – 1.5 hours"
+          ],
+          "guide": [
+            [
+              "Đi đò qua sông từ bến gần chợ Hội An (hỏi giá trước); có thể mang theo xe đạp.",
+              "Take the ferry across from the landing near Hoi An market (agree the price first); bikes can usually come along."
+            ],
+            [
+              "Đạp xe chậm qua các xưởng mộc, chào hỏi trước khi vào xem và chụp ảnh.",
+              "Cycle slowly past the workshops and say hello before stepping in to watch or take photos."
+            ],
+            [
+              "Nếu mua đồ gỗ, hỏi rõ loại gỗ và cách gửi về nếu món lớn.",
+              "If you buy woodwork, ask about the type of wood and shipping for larger pieces."
+            ]
+          ],
           "hours": "07:00–17:00",
           "address": "Cẩm Kim, Hội An",
           "updated": "2026-09"
@@ -3387,6 +4339,36 @@
             "Gồm cano, phí đảo, lặn, ăn trưa",
             "Includes boat, island fee, snorkelling, lunch"
           ],
+          "about": [
+            "Cù Lao Chàm là cụm đảo ngoài khơi Hội An, được UNESCO công nhận là Khu dự trữ sinh quyển thế giới. Nước trong, san hô và cá nhiều màu khiến chuyến lặn ống thở ở đây rất đáng nhớ.",
+            "Cu Lao Cham is a cluster of islands off Hoi An, recognised by UNESCO as a World Biosphere Reserve. Clear water, coral and colourful fish make snorkelling here memorable."
+          ],
+          "duration": [
+            "cả ngày (khoảng 08:00 – 15:00)",
+            "full day (about 8am – 3pm)"
+          ],
+          "guide": [
+            [
+              "Đặt tour trước một ngày và hỏi đã gồm những gì (cano, phí tham quan đảo, đồ lặn, ăn trưa, đón khách sạn).",
+              "Book a day ahead and check what is included (speedboat, island fee, snorkel gear, lunch, hotel pickup)."
+            ],
+            [
+              "Cano chạy khá xóc; ai dễ say sóng nên uống thuốc chống say trước khi đi.",
+              "The speedboat ride is bumpy; if you get seasick, take medication beforehand."
+            ],
+            [
+              "Khi lặn, không chạm hay đứng lên san hô, không cho cá ăn.",
+              "When snorkelling, do not touch or stand on the coral and do not feed the fish."
+            ],
+            [
+              "Đảo hạn chế túi ni lông: mang chai nước và túi vải của mình.",
+              "The islands restrict plastic bags: bring your own water bottle and cloth bag."
+            ],
+            [
+              "Mùa mưa bão (khoảng tháng 9 – 12) tàu có thể ngừng chạy – xem thông báo trước khi đặt.",
+              "In the stormy season (about September – December) boats may be suspended – check before booking."
+            ]
+          ],
           "hours": [
             "Tàu đi ~08:00",
             "Boats leave ~8am"
@@ -3401,6 +4383,28 @@
             "Bai Chong beach – Hai Tang pagoda"
           ],
           "price": 0,
+          "about": [
+            "Sau giờ lặn, tour thường ghé bãi tắm trên đảo và chùa Hải Tạng – ngôi chùa cổ nép mình dưới chân núi, nhìn ra biển xanh, rất yên bình.",
+            "After snorkelling, tours usually stop at an island beach and Hai Tang Pagoda – an old temple tucked at the foot of the hills, facing the sea and very peaceful."
+          ],
+          "duration": [
+            "1 – 2 giờ",
+            "1 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Tắm biển trong khu được hướng dẫn viên chỉ định, để ý giờ tập trung về cano.",
+              "Swim in the area your guide points out and keep an eye on the boat departure time."
+            ],
+            [
+              "Lên chùa thì ăn mặc kín đáo (mang theo áo khoác mỏng hoặc khăn choàng) và nói nhỏ.",
+              "At the pagoda, cover up (bring a light shirt or scarf) and keep voices low."
+            ],
+            [
+              "Mang rác về đất liền – đảo xử lý rác rất khó khăn.",
+              "Take your rubbish back to the mainland – waste is hard to handle on the islands."
+            ]
+          ],
           "hours": "all",
           "address": "Cù Lao Chàm",
           "cafe": {
@@ -3429,6 +4433,32 @@
             "Gồm cáp treo, Fantasy Park",
             "Includes cable car and Fantasy Park"
           ],
+          "about": [
+            "Bà Nà Hills nằm trên núi cao hơn 1.400 m, đi lên bằng cáp treo xuyên qua mây. Điểm nổi tiếng nhất là Cầu Vàng với đôi bàn tay đá khổng lồ nâng cây cầu – nơi gần như ai cũng muốn chụp một tấm ảnh.",
+            "Ba Na Hills sits on a mountain over 1,400 m high, reached by cable car through the clouds. The star attraction is the Golden Bridge, held up by a pair of giant stone hands – the photo almost everyone wants."
+          ],
+          "duration": [
+            "gần cả ngày",
+            "most of a day"
+          ],
+          "guide": [
+            [
+              "Đến ga cáp treo sớm, ngay lúc mở cửa, để tránh xếp hàng dài và có Cầu Vàng còn vắng.",
+              "Get to the cable car station at opening time to avoid long queues and see the Golden Bridge before the crowds."
+            ],
+            [
+              "Đi Cầu Vàng trước tiên, sau đó mới tới Làng Pháp, vườn hoa và khu vui chơi.",
+              "Visit the Golden Bridge first, then move on to the French Village, gardens and Fantasy Park."
+            ],
+            [
+              "Trên núi lạnh và hay đổi thời tiết: mang áo khoác mỏng, ô hoặc áo mưa, kể cả khi dưới chân núi nắng.",
+              "It is cooler up top and the weather changes fast: bring a light jacket and umbrella or raincoat, even if it is sunny below."
+            ],
+            [
+              "Xem lại vé đã gồm những gì (cáp treo, buffet hay không) để chủ động bữa trưa.",
+              "Check what your ticket includes (cable car, buffet or not) so you can plan lunch."
+            ]
+          ],
           "hours": "07:00–22:00",
           "address": "Hòa Ninh, Hòa Vang, Đà Nẵng",
           "cafe": {
@@ -3455,6 +4485,28 @@
             "Gồm trong vé Bà Nà",
             "Included in the Ba Na ticket"
           ],
+          "about": [
+            "Làng Pháp trên đỉnh Bà Nà mô phỏng phố châu Âu với nhà thờ, quảng trường và lâu đài; ngay cạnh là vườn hoa Le Jardin D'Amour nhiều khu vườn theo chủ đề.",
+            "The French Village on Ba Na's summit recreates a European town with a church, square and castle; next to it, Le Jardin D'Amour has a series of themed gardens."
+          ],
+          "duration": [
+            "1,5 – 2 giờ",
+            "1.5 – 2 hours"
+          ],
+          "guide": [
+            [
+              "Từ khu Cầu Vàng, đi theo bảng chỉ dẫn (đi bộ hoặc tàu hỏa leo núi) tới vườn hoa Le Jardin và Làng Pháp.",
+              "From the Golden Bridge area, follow the signs (on foot or by funicular) to Le Jardin and the French Village."
+            ],
+            [
+              "Quảng trường Làng Pháp thường có biểu diễn đường phố vào buổi chiều – hỏi giờ ở quầy thông tin.",
+              "The French Village square often hosts street performances in the afternoon – ask at the information desk for times."
+            ],
+            [
+              "Đường dốc và bậc thang nhiều: mang giày thoải mái, đẩy xe em bé sẽ khá vất vả.",
+              "Expect slopes and steps: wear comfortable shoes; pushchairs can be hard work."
+            ]
+          ],
           "hours": "08:00–21:00",
           "address": "Đỉnh Bà Nà",
           "cafe": {
@@ -3477,6 +4529,32 @@
             "Dragon Bridge"
           ],
           "price": 0,
+          "about": [
+            "Cầu Rồng bắc qua sông Hàn ở Đà Nẵng, có hình con rồng vàng uốn lượn. Tối thứ Bảy và Chủ nhật lúc 21 giờ, đầu rồng phun lửa rồi phun nước – một màn trình diễn vui nhộn được rất nhiều người chờ xem.",
+            "The Dragon Bridge spans the Han River in Da Nang, shaped like a golden dragon. At 9pm on Saturdays and Sundays the dragon's head breathes fire and then water – a fun show that draws big crowds."
+          ],
+          "duration": [
+            "30 – 45 phút",
+            "30 – 45 minutes"
+          ],
+          "guide": [
+            [
+              "Đến trước 21 giờ khoảng 15 – 20 phút để chọn chỗ đứng gần đầu rồng (phía bờ đông sông Hàn).",
+              "Arrive 15 – 20 minutes before 9pm to find a spot near the dragon's head (on the east bank of the Han River)."
+            ],
+            [
+              "Đứng quá gần sẽ bị ướt khi rồng phun nước – thích thì cứ thử, không thì lùi ra xa một chút.",
+              "Stand too close and you will get soaked when it sprays water – go for it if you like, or step back a little."
+            ],
+            [
+              "Ngày thường không có phun lửa nhưng cầu vẫn đổi màu đèn đẹp, có thể ngắm từ bờ sông Bạch Đằng.",
+              "On weekdays there is no fire show, but the bridge still changes colour and looks lovely from Bach Dang riverside."
+            ],
+            [
+              "Rất đông người và xe: giữ đồ cẩn thận, để ý trẻ nhỏ.",
+              "It gets very busy with people and traffic: watch your belongings and young children."
+            ]
+          ],
           "hours": [
             "Phun lửa 21:00 thứ Bảy, Chủ nhật",
             "Fire show 9pm Sat & Sun"

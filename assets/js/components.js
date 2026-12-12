@@ -888,9 +888,21 @@ function sightHtml(s, { id = '' } = {}) {
                 ${s.updated ? `<span title="${t('Tháng thông tin được cập nhật hoặc kiểm tra lại gần nhất')}"><i class="ri-refresh-line"></i> ${updatedText(s.updated)}</span>` : ''}
             </small>
             ${s.note ? `<small class="sight__note"><i class="ri-information-line"></i> ${pickLang(s.note)}</small>` : ''}
+            ${sightGuideHtml(s)}
             ${s.dest ? reportLinkHtml({ dest: s.dest, item: s.name[0], details: `${sightPriceText(s.price)} · ${sightHours(s.hours)} · ${s.address}` }) : ''}
         </li>
     `
+}
+
+/* Giới thiệu + hướng dẫn tham quan từng bước (tùy chọn, sửa ở admin → Điểm tham quan) – gập lại để timeline gọn */
+function sightGuideHtml(s) {
+    if (!s.about && !(s.guide && s.guide.length)) return ''
+    return `
+        <details class="sight__guide">
+            <summary><i class="ri-footprint-line"></i> ${t('Giới thiệu & cách tham quan')}${s.duration ? ` <span class="sight__duration">· ${t('nên dành {time}', { time: pickLang(s.duration) })}</span>` : ''}</summary>
+            ${s.about ? `<p class="sight__about">${pickLang(s.about)}</p>` : ''}
+            ${s.guide && s.guide.length ? `<ol class="sight__steps">${s.guide.map(x => `<li>${pickLang(x)}</li>`).join('')}</ol>` : ''}
+        </details>`
 }
 
 /* "2026-09" → "Cập nhật 09/2026" */
