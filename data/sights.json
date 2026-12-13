@@ -8950,8 +8950,8 @@
           ],
           "price": 15000,
           "about": [
-            "Tháp Poshanư là cụm tháp Chăm cổ trên đồi Bà Nài ở Phan Thiết, được xây khoảng thế kỷ 8. Từ đồi nhìn ra biển và thành phố.",
-            "Po Sah Inu is a group of ancient Cham towers on Ba Nai hill in Phan Thiet, built around the 8th century. The hill looks out over the sea and city."
+            "Tháp Poshanư là cụm tháp Chăm cổ trên đồi Bà Nài ở Phan Thiết, được xây khoảng cuối thế kỷ 8 – đầu thế kỷ 9 để thờ thần Shiva. Từ đồi nhìn ra biển và thành phố.",
+            "Po Sah Inu is a group of ancient Cham towers on Ba Nai hill in Phan Thiet, built around the late 8th – early 9th century to worship Shiva. The hill looks out over the sea and city."
           ],
           "duration": [
             "45 phút – 1 giờ",
@@ -9303,13 +9303,13 @@
         {
           "at": "a",
           "name": [
-            "Biển Kê Gà – đồi cát Hồng",
-            "Ke Ga beach – Pink dunes"
+            "Biển Kê Gà – bãi đá ven biển",
+            "Ke Ga beach – coastal rocks"
           ],
           "price": 0,
           "about": [
-            "Vùng biển Kê Gà nằm cạnh mũi Kê Gà, có bãi cát dài, ghềnh đá và những đồi cát nhỏ phía sau bờ biển – yên tĩnh, ít khách.",
-            "Ke Ga coast by Ke Ga cape has a long beach, rocky outcrops and small dunes behind the shore – quiet and little visited."
+            "Vùng biển Kê Gà ở Hàm Thuận Nam nằm cạnh mũi Kê Gà, có bãi cát dài và những ghềnh đá vàng ven biển, dọc đường vào là các vườn thanh long – yên tĩnh, ít khách hơn Mũi Né.",
+            "The Ke Ga coast in Ham Thuan Nam, beside Ke Ga cape, has a long beach and golden rocks along the shore, with dragon-fruit farms lining the road in – quieter than Mui Ne."
           ],
           "duration": [
             "1 – 2 giờ",
@@ -9321,8 +9321,8 @@
               "Combine with Ke Ga lighthouse."
             ],
             [
-              "Đi bộ trên cát vào buổi sáng hoặc chiều mát.",
-              "Walk the sand in the morning or late afternoon."
+              "Đi dạo bãi cát và ghềnh đá vào buổi sáng hoặc chiều mát – đá trơn, đi giày bám.",
+              "Walk the beach and rocks in the morning or late afternoon – the rocks are slippery, so wear grippy shoes."
             ],
             [
               "Chỉ tắm ở khu có cứu hộ, chú ý cờ báo và dòng chảy xa bờ.",
@@ -9332,7 +9332,7 @@
           "hours": "all",
           "address": "Tân Thành, Hàm Thuận Nam",
           "cafe": {
-            "name": "Quán nước dừa đồi cát Hồng",
+            "name": "Quán nước dừa biển Kê Gà",
             "drink": [
               "Nước dừa, nước ép",
               "Coconut water, juice"
@@ -9645,8 +9645,8 @@
           ],
           "price": 0,
           "about": [
-            "Mộ Thầy Nại là di tích gắn với truyền thuyết về người thầy có công với cư dân đảo Phú Quý xưa, được người dân thờ phụng.",
-            "Thay Nai's tomb is a relic linked to the legend of a teacher who helped the island's early inhabitants and is still venerated by locals."
+            "Mộ Thầy Sài Nại (người dân quen gọi là Thầy Nại) ở thôn Đông Hải, xã Long Hải được người Phú Quý thờ phụng hàng trăm năm. Theo truyền thuyết, ông là thầy thuốc, thầy địa lý theo thuyền buôn đến đảo và từng giúp dân vượt qua dịch bệnh.",
+            "The tomb of Thay Sai Nai (\"Thay Nai\") in Dong Hai hamlet, Long Hai commune, has been venerated by Phu Quy people for centuries. Legend says he was a healer and geomancer who came on a trading ship and helped the islanders through an epidemic."
           ],
           "duration": [
             "30 phút",
@@ -9998,8 +9998,8 @@
           ],
           "price": 15000,
           "about": [
-            "Tháp Đôi là hai ngôi tháp Chăm đứng cạnh nhau ngay trong thành phố Quy Nhơn, xây khoảng thế kỷ 12, nổi bật với mái cong và hoa văn chạm khắc.",
-            "Twin Towers are two Cham towers standing side by side in Quy Nhon city, built around the 12th century, notable for their curved roofs and carvings."
+            "Tháp Đôi là hai ngôi tháp Chăm đứng cạnh nhau ngay trong thành phố Quy Nhơn, xây khoảng cuối thế kỷ 12 – đầu thế kỷ 13, nổi bật với mái cong và hoa văn chạm khắc.",
+            "Twin Towers are two Cham towers standing side by side in Quy Nhon city, built around the late 12th – early 13th century, notable for their curved roofs and carvings."
           ],
           "duration": [
             "30 – 45 phút",
@@ -10396,8 +10396,8 @@
             "Arrive before 5:30am for sunrise"
           ],
           "about": [
-            "Mũi Điện là điểm cực Đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất. Hải đăng Đại Lãnh do người Pháp xây cuối thế kỷ 19 đứng trên đỉnh mũi.",
-            "Mui Dien is the easternmost point of mainland Vietnam and the first to see sunrise. Dai Lanh lighthouse, built by the French in the late 19th century, crowns the cape."
+            "Mũi Điện là điểm cực Đông trên đất liền Việt Nam, nơi đón bình minh sớm nhất. Hải đăng Đại Lãnh do người Pháp xây từ năm 1890 đứng trên đỉnh mũi.",
+            "Mui Dien is the easternmost point of mainland Vietnam and the first to see sunrise. Dai Lanh lighthouse, built by the French from 1890, crowns the cape."
           ],
           "duration": [
             "2 – 3 giờ",
@@ -13306,8 +13306,8 @@
           ],
           "price": 0,
           "about": [
-            "Hải đăng Vũng Tàu do người Pháp xây trên đỉnh Núi Nhỏ đầu thế kỷ 20, từ đây nhìn bao quát cả thành phố, Bãi Trước và Bãi Sau.",
-            "Vung Tau lighthouse, built by the French on Small Mountain in the early 20th century, overlooks the whole city and both beaches."
+            "Hải đăng Vũng Tàu được người Pháp khởi công năm 1862 và xây lại ở vị trí hiện nay trên đỉnh Núi Nhỏ khoảng năm 1910 – 1913, từ đây nhìn bao quát cả thành phố, Bãi Trước và Bãi Sau.",
+            "Vung Tau lighthouse was begun by the French in 1862 and rebuilt at its present spot on Small Mountain around 1910 – 1913; overlooks the whole city and both beaches."
           ],
           "duration": [
             "45 phút – 1 giờ",
@@ -13319,8 +13319,8 @@
               "Ride or walk up the steep road."
             ],
             [
-              "Mua vé lên tháp (nếu mở cửa), leo cầu thang xoắn.",
-              "Buy a ticket to the tower if open and climb the spiral stairs."
+              "Ngắm tháp và toàn cảnh từ sân hải đăng; hỏi nhân viên nếu muốn lên tháp.",
+              "Enjoy the tower and views from the lighthouse grounds; ask staff if you want to go up."
             ],
             [
               "Chiều muộn ánh sáng đẹp cho ảnh toàn cảnh.",
@@ -13350,8 +13350,8 @@
           ],
           "price": 15000,
           "about": [
-            "Bạch Dinh là biệt thự trắng xây cuối thế kỷ 19 làm nơi nghỉ của Toàn quyền Đông Dương, về sau vua Thành Thái từng bị giam lỏng ở đây. Bên trong trưng bày đồ gốm cổ.",
-            "Bach Dinh (White Villa) was built in the late 19th century as the Governor-General's retreat; later Emperor Thanh Thai was held here under house arrest. Inside are antique ceramics."
+            "Bạch Dinh là biệt thự trắng do Toàn quyền Paul Doumer cho xây từ năm 1898 trên nền pháo đài Phước Thắng, làm nơi nghỉ của các Toàn quyền Đông Dương. Từ năm 1907, vua Thành Thái từng bị an trí (giam lỏng) ở đây. Bên trong trưng bày đồ gốm cổ.",
+            "Bach Dinh (White Villa) was begun in 1898 under Governor-General Paul Doumer on the site of Phuoc Thang fort, as a retreat for the governors-general; from 1907 Emperor Thanh Thai was held here under house arrest. Inside are antique ceramics."
           ],
           "duration": [
             "45 phút – 1 giờ",
@@ -18327,8 +18327,8 @@
               "Go to the foot of the hill and climb the steps (bring water)."
             ],
             [
-              "Có thể được lên tháp nếu nhân viên cho phép – làm theo hướng dẫn.",
-              "You may be allowed up the tower if the keepers permit – follow their instructions."
+              "Vào cửa thường miễn phí; hỏi người gác trước khi lên tháp – khoảng 72 bậc xoắn ốc, nhiều người cởi giày để giữ sạch bậc.",
+              "Entry is usually free; ask the keepers before climbing – about 72 spiral steps, and many visitors go barefoot to keep them clean."
             ],
             [
               "Xuống trước khi trời tối hẳn, mang đèn.",
@@ -18548,8 +18548,8 @@
             "Dress respectfully and keep quiet; avoid service times"
           ],
           "about": [
-            "Nhà thờ gỗ Kon Tum được các nhà truyền giáo Pháp xây đầu thế kỷ 20, kết hợp kiến trúc Roman với nhà sàn Ba Na, làm hoàn toàn bằng gỗ cà chít.",
-            "Kon Tum Wooden Church was built by French missionaries in the early 20th century, blending Romanesque style with Bahnar stilt houses, entirely from ca chit timber."
+            "Nhà thờ gỗ Kon Tum được các nhà truyền giáo Pháp xây từ năm 1913 tới 1918, kết hợp kiến trúc Roman với nhà sàn Ba Na, làm hoàn toàn bằng gỗ cà chít.",
+            "Kon Tum Wooden Church was built by French missionaries between 1913 and 1918, blending Romanesque style with Bahnar stilt houses, entirely from ca chit timber."
           ],
           "duration": [
             "30 – 45 phút",
@@ -18876,8 +18876,8 @@
           ],
           "price": 0,
           "about": [
-            "Toong Zơ Ri là hồ nước nhỏ giữa rừng Măng Đen, gắn với truyền thuyết của người Xơ Đăng, mặt hồ yên ả soi bóng cây rừng.",
-            "Toong Zo Ri is a small lake in the Mang Den forest linked to Xo Dang legend, its calm surface reflecting the trees."
+            "Toong Zơ Ri là một trong \"bảy hồ, ba thác\" của Măng Đen. Theo truyền thuyết người Mơ Nâm, các hồ mang tên những người con được cha cho xuống lập làng nơi đây. Mặt hồ giữa rừng yên ả, soi bóng cây.",
+            "Toong Zo Ri is one of Mang Den's \"seven lakes and three waterfalls\". In Mo Nam legend the lakes are named after the sons a father sent down to found villages here. Its calm surface in the forest mirrors the trees."
           ],
           "duration": [
             "30 – 45 phút",
