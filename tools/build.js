@@ -18,7 +18,7 @@ const path = require('path')
 const crypto = require('crypto')
 const esbuild = require('esbuild')
 const { ROOT, SITE_URL, SITE_VERIFICATION, WEB_ANALYTICS_TOKEN, loadBrowserScripts } = require('./lib')
-const { DEFAULT_THEME, logoSvg, pickText, sloganHtml } = require('./theme')
+const { DEFAULT_THEME, logoSvg, pickText, sloganHtml, countdownDates } = require('./theme')
 
 const PAGE_DIR = 'diem-den'
 const PLANNER_DIR = 'ke-hoach'
@@ -106,9 +106,10 @@ const DARK_THEME_SCRIPT = `<script>try{if(localStorage.getItem('selected-theme')
 const inlineJson = value => JSON.stringify(value).replace(/</g, '\\u003c')
 
 /*
- * Chạy ngay đầu <body> mọi trang (trước khi vẽ): chọn mùa theo ngày trên máy người xem
- * (?season=<mã> để xem thử, ?season=none để tắt), đặt window.SEASON + màu của mùa.
- * Mùa tắt (enabled: false) chỉ hiện khi xem thử. Mùa đứng trước được ưu tiên.
+ * Chạy ngay đầu <body> mọi trang (trước khi vẽ): chọn mùa theo ngày giờ Việt Nam (UTC+7 – khách ở nước ngoài
+ * thấy cùng mùa), đặt window.SEASON + màu của mùa. Thứ tự giống pickSeason (tools/theme.js):
+ * ?season=<mã> (xem thử; none = tắt) > seasonOverride còn hạn > mùa bật đầu tiên khớp ngày.
+ * Mùa tắt (enabled: false) chỉ hiện khi xem thử hoặc override. Mùa đứng trước được ưu tiên.
  * ?preview=site: trang quản trị xem trước bản nháp data/site.json (localStorage PREVIEW_SITE_KEY, dạng previewSiteData
  * trong admin/admin.js) – thay danh sách mùa và màu mặc định, homeSeasonScript thay nội dung trang chủ.
  */
@@ -120,16 +121,17 @@ function seasonList(seasons) {
         ...(s.theme ? { h: s.theme.hue, a: s.theme.accentHue } : {}),
     }))
 }
+const seasonOverride = o => (o ? { i: o.id, u: o.until } : null)
 function themeScript() {
-    return DARK_THEME_SCRIPT.replace('</script>', `\n(function(S,F){var r=document.documentElement,m,P,c=function(h,a){r.style.setProperty('--hue-color',h);` +
+    return DARK_THEME_SCRIPT.replace('</script>', `\n(function(S,F,O){var r=document.documentElement,m,P,c=function(h,a){r.style.setProperty('--hue-color',h);` +
         `r.style.setProperty('--accent-hue',a);if(m=document.querySelector('meta[name=theme-color]'))m.content='hsl('+h+', 64%, 22%)';` +
         `if(m=document.querySelector('link[rel=icon]'))m.href='data:image/svg+xml,'+encodeURIComponent(F.replace(/\\{h\\}/g,h).replace(/\\{a\\}/g,a))};` +
-        `try{P=/[?&]preview=site/.test(location.search)&&JSON.parse(localStorage.getItem(${inlineJson(PREVIEW_SITE_KEY)}))}catch(e){}if(P){window.PREVIEW_SITE=P;S=P.s;c(P.d.h,P.d.a)}` +
-        `var q=/[?&]season=([a-z0-9-]+)/.exec(location.search),n=new Date(),p=function(v){return(v<10?'0':'')+v},` +
-        `md=p(n.getMonth()+1)+'-'+p(n.getDate()),ymd=n.getFullYear()+'-'+md;for(var i=0;i<S.length;i++){var s=S[i];` +
-        `if(q?q[1]===s.i:!s.x&&(s.f.length>5?ymd>=s.f&&ymd<=s.t:s.f<=s.t?md>=s.f&&md<=s.t:md>=s.f||md<=s.t)){` +
+        `try{P=/[?&]preview=site/.test(location.search)&&JSON.parse(localStorage.getItem(${inlineJson(PREVIEW_SITE_KEY)}))}catch(e){}if(P){window.PREVIEW_SITE=P;S=P.s;O=P.o||null;c(P.d.h,P.d.a)}` +
+        `var q=/[?&]season=([a-z0-9-]+)/.exec(location.search),n=new Date(Date.now()+252e5),p=function(v){return(v<10?'0':'')+v},` +
+        `md=p(n.getUTCMonth()+1)+'-'+p(n.getUTCDate()),ymd=n.getUTCFullYear()+'-'+md,w=q?q[1]:O&&ymd<=O.u&&O.i;for(var i=0;i<S.length;i++){var s=S[i];` +
+        `if(w?w===s.i:!s.x&&(s.f.length>5?ymd>=s.f&&ymd<=s.t:s.f<=s.t?md>=s.f&&md<=s.t:md>=s.f||md<=s.t)){` +
         `window.SEASON=s.i;r.setAttribute('data-season',s.i);if(s.h!=null)c(s.h,s.a);return}}})(` +
-        `${inlineJson(seasonList(SITE_CONFIG.seasons))},${inlineJson(logoSvg('{h}', '{a}'))})</script>`)
+        `${inlineJson(seasonList(SITE_CONFIG.seasons))},${inlineJson(logoSvg('{h}', '{a}'))},${inlineJson(seasonOverride(SITE_CONFIG.seasonOverride))})</script>`)
 }
 
 /* Mọi trang: script màu theo mùa + màu thanh trình duyệt theo màu chủ đạo */
@@ -187,20 +189,32 @@ function homeSeasonScript(lang, site, siteRoot) {
             const file = hero.image[0]
             o.img = { wiki: hero.image.join('|'), src: site.wikiImg(file, 1920), srcset: site.wikiSrcset(file) || '', sm: site.wikiSrcset(file, 960) || '', sizes: site.imageSizes(1920), alt: pickText(hero.alt || SITE_CONFIG.hero.alt, lang) }
         }
+        if (hero.overlayOpacity != null) o.ov = hero.overlayOpacity
+        if (hero.textColor) o.tc = hero.textColor
         if (s.banner) {
             const link = s.banner.link || ''
             o.promo = { text: pickText(s.banner.text, lang), href: link && (link.startsWith('https://') ? link : langRoot + link), ext: link.startsWith('https://') }
-            if (s.banner.countdown) o.promo.cd = { date: s.banner.countdown.date, label: pickText(s.banner.countdown.label, lang) }
+            if (s.banner.textAfter) o.promo.after = pickText(s.banner.textAfter, lang)
+            const cd = s.banner.countdown
+            if (cd) {
+                o.promo.cd = { dates: countdownDates(SITE_CONFIG, cd), ...(cd.label ? { label: pickText(cd.label, lang) } : {}) }
+                if (cd.maxDays) o.promo.max = cd.maxDays
+            }
         }
         if (s.decor) o.decor = s.decor
         if (s.featured) Object.assign(o, { featured: s.featured, ft: sloganHtml(pickText(s.featuredTitle, lang)) })
+        if (s.featuredTours) o.tours = s.featuredTours
         seasons[s.id] = o
     }
     const T = COUNTDOWN_TEXT[lang] || COUNTDOWN_TEXT.en
-    /* Đếm ngược: số ngày từ hôm nay (máy người xem) tới ngày sự kiện; MM-DD → lần tới gần nhất; đã qua → ẩn */
-    const countdown = `function cd(c){var n=new Date();n.setHours(0,0,0,0);var t=new Date((c.date.length>5?c.date:n.getFullYear()+'-'+c.date)+'T00:00:00');` +
-        `if(c.date.length<=5&&t<n)t.setFullYear(t.getFullYear()+1);var d=Math.round((t-n)/864e5);if(d<0)return'';` +
-        `return(d?${inlineJson(T.left)}.replace('{n}',d):${inlineJson(T.today)}).replace('{label}',c.label)}`
+    /*
+     * Đếm ngược (giống daysToNext / bannerDaysText trong tools/theme.js): số ngày từ hôm nay (giờ Việt Nam) tới ngày gần nhất
+     * còn tới trong c.dates (MM-DD lặp mỗi năm); hết ngày → null. Chữ thông báo có {days}: còn 1..max ngày thì thay số,
+     * không thì dùng chữ "after" (không có thì ẩn thông báo). Có label → hiện thêm "Tết: còn N ngày".
+     */
+    const countdown = `function dd(L){var n=new Date(Date.now()+252e5),y=n.getUTCFullYear(),t=Date.UTC(y,n.getUTCMonth(),n.getUTCDate()),b=null;` +
+        `L.forEach(function(v){(v.length>5?[v]:[y+'-'+v,y+1+'-'+v]).forEach(function(w){var k=Math.round((Date.UTC(+w.slice(0,4),w.slice(5,7)-1,+w.slice(8,10))-t)/864e5);if(k>=0&&(b==null||k<b))b=k})});return b}` +
+        `function cd(c,d){return c.label&&d!=null?(d?${inlineJson(T.left)}.replace('{n}',d):${inlineJson(T.today)}).replace('{label}',c.label):''}`
     /* Hiệu ứng rơi nhẹ trên ảnh bìa: không hiện khi người xem bật giảm chuyển động hoặc đã tắt */
     const decor = `function decor(kind){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('vt-decor-off'))return}catch(x){}` +
         `var h=q('.home');if(!h)return;var box=document.createElement('div');box.className='decor decor--'+kind;box.setAttribute('aria-hidden','true');` +
@@ -211,10 +225,12 @@ function homeSeasonScript(lang, site, siteRoot) {
     return `<script>window.HOME_FEATURED=${inlineJson(SITE_CONFIG.featured)};` +
         `(function(H){var q=function(c){return document.querySelector(c)},e,P=window.PREVIEW_SITE,A=function(s){` +
         `if(s.sub)q('.home__data-subtitle').innerHTML=s.sub;if(s.title)q('.home__data-title').innerHTML=s.title;` +
+        `if((e=q('.home'))){if(s.ov!=null)e.style.setProperty('--hero-overlay',s.ov);if(s.tc)e.style.setProperty('--hero-text',s.tc)}` +
         `if(s.img&&(e=q('.home__img'))){var o=e.parentElement.querySelector('source');if(o){if(s.img.sm)o.srcset=s.img.sm;else o.remove()}e.setAttribute('data-wiki',s.img.wiki);e.alt=s.img.alt;if(s.img.srcset){e.sizes=s.img.sizes;e.srcset=s.img.srcset}else e.removeAttribute('srcset');e.src=s.img.src}};` +
         `if(P&&P.home){H=P.H;window.HOME_FEATURED=P.home.featured;A(P.home)}` +
         `var s=window.SEASON&&H[window.SEASON];if(P&&P.home)s=Object.assign({ft:P.home.ft},s);window.HOME_SEASON=s||null;if(!s)return;A(s);` +
-        `if(s.promo&&(e=q('#home-promo'))){e.querySelector('span').textContent=s.promo.text;var c=s.promo.cd&&cd(s.promo.cd),k=e.querySelector('.home__countdown');if(c&&k){k.textContent=c;k.hidden=false}` +
+        `var x=s.promo&&s.promo.text,d=s.promo&&s.promo.cd?dd(s.promo.cd.dates):null;if(x&&x.indexOf('{days}')>=0)x=d>0&&d<=(s.promo.max||120)?x.replace('{days}',d):s.promo.after;` +
+        `if(x&&(e=q('#home-promo'))){e.querySelector('span').textContent=x;var c=s.promo.cd&&cd(s.promo.cd,d),k=e.querySelector('.home__countdown');if(c&&k){k.textContent=c;k.hidden=false}` +
         `if(s.promo.href){e.href=s.promo.href;if(s.promo.ext){e.target='_blank';e.rel='noopener'}}else e.lastElementChild.remove();e.hidden=false}` +
         `if(s.decor)decor(s.decor);${countdown}${decor}` +
         `})(${inlineJson(seasons)})</script>`
@@ -522,7 +538,7 @@ function buildHome(template, lang, site) {
     html = setLangSwitch(html, lang, siteRoot, homePath)
         .replace(/<!-- build:grid -->[\s\S]*?<!-- \/build:grid -->/, `<!-- build:grid -->${cards}<!-- /build:grid -->`)
         .replace(/<!-- build:guides -->[\s\S]*?<!-- \/build:guides -->/, `<!-- build:guides -->${site.homeGuidesSection()}<!-- /build:guides -->`)
-        .replace(/<!-- build:tours -->[\s\S]*?<!-- \/build:tours -->/, `<!-- build:tours -->${site.homeToursSection()}<!-- /build:tours -->`)
+        .replace(/<!-- build:tours -->[\s\S]*?<!-- \/build:tours -->/, `<!-- build:tours -->${site.homeToursSection(SITE_CONFIG.seasons.flatMap(s => s.featuredTours || []))}<!-- /build:tours -->`)
         .replace(/<!-- build:eco -->[\s\S]*?<!-- \/build:eco -->/, `<!-- build:eco -->${site.homeEcoSection()}<!-- /build:eco -->`)
         .replace(/(<span id="dest-count">)\d+(<\/span>)/, `$1${site.DESTINATIONS.length}$2`)
         .replace(/(data-dest-count>)\d+/g, `$1${site.DESTINATIONS.length}`)

@@ -550,6 +550,38 @@ function seasonActive(season, iso) {
     const md = iso.slice(5, 10)
     return season.from <= season.to ? md >= season.from && md <= season.to : md >= season.from || md <= season.to
 }
+/* Bản sao tools/theme.js: hôm nay giờ Việt Nam (site chọn mùa theo giờ này) */
+const vnToday = (now = Date.now()) => new Date(now + 7 * 36e5).toISOString().slice(0, 10)
+const validDays = sea => DAY_RE.test(sea.from) && DAY_RE.test(sea.to) && sea.from.length === sea.to.length
+/*
+ * Mùa site đang hiện (giống pickSeason trong tools/theme.js): override còn hạn > mùa bật đầu tiên khớp ngày.
+ * Dùng cho cả dữ liệu đã lưu (seasonOverride) lẫn bản đang sửa (override.on) – trả { index, why } hoặc null.
+ */
+function liveSeason(seasons, override, today = vnToday()) {
+    const o = override && (override.on === undefined || override.on) && override.id && override.until >= today ? override : null
+    if (o) {
+        const index = seasons.findIndex(x => x.id === o.id)
+        if (index >= 0) return { index, why: 'override' }
+    }
+    const index = seasons.findIndex(x => x.enabled && validDays(x) && seasonActive(x, today))
+    return index >= 0 ? { index, why: 'date' } : null
+}
+/* Quý hiện tại và số ngày tới quý sau (giờ Việt Nam) */
+function quarterStatus(today = vnToday()) {
+    const y = Number(today.slice(0, 4)), q = Math.floor((Number(today.slice(5, 7)) - 1) / 3) + 1
+    const next = q === 4 ? `${y + 1}-01-01` : `${y}-${String(q * 3 + 1).padStart(2, '0')}-01`
+    return { q, next, days: Math.round((Date.parse(next) - Date.parse(today)) / 864e5) }
+}
+/* "tet: 2027-02-06, 2028-01-26" (mỗi dòng một sự kiện) ⇄ eventDates */
+const eventDatesText = map => Object.entries(map || {}).map(([k, v]) => `${k}: ${v.join(', ')}`).join('\n')
+function parseEventDates(text) {
+    const out = {}
+    String(text || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+        const [k, ...rest] = line.split(':')
+        out[k.trim()] = rest.join(':').split(',').map(x => x.trim()).filter(Boolean)
+    })
+    return out
+}
 
 const joinFiles = files => (files || []).join(' | ')
 const splitFiles = text => String(text || '').split('|').map(x => x.trim()).filter(Boolean)
@@ -562,17 +594,21 @@ function toEditableSite(site) {
         hero: { subtitle: langText(site.hero.subtitle), title: langText(site.hero.title), image: joinFiles(site.hero.image), alt: langText(site.hero.alt) },
         featured: [...site.featured],
         featuredTitle: langText(site.featuredTitle),
+        eventDates: eventDatesText(site.eventDates),
+        override: site.seasonOverride ? { on: true, note: '', ...site.seasonOverride } : { on: false, id: (site.seasons[0] || {}).id || '', until: '', note: '' },
         seasons: site.seasons.map(sea => {
             const hero = sea.hero || {}
             return {
                 id: sea.id, name: sea.name, enabled: sea.enabled, from: sea.from, to: sea.to,
                 useTheme: !!sea.theme, theme: { ...(sea.theme || site.theme) },
-                hero: { subtitle: langText(hero.subtitle), title: langText(hero.title), image: joinFiles(hero.image), alt: langText(hero.alt) },
-                banner: { text: langText(sea.banner && sea.banner.text), link: (sea.banner && sea.banner.link) || '' },
-                countdown: { date: (sea.banner && sea.banner.countdown && sea.banner.countdown.date) || '', label: langText(sea.banner && sea.banner.countdown && sea.banner.countdown.label) },
+                hero: { subtitle: langText(hero.subtitle), title: langText(hero.title), image: joinFiles(hero.image), alt: langText(hero.alt),
+                    overlayOpacity: hero.overlayOpacity != null ? String(hero.overlayOpacity) : '', textColor: hero.textColor || '' },
+                banner: { text: langText(sea.banner && sea.banner.text), textAfter: langText(sea.banner && sea.banner.textAfter), link: (sea.banner && sea.banner.link) || '' },
+                countdown: (cd => ({ date: cd.date || '', event: cd.event || '', maxDays: cd.maxDays ? String(cd.maxDays) : '', label: langText(cd.label) }))((sea.banner && sea.banner.countdown) || {}),
                 decor: sea.decor || '',
                 featured: [...(sea.featured || [])],
                 featuredTitle: langText(sea.featuredTitle),
+                featuredTours: [...(sea.featuredTours || [])],
             }
         }),
     }
@@ -580,8 +616,9 @@ function toEditableSite(site) {
 
 const newSeason = () => ({
     id: '', name: '', enabled: true, from: '', to: '', useTheme: false, theme: { ...DEFAULT_THEME },
-    hero: { subtitle: langText(), title: langText(), image: '', alt: langText() },
-    banner: { text: langText(), link: '' }, countdown: { date: '', label: langText() }, decor: '', featured: [], featuredTitle: langText(),
+    hero: { subtitle: langText(), title: langText(), image: '', alt: langText(), overlayOpacity: '', textColor: '' },
+    banner: { text: langText(), textAfter: langText(), link: '' }, countdown: { date: '', event: '', maxDays: '', label: langText() },
+    decor: '', featured: [], featuredTitle: langText(), featuredTours: [],
 })
 
 /* Chữ theo ngôn ngữ: bỏ ô trống; cả khối trống → undefined */
@@ -599,6 +636,8 @@ function fromEditableSite(e) {
         hero: { subtitle: cleanText(e.hero.subtitle), title: cleanText(e.hero.title), image: splitFiles(e.hero.image), alt: cleanText(e.hero.alt) },
         featured: e.featured,
         featuredTitle: cleanText(e.featuredTitle),
+        ...(String(e.eventDates || '').trim() ? { eventDates: parseEventDates(e.eventDates) } : {}),
+        ...(e.override.on ? { seasonOverride: { id: e.override.id, until: e.override.until.trim(), ...(e.override.note.trim() ? { note: e.override.note.trim() } : {}) } } : {}),
         seasons: e.seasons.map(sea => {
             const out = { id: sea.id.trim(), name: sea.name.trim(), enabled: !!sea.enabled, from: sea.from.trim(), to: sea.to.trim() }
             if (sea.useTheme) out.theme = { hue: Number(sea.theme.hue), accentHue: Number(sea.theme.accentHue) }
@@ -610,16 +649,28 @@ function fromEditableSite(e) {
                 const alt = cleanText(sea.hero.alt)
                 if (alt) hero.alt = alt
             }
+            if (String(sea.hero.overlayOpacity).trim()) hero.overlayOpacity = Number(sea.hero.overlayOpacity)
+            if (sea.hero.textColor) hero.textColor = sea.hero.textColor
             if (Object.keys(hero).length) out.hero = hero
             const text = cleanText(sea.banner.text)
             if (text) {
-                out.banner = sea.banner.link.trim() ? { text, link: sea.banner.link.trim() } : { text }
-                if (sea.countdown.date.trim()) out.banner.countdown = { date: sea.countdown.date.trim(), label: cleanText(sea.countdown.label) }
+                out.banner = { text }
+                const after = cleanText(sea.banner.textAfter)
+                if (after) out.banner.textAfter = after
+                if (sea.banner.link.trim()) out.banner.link = sea.banner.link.trim()
+                const cd = sea.countdown
+                if (cd.event || cd.date.trim()) {
+                    out.banner.countdown = cd.event ? { event: cd.event } : { date: cd.date.trim() }
+                    const label = cleanText(cd.label)
+                    if (label) out.banner.countdown.label = label
+                    if (String(cd.maxDays).trim()) out.banner.countdown.maxDays = Number(cd.maxDays)
+                }
             }
             if (sea.featured.length) {
                 out.featured = sea.featured
                 out.featuredTitle = cleanText(sea.featuredTitle)
             }
+            if (sea.featuredTours.length) out.featuredTours = sea.featuredTours
             if (sea.decor) out.decor = sea.decor
             return out
         }),
@@ -666,20 +717,38 @@ function validateSite(site) {
             for (const k of ['subtitle', 'title', 'alt']) if (sea.hero[k]) text(`${w} – ${k === 'alt' ? 'mô tả ảnh' : k === 'title' ? 'slogan' : 'dòng chữ nhỏ'}`, sea.hero[k])
             if (sea.hero.image) images(w, sea.hero.image)
         }
+        if (sea.hero && sea.hero.overlayOpacity != null && !(sea.hero.overlayOpacity >= 0.3 && sea.hero.overlayOpacity <= 0.7)) e.push(`${w}: độ đậm lớp phủ trong khoảng 0.3 – 0.7`)
         if (sea.banner) {
             text(`${w} – thông báo`, sea.banner.text)
+            const hasDays = Object.values(sea.banner.text || {}).some(t => t.includes('{days}'))
+            const cd = sea.banner.countdown
+            if (hasDays && !cd) e.push(`${w}: thông báo có {days} thì cần chọn đếm ngược (ngày hoặc sự kiện)`)
+            if (cd && !hasDays && !cd.label) e.push(`${w}: nhập tên sự kiện đếm ngược, hoặc đặt {days} vào chữ thông báo`)
+            if (sea.banner.textAfter && !hasDays) e.push(`${w}: chữ thay thế chỉ dùng khi thông báo có {days}`)
+            if (sea.banner.textAfter) text(`${w} – chữ thay thế`, sea.banner.textAfter)
+            if (cd && cd.event && !(site.eventDates || {})[cd.event]) e.push(`${w}: sự kiện "${cd.event}" chưa có trong Ngày sự kiện (tab Mặc định)`)
+            if (cd && cd.maxDays != null && !(Number.isInteger(cd.maxDays) && cd.maxDays >= 1 && cd.maxDays <= 366)) e.push(`${w}: số ngày tối đa là số nguyên 1 – 366`)
             if (sea.banner.link && !LINK_RE.test(sea.banner.link)) e.push(`${w}: liên kết thông báo phải dạng diem-den/<mã>/index.html, thang/9/index.html… hoặc https://…`)
-            if (sea.banner.countdown) {
-                if (!DAY_RE.test(sea.banner.countdown.date)) e.push(`${w}: ngày đếm ngược dạng MM-DD hoặc YYYY-MM-DD`)
-                text(`${w} – tên sự kiện đếm ngược`, sea.banner.countdown.label, true)
-            }
+            if (cd && cd.date !== undefined && !DAY_RE.test(cd.date)) e.push(`${w}: ngày đếm ngược dạng MM-DD hoặc YYYY-MM-DD`)
+            if (cd && cd.label) text(`${w} – tên sự kiện đếm ngược`, cd.label)
         }
         if (sea.featured) {
             featured(w, sea.featured)
             text(`${w} – tiêu đề mục nổi bật`, sea.featuredTitle, true)
             sea.featured.filter(id => !ids.has(id)).forEach(id => e.push(`${w}: điểm đến ${id} không tồn tại`))
         }
+        if (sea.featuredTours && sea.featuredTours.length > 6) e.push(`${w}: chọn tối đa 6 tour nổi bật`)
     })
+    for (const [k, list] of Object.entries(site.eventDates || {})) {
+        if (!ID_RE.test(k)) e.push(`Ngày sự kiện: mã "${k}" chỉ gồm chữ thường không dấu, số, gạch nối`)
+        if (!list.length) e.push(`Ngày sự kiện ${k}: chưa có ngày`)
+        list.filter(d => !DAY_RE.test(d)).forEach(d => e.push(`Ngày sự kiện ${k}: "${d}" phải dạng YYYY-MM-DD hoặc MM-DD`))
+    }
+    if (site.seasonOverride) {
+        if (!site.seasons.some(x => x.id === site.seasonOverride.id)) e.push('Override: chọn một mùa có thật')
+        if (!/^20\d{2}-\d{2}-\d{2}$/.test(site.seasonOverride.until)) e.push('Override: nhập ngày kết thúc dạng YYYY-MM-DD')
+        else if (site.seasonOverride.until < vnToday()) e.push('Override: ngày kết thúc đã qua – override sẽ không có tác dụng')
+    }
     return e
 }
 
@@ -934,10 +1003,9 @@ const LINK_HELP = 'Trang trong site, vd. <code>diem-den/mu-cang-chai/index.html<
 
 /* Mùa đang chạy hôm nay che những phần nào của nội dung mặc định (màu, slogan, ảnh bìa…) */
 function seasonOverrideNotice() {
-    const today = new Date().toISOString().slice(0, 10)
-    const i = state.bundle.site.seasons.findIndex(sea => sea.enabled && DAY_RE.test(sea.from) && DAY_RE.test(sea.to)
-        && sea.from.length === sea.to.length && seasonActive(sea, today))
-    if (i < 0) return ''
+    const live = liveSeason(state.bundle.site.seasons, state.bundle.site.override)
+    if (!live) return ''
+    const i = live.index
     const sea = state.bundle.site.seasons[i]
     const filled = v => (typeof v === 'string' ? v.trim() : v && Object.values(v).some(x => String(x || '').trim()))
     const parts = [
@@ -949,16 +1017,60 @@ function seasonOverrideNotice() {
         filled(sea.featuredTitle) && 'tiêu đề mục nổi bật',
     ].filter(Boolean)
     if (!parts.length) return ''
-    return `<div class="notice notice--warn"><span><b>Mùa "${esc(sea.name || sea.id)}" đang chạy hôm nay (${esc(sea.from)} → ${esc(sea.to)})</b>
+    return `<div class="notice notice--warn"><span><b>Mùa "${esc(sea.name || sea.id)}" đang chạy hôm nay (${live.why === 'override' ? 'do override' : `${esc(sea.from)} → ${esc(sea.to)}`})</b>
         nên site đang hiện <b>${parts.join(', ')}</b> của mùa này, không phải phần mặc định bên dưới.
         Sửa ở đây chỉ thấy khi hết mùa – muốn đổi ngay thì sửa trong tab của mùa (hoặc bỏ phần đó / tắt mùa).</span>
         <button type="button" class="btn btn--ghost btn--sm" data-tab="s${i}">Sửa mùa "${esc(sea.name || sea.id)}"</button>
         <a href="${SITE_URL}?season=none" target="_blank" rel="noopener">Xem bản mặc định trên site ↗</a></div>`
 }
 
+/* Trạng thái: mùa đang hiện, lý do, quý hiện tại và số ngày tới quý sau (giờ Việt Nam) */
+function seasonStatus() {
+    const site = state.bundle.site
+    const today = vnToday()
+    const live = liveSeason(site.seasons, site.override, today)
+    const sea = live && site.seasons[live.index]
+    const { q, next, days } = quarterStatus(today)
+    const fmt = iso => iso.split('-').reverse().join('/')
+    const why = !live ? 'không mùa nào khớp ngày – đang dùng nội dung mặc định'
+        : live.why === 'override' ? `do override tới hết ${fmt(site.override.until)}`
+        : `theo ngày (${esc(sea.from)} → ${esc(sea.to)})`
+    return `<div class="season-status">
+        <div><span class="muted small">Hôm nay (giờ Việt Nam)</span><b>${fmt(today)} · Quý ${q}</b></div>
+        <div><span class="muted small">Site đang hiện</span><b>${live ? `● ${esc(sea.name || sea.id)}` : 'Mặc định'}</b><span class="muted small">${why}</span></div>
+        <div><span class="muted small">Sang quý ${q === 4 ? 1 : q + 1}</span><b>còn ${days} ngày</b><span class="muted small">từ ${fmt(next)}</span></div>
+    </div>`
+}
+
+/* Override: ép cả site hiện một mùa tới ngày kết thúc (tự hết hạn) */
+function overrideFields() {
+    const o = state.bundle.site.override
+    const options = Object.fromEntries(state.bundle.site.seasons.map(x => [x.id, x.name || x.id || 'Mùa mới']))
+    const expired = o.on && o.until && o.until < vnToday()
+    return [
+        { type: 'html', html: `<h3>Override</h3><p class="muted small">Ép cả site hiện một mùa, bỏ qua ngày của mùa – vd. chạy chiến dịch Tết sớm. Override tự hết hạn sau ngày kết thúc để không quên tắt. Có hiệu lực sau khi merge PR.</p>` },
+        { type: 'group', cols: 3, fields: [
+            { type: 'select', path: ['site', 'override', 'id'], label: 'Mùa', options },
+            { type: 'text', path: ['site', 'override', 'until'], label: 'Tới hết ngày', placeholder: 'YYYY-MM-DD' },
+            { type: 'text', path: ['site', 'override', 'note'], label: 'Lý do (chỉ hiện ở đây)', placeholder: 'vd. Chạy chiến dịch Tết sớm' },
+        ] },
+        { type: 'html', html: `<div class="toolbar">
+            <span class="badge ${o.on && !expired ? 'badge--ok' : 'badge--miss'}">${o.on ? (expired ? 'Override đã hết hạn' : 'Override đang bật') : 'Không override'}</span>
+            <button type="button" class="btn btn--sm" data-override="on"${o.on ? ' disabled' : ''}>Kích hoạt override</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-override="off"${o.on ? '' : ' disabled'}>Xóa override</button>
+        </div>` },
+    ]
+}
+
 function siteGeneralFields() {
     return [
+        { type: 'html', html: seasonStatus() },
         { type: 'html', html: seasonOverrideNotice() },
+        ...overrideFields(),
+        { type: 'html', html: '<h3>Ngày sự kiện (cho đếm ngược {days})</h3>' },
+        { type: 'textarea', path: ['site', 'eventDates'], label: 'Mỗi dòng một sự kiện: mã: ngày, ngày…', rows: 3,
+            help: 'vd. <code>tet: 2027-02-06, 2028-01-26</code> (Tết âm lịch ghi từng năm – đối chiếu lịch âm chính thức) hoặc <code>quoc-khanh: 09-02</code> (lặp mỗi năm). Mùa chọn sự kiện ở mục Đếm ngược; site tự lấy lần gần nhất.' },
+        { type: 'html', html: '<h3>Nội dung mặc định</h3>' },
         { type: 'html', html: '<p class="muted small">Áp dụng khi không có mùa nào đang chạy. Mỗi mùa (tab bên cạnh) có thể đổi màu, slogan, ảnh bìa, thêm dải thông báo và danh sách điểm đến nổi bật trong khoảng ngày của nó – site tự đổi theo ngày, không cần build lại.</p>' },
         { type: 'theme', path: ['site', 'theme'], label: 'Màu giao diện' },
         { type: 'langtext', path: ['site', 'hero', 'subtitle'], label: 'Dòng chữ nhỏ trên slogan' },
@@ -973,12 +1085,14 @@ function siteGeneralFields() {
 function seasonFields(i) {
     const sea = state.bundle.site.seasons[i]
     const n = state.bundle.site.seasons.length
-    const today = new Date().toISOString().slice(0, 10)
-    const live = DAY_RE.test(sea.from) && DAY_RE.test(sea.to) && sea.from.length === sea.to.length && sea.enabled && seasonActive(sea, today)
+    const current = liveSeason(state.bundle.site.seasons, state.bundle.site.override)
+    const live = !!current && current.index === i
     const base = ['site', 'seasons', i]
+    const events = Object.keys(parseEventDates(state.bundle.site.eventDates))
+    const tourOptions = Object.fromEntries(state.data.tours.tours.map(x => [x.id, x.name[0]]))
     return [
         { type: 'html', html: `<div class="toolbar">
-                <span class="badge ${live ? 'badge--ok' : 'badge--miss'}">${live ? 'Đang chạy hôm nay' : sea.enabled ? 'Chưa tới / đã qua' : 'Đang tắt'}</span>
+                <span class="badge ${live ? 'badge--ok' : 'badge--miss'}">${live ? (current.why === 'override' ? 'Đang chạy (override)' : 'Đang chạy hôm nay') : sea.enabled ? 'Chưa tới / đã qua' : 'Đang tắt'}</span>
                 ${ID_RE.test(sea.id) ? `<a href="${SITE_URL}?season=${sea.id}" target="_blank" rel="noopener">Xem thử trên site ↗</a><span class="muted small">(mùa mới / thay đổi chỉ thấy sau khi merge PR)</span>` : ''}
                 <span style="margin-left:auto"></span>
                 <button type="button" class="icon-btn" data-season-op="up" data-index="${i}"${i === 0 ? ' disabled' : ''} title="Ưu tiên hơn">↑ Ưu tiên</button>
@@ -1003,13 +1117,23 @@ function seasonFields(i) {
         { type: 'langtext', path: [...base, 'hero', 'title'], label: 'Slogan', multiline: true, help: SLOGAN_HELP },
         { type: 'image', path: [...base, 'hero', 'image'], label: 'Ảnh bìa (để trống = ảnh mặc định)', multi: true },
         { type: 'langtext', path: [...base, 'hero', 'alt'], label: 'Mô tả ảnh bìa' },
-        { type: 'langtext', path: [...base, 'banner', 'text'], label: 'Dải thông báo trên slogan (để trống = không hiện)' },
+        { type: 'group', fields: [
+            { type: 'select', path: [...base, 'hero', 'overlayOpacity'], label: 'Lớp phủ tối trên ảnh bìa', options: { '': 'Mặc định (0.45)', 0.3: '0.3 – nhạt', 0.4: '0.4', 0.45: '0.45', 0.5: '0.5', 0.55: '0.55', 0.6: '0.6', 0.7: '0.7 – đậm' }, help: 'Ảnh sáng (biển, tuyết) nên đậm hơn để chữ trắng dễ đọc.' },
+            { type: 'select', path: [...base, 'hero', 'textColor'], label: 'Màu chữ trên ảnh bìa', options: { '': 'Trắng (mặc định)', '#ffffff': 'Trắng', '#fff4d6': 'Trắng kem' } },
+        ] },
+        { type: 'langtext', path: [...base, 'banner', 'text'], label: 'Dải thông báo trên slogan (để trống = không hiện)', help: 'Viết <code>{days}</code> để chèn số ngày tới ngày đếm ngược, vd. <code>Còn {days} ngày đến Tết</code>.' },
+        { type: 'langtext', path: [...base, 'banner', 'textAfter'], label: 'Chữ thay thế khi {days} không dùng được (đã qua / còn quá xa)', help: 'Để trống = ẩn dải thông báo lúc đó.' },
         { type: 'text', path: [...base, 'banner', 'link'], label: 'Liên kết của thông báo', list: 'link-list', help: LINK_HELP },
-        { type: 'text', path: [...base, 'countdown', 'date'], label: 'Đếm ngược tới ngày (tùy chọn)', placeholder: 'vd. 2027-02-06 hoặc 12-25', help: 'Hiện "Tên sự kiện: còn N ngày" cạnh dải thông báo (cần có thông báo); tự ẩn khi đã qua ngày.' },
-        { type: 'langtext', path: [...base, 'countdown', 'label'], label: 'Tên sự kiện đếm ngược', help: 'vd. Tết Đinh Mùi / Lunar New Year' },
+        { type: 'group', cols: 3, fields: [
+            { type: 'select', path: [...base, 'countdown', 'event'], label: 'Đếm ngược tới sự kiện', options: { '': '— Không / theo ngày bên cạnh —', ...Object.fromEntries(events.map(k => [k, k])) }, rerender: true, help: 'Danh sách ở tab Mặc định → Ngày sự kiện.' },
+            ...(sea.countdown.event ? [] : [{ type: 'text', path: [...base, 'countdown', 'date'], label: 'hoặc tới ngày', placeholder: 'vd. 2027-02-06 hoặc 12-25' }]),
+            { type: 'text', path: [...base, 'countdown', 'maxDays'], label: 'Chỉ đếm khi còn ≤ (ngày)', placeholder: '120', help: 'Xa hơn thì dùng chữ thay thế.' },
+        ] },
+        { type: 'langtext', path: [...base, 'countdown', 'label'], label: 'Tên sự kiện (hiện "Tên: còn N ngày" cạnh thông báo – để trống nếu đã dùng {days})', help: 'vd. Tết Đinh Mùi / Lunar New Year' },
         { type: 'select', path: [...base, 'decor'], label: 'Hiệu ứng trang trí trên ảnh bìa', options: { '': 'Không có', 'hoa-dao': '🌸 Hoa đào rơi', 'hoa-mai': '🌼 Hoa mai rơi', 'la-vang': '🍂 Lá vàng rơi', tuyet: '❄ Tuyết rơi' }, help: 'Người xem tắt được; không hiện khi họ bật chế độ giảm chuyển động.' },
         { type: 'checks', path: [...base, 'featured'], label: 'Điểm đến nổi bật trong mùa (3 – 12, để trống = mặc định)', options: destOptions() },
         { type: 'langtext', path: [...base, 'featuredTitle'], label: 'Tiêu đề mục nổi bật trong mùa', multiline: true, rows: 2 },
+        { type: 'checks', path: [...base, 'featuredTours'], label: 'Tour đưa lên đầu mục Tour & combo (tối đa 6, theo thứ tự tích chọn)', options: tourOptions },
     ]
 }
 
@@ -1027,9 +1151,9 @@ function currentTabs() {
 
 function siteTabs() {
     const tabs = { general: { label: 'Mặc định', fields: siteGeneralFields } }
-    const today = new Date().toISOString().slice(0, 10)
+    const current = liveSeason(state.bundle.site.seasons, state.bundle.site.override)
     state.bundle.site.seasons.forEach((sea, i) => {
-        const live = sea.enabled && DAY_RE.test(sea.from) && DAY_RE.test(sea.to) && sea.from.length === sea.to.length && seasonActive(sea, today)
+        const live = !!current && current.index === i
         tabs[`s${i}`] = { label: `${live ? '● ' : ''}${sea.name || 'Mùa mới'}`, fields: () => seasonFields(i) }
     })
     return tabs
@@ -2842,8 +2966,9 @@ function healthChips(h, { ok = true } = {}) {
     ].join('')
 }
 
-function activeSeason(today = new Date().toISOString().slice(0, 10)) {
-    return state.data.site.seasons.find(s => s.enabled && seasonActive(s, today)) || null
+function activeSeason(today = vnToday()) {
+    const live = liveSeason(state.data.site.seasons, state.data.site.seasonOverride, today)
+    return live ? state.data.site.seasons[live.index] : null
 }
 
 /* Mùa sắp tới gần nhất (trong 365 ngày) */
@@ -2851,8 +2976,8 @@ function nextSeason() {
     const day = new Date()
     for (let i = 1; i <= 365; i++) {
         day.setDate(day.getDate() + 1)
-        const iso = day.toISOString().slice(0, 10)
-        const s = state.data.site.seasons.find(x => x.enabled && seasonActive(x, iso))
+        const iso = vnToday(day.getTime())
+        const s = activeSeason(iso)
         if (s && s !== activeSeason()) return { season: s, from: iso, days: i }
     }
     return null
@@ -3777,18 +3902,27 @@ function previewSiteData(site) {
         if (hero.subtitle) o.sub = esc(vi(hero.subtitle))
         if (hero.title) o.title = sloganHtml(vi(hero.title))
         if (hero.image) o.img = heroImg(hero.image, vi(hero.alt || site.hero.alt))
+        if (hero.overlayOpacity != null) o.ov = hero.overlayOpacity
+        if (hero.textColor) o.tc = hero.textColor
         if (sea.banner) {
             const link = sea.banner.link || ''
             o.promo = { text: vi(sea.banner.text), href: link, ext: link.startsWith('https://') }
-            if (sea.banner.countdown) o.promo.cd = { date: sea.banner.countdown.date, label: vi(sea.banner.countdown.label) }
+            if (sea.banner.textAfter) o.promo.after = vi(sea.banner.textAfter)
+            const cd = sea.banner.countdown
+            if (cd) {
+                o.promo.cd = { dates: cd.event ? (site.eventDates || {})[cd.event] || [] : [cd.date], ...(cd.label ? { label: vi(cd.label) } : {}) }
+                if (cd.maxDays) o.promo.max = cd.maxDays
+            }
         }
         if (sea.decor) o.decor = sea.decor
         if (sea.featured) Object.assign(o, { featured: sea.featured, ft: sloganHtml(vi(sea.featuredTitle)) })
+        if (sea.featuredTours) o.tours = sea.featuredTours
         H[sea.id] = o
     })
     return {
         s: site.seasons.map(sea => ({ i: sea.id, f: sea.from, t: sea.to, ...(sea.enabled ? {} : { x: 1 }), ...(sea.theme ? { h: sea.theme.hue, a: sea.theme.accentHue } : {}) })),
         d: { h: site.theme.hue, a: site.theme.accentHue },
+        o: site.seasonOverride ? { i: site.seasonOverride.id, u: site.seasonOverride.until } : null,
         home: { sub: esc(vi(site.hero.subtitle)), title: sloganHtml(vi(site.hero.title)), img: site.hero.image.length ? heroImg(site.hero.image, vi(site.hero.alt)) : null, ft: sloganHtml(vi(site.featuredTitle)), featured: site.featured },
         H,
     }
@@ -3802,8 +3936,8 @@ function openSitePreview() {
         toast('Trình duyệt chặn lưu dữ liệu tạm – không xem trước được.', 5000, 'error')
         return
     }
-    const today = new Date().toISOString().slice(0, 10)
-    const active = site.seasons.find(sea => sea.enabled && seasonActive(sea, today))
+    const live = liveSeason(site.seasons, site.seasonOverride)
+    const active = live && site.seasons[live.index]
     const url = season => `../index.html?preview=site${season ? `&season=${encodeURIComponent(season)}` : ''}`
     openModal(`
         <div class="modal__head"><h2 id="modal-title">Xem trước trang chủ</h2>
@@ -4124,6 +4258,19 @@ document.addEventListener('click', async e => {
             const j = itemOp.dataset.itemOp === 'up' ? i - 1 : i + 1
             ;[list[i], list[j]] = [list[j], list[i]]
             state.tab = `${items.prefix}${j}`
+        }
+        markDirty()
+        renderEditor()
+        return
+    }
+    const overrideBtn = t.closest('[data-override]')
+    if (overrideBtn && state.mode === 'site') {
+        const o = state.bundle.site.override
+        o.on = overrideBtn.dataset.override === 'on'
+        if (o.on && !o.until) {
+            /* Mặc định: tới hết ngày cuối của mùa (nếu mùa có năm), không thì 7 ngày */
+            const sea = state.bundle.site.seasons.find(x => x.id === o.id)
+            o.until = sea && sea.to.length > 5 && sea.to >= vnToday() ? sea.to : vnToday(Date.now() + 7 * 864e5)
         }
         markDirty()
         renderEditor()

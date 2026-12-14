@@ -418,11 +418,27 @@ Sửa hoặc thêm điểm đến ngay trên trình duyệt, không cần cài g
   chặn màu không đủ tương phản WCAG AA), slogan / dòng chữ nhỏ / ảnh bìa trang chủ theo 5 ngôn ngữ, danh sách điểm đến nổi bật.
   Thêm **mùa / chiến dịch** (Tết, hè biển, lúa chín…): khoảng ngày `MM-DD` lặp hằng năm hoặc `YYYY-MM-DD` một lần;
   trong khoảng đó site tự đổi màu mọi trang, slogan, ảnh bìa, dải thông báo có liên kết và mục nổi bật –
-  chọn theo ngày trên máy người xem nên không cần build lại. Xem thử bất kỳ mùa nào: `/?season=<mã>` (`?season=none` = mặc định).
+  chọn theo ngày **giờ Việt Nam** (UTC+7 – khách ở nước ngoài thấy cùng mùa) nên không cần build lại. Xem thử bất kỳ mùa nào: `/?season=<mã>` (`?season=none` = mặc định).
   **👁 Xem trước trang chủ** dựng trang chủ từ bản đang sửa (chưa tạo PR): `index.html?preview=site` đọc bản nháp trong
   localStorage của trình duyệt quản trị. Thanh **độ tương phản** cập nhật khi kéo màu, khuyên ≥ 5:1 và gợi ý màu gần nhất đạt chuẩn.
   Mỗi mùa có thể thêm **đếm ngược** trong dải thông báo ("Tết Đinh Mùi: còn 12 ngày") và **hiệu ứng trang trí** trên ảnh bìa
   (hoa đào / hoa mai / lá vàng / tuyết rơi – người xem tắt được, tự tắt khi bật giảm chuyển động).
+  **Theme theo quý**: 4 mùa `q1-tet-xuan`, `q2-he-bien`, `q3-mua-vang-nui`, `q4-thu-dong-le-hoi` (01-01 → 12-31, nối liền)
+  đứng **cuối** danh sách làm lớp nền; mùa sự kiện (Tết, lúa chín…) đứng trước nên được ưu tiên khi trùng ngày.
+  Thứ tự chọn: `?season=` > **override** > mùa bật đầu tiên khớp ngày > mặc định (`pickSeason` trong `tools/theme.js`,
+  cùng logic với script đầu `<body>` trong `tools/build.js` và `liveSeason` trong `admin/admin.js`).
+  - **Override** (`seasonOverride: { id, until }`, nút Kích hoạt / Xóa override ở tab Mặc định): ép cả site hiện một mùa
+    tới hết ngày `until`, rồi tự hết hạn. Tab Mặc định có ô trạng thái: hôm nay, mùa đang hiện và vì sao, số ngày tới quý sau.
+  - **Đếm ngày `{days}`**: viết `{days}` trong chữ thông báo + chọn đếm ngược tới một sự kiện trong `eventDates`
+    (Tết âm lịch ghi từng năm `YYYY-MM-DD` – **thêm năm mới trước khi hết danh sách**; ngày cố định `MM-DD` lặp mỗi năm).
+    Chỉ thay số khi còn 1 – `maxDays` ngày; ngoài khoảng đó hiện `textAfter` (không có thì ẩn thông báo).
+  - Mỗi mùa còn có **lớp phủ tối** trên ảnh bìa (`overlayOpacity` 0.3 – 0.7), **màu chữ** (trắng / trắng kem) và
+    **tour nổi bật** (`featuredTours`, tối đa 6 – đưa lên đầu mục Tour & combo của trang chủ).
+  - Thẻ `<title>` / meta description **không** đổi theo mùa (trang tĩnh, Google đọc bản build). Muốn đổi phải thêm
+    Worker sửa HTML ở edge (`HTMLRewriter`, `run_worker_first` cho trang chủ) – chưa làm.
+  - Mùa sự kiện mới (30/4, 2/9, Black Friday…): thêm mùa `YYYY-MM-DD` một lần, kéo lên trên các quý; chạy xong để đó hoặc tắt.
+  - Lỗi hay gặp: mùa sự kiện đặt sau các quý sẽ không bao giờ chạy (quý đã phủ mọi ngày); override hết hạn thì im lặng
+    quay về theo ngày; thiếu ngày Tết năm sau thì `{days}` của Q1/Q4 chuyển sang chữ thay thế.
 - Mã nguồn: `admin/` (HTML/CSS/JS thuần, `robots.txt` chặn lập chỉ mục). Chuỗi giao diện (`data/i18n/*.json`) vẫn sửa trong repo.
 
 ## Thêm điểm đến mới

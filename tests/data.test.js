@@ -800,6 +800,59 @@ test('không file nào còn sót dấu xung đột merge; sw.js và trang quản
     assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /Disallow: \/admin\//, 'robots.txt phải chặn /admin/')
 })
 
+test('mùa theo quý: chọn mùa (giờ Việt Nam, override, năm nhuận, ranh giới quý), đếm ngày tới Tết, chữ {days}', () => {
+    const { vnToday, daysBetween, pickSeason, countdownDates, daysToNext, bannerDaysText } = require('../tools/theme')
+    const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'))
+    const Q = (id, from, to) => ({ id, from, to, enabled: true })
+    const cfg = {
+        eventDates: { tet: ['2027-02-06', '2028-01-26'], 'le-30-4': ['04-30'] },
+        seasons: [Q('tet-2027', '2027-01-25', '2027-02-14'), Q('lua-chin', '09-01', '10-20'),
+            Q('q1', '01-01', '03-31'), Q('q2', '04-01', '06-30'), Q('q3', '07-01', '09-30'), Q('q4', '10-01', '12-31')],
+    }
+    const pick = (iso, p) => (pickSeason(cfg, iso, p) || {}).id || null
+    assert.equal(pick('2027-03-31'), 'q1')
+    assert.equal(pick('2027-04-01'), 'q2')
+    assert.equal(pick('2028-02-29'), 'q1')
+    assert.equal(pick('2026-12-31'), 'q4')
+    assert.equal(pick('2027-02-06'), 'tet-2027', 'sự kiện đứng trước được ưu tiên hơn quý')
+    assert.equal(pick('2027-09-30'), 'lua-chin')
+    assert.equal(pick('2027-10-21'), 'q4')
+    /* Override tự hết hạn; ?season= vẫn ưu tiên hơn */
+    cfg.seasonOverride = { id: 'q2', until: '2027-01-05' }
+    assert.equal(pick('2027-01-05'), 'q2')
+    assert.equal(pick('2027-01-06'), 'q1')
+    assert.equal(pick('2027-01-05', 'q3'), 'q3')
+    assert.equal(pick('2027-01-05', 'none'), null)
+    delete cfg.seasonOverride
+    assert.equal(daysBetween('2028-02-28', '2028-03-01'), 2)
+    assert.equal(daysBetween('2027-02-28', '2027-03-01'), 1)
+    assert.equal(vnToday(Date.parse('2026-12-31T17:30:00Z')), '2027-01-01', 'giờ Việt Nam, không theo máy người xem')
+    /* Đếm ngày: Tết lấy lần gần nhất; MM-DD lặp mỗi năm; hết ngày → null */
+    const tet = countdownDates(cfg, { event: 'tet' })
+    assert.equal(daysToNext(tet, '2026-12-14'), 54)
+    assert.equal(daysToNext(tet, '2027-02-07'), daysBetween('2027-02-07', '2028-01-26'))
+    assert.equal(daysToNext(tet, '2028-02-01'), null)
+    assert.equal(daysToNext(countdownDates(cfg, { event: 'le-30-4' }), '2027-05-01'), daysBetween('2027-05-01', '2028-04-30'))
+    assert.equal(bannerDaysText('Còn {days} ngày đến Tết', 'Du xuân', 128, 150), 'Còn 128 ngày đến Tết')
+    assert.equal(bannerDaysText('Còn {days} ngày đến Tết', 'Du xuân', 0, 150), 'Du xuân', 'đúng ngày thì dùng chữ thay thế')
+    assert.equal(bannerDaysText('Còn {days} ngày đến Tết', 'Du xuân', 340, 60), 'Du xuân', 'còn quá xa thì dùng chữ thay thế')
+    assert.equal(bannerDaysText('Còn {days} ngày', undefined, null), null, 'không có chữ thay thế thì ẩn')
+    assert.equal(bannerDaysText('Không đếm', 'x', null), 'Không đếm')
+
+    /* Dữ liệu thật: 4 quý nối liền nhau phủ cả năm, mỗi quý có chữ thay thế để không bao giờ hiện số ngày âm hoặc quá xa */
+    const quarters = site.seasons.filter(s => /^q[1-4]-/.test(s.id))
+    assert.deepEqual(quarters.map(s => [s.from, s.to]), [['01-01', '03-31'], ['04-01', '06-30'], ['07-01', '09-30'], ['10-01', '12-31']])
+    quarters.forEach(s => assert.ok(s.banner.textAfter && s.banner.countdown.maxDays, `${s.id}: cần textAfter và maxDays`))
+    const firstQuarter = site.seasons.indexOf(quarters[0])
+    assert.ok(site.seasons.slice(firstQuarter).every(s => /^q[1-4]-/.test(s.id)), 'các quý đứng sau mọi mùa sự kiện')
+    for (let d = Date.parse('2027-01-01'); d < Date.parse('2028-01-01'); d += 864e5) {
+        assert.ok(pickSeason(site, new Date(d).toISOString().slice(0, 10)), 'ngày nào cũng có mùa')
+    }
+    /* Trang chủ dựng sẵn thẻ của mọi tour nổi bật theo mùa */
+    const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+    site.seasons.flatMap(s => s.featuredTours || []).forEach(id => assert.ok(home.includes(`data-tour-id="${id}"`), `index.html thiếu thẻ tour ${id}`))
+})
+
 test('giao diện & mùa: màu đủ tương phản, chọn mùa theo ngày, trang chủ lấy slogan từ data/site.json, mọi trang có script mùa', () => {
     const { contrastIssues, seasonActive, sloganHtml, pickText } = require('../tools/theme')
     const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'))

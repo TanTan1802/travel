@@ -134,7 +134,7 @@ function tourCard(tp) {
     const { total } = tourCost(tp)
     const stops = tourStops(tp)
     return `
-        <div class="dest-card-wrap" data-tour-style="${tp.style}" data-tour-days="${tp.days}" data-tour-region="${d.region}" data-tour-months="${tourBestMonths(tp).join(' ')}" data-tour-green="${tourGreenKeys(tp).join(' ')}">
+        <div class="dest-card-wrap" data-tour-id="${tp.id}" data-tour-style="${tp.style}" data-tour-days="${tp.days}" data-tour-region="${d.region}" data-tour-months="${tourBestMonths(tp).join(' ')}" data-tour-green="${tourGreenKeys(tp).join(' ')}">
             <a href="${tourUrl(tp.id)}" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="${wikiAttr(tourImages(tp))}" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="${pickLang(tp.name)}" class="dest-card__img" loading="lazy">
@@ -509,18 +509,21 @@ function tourMapHtml(tp) {
 }
 
 /* Trang chủ: tour nổi bật – ưu tiên tour liên tuyến, mỗi điểm đến đầu tiên một tour, tối đa 6 */
-function homeToursSection() {
+/* extra: tour nổi bật của các mùa (data/site.json featuredTours) – dựng sẵn ở dạng ẩn, home.js đưa lên đầu khi mùa chạy */
+function homeToursSection(extra = []) {
     const all = tourList()
     const ordered = [...all.filter(x => tourStops(x).length > 1), ...all.filter(x => tourStops(x).length === 1)]
     const seen = new Set()
     const picks = ordered.filter(x => (seen.has(x.dest) ? false : seen.add(x.dest))).slice(0, 6)
     if (!picks.length) return ''
+    const shown = new Set(picks.map(x => x.id))
+    const hidden = [...new Set(extra)].filter(id => !shown.has(id)).map(id => all.find(x => x.id === id)).filter(Boolean)
     return `
         <section class="section pkg-home" id="tours">
             <span class="section__subtitle">${t('Tour & combo')}</span>
             <h2 class="section__title">${t('Đi trọn gói, khỏi lo lịch trình')}</h2>
             <p class="season__description container">${t('{count} tour từ 1 đến 7 ngày, có tour liên tuyến nhiều điểm đến – lịch từng ngày, chặng di chuyển và chi phí đã tính sẵn.', { count: all.length })}</p>
-            <div class="dest__grid pkg-grid container">${picks.map(tourCard).join('')}</div>
+            <div class="dest__grid pkg-grid container" id="home-tours">${picks.map(tourCard).join('')}${hidden.map(x => tourCard(x).replace('<div class="dest-card-wrap"', '<div hidden class="dest-card-wrap"')).join('')}</div>
             <div class="guides-home__more">
                 <a href="${tourHubUrl()}" class="button button--flex">${t('Xem tất cả tour & combo')} <i class="ri-arrow-right-line"></i></a>
             </div>

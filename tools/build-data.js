@@ -159,7 +159,7 @@ function crossChecks(data) {
 }
 
 /* data/site.json: điểm đến nổi bật có thật, ngày hợp lệ, màu đủ tương phản */
-function siteChecks(site, idSet) {
+function siteChecks(site, idSet, tourIds = new Set()) {
     const errors = []
     const checkFeatured = (where, list) => list.filter(id => !idSet.has(id)).forEach(id => errors.push(`${where}: điểm đến ${id} không tồn tại`))
     const checkTheme = (where, theme) => contrastIssues(theme).forEach(msg => errors.push(`${where}: màu chưa đủ tương phản – ${msg}`))
@@ -172,7 +172,8 @@ function siteChecks(site, idSet) {
         seen.add(s.id)
         if (s.from.length !== s.to.length) errors.push(`${where}: from và to phải cùng dạng (MM-DD hoặc YYYY-MM-DD)`)
         else if (s.from.length > 5 && s.from > s.to) errors.push(`${where}: ngày bắt đầu sau ngày kết thúc`)
-        for (const day of [s.from, s.to, ...(s.banner && s.banner.countdown ? [s.banner.countdown.date] : [])]) {
+        const cd = s.banner && s.banner.countdown
+        for (const day of [s.from, s.to, ...(cd && cd.date ? [cd.date] : [])]) {
             const [y, m, d] = (day.length > 5 ? day : `2024-${day}`).split('-').map(Number)
             const date = new Date(Date.UTC(y, m - 1, d))
             if (date.getUTCMonth() !== m - 1) errors.push(`${where}: ngày ${day} không có thật`)
@@ -180,7 +181,22 @@ function siteChecks(site, idSet) {
         if (s.theme) checkTheme(where, s.theme)
         if (s.featured) checkFeatured(where, s.featured)
         if (s.featured && !s.featuredTitle) errors.push(`${where}: có danh sách nổi bật thì cần featuredTitle`)
+        if (s.featuredTours) s.featuredTours.filter(id => !tourIds.has(id)).forEach(id => errors.push(`${where}: tour ${id} không tồn tại`))
+        if (s.banner) {
+            const hasDays = Object.values(s.banner.text).some(t => t.includes('{days}'))
+            if (hasDays && !cd) errors.push(`${where}: thông báo có {days} thì cần countdown`)
+            if (cd && !hasDays && !cd.label) errors.push(`${where}: đếm ngược cần label (hoặc chữ thông báo có {days})`)
+            if (s.banner.textAfter && !hasDays) errors.push(`${where}: textAfter chỉ dùng khi thông báo có {days}`)
+            if (cd && cd.event && !(site.eventDates || {})[cd.event]) errors.push(`${where}: sự kiện ${cd.event} chưa có trong eventDates`)
+        }
     })
+    for (const [key, dates] of Object.entries(site.eventDates || {})) {
+        dates.forEach(day => {
+            const [y, m, d] = (day.length > 5 ? day : `2024-${day}`).split('-').map(Number)
+            if (new Date(Date.UTC(y, m - 1, d)).getUTCMonth() !== m - 1) errors.push(`site.eventDates.${key}: ngày ${day} không có thật`)
+        })
+    }
+    if (site.seasonOverride && !seen.has(site.seasonOverride.id)) errors.push(`site.seasonOverride: mùa ${site.seasonOverride.id} không tồn tại`)
     return errors
 }
 
@@ -288,7 +304,7 @@ function loadAndValidate() {
     if (!validateSite(site)) {
         validateSite.errors.slice(0, 20).forEach(err => errors.push(`data/site.json${err.instancePath}: ${err.message}${err.params && err.params.additionalProperty ? ` (${err.params.additionalProperty})` : ''}`))
     } else if (!errors.length) {
-        errors.push(...siteChecks(site, new Set(data.destinations.destinations.map(d => d.id))))
+        errors.push(...siteChecks(site, new Set(data.destinations.destinations.map(d => d.id)), new Set(data.tours.tours.map(t => t.id))))
     }
     data.site = site
     return { data, errors }

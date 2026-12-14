@@ -96,6 +96,20 @@ function renderDiscover() {
     `).join('')
 }
 
+/* Mùa có tour nổi bật (featuredTours): hiện các tour đó đầu mục Tour & combo theo thứ tự, phần còn lại giữ thứ tự cũ, tối đa 6 thẻ */
+function renderSeasonTours() {
+    const ids = window.HOME_SEASON && window.HOME_SEASON.tours
+    const grid = document.getElementById('home-tours')
+    if (!ids || !grid) return
+    const cards = [...grid.children]
+    const first = ids.map(id => cards.find(c => c.dataset.tourId === id)).filter(Boolean)
+    const rest = cards.filter(c => !first.includes(c) && !c.hidden)
+    ;[...first, ...rest].forEach((c, i) => {
+        c.hidden = i >= 6
+        grid.appendChild(c)
+    })
+}
+
 /*==================== EXPLORE: TÌM KIẾM + LỌC ====================*/
 const exploreState = {
     visible: 0,
@@ -841,6 +855,7 @@ function renderSeasonEvents(month) {
 }
 
 renderDiscover()
+renderSeasonTours()
 renderTripBanner()
 renderSeason()
 initExplore()
