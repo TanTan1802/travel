@@ -6,14 +6,70 @@ syncFavoriteButtons()
 /* Lịch du lịch 12 tháng: đánh dấu tháng hiện tại (theo ngày trên máy người xem) */
 document.querySelector(`.travel-cal [data-cal-month="${new Date().getMonth() + 1}"]`)?.classList.add('travel-cal__month--now')
 
+/*
+ * Trang lễ hội: khối "Đang & sắp diễn ra" tính theo ngày trên máy người xem (giờ Việt Nam).
+ * Ưu tiên sự kiện có ngày cụ thể đang diễn ra / bắt đầu trong 45 ngày tới, sau đó tới lễ hội và mùa cảnh sắc
+ * đang vào mùa trong tháng này. Bỏ "thời tiết cần lưu ý" và sự kiện quanh năm. Tối đa 4 thẻ.
+ */
+function renderFestivalNow(month) {
+    const box = document.getElementById('fest-now')
+    const list = box && box.querySelector('[data-fest-now]')
+    if (!list) return
+    const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)
+    const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5)
+    const dm = iso => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`
+    const picks = []
+    document.querySelectorAll('.festival .fest-card').forEach(card => {
+        const type = card.dataset.type
+        const months = card.dataset.eventMonths.split(',').map(Number)
+        if (type === 'weather' || months.length === 12) return
+        if (card.dataset.ranges) {
+            const r = card.dataset.ranges.split(' ').map(x => x.split('_')).find(([, end]) => end >= today)
+            if (!r) return
+            const until = days(today, r[0])
+            if (until <= 45) picks.push({ card, type, rank: 0, sort: Math.max(until, 0), until, r })
+        } else if (months.includes(month) && type !== 'holiday') {
+            picks.push({ card, type, rank: type === 'festival' ? 1 : 2, sort: months[0] === month ? 0 : 1 })
+        }
+    })
+    picks.sort((a, b) => a.rank - b.rank || a.sort - b.sort)
+    const shown = picks.slice(0, 4)
+    if (!shown.length) return
+    const badge = p => (!p.r ? t('Đang vào mùa')
+        : p.until <= 0 ? t('Đang diễn ra')
+        : p.until === 1 ? t('Ngày mai')
+        : t('Còn {n} ngày', { n: p.until }))
+    const text = (card, sel) => card.querySelector(sel)?.textContent.trim() || ''
+    list.innerHTML = shown.map(p => {
+        const when = p.r ? (p.r[0] === p.r[1] ? dm(p.r[0]) : `${dm(p.r[0])} – ${dm(p.r[1])}`) : text(p.card, '.fest-card__when')
+        const place = text(p.card, '.fest-card__place span')
+        return `
+            <li class="fest-now__item event--${p.type}${p.r && p.until <= 0 ? ' fest-now__item--live' : ''}">
+                <a href="#${p.card.id}">
+                    <span class="fest-now__badge">${badge(p)}</span>
+                    <span class="fest-now__icon"><i class="${p.card.querySelector('.fest-card__type i').className}" aria-hidden="true"></i></span>
+                    <strong class="fest-now__name">${text(p.card, '.fest-card__name')}</strong>
+                    <span class="fest-now__meta"><i class="ri-calendar-line" aria-hidden="true"></i> ${when}</span>
+                    ${place ? `<span class="fest-now__meta"><i class="ri-map-pin-line" aria-hidden="true"></i> ${place}</span>` : ''}
+                </a>
+            </li>`
+    }).join('')
+    box.hidden = false
+}
+
 /* Trang lịch lễ hội (le-hoi/): lọc theo loại / miền, đánh dấu tháng hiện tại và sự kiện đang diễn ra */
 const festivalFilter = document.getElementById('festival-filter')
 if (festivalFilter) {
     const month = new Date().getMonth() + 1
-    document.querySelector(`.festival-nav [data-month="${month}"]`)?.classList.add('chip--active')
+    const nowChip = document.querySelector(`.festival-nav [data-month="${month}"]`)
+    if (nowChip) {
+        nowChip.classList.add('chip--now')
+        nowChip.setAttribute('title', t('Tháng này'))
+    }
     document.querySelectorAll('.festival .event').forEach(li => {
         if (li.dataset.eventMonths.split(',').map(Number).includes(month)) li.classList.add('event--active')
     })
+    renderFestivalNow(month)
     const state = { type: '', region: '' }
     festivalFilter.hidden = false
     festivalFilter.addEventListener('click', e => {

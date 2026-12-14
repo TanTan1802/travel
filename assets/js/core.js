@@ -242,18 +242,20 @@ function lunarToSolar(day, month, lunarYear) {
 }
 
 /* Lần diễn ra tới (tính từ ngày ISO today) của sự kiện có ngày cụ thể: dates (dương) hoặc lunarDates (âm). */
+/* Khoảng ngày dương của sự kiện trong năm y (âm lịch: năm âm y); không có ngày cụ thể → null */
+function eventRange(e, y) {
+    if (e.lunarDates) {
+        const [a, b] = e.lunarDates.map(md => md.split('-').map(Number))
+        return { start: lunarToSolar(a[1], a[0], y), end: lunarToSolar(b[1], b[0], y), lunar: true }
+    }
+    if (e.dates) return { start: `${y}-${e.dates[0]}`, end: `${y}-${e.dates[1]}`, lunar: false }
+    return null
+}
+
 function eventNextDates(e, today) {
     const year = Number(today.slice(0, 4))
-    const range = y => {
-        if (e.lunarDates) {
-            const [a, b] = e.lunarDates.map(md => md.split('-').map(Number))
-            return { start: lunarToSolar(a[1], a[0], y), end: lunarToSolar(b[1], b[0], y), lunar: true }
-        }
-        if (e.dates) return { start: `${y}-${e.dates[0]}`, end: `${y}-${e.dates[1]}`, lunar: false }
-        return null
-    }
     for (const y of [year - 1, year, year + 1]) {
-        const r = range(y)
+        const r = eventRange(e, y)
         if (!r) return null
         if (r.end >= today) return r
     }

@@ -13,7 +13,7 @@
         <link rel="preload" href="../../assets/fonts/open-sans-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../../assets/fonts/open-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../../assets/fonts/remixicon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../../assets/css/site-8adb865c97.css">
+        <link rel="stylesheet" href="../../assets/css/site-5b8e1c4158.css">
 
         <title>베트남 축제·행사 달력: 월별 축제, 꽃·수확 시즌 65가지 – Việt Travel</title>
     
@@ -95,7 +95,7 @@
 
         <!-- Nội dung do build (tools/build.js + guide-render.js) chèn vào -->
         <main class="main guide-page" id="guide-page" data-prerendered>
-        <section class="planner-hero guide-hero">
+        <section class="planner-hero guide-hero fest-hero">
             <div class="container">
                 
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -103,19 +103,29 @@
         </nav>
     
                 <span class="guide-hero__icon"><i class="ri-flag-2-line"></i></span>
-                <h1 class="planner-hero__title">베트남 축제·행사 달력: 월별 축제, 꽃·수확 시즌 65가지</h1>
+                <h1 class="planner-hero__title">베트남 축제·행사 달력</h1>
                 <p class="planner-hero__text">전통 축제, 꽃 시즌, 황금 들판, 붐비는 공휴일과 주의할 날씨를 월별로 정리해 여행하기 가장 좋은 때를 고를 수 있습니다.</p>
+                <ul class="fest-hero__stats">
+                    <li><i class="ri-flag-2-line" aria-hidden="true"></i> <b>27</b> festival</li><li><i class="ri-plant-line" aria-hidden="true"></i> <b>25</b> seasonal scenery</li><li><i class="ri-group-line" aria-hidden="true"></i> <b>6</b> public holiday – busy</li><li><i class="ri-thunderstorms-line" aria-hidden="true"></i> <b>7</b> weather alert</li>
+                </ul>
             </div>
         </section>
 
-        <div class="festival-filter container" id="festival-filter" hidden>
-            <div class="festival-filter__row" role="group" aria-label="행사 유형">
-                <button type="button" class="chip chip--active" data-filter="type" data-value="" aria-pressed="true">전체 <span class="chip__count">65</span></button>
-                <button type="button" class="chip" data-filter="type" data-value="festival" aria-pressed="false"><i class="ri-flag-2-line"></i> Festival <span class="chip__count">27</span></button><button type="button" class="chip" data-filter="type" data-value="nature" aria-pressed="false"><i class="ri-plant-line"></i> Seasonal scenery <span class="chip__count">25</span></button><button type="button" class="chip" data-filter="type" data-value="holiday" aria-pressed="false"><i class="ri-group-line"></i> Public holiday – busy <span class="chip__count">6</span></button><button type="button" class="chip" data-filter="type" data-value="weather" aria-pressed="false"><i class="ri-thunderstorms-line"></i> Weather alert <span class="chip__count">7</span></button>
-            </div>
-            <div class="festival-filter__row" role="group" aria-label="지역">
-                <button type="button" class="chip chip--active" data-filter="region" data-value="" aria-pressed="true">전국</button>
-                <button type="button" class="chip" data-filter="region" data-value="bac" aria-pressed="false">북부 베트남</button><button type="button" class="chip" data-filter="region" data-value="trung" aria-pressed="false">중부 베트남</button><button type="button" class="chip" data-filter="region" data-value="nam" aria-pressed="false">남부 베트남</button>
+        <section class="fest-now container" id="fest-now" aria-labelledby="fest-now-title" hidden>
+            <h2 class="fest-now__title" id="fest-now-title"><i class="ri-fire-line" aria-hidden="true"></i> 진행 중 · 곧 열림</h2>
+            <ul class="fest-now__list" data-fest-now></ul>
+        </section>
+
+        <div class="festival-bar">
+            <div class="festival-filter container" id="festival-filter" hidden>
+                <div class="festival-filter__row" role="group" aria-label="행사 유형">
+                    <button type="button" class="chip chip--active" data-filter="type" data-value="" aria-pressed="true">전체 <span class="chip__count">65</span></button>
+                    <button type="button" class="chip" data-filter="type" data-value="festival" aria-pressed="false"><i class="ri-flag-2-line"></i> Festival <span class="chip__count">27</span></button><button type="button" class="chip" data-filter="type" data-value="nature" aria-pressed="false"><i class="ri-plant-line"></i> Seasonal scenery <span class="chip__count">25</span></button><button type="button" class="chip" data-filter="type" data-value="holiday" aria-pressed="false"><i class="ri-group-line"></i> Public holiday – busy <span class="chip__count">6</span></button><button type="button" class="chip" data-filter="type" data-value="weather" aria-pressed="false"><i class="ri-thunderstorms-line"></i> Weather alert <span class="chip__count">7</span></button>
+                </div>
+                <div class="festival-filter__row" role="group" aria-label="지역">
+                    <button type="button" class="chip chip--active" data-filter="region" data-value="" aria-pressed="true">전국</button>
+                    <button type="button" class="chip" data-filter="region" data-value="bac" aria-pressed="false">북부 베트남</button><button type="button" class="chip" data-filter="region" data-value="trung" aria-pressed="false">중부 베트남</button><button type="button" class="chip" data-filter="region" data-value="nam" aria-pressed="false">남부 베트남</button>
+                </div>
             </div>
         </div>
 
@@ -126,938 +136,899 @@
         <div class="festival container">
             
                 <section class="festival__month" id="thang-1" data-month-group="1">
-                    <h2 class="festival__title">1월 <span class="festival__count">7</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">01</span>1월 <span class="festival__count">7</span></h2>
+                        <a class="festival__more" href="../../ko/thang/1/index.html">1월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="1,2,3" id="su-kien-hoi-xuan-nui-ba" data-type="festival" data-regions="nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Ba Den Mountain Spring Festival <small>· <a href="../../ko/diem-den/tay-ninh/index.html">떠이닌 – 바덴산</a></small></strong>
-                    <span class="event__when">1월 – 3월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">From Tet to the end of the first lunar month – the busiest pilgrimage season of the year.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Buy cable car tickets ahead, go very early and avoid the full-moon day.</p>
+        <li class="event event--festival fest-card" id="su-kien-hoi-xuan-nui-ba" data-event-months="1,2,3" data-type="festival" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 3월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Ba Den Mountain Spring Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/tay-ninh/index.html">떠이닌 – 바덴산</a></span></p>
+            
+            <p class="fest-card__desc">From Tet to the end of the first lunar month – the busiest pilgrimage season of the year.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Buy cable car tickets ahead, go very early and avoid the full-moon day.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="1,2" id="su-kien-duong-hoa-nguyen-hue" data-type="festival" data-regions="nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Nguyen Hue Tet flower street <small>· <a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a></small></strong>
-                    <span class="event__when">1월 – 2월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">For about a week around Tết, Nguyen Hue walking street becomes a flower avenue with the zodiac mascot of the year and dazzling lights at night.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Go early in the morning (6–8 am) for photos without crowds; evenings are packed.</p>
+        <li class="event event--festival fest-card" id="su-kien-duong-hoa-nguyen-hue" data-event-months="1,2" data-type="festival" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 2월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Nguyen Hue Tet flower street</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a></span></p>
+            
+            <p class="fest-card__desc">For about a week around Tết, Nguyen Hue walking street becomes a flower avenue with the zodiac mascot of the year and dazzling lights at night.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Go early in the morning (6–8 am) for photos without crowds; evenings are packed.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="1,2" id="su-kien-gau-tao" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">H'Mong Gau Tao festival <small>· <a href="../../ko/diem-den/sa-pa/index.html">사파</a>, <a href="../../ko/diem-den/ha-giang/index.html">하장</a></small></strong>
-                    <span class="event__when">1월 – 2월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">In early spring: a ceremonial pole, khen pipes, pao ball throwing, top spinning and horse racing – the biggest blessing festival of the H'Mong.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Ask your homestay host which village holds it and when; ask before taking close-up photos of people.</p>
+        <li class="event event--festival fest-card" id="su-kien-gau-tao" data-event-months="1,2" data-type="festival" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 2월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">H'Mong Gau Tao festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sa-pa/index.html">사파</a>, <a href="../../ko/diem-den/ha-giang/index.html">하장</a></span></p>
+            
+            <p class="fest-card__desc">In early spring: a ceremonial pole, khen pipes, pao ball throwing, top spinning and horse racing – the biggest blessing festival of the H'Mong.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Ask your homestay host which village holds it and when; ask before taking close-up photos of people.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="1,2" id="su-kien-hoa-man-moc-chau" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Plum and peach blossom season <small>· <a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a></small></strong>
-                    <span class="event__when">1월 – 2월</span>
-                </div>
-                
-                <p class="event__desc">Na Ka valley turns white with plum blossom, dotted with pink peach.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> It is cold and misty – bring warm layers.</p>
+        <li class="event event--nature fest-card" id="su-kien-hoa-man-moc-chau" data-event-months="1,2" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 2월</span>
             </div>
+            <h3 class="fest-card__name">Plum and peach blossom season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a></span></p>
+            
+            <p class="fest-card__desc">Na Ka valley turns white with plum blossom, dotted with pink peach.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> It is cold and misty – bring warm layers.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="1,2" id="su-kien-mai-anh-dao" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Cherry blossom season <small>· <a href="../../ko/diem-den/da-lat/index.html">달랏</a></small></strong>
-                    <span class="event__when">1월 – 2월</span>
-                </div>
-                
-                <p class="event__desc">Pink cherry blossoms around Xuan Huong Lake and Cau Dat tea hills.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Often overlaps with Tết – book early.</p>
+        <li class="event event--nature fest-card" id="su-kien-mai-anh-dao" data-event-months="1,2" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 2월</span>
             </div>
+            <h3 class="fest-card__name">Cherry blossom season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-lat/index.html">달랏</a></span></p>
+            
+            <p class="fest-card__desc">Pink cherry blossoms around Xuan Huong Lake and Cau Dat tea hills.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Often overlaps with Tết – book early.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="1,2" id="su-kien-mai-anh-dao-mang-den" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Cherry blossom in Mang Den <small>· <a href="../../ko/diem-den/mang-den/index.html">망덴</a></small></strong>
-                    <span class="event__when">1월 – 2월</span>
-                </div>
-                
-                <p class="event__desc">Cherry blossoms paint the town and pine-forest edges pink, often with a blossom festival and fair at the start of the year.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Timing varies with the weather and lasts 1–2 weeks – follow local news before booking.</p>
+        <li class="event event--nature fest-card" id="su-kien-mai-anh-dao-mang-den" data-event-months="1,2" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 2월</span>
             </div>
+            <h3 class="fest-card__name">Cherry blossom in Mang Den</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/mang-den/index.html">망덴</a></span></p>
+            
+            <p class="fest-card__desc">Cherry blossoms paint the town and pine-forest edges pink, often with a blossom festival and fair at the start of the year.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Timing varies with the weather and lasts 1–2 weeks – follow local news before booking.</p>
         </li>
     
-        <li class="event event--holiday" data-event-months="1,2" id="su-kien-tet" data-type="holiday" data-regions="all">
-            <span class="event__icon" title="Public holiday – busy"><i class="ri-group-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Lunar New Year (Tết) <small>· 전국</small></strong>
-                    <span class="event__when">1월 – 2월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">The biggest holiday of the year: flower markets, busy temples and a festive mood.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Many shops close for 3–5 days; transport and rooms get much pricier – book 1–2 months ahead.</p>
+        <li class="event event--holiday fest-card" id="su-kien-tet" data-event-months="1,2" data-type="holiday" data-regions="all">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-group-line" aria-hidden="true"></i> Public holiday – busy</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 1월 – 2월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Lunar New Year (Tết)</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span>전국</span></p>
+            
+            <p class="fest-card__desc">The biggest holiday of the year: flower markets, busy temples and a festive mood.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Many shops close for 3–5 days; transport and rooms get much pricier – book 1–2 months ahead.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-phu-quoc-cao-diem" class="tag" data-type="holiday" data-regions="nam">Dry season – peak time on Phu Quoc</a><a href="#su-kien-bang-tuyet-sa-pa" class="tag" data-type="nature" data-regions="bac">Frost season – possible snow</a><a href="#su-kien-dieu-luot-mui-ne" class="tag" data-type="nature" data-regions="trung">Kitesurfing season</a></p>
-                    <a class="festival__more" href="../../ko/thang/1/index.html">1월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-2" data-month-group="2">
-                    <h2 class="festival__title">2월 <span class="festival__count">8</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">02</span>2월 <span class="festival__count">8</span></h2>
+                        <a class="festival__more" href="../../ko/thang/2/index.html">2월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="2,3,4" id="su-kien-chua-huong" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Perfume Pagoda Festival <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a></small></strong>
-                    <span class="event__when">2월 – 4월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 11/2 – 5/5 (음력 6/1 – 30/3)</p>
-                <p class="event__desc">From the 6th of the first lunar month to the end of the third – huge crowds on Yen stream.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Avoid weekends in the first lunar month; set off by 6am.</p>
+        <li class="event event--festival fest-card" id="su-kien-chua-huong" data-event-months="2,3,4" data-type="festival" data-regions="bac" data-ranges="2025-02-03_2025-04-27 2026-02-22_2026-05-16 2027-02-11_2027-05-05 2028-01-31_2028-04-24 2029-02-18_2029-05-12 2030-02-07_2030-05-01">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 4월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Perfume Pagoda Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 11/2 – 5/5 (음력 6/1 – 30/3)</p>
+            <p class="fest-card__desc">From the 6th of the first lunar month to the end of the third – huge crowds on Yen stream.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Avoid weekends in the first lunar month; set off by 6am.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="2" id="su-kien-hoi-giong" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Giong Festival at Soc Temple <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a></small></strong>
-                    <span class="event__when">2월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 11/2 – 13/2 (음력 6/1 – 8/1)</p>
-                <p class="event__desc">On the 6th day of the lunar new year in Soc Son: bamboo-elephant processions and bamboo-flower offerings – a UNESCO-listed intangible heritage festival.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> About 40 km from central Hanoi; go early and mind your belongings in the scramble for lucky bamboo flowers.</p>
+        <li class="event event--festival fest-card" id="su-kien-hoi-giong" data-event-months="2" data-type="festival" data-regions="bac" data-ranges="2025-02-03_2025-02-05 2026-02-22_2026-02-24 2027-02-11_2027-02-13 2028-01-31_2028-02-02 2029-02-18_2029-02-20 2030-02-07_2030-02-09">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Giong Festival at Soc Temple</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 11/2 – 13/2 (음력 6/1 – 8/1)</p>
+            <p class="fest-card__desc">On the 6th day of the lunar new year in Soc Son: bamboo-elephant processions and bamboo-flower offerings – a UNESCO-listed intangible heritage festival.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> About 40 km from central Hanoi; go early and mind your belongings in the scramble for lucky bamboo flowers.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="2,3,4" id="su-kien-chua-bai-dinh" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Bai Dinh – Trang An pilgrimage season <small>· <a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a></small></strong>
-                    <span class="event__when">2월 – 4월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 11/2 – 5/5 (음력 6/1 – 30/3)</p>
-                <p class="event__desc">From the 6th day of the lunar new year to the end of the 3rd lunar month Bai Dinh pagoda holds its festival; Trang An and Hoa Lu festivals bring palanquin processions and folk performances.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Weekends and the first weeks of spring are packed – go on a weekday, early in the morning; expect queues for Trang An boats.</p>
+        <li class="event event--festival fest-card" id="su-kien-chua-bai-dinh" data-event-months="2,3,4" data-type="festival" data-regions="bac" data-ranges="2025-02-03_2025-04-27 2026-02-22_2026-05-16 2027-02-11_2027-05-05 2028-01-31_2028-04-24 2029-02-18_2029-05-12 2030-02-07_2030-05-01">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 4월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Bai Dinh – Trang An pilgrimage season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 11/2 – 5/5 (음력 6/1 – 30/3)</p>
+            <p class="fest-card__desc">From the 6th day of the lunar new year to the end of the 3rd lunar month Bai Dinh pagoda holds its festival; Trang An and Hoa Lu festivals bring palanquin processions and folk performances.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Weekends and the first weeks of spring are packed – go on a weekday, early in the morning; expect queues for Trang An boats.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="2,3,4,5,6" id="su-kien-cau-ngu" data-type="festival" data-regions="trung nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Fishing villages' Cau Ngu (whale worship) festival <small>· <a href="../../ko/diem-den/quy-nhon/index.html">꾸이년</a>, <a href="../../ko/diem-den/phu-yen/index.html">푸옌 – 겐다디아</a>, <a href="../../ko/diem-den/ly-son/index.html">리선섬</a>, <a href="../../ko/diem-den/vung-tau/index.html">붕따우</a></small></strong>
-                    <span class="event__when">2월 – 6월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">Central-coast fishing villages honour the whale god for a safe season at sea: boat processions, ba trao rowing songs and basket-boat races.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Each village has its own date – ask your host or the commune office to get it right.</p>
+        <li class="event event--festival fest-card" id="su-kien-cau-ngu" data-event-months="2,3,4,5,6" data-type="festival" data-regions="trung nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 6월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Fishing villages' Cau Ngu (whale worship) festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/quy-nhon/index.html">꾸이년</a>, <a href="../../ko/diem-den/phu-yen/index.html">푸옌 – 겐다디아</a>, <a href="../../ko/diem-den/ly-son/index.html">리선섬</a>, <a href="../../ko/diem-den/vung-tau/index.html">붕따우</a></span></p>
+            
+            <p class="fest-card__desc">Central-coast fishing villages honour the whale god for a safe season at sea: boat processions, ba trao rowing songs and basket-boat races.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Each village has its own date – ask your host or the commune office to get it right.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="2,3" id="su-kien-hoa-dao-ha-giang" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Peach and plum blossom on the stone plateau <small>· <a href="../../ko/diem-den/ha-giang/index.html">하장</a></small></strong>
-                    <span class="event__when">2월 – 3월</span>
-                </div>
-                
-                <p class="event__desc">Pink peach and white plum blossom against stone walls and rammed-earth houses in Lung Cu, Sung La, Pho Cao and Lao Xa.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> It's still cold with drizzle – pack warm layers; ride a motorbike only if you're used to mountain passes.</p>
+        <li class="event event--nature fest-card" id="su-kien-hoa-dao-ha-giang" data-event-months="2,3" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 3월</span>
             </div>
+            <h3 class="fest-card__name">Peach and plum blossom on the stone plateau</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-giang/index.html">하장</a></span></p>
+            
+            <p class="fest-card__desc">Pink peach and white plum blossom against stone walls and rammed-earth houses in Lung Cu, Sung La, Pho Cao and Lao Xa.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> It's still cold with drizzle – pack warm layers; ride a motorbike only if you're used to mountain passes.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="2,3" id="su-kien-hoa-ca-phe" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Coffee blossom season <small>· <a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a></small></strong>
-                    <span class="event__when">2월 – 3월</span>
-                </div>
-                
-                <p class="event__desc">After the first dry-season watering, coffee farms burst into white, fragrant blossom for a few days.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Each bloom lasts only 3–5 days – ask a farmer or your homestay to time it.</p>
+        <li class="event event--nature fest-card" id="su-kien-hoa-ca-phe" data-event-months="2,3" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 3월</span>
             </div>
+            <h3 class="fest-card__name">Coffee blossom season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a></span></p>
+            
+            <p class="fest-card__desc">After the first dry-season watering, coffee farms burst into white, fragrant blossom for a few days.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Each bloom lasts only 3–5 days – ask a farmer or your homestay to time it.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="2,3,4,5,6,7,8" id="su-kien-tham-hiem-hang" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Cave expedition season <small>· <a href="../../ko/diem-den/phong-nha/index.html">퐁냐 – 께방</a></small></strong>
-                    <span class="event__when">2월 – 8월</span>
-                </div>
-                
-                <p class="event__desc">In the dry season, expeditions to Son Doong, Hang En and Tu Lan run, and Phong Nha and Paradise caves are fully open.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Son Doong and Hang En tours must be booked months ahead with a fitness check; many pause from September for the flood season.</p>
+        <li class="event event--nature fest-card" id="su-kien-tham-hiem-hang" data-event-months="2,3,4,5,6,7,8" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 8월</span>
             </div>
+            <h3 class="fest-card__name">Cave expedition season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/phong-nha/index.html">퐁냐 – 께방</a></span></p>
+            
+            <p class="fest-card__desc">In the dry season, expeditions to Son Doong, Hang En and Tu Lan run, and Phong Nha and Paradise caves are fully open.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Son Doong and Hang En tours must be booked months ahead with a fitness check; many pause from September for the flood season.</p>
         </li>
     
-        <li class="event event--weather" data-event-months="2,3,4" id="su-kien-nom-am" data-type="weather" data-regions="bac">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Northern 'nồm' humidity <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a>, <a href="../../ko/diem-den/vinh-ha-long/index.html">하롱베이</a>, <a href="../../ko/diem-den/tam-dao/index.html">땀다오</a></small></strong>
-                    <span class="event__when">2월 – 4월</span>
-                </div>
-                
-                <p class="event__desc">Humidity near 100%: floors and walls sweat, the sky is hazy and laundry won't dry; visibility on the bay and mountains can be poor.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Bring grippy shoes, pick rooms with a dehumidifier or air-con, and check the forecast before a scenic cruise.</p>
+        <li class="event event--weather fest-card" id="su-kien-nom-am" data-event-months="2,3,4" data-type="weather" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 2월 – 4월</span>
             </div>
+            <h3 class="fest-card__name">Northern 'nồm' humidity</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a>, <a href="../../ko/diem-den/vinh-ha-long/index.html">하롱베이</a>, <a href="../../ko/diem-den/tam-dao/index.html">땀다오</a></span></p>
+            
+            <p class="fest-card__desc">Humidity near 100%: floors and walls sweat, the sky is hazy and laundry won't dry; visibility on the bay and mountains can be poor.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Bring grippy shoes, pick rooms with a dehumidifier or air-con, and check the forecast before a scenic cruise.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-tet" class="tag" data-type="holiday" data-regions="all">Lunar New Year (Tết)</a><a href="#su-kien-phu-quoc-cao-diem" class="tag" data-type="holiday" data-regions="nam">Dry season – peak time on Phu Quoc</a><a href="#su-kien-hoa-man-moc-chau" class="tag" data-type="nature" data-regions="bac">Plum and peach blossom season</a><a href="#su-kien-mai-anh-dao" class="tag" data-type="nature" data-regions="trung">Cherry blossom season</a><a href="#su-kien-hoi-xuan-nui-ba" class="tag" data-type="festival" data-regions="nam">Ba Den Mountain Spring Festival</a><a href="#su-kien-duong-hoa-nguyen-hue" class="tag" data-type="festival" data-regions="nam">Nguyen Hue Tet flower street</a><a href="#su-kien-gau-tao" class="tag" data-type="festival" data-regions="bac">H'Mong Gau Tao festival</a><a href="#su-kien-mai-anh-dao-mang-den" class="tag" data-type="nature" data-regions="trung">Cherry blossom in Mang Den</a><a href="#su-kien-dieu-luot-mui-ne" class="tag" data-type="nature" data-regions="trung">Kitesurfing season</a></p>
-                    <a class="festival__more" href="../../ko/thang/2/index.html">2월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-3" data-month-group="3">
-                    <h2 class="festival__title">3월 <span class="festival__count">4</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">03</span>3월 <span class="festival__count">4</span></h2>
+                        <a class="festival__more" href="../../ko/thang/3/index.html">3월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="3" id="su-kien-ca-phe-bmt" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Buon Ma Thuot Coffee Festival <small>· <a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a></small></strong>
-                    <span class="event__when">3월</span>
-                </div>
-                
-                <p class="event__desc">Usually every other March: coffee streets, elephant races and gong music.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Check whether it runs that year before planning.</p>
+        <li class="event event--festival fest-card" id="su-kien-ca-phe-bmt" data-event-months="3" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 3월</span>
             </div>
+            <h3 class="fest-card__name">Buon Ma Thuot Coffee Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a></span></p>
+            
+            <p class="fest-card__desc">Usually every other March: coffee streets, elephant races and gong music.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Check whether it runs that year before planning.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="3,4" id="su-kien-quan-the-am" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Quan The Am Festival at the Marble Mountains <small>· <a href="../../ko/diem-den/da-nang/index.html">다낭</a></small></strong>
-                    <span class="event__when">3월 – 4월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 24/3 – 26/3 (음력 17/2 – 19/2)</p>
-                <p class="event__desc">On the 17th–19th days of the 2nd lunar month: Bodhisattva processions, lantern displays, martial arts and human chess at the foot of the Marble Mountains.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Climb Thuy Son early in the morning in grippy shoes – the stone steps are slippery.</p>
+        <li class="event event--festival fest-card" id="su-kien-quan-the-am" data-event-months="3,4" data-type="festival" data-regions="trung" data-ranges="2025-03-16_2025-03-18 2026-04-04_2026-04-06 2027-03-24_2027-03-26 2028-03-12_2028-03-14 2029-03-31_2029-04-02 2030-03-20_2030-03-22">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 3월 – 4월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Quan The Am Festival at the Marble Mountains</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-nang/index.html">다낭</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 24/3 – 26/3 (음력 17/2 – 19/2)</p>
+            <p class="fest-card__desc">On the 17th–19th days of the 2nd lunar month: Bodhisattva processions, lantern displays, martial arts and human chess at the foot of the Marble Mountains.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Climb Thuy Son early in the morning in grippy shoes – the stone steps are slippery.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="3,4" id="su-kien-do-quyen-fansipan" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Rhododendrons on Fansipan <small>· <a href="../../ko/diem-den/sa-pa/index.html">사파</a></small></strong>
-                    <span class="event__when">3월 – 4월</span>
-                </div>
-                
-                <p class="event__desc">Red, pink and white rhododendrons bloom along the trails and around Fansipan's summit; clear, dry weather makes it great trekking season.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Trekking requires a local guide; if you take the cable car, go up early before the clouds roll in.</p>
+        <li class="event event--nature fest-card" id="su-kien-do-quyen-fansipan" data-event-months="3,4" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 3월 – 4월</span>
             </div>
+            <h3 class="fest-card__name">Rhododendrons on Fansipan</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sa-pa/index.html">사파</a></span></p>
+            
+            <p class="fest-card__desc">Red, pink and white rhododendrons bloom along the trails and around Fansipan's summit; clear, dry weather makes it great trekking season.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Trekking requires a local guide; if you take the cable car, go up early before the clouds roll in.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="3,4,5" id="su-kien-phuong-tim-da-lat" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Purple jacaranda in Da Lat <small>· <a href="../../ko/diem-den/da-lat/index.html">달랏</a></small></strong>
-                    <span class="event__when">3월 – 5월</span>
-                </div>
-                
-                <p class="event__desc">Jacarandas bloom along Yersin, Tran Phu and Hung Vuong streets and around Xuan Huong Lake – sunny dry-season weather.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Best on clear mornings; bring a jacket, as mornings and evenings are still cold.</p>
+        <li class="event event--nature fest-card" id="su-kien-phuong-tim-da-lat" data-event-months="3,4,5" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 3월 – 5월</span>
             </div>
+            <h3 class="fest-card__name">Purple jacaranda in Da Lat</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-lat/index.html">달랏</a></span></p>
+            
+            <p class="fest-card__desc">Jacarandas bloom along Yersin, Tran Phu and Hung Vuong streets and around Xuan Huong Lake – sunny dry-season weather.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Best on clear mornings; bring a jacket, as mornings and evenings are still cold.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-chua-huong" class="tag" data-type="festival" data-regions="bac">Perfume Pagoda Festival</a><a href="#su-kien-hoi-xuan-nui-ba" class="tag" data-type="festival" data-regions="nam">Ba Den Mountain Spring Festival</a><a href="#su-kien-nom-am" class="tag" data-type="weather" data-regions="bac">Northern 'nồm' humidity</a><a href="#su-kien-chua-bai-dinh" class="tag" data-type="festival" data-regions="bac">Bai Dinh – Trang An pilgrimage season</a><a href="#su-kien-hoa-dao-ha-giang" class="tag" data-type="nature" data-regions="bac">Peach and plum blossom on the stone plateau</a><a href="#su-kien-cau-ngu" class="tag" data-type="festival" data-regions="trung nam">Fishing villages' Cau Ngu (whale worship) festival</a><a href="#su-kien-hoa-ca-phe" class="tag" data-type="nature" data-regions="trung">Coffee blossom season</a><a href="#su-kien-dieu-luot-mui-ne" class="tag" data-type="nature" data-regions="trung">Kitesurfing season</a><a href="#su-kien-tham-hiem-hang" class="tag" data-type="nature" data-regions="trung">Cave expedition season</a></p>
-                    <a class="festival__more" href="../../ko/thang/3/index.html">3월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-4" data-month-group="4">
-                    <h2 class="festival__title">4월 <span class="festival__count">7</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">04</span>4월 <span class="festival__count">7</span></h2>
+                        <a class="festival__more" href="../../ko/thang/4/index.html">4월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="4,5,6" id="su-kien-festival-hue" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Hue Festival <small>· <a href="../../ko/diem-den/hue/index.html">후에 황성</a></small></strong>
-                    <span class="event__when">4월 – 6월</span>
-                </div>
-                
-                <p class="event__desc">Royal arts and culture events – the main edition is usually held in even years.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Check the official schedule; central hotels sell out early.</p>
+        <li class="event event--festival fest-card" id="su-kien-festival-hue" data-event-months="4,5,6" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 4월 – 6월</span>
             </div>
+            <h3 class="fest-card__name">Hue Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/hue/index.html">후에 황성</a></span></p>
+            
+            <p class="fest-card__desc">Royal arts and culture events – the main edition is usually held in even years.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Check the official schedule; central hotels sell out early.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="4,5" id="su-kien-khau-vai" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Khau Vai Love Market <small>· <a href="../../ko/diem-den/ha-giang/index.html">하장</a></small></strong>
-                    <span class="event__when">4월 – 5월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 3/5 (음력 27/3)</p>
-                <p class="event__desc">On the 26th–27th of the third lunar month in Meo Vac – a unique highland gathering.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Book Meo Vac homestays early; mountain roads get busy.</p>
+        <li class="event event--festival fest-card" id="su-kien-khau-vai" data-event-months="4,5" data-type="festival" data-regions="bac" data-ranges="2025-04-24_2025-04-24 2026-05-13_2026-05-13 2027-05-03_2027-05-03 2028-04-21_2028-04-21 2029-05-10_2029-05-10 2030-04-29_2030-04-29">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 4월 – 5월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Khau Vai Love Market</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-giang/index.html">하장</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 3/5 (음력 27/3)</p>
+            <p class="fest-card__desc">On the 26th–27th of the third lunar month in Meo Vac – a unique highland gathering.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Book Meo Vac homestays early; mountain roads get busy.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="4,5" id="su-kien-khao-le-ly-son" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Ly Son Feast for the Hoang Sa soldiers <small>· <a href="../../ko/diem-den/ly-son/index.html">리선섬</a></small></strong>
-                    <span class="event__when">4월 – 5월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">In mid-3rd lunar month: a ceremony honouring the historic Hoang Sa flotilla, with paper boats released to the sea – a national intangible heritage.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Ferries fill up during the festival – book ahead and watch for cancellations in rough seas.</p>
+        <li class="event event--festival fest-card" id="su-kien-khao-le-ly-son" data-event-months="4,5" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 4월 – 5월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Ly Son Feast for the Hoang Sa soldiers</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ly-son/index.html">리선섬</a></span></p>
+            
+            <p class="fest-card__desc">In mid-3rd lunar month: a ceremony honouring the historic Hoang Sa flotilla, with paper boats released to the sea – a national intangible heritage.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Ferries fill up during the festival – book ahead and watch for cancellations in rough seas.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="4,5" id="su-kien-thap-ba-ponagar" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Po Nagar Tower Festival <small>· <a href="../../ko/diem-den/nha-trang/index.html">나트랑</a></small></strong>
-                    <span class="event__when">4월 – 5월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 26/4 – 29/4 (음력 20/3 – 23/3)</p>
-                <p class="event__desc">On the 20th–23rd days of the 3rd lunar month: statue bathing and offering dances by Viet and Cham communities at the ancient Cham towers by the Cai River.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Wear clothes covering shoulders and knees; go in the morning to avoid the harsh sun.</p>
+        <li class="event event--festival fest-card" id="su-kien-thap-ba-ponagar" data-event-months="4,5" data-type="festival" data-regions="trung" data-ranges="2025-04-17_2025-04-20 2026-05-06_2026-05-09 2027-04-26_2027-04-29 2028-04-14_2028-04-17 2029-05-03_2029-05-06 2030-04-22_2030-04-25">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 4월 – 5월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Po Nagar Tower Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/nha-trang/index.html">나트랑</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 26/4 – 29/4 (음력 20/3 – 23/3)</p>
+            <p class="fest-card__desc">On the 20th–23rd days of the 3rd lunar month: statue bathing and offering dances by Viet and Cham communities at the ancient Cham towers by the Cai River.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Wear clothes covering shoulders and knees; go in the morning to avoid the harsh sun.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="4" id="su-kien-loa-ken" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Easter lily season <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a></small></strong>
-                    <span class="event__when">01/04 – 30/04</span>
-                </div>
-                
-                <p class="event__desc">Throughout April, white Easter lilies ride on flower-sellers' bicycles across the Old Quarter – Hanoi's signature sign of the changing season.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Buy bunches at Quang An flower market or from bicycle vendors – cheaper and fresher than shops.</p>
+        <li class="event event--nature fest-card" id="su-kien-loa-ken" data-event-months="4" data-type="nature" data-regions="bac" data-ranges="2025-04-01_2025-04-30 2026-04-01_2026-04-30 2027-04-01_2027-04-30 2028-04-01_2028-04-30 2029-04-01_2029-04-30 2030-04-01_2030-04-30">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 01/04 – 30/04</span>
             </div>
+            <h3 class="fest-card__name">Easter lily season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a></span></p>
+            
+            <p class="fest-card__desc">Throughout April, white Easter lilies ride on flower-sellers' bicycles across the Old Quarter – Hanoi's signature sign of the changing season.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Buy bunches at Quang An flower market or from bicycle vendors – cheaper and fresher than shops.</p>
         </li>
     
-        <li class="event event--holiday" data-event-months="4,5" id="su-kien-le-30-4" data-type="holiday" data-regions="all">
-            <span class="event__icon" title="Public holiday – busy"><i class="ri-group-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Reunification Day & Labour Day holiday <small>· 전국</small></strong>
-                    <span class="event__when">28/04 – 03/05</span>
-                </div>
-                
-                <p class="event__desc">A long early-summer break; beaches and places near big cities get crowded.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Book early and avoid road travel on the first and last day of the break.</p>
+        <li class="event event--holiday fest-card" id="su-kien-le-30-4" data-event-months="4,5" data-type="holiday" data-regions="all" data-ranges="2025-04-28_2025-05-03 2026-04-28_2026-05-03 2027-04-28_2027-05-03 2028-04-28_2028-05-03 2029-04-28_2029-05-03 2030-04-28_2030-05-03">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-group-line" aria-hidden="true"></i> Public holiday – busy</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 28/04 – 03/05</span>
             </div>
+            <h3 class="fest-card__name">Reunification Day & Labour Day holiday</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span>전국</span></p>
+            
+            <p class="fest-card__desc">A long early-summer break; beaches and places near big cities get crowded.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Book early and avoid road travel on the first and last day of the break.</p>
         </li>
     
-        <li class="event event--holiday" data-event-months="4" id="su-kien-gio-to" data-type="holiday" data-regions="all">
-            <span class="event__icon" title="Public holiday – busy"><i class="ri-group-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Hung Kings' Commemoration (10th day of the 3rd lunar month) <small>· 전국</small></strong>
-                    <span class="event__when">4월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">A national public holiday; when it falls next to a weekend or the 30 April break it becomes a long weekend and places near Hanoi get crowded.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Check the official holiday dates each year and book early if it falls next to a weekend.</p>
+        <li class="event event--holiday fest-card" id="su-kien-gio-to" data-event-months="4" data-type="holiday" data-regions="all">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-group-line" aria-hidden="true"></i> Public holiday – busy</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 4월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Hung Kings' Commemoration (10th day of the 3rd lunar month)</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span>전국</span></p>
+            
+            <p class="fest-card__desc">A national public holiday; when it falls next to a weekend or the 30 April break it becomes a long weekend and places near Hanoi get crowded.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Check the official holiday dates each year and book early if it falls next to a weekend.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-chua-huong" class="tag" data-type="festival" data-regions="bac">Perfume Pagoda Festival</a><a href="#su-kien-nom-am" class="tag" data-type="weather" data-regions="bac">Northern 'nồm' humidity</a><a href="#su-kien-chua-bai-dinh" class="tag" data-type="festival" data-regions="bac">Bai Dinh – Trang An pilgrimage season</a><a href="#su-kien-do-quyen-fansipan" class="tag" data-type="nature" data-regions="bac">Rhododendrons on Fansipan</a><a href="#su-kien-quan-the-am" class="tag" data-type="festival" data-regions="trung">Quan The Am Festival at the Marble Mountains</a><a href="#su-kien-cau-ngu" class="tag" data-type="festival" data-regions="trung nam">Fishing villages' Cau Ngu (whale worship) festival</a><a href="#su-kien-phuong-tim-da-lat" class="tag" data-type="nature" data-regions="trung">Purple jacaranda in Da Lat</a><a href="#su-kien-tham-hiem-hang" class="tag" data-type="nature" data-regions="trung">Cave expedition season</a></p>
-                    <a class="festival__more" href="../../ko/thang/4/index.html">4월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-5" data-month-group="5">
-                    <h2 class="festival__title">5월 <span class="festival__count">8</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">05</span>5월 <span class="festival__count">8</span></h2>
+                        <a class="festival__more" href="../../ko/thang/5/index.html">5월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="5,6" id="su-kien-ba-chua-xu" data-type="festival" data-regions="nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Ba Chua Xu Festival at Sam Mountain <small>· <a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></small></strong>
-                    <span class="event__when">5월 – 6월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 27/5 – 1/6 (음력 22/4 – 27/4)</p>
-                <p class="event__desc">The 23rd–27th of the fourth lunar month – one of the biggest festivals in the south.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Very crowded – stay in Chau Doc, go early and watch your belongings.</p>
+        <li class="event event--festival fest-card" id="su-kien-ba-chua-xu" data-event-months="5,6" data-type="festival" data-regions="nam" data-ranges="2025-05-19_2025-05-24 2026-06-07_2026-06-12 2027-05-27_2027-06-01 2028-05-16_2028-05-21 2029-06-03_2029-06-08 2030-05-23_2030-05-28">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 5월 – 6월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Ba Chua Xu Festival at Sam Mountain</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 27/5 – 1/6 (음력 22/4 – 27/4)</p>
+            <p class="fest-card__desc">The 23rd–27th of the fourth lunar month – one of the biggest festivals in the south.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Very crowded – stay in Chau Doc, go early and watch your belongings.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="5,6" id="su-kien-nuoc-do" data-type="nature" data-regions="bac trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Water-pouring season <small>· <a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a>, <a href="../../ko/diem-den/pu-luong/index.html">푸르엉</a>, <a href="../../ko/diem-den/sa-pa/index.html">사파</a></small></strong>
-                    <span class="event__when">10/05 – 15/06</span>
-                </div>
-                
-                <p class="event__desc">Flooded terraces mirror the sky as planting begins.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Go early morning or late afternoon for the best light.</p>
+        <li class="event event--nature fest-card" id="su-kien-nuoc-do" data-event-months="5,6" data-type="nature" data-regions="bac trung" data-ranges="2025-05-10_2025-06-15 2026-05-10_2026-06-15 2027-05-10_2027-06-15 2028-05-10_2028-06-15 2029-05-10_2029-06-15 2030-05-10_2030-06-15">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 10/05 – 15/06</span>
             </div>
+            <h3 class="fest-card__name">Water-pouring season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a>, <a href="../../ko/diem-den/pu-luong/index.html">푸르엉</a>, <a href="../../ko/diem-den/sa-pa/index.html">사파</a></span></p>
+            
+            <p class="fest-card__desc">Flooded terraces mirror the sky as planting begins.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Go early morning or late afternoon for the best light.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="5,6,7,8,9" id="su-kien-rua-con-dao" data-type="nature" data-regions="nam">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Sea turtle nesting season <small>· <a href="../../ko/diem-den/con-dao/index.html">꼰다오</a></small></strong>
-                    <span class="event__when">5월 – 9월</span>
-                </div>
-                
-                <p class="event__desc">Watch turtles nest and hatchlings released on Bay Canh island.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Must be booked in advance with Con Dao National Park.</p>
+        <li class="event event--nature fest-card" id="su-kien-rua-con-dao" data-event-months="5,6,7,8,9" data-type="nature" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 5월 – 9월</span>
             </div>
+            <h3 class="fest-card__name">Sea turtle nesting season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/con-dao/index.html">꼰다오</a></span></p>
+            
+            <p class="fest-card__desc">Watch turtles nest and hatchlings released on Bay Canh island.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Must be booked in advance with Con Dao National Park.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="5,6" id="su-kien-lua-chin-tam-coc" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Golden rice at Tam Coc <small>· <a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a></small></strong>
-                    <span class="event__when">15/05 – 10/06</span>
-                </div>
-                
-                <p class="event__desc">Golden rice lines the Ngo Dong River between limestone peaks – the year's prettiest moment for the Tam Coc boat ride.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Take the boat early or after 3 pm to avoid the heat; climb Hang Mua for the panorama.</p>
+        <li class="event event--nature fest-card" id="su-kien-lua-chin-tam-coc" data-event-months="5,6" data-type="nature" data-regions="bac" data-ranges="2025-05-15_2025-06-10 2026-05-15_2026-06-10 2027-05-15_2027-06-10 2028-05-15_2028-06-10 2029-05-15_2029-06-10 2030-05-15_2030-06-10">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 15/05 – 10/06</span>
             </div>
+            <h3 class="fest-card__name">Golden rice at Tam Coc</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a></span></p>
+            
+            <p class="fest-card__desc">Golden rice lines the Ngo Dong River between limestone peaks – the year's prettiest moment for the Tam Coc boat ride.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Take the boat early or after 3 pm to avoid the heat; climb Hang Mua for the panorama.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="5,6" id="su-kien-man-chin-moc-chau" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Moc Chau plum harvest <small>· <a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a></small></strong>
-                    <span class="event__when">5월 – 6월</span>
-                </div>
-                
-                <p class="event__desc">Orchards hang heavy with purple-red plums; visitors can pick their own and buy straight from the trees.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Agree on the price before picking; go in the cool morning and bring a hat.</p>
+        <li class="event event--nature fest-card" id="su-kien-man-chin-moc-chau" data-event-months="5,6" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 5월 – 6월</span>
             </div>
+            <h3 class="fest-card__name">Moc Chau plum harvest</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a></span></p>
+            
+            <p class="fest-card__desc">Orchards hang heavy with purple-red plums; visitors can pick their own and buy straight from the trees.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Agree on the price before picking; go in the cool morning and bring a hat.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="5,6,7,8" id="su-kien-trai-cay-mien-tay" data-type="nature" data-regions="nam">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Mekong orchard fruit season <small>· <a href="../../ko/diem-den/can-tho/index.html">껀터 – 메콩 델타</a>, <a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></small></strong>
-                    <span class="event__when">5월 – 8월</span>
-                </div>
-                
-                <p class="event__desc">Durian, rambutan, mangosteen and mango are all in season – many orchards in Phong Dien and Cai Rang let you eat straight from the trees.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Ask the entry price (usually covers eating on site; take-away is extra) and bring mosquito repellent.</p>
+        <li class="event event--nature fest-card" id="su-kien-trai-cay-mien-tay" data-event-months="5,6,7,8" data-type="nature" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 5월 – 8월</span>
             </div>
+            <h3 class="fest-card__name">Mekong orchard fruit season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/can-tho/index.html">껀터 – 메콩 델타</a>, <a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></span></p>
+            
+            <p class="fest-card__desc">Durian, rambutan, mangosteen and mango are all in season – many orchards in Phong Dien and Cai Rang let you eat straight from the trees.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Ask the entry price (usually covers eating on site; take-away is extra) and bring mosquito repellent.</p>
         </li>
     
-        <li class="event event--weather" data-event-months="5,6,7,8,9,10" id="su-kien-mua-mua-mien-nam" data-type="weather" data-regions="nam">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Southern rainy season <small>· <a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/can-tho/index.html">껀터 – 메콩 델타</a>, <a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/nam-du/index.html">남주 군도</a>, <a href="../../ko/diem-den/ha-tien/index.html">하띠엔</a>, <a href="../../ko/diem-den/ca-mau/index.html">까마우 곶</a></small></strong>
-                    <span class="event__when">5월 – 10월</span>
-                </div>
-                
-                <p class="event__desc">Short afternoon downpours that pass quickly; some Saigon streets flood in heavy rain and high tides; seas around the southern islands get rough.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Plan outdoor activities in the morning and always carry a raincoat; boats to Nam Du and Phu Quoc may be cancelled in rough seas.</p>
+        <li class="event event--weather fest-card" id="su-kien-mua-mua-mien-nam" data-event-months="5,6,7,8,9,10" data-type="weather" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 5월 – 10월</span>
             </div>
+            <h3 class="fest-card__name">Southern rainy season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/can-tho/index.html">껀터 – 메콩 델타</a>, <a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/nam-du/index.html">남주 군도</a>, <a href="../../ko/diem-den/ha-tien/index.html">하띠엔</a>, <a href="../../ko/diem-den/ca-mau/index.html">까마우 곶</a></span></p>
+            
+            <p class="fest-card__desc">Short afternoon downpours that pass quickly; some Saigon streets flood in heavy rain and high tides; seas around the southern islands get rough.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Plan outdoor activities in the morning and always carry a raincoat; boats to Nam Du and Phu Quoc may be cancelled in rough seas.</p>
         </li>
     
-        <li class="event event--weather" data-event-months="5,6,7,8,9,10" id="su-kien-mua-mua-tay-nguyen" data-type="weather" data-regions="trung">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Central Highlands rainy season <small>· <a href="../../ko/diem-den/da-lat/index.html">달랏</a>, <a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a>, <a href="../../ko/diem-den/mang-den/index.html">망덴</a></small></strong>
-                    <span class="event__when">5월 – 10월</span>
-                </div>
-                
-                <p class="event__desc">Afternoon showers almost every day and slippery dirt roads; August – September are the wettest.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Sightsee in the morning and bring a raincoat and grippy shoes for waterfalls and forest trails.</p>
+        <li class="event event--weather fest-card" id="su-kien-mua-mua-tay-nguyen" data-event-months="5,6,7,8,9,10" data-type="weather" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 5월 – 10월</span>
             </div>
+            <h3 class="fest-card__name">Central Highlands rainy season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-lat/index.html">달랏</a>, <a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a>, <a href="../../ko/diem-den/mang-den/index.html">망덴</a></span></p>
+            
+            <p class="fest-card__desc">Afternoon showers almost every day and slippery dirt roads; August – September are the wettest.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Sightsee in the morning and bring a raincoat and grippy shoes for waterfalls and forest trails.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-le-30-4" class="tag" data-type="holiday" data-regions="all">Reunification Day & Labour Day holiday</a><a href="#su-kien-festival-hue" class="tag" data-type="festival" data-regions="trung">Hue Festival</a><a href="#su-kien-khau-vai" class="tag" data-type="festival" data-regions="bac">Khau Vai Love Market</a><a href="#su-kien-khao-le-ly-son" class="tag" data-type="festival" data-regions="trung">Ly Son Feast for the Hoang Sa soldiers</a><a href="#su-kien-thap-ba-ponagar" class="tag" data-type="festival" data-regions="trung">Po Nagar Tower Festival</a><a href="#su-kien-cau-ngu" class="tag" data-type="festival" data-regions="trung nam">Fishing villages' Cau Ngu (whale worship) festival</a><a href="#su-kien-phuong-tim-da-lat" class="tag" data-type="nature" data-regions="trung">Purple jacaranda in Da Lat</a><a href="#su-kien-tham-hiem-hang" class="tag" data-type="nature" data-regions="trung">Cave expedition season</a></p>
-                    <a class="festival__more" href="../../ko/thang/5/index.html">5월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-6" data-month-group="6">
-                    <h2 class="festival__title">6월 <span class="festival__count">4</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">06</span>6월 <span class="festival__count">4</span></h2>
+                        <a class="festival__more" href="../../ko/thang/6/index.html">6월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="6,7" id="su-kien-phao-hoa-da-nang" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Da Nang International Fireworks Festival <small>· <a href="../../ko/diem-den/da-nang/index.html">다낭</a>, <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a></small></strong>
-                    <span class="event__when">6월 – 7월</span>
-                </div>
-                
-                <p class="event__desc">International teams put on shows over the Han River on weekend nights.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Buy stand tickets or grab a riverside spot early; rooms get pricey.</p>
+        <li class="event event--festival fest-card" id="su-kien-phao-hoa-da-nang" data-event-months="6,7" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 6월 – 7월</span>
             </div>
+            <h3 class="fest-card__name">Da Nang International Fireworks Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-nang/index.html">다낭</a>, <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a></span></p>
+            
+            <p class="fest-card__desc">International teams put on shows over the Han River on weekend nights.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Buy stand tickets or grab a riverside spot early; rooms get pricey.</p>
         </li>
     
-        <li class="event event--holiday" data-event-months="6,7,8" id="su-kien-he-bien" data-type="holiday" data-regions="bac trung nam">
-            <span class="event__icon" title="Public holiday – busy"><i class="ri-group-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Summer peak season <small>· <a href="../../ko/diem-den/vinh-ha-long/index.html">하롱베이</a>, <a href="../../ko/diem-den/cat-ba/index.html">깟바 – 란하베이</a>, <a href="../../ko/diem-den/da-nang/index.html">다낭</a>, <a href="../../ko/diem-den/nha-trang/index.html">나트랑</a>, <a href="../../ko/diem-den/quy-nhon/index.html">꾸이년</a>, <a href="../../ko/diem-den/phu-yen/index.html">푸옌 – 겐다디아</a>, <a href="../../ko/diem-den/vung-tau/index.html">붕따우</a>, <a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/ly-son/index.html">리선섬</a>, <a href="../../ko/diem-den/con-dao/index.html">꼰다오</a>, <a href="../../ko/diem-den/mui-ne/index.html">무이네</a>, <a href="../../ko/diem-den/ninh-thuan/index.html">닌투언 – 빈히</a>, <a href="../../ko/diem-den/co-to/index.html">꼬또 섬</a></small></strong>
-                    <span class="event__when">6월 – 8월</span>
-                </div>
-                
-                <p class="event__desc">School holidays make beaches their busiest of the year.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Travel midweek and book early for better prices.</p>
+        <li class="event event--holiday fest-card" id="su-kien-he-bien" data-event-months="6,7,8" data-type="holiday" data-regions="bac trung nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-group-line" aria-hidden="true"></i> Public holiday – busy</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 6월 – 8월</span>
             </div>
+            <h3 class="fest-card__name">Summer peak season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/vinh-ha-long/index.html">하롱베이</a>, <a href="../../ko/diem-den/cat-ba/index.html">깟바 – 란하베이</a>, <a href="../../ko/diem-den/da-nang/index.html">다낭</a>, <a href="../../ko/diem-den/nha-trang/index.html">나트랑</a>, <a href="../../ko/diem-den/quy-nhon/index.html">꾸이년</a>, <a href="../../ko/diem-den/phu-yen/index.html">푸옌 – 겐다디아</a>, <a href="../../ko/diem-den/vung-tau/index.html">붕따우</a>, <a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/ly-son/index.html">리선섬</a>, <a href="../../ko/diem-den/con-dao/index.html">꼰다오</a>, <a href="../../ko/diem-den/mui-ne/index.html">무이네</a>, <a href="../../ko/diem-den/ninh-thuan/index.html">닌투언 – 빈히</a>, <a href="../../ko/diem-den/co-to/index.html">꼬또 섬</a></span></p>
+            
+            <p class="fest-card__desc">School holidays make beaches their busiest of the year.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Travel midweek and book early for better prices.</p>
         </li>
     
-        <li class="event event--weather" data-event-months="6,7,8,9" id="su-kien-song-bien-dong" data-type="weather" data-regions="nam bac">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Rough-sea season <small>· <a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/con-dao/index.html">꼰다오</a>, <a href="../../ko/diem-den/ha-tien/index.html">하띠엔</a>, <a href="../../ko/diem-den/cat-ba/index.html">깟바 – 란하베이</a></small></strong>
-                    <span class="event__when">6월 – 9월</span>
-                </div>
-                
-                <p class="event__desc">Monsoon winds bring rough seas; island tours and ferries may be cancelled.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Keep a spare day in case boats are cancelled.</p>
+        <li class="event event--weather fest-card" id="su-kien-song-bien-dong" data-event-months="6,7,8,9" data-type="weather" data-regions="nam bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 6월 – 9월</span>
             </div>
+            <h3 class="fest-card__name">Rough-sea season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/con-dao/index.html">꼰다오</a>, <a href="../../ko/diem-den/ha-tien/index.html">하띠엔</a>, <a href="../../ko/diem-den/cat-ba/index.html">깟바 – 란하베이</a></span></p>
+            
+            <p class="fest-card__desc">Monsoon winds bring rough seas; island tours and ferries may be cancelled.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Keep a spare day in case boats are cancelled.</p>
         </li>
     
-        <li class="event event--weather" data-event-months="6,7,8" id="su-kien-nang-nong-mien-bac" data-type="weather" data-regions="bac">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Northern summer heat <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a></small></strong>
-                    <span class="event__when">6월 – 8월</span>
-                </div>
-                
-                <p class="event__desc">Temperatures often top 35°C with high humidity and frequent afternoon thunderstorms.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Sightsee early and late, stay hydrated and avoid going out from 11 am to 3 pm.</p>
+        <li class="event event--weather fest-card" id="su-kien-nang-nong-mien-bac" data-event-months="6,7,8" data-type="weather" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 6월 – 8월</span>
             </div>
+            <h3 class="fest-card__name">Northern summer heat</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/ninh-binh/index.html">짱안 – 닌빈</a></span></p>
+            
+            <p class="fest-card__desc">Temperatures often top 35°C with high humidity and frequent afternoon thunderstorms.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Sightsee early and late, stay hydrated and avoid going out from 11 am to 3 pm.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-festival-hue" class="tag" data-type="festival" data-regions="trung">Hue Festival</a><a href="#su-kien-ba-chua-xu" class="tag" data-type="festival" data-regions="nam">Ba Chua Xu Festival at Sam Mountain</a><a href="#su-kien-nuoc-do" class="tag" data-type="nature" data-regions="bac trung">Water-pouring season</a><a href="#su-kien-rua-con-dao" class="tag" data-type="nature" data-regions="nam">Sea turtle nesting season</a><a href="#su-kien-lua-chin-tam-coc" class="tag" data-type="nature" data-regions="bac">Golden rice at Tam Coc</a><a href="#su-kien-man-chin-moc-chau" class="tag" data-type="nature" data-regions="bac">Moc Chau plum harvest</a><a href="#su-kien-cau-ngu" class="tag" data-type="festival" data-regions="trung nam">Fishing villages' Cau Ngu (whale worship) festival</a><a href="#su-kien-tham-hiem-hang" class="tag" data-type="nature" data-regions="trung">Cave expedition season</a><a href="#su-kien-trai-cay-mien-tay" class="tag" data-type="nature" data-regions="nam">Mekong orchard fruit season</a><a href="#su-kien-mua-mua-mien-nam" class="tag" data-type="weather" data-regions="nam">Southern rainy season</a><a href="#su-kien-mua-mua-tay-nguyen" class="tag" data-type="weather" data-regions="trung">Central Highlands rainy season</a></p>
-                    <a class="festival__more" href="../../ko/thang/6/index.html">6월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-7" data-month-group="7">
-                    <h2 class="festival__title">7월 <span class="festival__count">1</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">07</span>7월 <span class="festival__count">1</span></h2>
+                        <a class="festival__more" href="../../ko/thang/7/index.html">7월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--weather" data-event-months="7,8" id="su-kien-mua-lu-vung-nui-bac" data-type="weather" data-regions="bac trung">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Heavy rain, flash floods and landslides in the northern mountains <small>· <a href="../../ko/diem-den/sa-pa/index.html">사파</a>, <a href="../../ko/diem-den/ha-giang/index.html">하장</a>, <a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a>, <a href="../../ko/diem-den/ban-gioc/index.html">반지옥 폭포</a>, <a href="../../ko/diem-den/ba-be/index.html">바베 호수</a>, <a href="../../ko/diem-den/binh-lieu/index.html">빈리에우</a>, <a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a>, <a href="../../ko/diem-den/mai-chau/index.html">마이쩌우 계곡</a>, <a href="../../ko/diem-den/pu-luong/index.html">푸르엉</a></small></strong>
-                    <span class="event__when">7월 – 8월</span>
-                </div>
-                
-                <p class="event__desc">The peak of the rainy season in the northern mountains: prolonged heavy rain can cause flash floods and landslides that cut mountain roads.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Follow disaster warnings, avoid mountain passes in heavy rain and keep a spare day in case roads are blocked.</p>
+        <li class="event event--weather fest-card" id="su-kien-mua-lu-vung-nui-bac" data-event-months="7,8" data-type="weather" data-regions="bac trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 7월 – 8월</span>
             </div>
+            <h3 class="fest-card__name">Heavy rain, flash floods and landslides in the northern mountains</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sa-pa/index.html">사파</a>, <a href="../../ko/diem-den/ha-giang/index.html">하장</a>, <a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a>, <a href="../../ko/diem-den/ban-gioc/index.html">반지옥 폭포</a>, <a href="../../ko/diem-den/ba-be/index.html">바베 호수</a>, <a href="../../ko/diem-den/binh-lieu/index.html">빈리에우</a>, <a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a>, <a href="../../ko/diem-den/mai-chau/index.html">마이쩌우 계곡</a>, <a href="../../ko/diem-den/pu-luong/index.html">푸르엉</a></span></p>
+            
+            <p class="fest-card__desc">The peak of the rainy season in the northern mountains: prolonged heavy rain can cause flash floods and landslides that cut mountain roads.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Follow disaster warnings, avoid mountain passes in heavy rain and keep a spare day in case roads are blocked.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-he-bien" class="tag" data-type="holiday" data-regions="bac trung nam">Summer peak season</a><a href="#su-kien-phao-hoa-da-nang" class="tag" data-type="festival" data-regions="trung">Da Nang International Fireworks Festival</a><a href="#su-kien-rua-con-dao" class="tag" data-type="nature" data-regions="nam">Sea turtle nesting season</a><a href="#su-kien-song-bien-dong" class="tag" data-type="weather" data-regions="nam bac">Rough-sea season</a><a href="#su-kien-tham-hiem-hang" class="tag" data-type="nature" data-regions="trung">Cave expedition season</a><a href="#su-kien-trai-cay-mien-tay" class="tag" data-type="nature" data-regions="nam">Mekong orchard fruit season</a><a href="#su-kien-mua-mua-mien-nam" class="tag" data-type="weather" data-regions="nam">Southern rainy season</a><a href="#su-kien-mua-mua-tay-nguyen" class="tag" data-type="weather" data-regions="trung">Central Highlands rainy season</a><a href="#su-kien-nang-nong-mien-bac" class="tag" data-type="weather" data-regions="bac">Northern summer heat</a></p>
-                    <a class="festival__more" href="../../ko/thang/7/index.html">7월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-8" data-month-group="8">
-                    <h2 class="festival__title">8월 <span class="festival__count">3</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">08</span>8월 <span class="festival__count">3</span></h2>
+                        <a class="festival__more" href="../../ko/thang/8/index.html">8월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="8,9" id="su-kien-vu-lan" data-type="festival" data-regions="all">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Vu Lan – Buddhist filial piety festival (15th day of the 7th lunar month) <small>· 전국</small></strong>
-                    <span class="event__when">8월 – 9월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 16/8 (음력 15/7)</p>
-                <p class="event__desc">Big pagodas hold rose-pinning ceremonies, lantern releases and prayers; the mood is solemn yet warm.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Dress modestly at pagodas; they are very busy on the full-moon evening.</p>
+        <li class="event event--festival fest-card" id="su-kien-vu-lan" data-event-months="8,9" data-type="festival" data-regions="all" data-ranges="2025-09-06_2025-09-06 2026-08-27_2026-08-27 2027-08-16_2027-08-16 2028-09-03_2028-09-03 2029-08-24_2029-08-24 2030-08-13_2030-08-13">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 8월 – 9월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Vu Lan – Buddhist filial piety festival (15th day of the 7th lunar month)</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span>전국</span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 16/8 (음력 15/7)</p>
+            <p class="fest-card__desc">Big pagodas hold rose-pinning ceremonies, lantern releases and prayers; the mood is solemn yet warm.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Dress modestly at pagodas; they are very busy on the full-moon evening.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="8,9,10" id="su-kien-ban-gioc-mua-nuoc" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Ban Gioc Falls at full flow <small>· <a href="../../ko/diem-den/ban-gioc/index.html">반지옥 폭포</a></small></strong>
-                    <span class="event__when">8월 – 10월</span>
-                </div>
-                
-                <p class="event__desc">The falls are at their fullest and whitest, and in late September golden rice fields frame the base.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> After heavy rain the water turns muddy and rafts near the falls may stop – check the weather first.</p>
+        <li class="event event--nature fest-card" id="su-kien-ban-gioc-mua-nuoc" data-event-months="8,9,10" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 8월 – 10월</span>
             </div>
+            <h3 class="fest-card__name">Ban Gioc Falls at full flow</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ban-gioc/index.html">반지옥 폭포</a></span></p>
+            
+            <p class="fest-card__desc">The falls are at their fullest and whitest, and in late September golden rice fields frame the base.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> After heavy rain the water turns muddy and rafts near the falls may stop – check the weather first.</p>
         </li>
     
-        <li class="event event--holiday" data-event-months="8,9" id="su-kien-quoc-khanh" data-type="holiday" data-regions="all">
-            <span class="event__icon" title="Public holiday – busy"><i class="ri-group-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">National Day holiday (2 Sep) <small>· 전국</small></strong>
-                    <span class="event__when">30/08 – 03/09</span>
-                </div>
-                
-                <p class="event__desc">An end-of-summer break with celebrations in Hanoi and other cities.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Room prices rise – book at least 2–3 weeks ahead.</p>
+        <li class="event event--holiday fest-card" id="su-kien-quoc-khanh" data-event-months="8,9" data-type="holiday" data-regions="all" data-ranges="2025-08-30_2025-09-03 2026-08-30_2026-09-03 2027-08-30_2027-09-03 2028-08-30_2028-09-03 2029-08-30_2029-09-03 2030-08-30_2030-09-03">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-group-line" aria-hidden="true"></i> Public holiday – busy</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 30/08 – 03/09</span>
             </div>
+            <h3 class="fest-card__name">National Day holiday (2 Sep)</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span>전국</span></p>
+            
+            <p class="fest-card__desc">An end-of-summer break with celebrations in Hanoi and other cities.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Room prices rise – book at least 2–3 weeks ahead.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-he-bien" class="tag" data-type="holiday" data-regions="bac trung nam">Summer peak season</a><a href="#su-kien-rua-con-dao" class="tag" data-type="nature" data-regions="nam">Sea turtle nesting season</a><a href="#su-kien-song-bien-dong" class="tag" data-type="weather" data-regions="nam bac">Rough-sea season</a><a href="#su-kien-tham-hiem-hang" class="tag" data-type="nature" data-regions="trung">Cave expedition season</a><a href="#su-kien-trai-cay-mien-tay" class="tag" data-type="nature" data-regions="nam">Mekong orchard fruit season</a><a href="#su-kien-mua-mua-mien-nam" class="tag" data-type="weather" data-regions="nam">Southern rainy season</a><a href="#su-kien-mua-lu-vung-nui-bac" class="tag" data-type="weather" data-regions="bac trung">Heavy rain, flash floods and landslides in the northern mountains</a><a href="#su-kien-mua-mua-tay-nguyen" class="tag" data-type="weather" data-regions="trung">Central Highlands rainy season</a><a href="#su-kien-nang-nong-mien-bac" class="tag" data-type="weather" data-regions="bac">Northern summer heat</a></p>
-                    <a class="festival__more" href="../../ko/thang/8/index.html">8월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-9" data-month-group="9">
-                    <h2 class="festival__title">9월 <span class="festival__count">10</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">09</span>9월 <span class="festival__count">10</span></h2>
+                        <a class="festival__more" href="../../ko/thang/9/index.html">9월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="9,10" id="su-kien-trung-thu" data-type="festival" data-regions="bac trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Mid-Autumn Festival <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a></small></strong>
-                    <span class="event__when">9월 – 10월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 15/9 (음력 15/8)</p>
-                <p class="event__desc">15th of the 8th lunar month: lantern-filled Hang Ma street and Hoi An, lion dances.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Evenings are packed – park further out and walk in.</p>
+        <li class="event event--festival fest-card" id="su-kien-trung-thu" data-event-months="9,10" data-type="festival" data-regions="bac trung" data-ranges="2025-10-06_2025-10-06 2026-09-25_2026-09-25 2027-09-15_2027-09-15 2028-10-03_2028-10-03 2029-09-22_2029-09-22 2030-09-12_2030-09-12">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 10월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Mid-Autumn Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 15/9 (음력 15/8)</p>
+            <p class="fest-card__desc">15th of the 8th lunar month: lantern-filled Hang Ma street and Hoi An, lion dances.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Evenings are packed – park further out and walk in.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="9,10" id="su-kien-kate" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Cham Kate Festival <small>· <a href="../../ko/diem-den/ninh-thuan/index.html">닌투언 – 빈히</a></small></strong>
-                    <span class="event__when">9월 – 10월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">The seventh month of the Cham calendar (usually September–October) – costume processions, music and dance at the Po Klong Garai and Po Rome towers.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Check the official dates first; respect the rites and don't cut into the procession.</p>
+        <li class="event event--festival fest-card" id="su-kien-kate" data-event-months="9,10" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 10월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Cham Kate Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ninh-thuan/index.html">닌투언 – 빈히</a></span></p>
+            
+            <p class="fest-card__desc">The seventh month of the Cham calendar (usually September–October) – costume processions, music and dance at the Po Klong Garai and Po Rome towers.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Check the official dates first; respect the rites and don't cut into the procession.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="9" id="su-kien-bay-mua-vang" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">"Flying over the golden season" paragliding festival <small>· <a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a></small></strong>
-                    <span class="event__when">9월</span>
-                </div>
-                
-                <p class="event__desc">When the rice ripens, paragliders launch from the top of Khau Pha Pass over the terraced valleys; visitors can fly tandem with a pilot.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Dates change each year and depend on the weather – check local announcements; book tandem flights ahead and prefer calm mornings.</p>
+        <li class="event event--festival fest-card" id="su-kien-bay-mua-vang" data-event-months="9" data-type="festival" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월</span>
             </div>
+            <h3 class="fest-card__name">"Flying over the golden season" paragliding festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a></span></p>
+            
+            <p class="fest-card__desc">When the rice ripens, paragliders launch from the top of Khau Pha Pass over the terraced valleys; visitors can fly tandem with a pilot.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Dates change each year and depend on the weather – check local announcements; book tandem flights ahead and prefer calm mornings.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="9,10" id="su-kien-nghinh-ong" data-type="festival" data-regions="nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Nghinh Ong whale festival at Can Gio and Thang Tam <small>· <a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/vung-tau/index.html">붕따우</a></small></strong>
-                    <span class="event__when">9월 – 10월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">Mid-8th lunar month: hundreds of decorated boats escort the whale god at sea, with hat boi opera and lion dances – the biggest fishermen's festival in the south.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> The road to Can Gio jams on the main day – leave early; ask the organisers beforehand if you want to join a boat.</p>
+        <li class="event event--festival fest-card" id="su-kien-nghinh-ong" data-event-months="9,10" data-type="festival" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 10월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Nghinh Ong whale festival at Can Gio and Thang Tam</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/vung-tau/index.html">붕따우</a></span></p>
+            
+            <p class="fest-card__desc">Mid-8th lunar month: hundreds of decorated boats escort the whale god at sea, with hat boi opera and lion dances – the biggest fishermen's festival in the south.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> The road to Can Gio jams on the main day – leave early; ask the organisers beforehand if you want to join a boat.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="9,10" id="su-kien-hoi-yen-dieu-tri" data-type="festival" data-regions="nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Dieu Tri Palace Banquet – Cao Dai Holy See <small>· <a href="../../ko/diem-den/tay-ninh/index.html">떠이닌 – 바덴산</a></small></strong>
-                    <span class="event__when">9월 – 10월 · 음력</span>
-                </div>
-                <p class="event__next"><i class="ri-calendar-event-line"></i> 2027년: 14/9 – 15/9 (음력 14/8 – 15/8)</p>
-                <p class="event__desc">On the 15th day of the 8th lunar month: a major Cao Dai rite drawing hundreds of thousands of white-clad followers to the Tay Ninh Holy See, with processions and ceremonies.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Visitors watch from designated areas – dress modestly and stay quiet during the rites.</p>
+        <li class="event event--festival fest-card" id="su-kien-hoi-yen-dieu-tri" data-event-months="9,10" data-type="festival" data-regions="nam" data-ranges="2025-10-05_2025-10-06 2026-09-24_2026-09-25 2027-09-14_2027-09-15 2028-10-02_2028-10-03 2029-09-21_2029-09-22 2030-09-11_2030-09-12">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 10월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Dieu Tri Palace Banquet – Cao Dai Holy See</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/tay-ninh/index.html">떠이닌 – 바덴산</a></span></p>
+            <p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> 2027년: 14/9 – 15/9 (음력 14/8 – 15/8)</p>
+            <p class="fest-card__desc">On the 15th day of the 8th lunar month: a major Cao Dai rite drawing hundreds of thousands of white-clad followers to the Tay Ninh Holy See, with processions and ceremonies.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Visitors watch from designated areas – dress modestly and stay quiet during the rites.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="9,10" id="su-kien-dua-bo-bay-nui" data-type="festival" data-regions="nam">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Bay Nui bull racing <small>· <a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></small></strong>
-                    <span class="event__when">9월 – 10월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">During the Khmer Sen Dolta festival: pairs of bulls dragging harrows race across muddy fields in Tri Ton and Tinh Bien – a wild, unique spectacle.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Stay behind the safety barriers and expect mud – wear old clothes and protect your camera.</p>
+        <li class="event event--festival fest-card" id="su-kien-dua-bo-bay-nui" data-event-months="9,10" data-type="festival" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 10월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Bay Nui bull racing</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></span></p>
+            
+            <p class="fest-card__desc">During the Khmer Sen Dolta festival: pairs of bulls dragging harrows race across muddy fields in Tri Ton and Tinh Bien – a wild, unique spectacle.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Stay behind the safety barriers and expect mud – wear old clothes and protect your camera.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="9,10" id="su-kien-lua-chin-tay-bac" data-type="nature" data-regions="bac trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Golden rice terraces <small>· <a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a>, <a href="../../ko/diem-den/sa-pa/index.html">사파</a>, <a href="../../ko/diem-den/ha-giang/index.html">하장</a>, <a href="../../ko/diem-den/pu-luong/index.html">푸르엉</a></small></strong>
-                    <span class="event__when">05/09 – 15/10</span>
-                </div>
-                
-                <p class="event__desc">Terraces turn gold – best from late September to early October.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Weekends are crowded and homestays fill up fast.</p>
+        <li class="event event--nature fest-card" id="su-kien-lua-chin-tay-bac" data-event-months="9,10" data-type="nature" data-regions="bac trung" data-ranges="2025-09-05_2025-10-15 2026-09-05_2026-10-15 2027-09-05_2027-10-15 2028-09-05_2028-10-15 2029-09-05_2029-10-15 2030-09-05_2030-10-15">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 05/09 – 15/10</span>
             </div>
+            <h3 class="fest-card__name">Golden rice terraces</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/mu-cang-chai/index.html">무깡짜이</a>, <a href="../../ko/diem-den/sa-pa/index.html">사파</a>, <a href="../../ko/diem-den/ha-giang/index.html">하장</a>, <a href="../../ko/diem-den/pu-luong/index.html">푸르엉</a></span></p>
+            
+            <p class="fest-card__desc">Terraces turn gold – best from late September to early October.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Weekends are crowded and homestays fill up fast.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="9,10,11" id="su-kien-nuoc-noi" data-type="nature" data-regions="nam">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Mekong flood season <small>· <a href="../../ko/diem-den/can-tho/index.html">껀터 – 메콩 델타</a>, <a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></small></strong>
-                    <span class="event__when">9월 – 11월</span>
-                </div>
-                
-                <p class="event__desc">Rising water brings linh fish, sesbania flowers and lush Tra Su forest.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Try linh fish hotpot – only available this season.</p>
+        <li class="event event--nature fest-card" id="su-kien-nuoc-noi" data-event-months="9,10,11" data-type="nature" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 11월</span>
             </div>
+            <h3 class="fest-card__name">Mekong flood season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/can-tho/index.html">껀터 – 메콩 델타</a>, <a href="../../ko/diem-den/chau-doc/index.html">쩌우독 – 삼산</a></span></p>
+            
+            <p class="fest-card__desc">Rising water brings linh fish, sesbania flowers and lush Tra Su forest.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Try linh fish hotpot – only available this season.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="9,10,11" id="su-kien-thu-ha-noi" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Hanoi autumn <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a></small></strong>
-                    <span class="event__when">15/09 – 15/11</span>
-                </div>
-                
-                <p class="event__desc">Dry air and soft golden light, milk-flower scent on Nguyen Du and Quang Trung streets; green rice flakes from Vong village and street bicycles of daisies (late October–November).</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Best in the morning around Hoan Kiem and West Lake; buy com (green rice flakes) from street vendors or Hang Than street.</p>
+        <li class="event event--nature fest-card" id="su-kien-thu-ha-noi" data-event-months="9,10,11" data-type="nature" data-regions="bac" data-ranges="2025-09-15_2025-11-15 2026-09-15_2026-11-15 2027-09-15_2027-11-15 2028-09-15_2028-11-15 2029-09-15_2029-11-15 2030-09-15_2030-11-15">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 15/09 – 15/11</span>
             </div>
+            <h3 class="fest-card__name">Hanoi autumn</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a></span></p>
+            
+            <p class="fest-card__desc">Dry air and soft golden light, milk-flower scent on Nguyen Du and Quang Trung streets; green rice flakes from Vong village and street bicycles of daisies (late October–November).</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Best in the morning around Hoan Kiem and West Lake; buy com (green rice flakes) from street vendors or Hang Than street.</p>
         </li>
     
-        <li class="event event--weather" data-event-months="9,10,11" id="su-kien-bao-mien-trung" data-type="weather" data-regions="trung">
-            <span class="event__icon" title="Weather alert"><i class="ri-thunderstorms-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Central Vietnam storm season <small>· <a href="../../ko/diem-den/hue/index.html">후에 황성</a>, <a href="../../ko/diem-den/da-nang/index.html">다낭</a>, <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a>, <a href="../../ko/diem-den/phong-nha/index.html">퐁냐 – 께방</a>, <a href="../../ko/diem-den/quy-nhon/index.html">꾸이년</a>, <a href="../../ko/diem-den/phu-yen/index.html">푸옌 – 겐다디아</a>, <a href="../../ko/diem-den/ly-son/index.html">리선섬</a>, <a href="../../ko/diem-den/nha-trang/index.html">나트랑</a></small></strong>
-                    <span class="event__when">9월 – 11월</span>
-                </div>
-                
-                <p class="event__desc">Heavy rain, possible floods and typhoons; Hoi An and Hue may flood.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Watch forecasts and book flexible tickets/rooms; island boats may be suspended.</p>
+        <li class="event event--weather fest-card" id="su-kien-bao-mien-trung" data-event-months="9,10,11" data-type="weather" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-thunderstorms-line" aria-hidden="true"></i> Weather alert</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 9월 – 11월</span>
             </div>
+            <h3 class="fest-card__name">Central Vietnam storm season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/hue/index.html">후에 황성</a>, <a href="../../ko/diem-den/da-nang/index.html">다낭</a>, <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a>, <a href="../../ko/diem-den/phong-nha/index.html">퐁냐 – 께방</a>, <a href="../../ko/diem-den/quy-nhon/index.html">꾸이년</a>, <a href="../../ko/diem-den/phu-yen/index.html">푸옌 – 겐다디아</a>, <a href="../../ko/diem-den/ly-son/index.html">리선섬</a>, <a href="../../ko/diem-den/nha-trang/index.html">나트랑</a></span></p>
+            
+            <p class="fest-card__desc">Heavy rain, possible floods and typhoons; Hoi An and Hue may flood.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Watch forecasts and book flexible tickets/rooms; island boats may be suspended.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-quoc-khanh" class="tag" data-type="holiday" data-regions="all">National Day holiday (2 Sep)</a><a href="#su-kien-rua-con-dao" class="tag" data-type="nature" data-regions="nam">Sea turtle nesting season</a><a href="#su-kien-song-bien-dong" class="tag" data-type="weather" data-regions="nam bac">Rough-sea season</a><a href="#su-kien-vu-lan" class="tag" data-type="festival" data-regions="all">Vu Lan – Buddhist filial piety festival (15th day of the 7th lunar month)</a><a href="#su-kien-ban-gioc-mua-nuoc" class="tag" data-type="nature" data-regions="bac">Ban Gioc Falls at full flow</a><a href="#su-kien-mua-mua-mien-nam" class="tag" data-type="weather" data-regions="nam">Southern rainy season</a><a href="#su-kien-mua-mua-tay-nguyen" class="tag" data-type="weather" data-regions="trung">Central Highlands rainy season</a></p>
-                    <a class="festival__more" href="../../ko/thang/9/index.html">9월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-10" data-month-group="10">
-                    <h2 class="festival__title">10월 <span class="festival__count">1</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">10</span>10월 <span class="festival__count">1</span></h2>
+                        <a class="festival__more" href="../../ko/thang/10/index.html">10월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--nature" data-event-months="10,11" id="su-kien-tam-giac-mach" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Buckwheat flower season <small>· <a href="../../ko/diem-den/ha-giang/index.html">하장</a></small></strong>
-                    <span class="event__when">10월 – 11월</span>
-                </div>
-                
-                <p class="event__desc">Pink-purple buckwheat flowers cover the hills around Dong Van and Sung La.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Weekends peak – go midweek if you can.</p>
+        <li class="event event--nature fest-card" id="su-kien-tam-giac-mach" data-event-months="10,11" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 10월 – 11월</span>
             </div>
+            <h3 class="fest-card__name">Buckwheat flower season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-giang/index.html">하장</a></span></p>
+            
+            <p class="fest-card__desc">Pink-purple buckwheat flowers cover the hills around Dong Van and Sung La.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Weekends peak – go midweek if you can.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-trung-thu" class="tag" data-type="festival" data-regions="bac trung">Mid-Autumn Festival</a><a href="#su-kien-lua-chin-tay-bac" class="tag" data-type="nature" data-regions="bac trung">Golden rice terraces</a><a href="#su-kien-nuoc-noi" class="tag" data-type="nature" data-regions="nam">Mekong flood season</a><a href="#su-kien-bao-mien-trung" class="tag" data-type="weather" data-regions="trung">Central Vietnam storm season</a><a href="#su-kien-kate" class="tag" data-type="festival" data-regions="trung">Cham Kate Festival</a><a href="#su-kien-thu-ha-noi" class="tag" data-type="nature" data-regions="bac">Hanoi autumn</a><a href="#su-kien-ban-gioc-mua-nuoc" class="tag" data-type="nature" data-regions="bac">Ban Gioc Falls at full flow</a><a href="#su-kien-nghinh-ong" class="tag" data-type="festival" data-regions="nam">Nghinh Ong whale festival at Can Gio and Thang Tam</a><a href="#su-kien-hoi-yen-dieu-tri" class="tag" data-type="festival" data-regions="nam">Dieu Tri Palace Banquet – Cao Dai Holy See</a><a href="#su-kien-dua-bo-bay-nui" class="tag" data-type="festival" data-regions="nam">Bay Nui bull racing</a><a href="#su-kien-mua-mua-mien-nam" class="tag" data-type="weather" data-regions="nam">Southern rainy season</a><a href="#su-kien-mua-mua-tay-nguyen" class="tag" data-type="weather" data-regions="trung">Central Highlands rainy season</a></p>
-                    <a class="festival__more" href="../../ko/thang/10/index.html">10월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-11" data-month-group="11">
-                    <h2 class="festival__title">11월 <span class="festival__count">5</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">11</span>11월 <span class="festival__count">5</span></h2>
+                        <a class="festival__more" href="../../ko/thang/11/index.html">11월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--nature" data-event-months="11,12" id="su-kien-hoa-cai-moc-chau" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">White mustard flower season <small>· <a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a></small></strong>
-                    <span class="event__when">11월 – 12월</span>
-                </div>
-                
-                <p class="event__desc">Fields of white mustard flowers across Chieng Di and Na Ka.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Some fields charge 20,000–30,000đ for photos.</p>
+        <li class="event event--nature fest-card" id="su-kien-hoa-cai-moc-chau" data-event-months="11,12" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 11월 – 12월</span>
             </div>
+            <h3 class="fest-card__name">White mustard flower season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/moc-chau/index.html">목쩌우 고원</a></span></p>
+            
+            <p class="fest-card__desc">Fields of white mustard flowers across Chieng Di and Na Ka.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Some fields charge 20,000–30,000đ for photos.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="11" id="su-kien-da-quy" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Wild sunflower season <small>· <a href="../../ko/diem-den/da-lat/index.html">달랏</a>, <a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a></small></strong>
-                    <span class="event__when">11월</span>
-                </div>
-                
-                <p class="event__desc">Wild sunflowers line the Highlands roads, Prenn pass and Langbiang.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Sunny and cool – ideal for a motorbike ride.</p>
+        <li class="event event--nature fest-card" id="su-kien-da-quy" data-event-months="11" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 11월</span>
             </div>
+            <h3 class="fest-card__name">Wild sunflower season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-lat/index.html">달랏</a>, <a href="../../ko/diem-den/buon-ma-thuot/index.html">부온마투옷</a></span></p>
+            
+            <p class="fest-card__desc">Wild sunflowers line the Highlands roads, Prenn pass and Langbiang.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Sunny and cool – ideal for a motorbike ride.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="11,12" id="su-kien-hoa-so-binh-lieu" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Tea-oil camellia blossom in Binh Lieu <small>· <a href="../../ko/diem-den/binh-lieu/index.html">빈리에우</a></small></strong>
-                    <span class="event__when">11월 – 12월</span>
-                </div>
-                
-                <p class="event__desc">White tea-oil camellias cover the hills and reeds line the border-marker road – Binh Lieu often holds its camellia festival at this time.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Cool, misty mornings – bring a jacket; the border-marker road is steep, so you need a solid vehicle and steady hands.</p>
+        <li class="event event--nature fest-card" id="su-kien-hoa-so-binh-lieu" data-event-months="11,12" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 11월 – 12월</span>
             </div>
+            <h3 class="fest-card__name">Tea-oil camellia blossom in Binh Lieu</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/binh-lieu/index.html">빈리에우</a></span></p>
+            
+            <p class="fest-card__desc">White tea-oil camellias cover the hills and reeds line the border-marker road – Binh Lieu often holds its camellia festival at this time.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Cool, misty mornings – bring a jacket; the border-marker road is steep, so you need a solid vehicle and steady hands.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="11,12" id="su-kien-co-hong-da-lat" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Pink grass season in Da Lat <small>· <a href="../../ko/diem-den/da-lat/index.html">달랏</a></small></strong>
-                    <span class="event__when">11월 – 12월</span>
-                </div>
-                
-                <p class="event__desc">Grassy hills at Trai Mat, Langbiang and Tuyen Lam Lake turn soft pink as the dry season begins.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Shoot at sunrise or sunset; many hills are private land – ask first and don't trample the grass.</p>
+        <li class="event event--nature fest-card" id="su-kien-co-hong-da-lat" data-event-months="11,12" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 11월 – 12월</span>
             </div>
+            <h3 class="fest-card__name">Pink grass season in Da Lat</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-lat/index.html">달랏</a></span></p>
+            
+            <p class="fest-card__desc">Grassy hills at Trai Mat, Langbiang and Tuyen Lam Lake turn soft pink as the dry season begins.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Shoot at sunrise or sunset; many hills are private land – ask first and don't trample the grass.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="11,12,1,2,3" id="su-kien-dieu-luot-mui-ne" data-type="nature" data-regions="trung">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Kitesurfing season <small>· <a href="../../ko/diem-den/mui-ne/index.html">무이네</a></small></strong>
-                    <span class="event__when">11월 – 3월</span>
-                </div>
-                
-                <p class="event__desc">Steady north-east monsoon winds make Mui Ne one of Asia's best-known kitesurfing spots; the beach fills with colourful kites.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Beginners should learn at a certified school (about 3 sessions); the sea is choppy and not ideal for small children.</p>
+        <li class="event event--nature fest-card" id="su-kien-dieu-luot-mui-ne" data-event-months="11,12,1,2,3" data-type="nature" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 11월 – 3월</span>
             </div>
+            <h3 class="fest-card__name">Kitesurfing season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/mui-ne/index.html">무이네</a></span></p>
+            
+            <p class="fest-card__desc">Steady north-east monsoon winds make Mui Ne one of Asia's best-known kitesurfing spots; the beach fills with colourful kites.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Beginners should learn at a certified school (about 3 sessions); the sea is choppy and not ideal for small children.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-tam-giac-mach" class="tag" data-type="nature" data-regions="bac">Buckwheat flower season</a><a href="#su-kien-nuoc-noi" class="tag" data-type="nature" data-regions="nam">Mekong flood season</a><a href="#su-kien-bao-mien-trung" class="tag" data-type="weather" data-regions="trung">Central Vietnam storm season</a><a href="#su-kien-thu-ha-noi" class="tag" data-type="nature" data-regions="bac">Hanoi autumn</a></p>
-                    <a class="festival__more" href="../../ko/thang/11/index.html">11월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="thang-12" data-month-group="12">
-                    <h2 class="festival__title">12월 <span class="festival__count">5</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num" aria-hidden="true">12</span>12월 <span class="festival__count">5</span></h2>
+                        <a class="festival__more" href="../../ko/thang/12/index.html">12월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="12" id="su-kien-hoa-da-lat" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Da Lat Flower Festival <small>· <a href="../../ko/diem-den/da-lat/index.html">달랏</a></small></strong>
-                    <span class="event__when">12월</span>
-                </div>
-                
-                <p class="event__desc">Usually every other December: flower parades and displays around Xuan Huong Lake.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Coincides with year-end crowds – book early.</p>
+        <li class="event event--festival fest-card" id="su-kien-hoa-da-lat" data-event-months="12" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 12월</span>
             </div>
+            <h3 class="fest-card__name">Da Lat Flower Festival</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/da-lat/index.html">달랏</a></span></p>
+            
+            <p class="fest-card__desc">Usually every other December: flower parades and displays around Xuan Huong Lake.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Coincides with year-end crowds – book early.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="12" id="su-kien-countdown-nam-moi" data-type="festival" data-regions="bac nam trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">New Year's Eve countdown <small>· <a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/da-nang/index.html">다낭</a></small></strong>
-                    <span class="event__when">31/12</span>
-                </div>
-                
-                <p class="event__desc">On 31 December: open-air concerts and midnight fireworks at Hoan Kiem Lake, Nguyen Hue walking street and along the Han River.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Arrive before 9 pm for a good spot; park well outside the centre and walk in, as many streets close to traffic.</p>
+        <li class="event event--festival fest-card" id="su-kien-countdown-nam-moi" data-event-months="12" data-type="festival" data-regions="bac nam trung" data-ranges="2025-12-31_2025-12-31 2026-12-31_2026-12-31 2027-12-31_2027-12-31 2028-12-31_2028-12-31 2029-12-31_2029-12-31 2030-12-31_2030-12-31">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 31/12</span>
             </div>
+            <h3 class="fest-card__name">New Year's Eve countdown</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/da-nang/index.html">다낭</a></span></p>
+            
+            <p class="fest-card__desc">On 31 December: open-air concerts and midnight fireworks at Hoan Kiem Lake, Nguyen Hue walking street and along the Han River.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Arrive before 9 pm for a good spot; park well outside the centre and walk in, as many streets close to traffic.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="12" id="su-kien-giang-sinh" data-type="festival" data-regions="nam bac trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Christmas season <small>· <a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/da-lat/index.html">달랏</a></small></strong>
-                    <span class="event__when">20/12 – 25/12</span>
-                </div>
-                
-                <p class="event__desc">Notre-Dame and Tan Dinh churches in Saigon, St Joseph's Cathedral in Hanoi and Da Lat's Rooster Church put up nativity scenes and star lights; the streets are buzzing on the night of the 24th.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Traffic jams around the big churches on the 24th – walk or go early, and keep quiet during mass.</p>
+        <li class="event event--festival fest-card" id="su-kien-giang-sinh" data-event-months="12" data-type="festival" data-regions="nam bac trung" data-ranges="2025-12-20_2025-12-25 2026-12-20_2026-12-25 2027-12-20_2027-12-25 2028-12-20_2028-12-25 2029-12-20_2029-12-25 2030-12-20_2030-12-25">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 20/12 – 25/12</span>
             </div>
+            <h3 class="fest-card__name">Christmas season</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sai-gon/index.html">호찌민시</a>, <a href="../../ko/diem-den/ha-noi/index.html">하노이</a>, <a href="../../ko/diem-den/da-lat/index.html">달랏</a></span></p>
+            
+            <p class="fest-card__desc">Notre-Dame and Tan Dinh churches in Saigon, St Joseph's Cathedral in Hanoi and Da Lat's Rooster Church put up nativity scenes and star lights; the streets are buzzing on the night of the 24th.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Traffic jams around the big churches on the 24th – walk or go early, and keep quiet during mass.</p>
         </li>
     
-        <li class="event event--nature" data-event-months="12,1" id="su-kien-bang-tuyet-sa-pa" data-type="nature" data-regions="bac">
-            <span class="event__icon" title="Seasonal scenery"><i class="ri-plant-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Frost season – possible snow <small>· <a href="../../ko/diem-den/sa-pa/index.html">사파</a></small></strong>
-                    <span class="event__when">12월 – 1월</span>
-                </div>
-                
-                <p class="event__desc">Fansipan and O Quy Ho may see frost or snow during strong cold spells.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Temperatures can drop below 0°C – pack a down jacket, gloves and a beanie.</p>
+        <li class="event event--nature fest-card" id="su-kien-bang-tuyet-sa-pa" data-event-months="12,1" data-type="nature" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-plant-line" aria-hidden="true"></i> Seasonal scenery</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 12월 – 1월</span>
             </div>
+            <h3 class="fest-card__name">Frost season – possible snow</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/sa-pa/index.html">사파</a></span></p>
+            
+            <p class="fest-card__desc">Fansipan and O Quy Ho may see frost or snow during strong cold spells.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Temperatures can drop below 0°C – pack a down jacket, gloves and a beanie.</p>
         </li>
     
-        <li class="event event--holiday" data-event-months="12,1,2" id="su-kien-phu-quoc-cao-diem" data-type="holiday" data-regions="nam">
-            <span class="event__icon" title="Public holiday – busy"><i class="ri-group-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Dry season – peak time on Phu Quoc <small>· <a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/ha-tien/index.html">하띠엔</a></small></strong>
-                    <span class="event__when">12월 – 2월</span>
-                </div>
-                
-                <p class="event__desc">Calm seas and clear skies – the most beautiful and busiest time.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Book resorts, island tours and the cable car ahead.</p>
+        <li class="event event--holiday fest-card" id="su-kien-phu-quoc-cao-diem" data-event-months="12,1,2" data-type="holiday" data-regions="nam">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-group-line" aria-hidden="true"></i> Public holiday – busy</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 12월 – 2월</span>
             </div>
+            <h3 class="fest-card__name">Dry season – peak time on Phu Quoc</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/phu-quoc/index.html">푸꾸옥</a>, <a href="../../ko/diem-den/ha-tien/index.html">하띠엔</a></span></p>
+            
+            <p class="fest-card__desc">Calm seas and clear skies – the most beautiful and busiest time.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Book resorts, island tours and the cable car ahead.</p>
         </li>
     </ul>
                     <p class="festival__ongoing"><span>계속 진행 중:</span> <a href="#su-kien-hoa-cai-moc-chau" class="tag" data-type="nature" data-regions="bac">White mustard flower season</a><a href="#su-kien-hoa-so-binh-lieu" class="tag" data-type="nature" data-regions="bac">Tea-oil camellia blossom in Binh Lieu</a><a href="#su-kien-co-hong-da-lat" class="tag" data-type="nature" data-regions="trung">Pink grass season in Da Lat</a><a href="#su-kien-dieu-luot-mui-ne" class="tag" data-type="nature" data-regions="trung">Kitesurfing season</a></p>
-                    <a class="festival__more" href="../../ko/thang/12/index.html">12월 추천 여행지 <i class="ri-arrow-right-line"></i></a>
                 </section>
             
                 <section class="festival__month" id="quanh-nam" data-month-group="0">
-                    <h2 class="festival__title">연중 <span class="festival__count">2</span></h2>
+                    <div class="festival__head">
+                        <h2 class="festival__title"><span class="festival__num festival__num--icon" aria-hidden="true"><i class="ri-refresh-line"></i></span>연중 <span class="festival__count">2</span></h2>
+                        
+                    </div>
                     <ul class="events__list festival__list">
-        <li class="event event--festival" data-event-months="1,2,3,4,5,6,7,8,9,10,11,12" id="su-kien-hoi-an-ram" data-type="festival" data-regions="trung">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Full-moon night in the old town <small>· <a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a></small></strong>
-                    <span class="event__when">매월 · 음력</span>
-                </div>
-                
-                <p class="event__desc">Every 14th lunar evening the old town switches to lantern light only.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Check the lunar calendar to catch the full-moon night.</p>
+        <li class="event event--festival fest-card" id="su-kien-hoi-an-ram" data-event-months="1,2,3,4,5,6,7,8,9,10,11,12" data-type="festival" data-regions="trung">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 매월 · 음력</span>
             </div>
+            <h3 class="fest-card__name">Full-moon night in the old town</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/hoi-an/index.html">호이안 구시가지</a></span></p>
+            
+            <p class="fest-card__desc">Every 14th lunar evening the old town switches to lantern light only.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Check the lunar calendar to catch the full-moon night.</p>
         </li>
     
-        <li class="event event--festival" data-event-months="1,2,3,4,5,6,7,8,9,10,11,12" id="su-kien-cho-phien" data-type="festival" data-regions="bac">
-            <span class="event__icon" title="Festival"><i class="ri-flag-2-line"></i></span>
-            <div class="event__body">
-                <div class="event__head">
-                    <strong class="event__name">Highland market days <small>· <a href="../../ko/diem-den/ha-giang/index.html">하장</a>, <a href="../../ko/diem-den/sa-pa/index.html">사파</a></small></strong>
-                    <span class="event__when">매월</span>
-                </div>
-                
-                <p class="event__desc">Rotating markets: Dong Van and Meo Vac (Ha Giang), Bac Ha and Can Cau (near Sa Pa) – colourful costumes, livestock trading, brocade and thang co stew.</p>
-                <p class="event__tip"><i class="ri-lightbulb-line"></i> Most run on Sunday mornings (Can Cau: Saturday) and wind down by noon – plan to arrive by 7–8 am.</p>
+        <li class="event event--festival fest-card" id="su-kien-cho-phien" data-event-months="1,2,3,4,5,6,7,8,9,10,11,12" data-type="festival" data-regions="bac">
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="ri-flag-2-line" aria-hidden="true"></i> Festival</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> 매월</span>
             </div>
+            <h3 class="fest-card__name">Highland market days</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span><a href="../../ko/diem-den/ha-giang/index.html">하장</a>, <a href="../../ko/diem-den/sa-pa/index.html">사파</a></span></p>
+            
+            <p class="fest-card__desc">Rotating markets: Dong Van and Meo Vac (Ha Giang), Bac Ha and Can Cau (near Sa Pa) – colourful costumes, livestock trading, brocade and thang co stew.</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Most run on Sunday mornings (Can Cau: Saturday) and wind down by noon – plan to arrive by 7–8 am.</p>
         </li>
     </ul>
-                    
                     
                 </section>
             
@@ -1129,7 +1100,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../../'; window.SITE_LANG = 'ko'</script>
-        <script defer src="../../assets/js/dist/50caa13e31.js"></script>
+        <script defer src="../../assets/js/dist/2f530f4c97.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>
