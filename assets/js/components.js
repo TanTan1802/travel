@@ -148,9 +148,15 @@ function trackMetric(e) {
     try { return navigator.sendBeacon(url, new Blob([JSON.stringify({ e })], { type: 'text/plain' })) } catch { return false }
 }
 
-/* Thẻ chỉ hiện tối đa 2 badge, phần còn lại gộp thành "+n" */
+/*
+ * Thẻ chỉ hiện tối đa 2 badge, phần còn lại gộp thành "+n". Thẻ ngang trên điện thoại chỉ đủ chỗ 1 badge: thêm sẵn
+ * "+n" bản hẹp (eco-badge--more-sm, ẩn mặc định) để CSS đổi khi cần.
+ */
 const BADGES_ON_CARD = 2
-const badgeRow = (badges, cls) => (badges.length ? `<div class="${cls}">${badges.slice(0, BADGES_ON_CARD).join('')}${badges.length > BADGES_ON_CARD ? `<span class="eco-badge eco-badge--more">+${badges.length - BADGES_ON_CARD}</span>` : ''}</div>` : '')
+const moreBadge = (n, cls = '') => `<span class="eco-badge eco-badge--more${cls}">+${n}</span>`
+const badgeRow = (badges, cls) => (badges.length
+    ? `<div class="${cls}">${badges.slice(0, BADGES_ON_CARD).join('')}${badges.length > 1 ? moreBadge(badges.length - 1, ' eco-badge--more-sm') : ''}${badges.length > BADGES_ON_CARD ? moreBadge(badges.length - BADGES_ON_CARD) : ''}</div>`
+    : '')
 
 /* Tháng đẹp dạng gọn: [10,11,12,1,2] → "T10–T2"; nhiều đoạn → "T1–T3, T9–T12"; đủ 12 tháng → "Quanh năm" */
 function monthsRangeText(months) {
@@ -187,12 +193,12 @@ function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
                 <div class="dest-card__body">
                     <h3 class="dest-card__title">${d.name}</h3>
                     <span class="dest-card__province"><i class="ri-map-pin-2-line"></i> <span>${d.province}<span class="dest-card__region-text"> · ${REGIONS[d.region]}</span></span></span>
+                    ${badgeRow(destinationBadges(d), 'dest-card__badges')}
                     ${best || cost ? `<div class="dest-card__meta">
                         ${best ? `<span><i class="ri-sun-line"></i> ${t('Đẹp nhất: {m}', { m: best })}</span>` : ''}
                         ${cost ? `<span><i class="ri-wallet-3-line"></i> ${t('Từ {cost} / 3 ngày', { cost: formatVnd(cost) })}</span>` : ''}
                     </div>` : ''}
-                    ${badgeRow(destinationBadges(d), 'dest-card__badges')}
-                    ${hint ? `<span class="dest-card__hint"><i class="${hintIcon}"></i> ${hint}</span>` : ''}
+                    ${hint ? `<span class="dest-card__hint${hintIcon === 'ri-leaf-line' ? ' dest-card__hint--eco' : ''}"><i class="${hintIcon}"></i> ${hint}</span>` : ''}
                     <p class="dest-card__tagline">${d.tagline}</p>
                     <div class="dest-card__tags">
                         ${d.categories.map(c => `<span class="tag">${CATEGORIES[c]}</span>`).join('')}

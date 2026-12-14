@@ -109,7 +109,7 @@ const exploreState = {
     month: 0,
     budget: 'all',
     co2: '',
-    green: '',
+    green: [],
     near: null,
 }
 
@@ -227,40 +227,34 @@ function renderChips(containerId, options, key, { icons = null } = {}) {
 
 /* Có bộ lọc nào đang bật không (để hiện nút "Xóa bộ lọc") */
 const filtersActive = () => exploreState.region !== 'all' || exploreState.category !== 'all' || exploreState.beach !== 'all'
-    || exploreState.month > 0 || exploreState.budget !== 'all' || exploreState.co2 || exploreState.green || exploreState.favoritesOnly || exploreState.railOnly || exploreState.query.trim() !== ''
+    || exploreState.month > 0 || exploreState.budget !== 'all' || exploreState.co2 || exploreState.green.length || exploreState.favoritesOnly || exploreState.railOnly || exploreState.query.trim() !== ''
 
 function resetFilters() {
-    Object.assign(exploreState, { region: 'all', category: 'all', beach: 'all', month: 0, budget: 'all', co2: '', green: '', favoritesOnly: false, railOnly: false, query: '' })
+    Object.assign(exploreState, { region: 'all', category: 'all', beach: 'all', month: 0, budget: 'all', co2: '', green: [], favoritesOnly: false, railOnly: false, query: '' })
+    const search = document.getElementById('explore-search')
+    if (search) search.value = ''
+    syncFilterControls()
+    renderGrid()
+}
+
+/* Đưa mọi ô lọc về đúng exploreState (sau khi xóa bộ lọc, bỏ bớt một điều kiện, bấm hàng lọc nhanh…) */
+function syncFilterControls() {
     syncChips('region-filters', 'region')
     syncChips('category-filters', 'category')
     syncChips('beach-filters', 'beach')
-    const search = document.getElementById('explore-search')
-    if (search) search.value = ''
-    const month = document.getElementById('month-filter')
-    if (month) {
-        month.value = '0'
-        month.parentElement.classList.remove('month-filter--active')
+    const select = (id, value, on) => {
+        const el = document.getElementById(id)
+        if (!el) return
+        el.value = value
+        el.parentElement.classList.toggle('month-filter--active', on)
     }
-    const budget = document.getElementById('budget-filter')
-    if (budget) {
-        budget.value = 'all'
-        budget.parentElement.classList.remove('month-filter--active')
+    select('month-filter', String(exploreState.month), exploreState.month > 0)
+    select('budget-filter', exploreState.budget, exploreState.budget !== 'all')
+    const fav = document.getElementById('fav-filter')
+    if (fav) {
+        fav.classList.toggle('chip--active', exploreState.favoritesOnly)
+        fav.setAttribute('aria-pressed', exploreState.favoritesOnly)
     }
-    for (const id of ['co2-filter', 'green-filter']) {
-        const select = document.getElementById(id)
-        if (select) {
-            select.value = ''
-            select.parentElement.classList.remove('month-filter--active')
-        }
-    }
-    for (const id of ['fav-filter', 'rail-filter']) {
-        const chip = document.getElementById(id)
-        if (chip) {
-            chip.classList.remove('chip--active')
-            chip.setAttribute('aria-pressed', 'false')
-        }
-    }
-    renderGrid()
 }
 
 /* Đường bộ dài hơn đường chim bay khoảng 30% (giống trình lập kế hoạch) */
@@ -342,16 +336,7 @@ function renderGrid({ more = false } = {}) {
 
     const tokens = splitWords(exploreState.query)
     const results = DESTINATIONS
-        .filter(d =>
-            (exploreState.region === 'all' || d.region === exploreState.region) &&
-            (exploreState.category === 'all' || d.categories.includes(exploreState.category)) &&
-            (exploreState.beach === 'all' || (d.beach || []).includes(exploreState.beach)) &&
-            (!exploreState.favoritesOnly || Favorites.has(d.id)) &&
-            (!exploreState.railOnly || railStationOf(d.id)) &&
-            (!exploreState.month || d.bestMonths.includes(exploreState.month)) &&
-            inBudget(d.id) &&
-            lowCo2(d.id) &&
-            (!exploreState.green || destGreen(d.id)[exploreState.green]))
+        .filter(d => passesFilters(d))
         .map(d => ({ d, match: tokens.length ? scoreDestination(d, tokens) : { score: 0, hint: '' } }))
         .filter(r => r.match)
         .map(r => (exploreState.near ? { ...r, km: distanceKm(exploreState.near, r.d) } : r))
@@ -361,7 +346,9 @@ function renderGrid({ more = false } = {}) {
     const shown = results.slice(0, exploreState.visible)
     grid.innerHTML = shown.map(r => (r.km != null && !r.match.hint
         ? destinationCard(r.d, t('Cách bạn ~{km} km', { km: Math.round(r.km * ROAD_FACTOR_HOME).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US') }), 'ri-focus-3-line')
-        : destinationCard(r.d, r.match.hint))).join('')
+        : !r.match.hint && exploreState.co2
+            ? destinationCard(r.d, co2Hint(r.d.id), 'ri-leaf-line')
+            : destinationCard(r.d, r.match.hint))).join('')
     grid.dataset.results = results.length
     const rest = results.length - shown.length
     document.getElementById('explore-more-wrap').hidden = rest <= 0
@@ -377,6 +364,8 @@ function renderGrid({ more = false } = {}) {
     document.getElementById('explore-empty-text').textContent = exploreState.favoritesOnly && !Favorites.count()
         ? t('Bạn chưa lưu điểm đến nào. Nhấn biểu tượng ♥ trên thẻ để lưu lại nhé!')
         : t('Không tìm thấy điểm đến phù hợp. Hãy thử từ khóa khác nhé!')
+    renderRelax(results.length)
+    updateEcoFilters()
     document.getElementById('explore-result').textContent =
         t('Hiển thị {count} / {total} điểm đến', { count: results.length, total: DESTINATIONS.length })
 
@@ -396,7 +385,7 @@ function renderGrid({ more = false } = {}) {
 /* Số bộ lọc đang bật (không tính ô tìm kiếm – ô này luôn hiện ngoài bảng) */
 const activeFilterCount = () => [
     exploreState.region !== 'all', exploreState.category !== 'all', exploreState.beach !== 'all',
-    exploreState.month > 0, exploreState.budget !== 'all', Boolean(exploreState.co2), Boolean(exploreState.green), exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
+    exploreState.month > 0, exploreState.budget !== 'all', Boolean(exploreState.co2), exploreState.green.length > 0, exploreState.favoritesOnly, exploreState.railOnly, Boolean(exploreState.near),
 ].filter(Boolean).length
 
 function updateFilterSheet(count) {
@@ -445,26 +434,6 @@ function initFilterSheet() {
     window.matchMedia('(max-width: 767px)').addEventListener('change', e => { if (!e.matches) close({ focus: false }) })
 }
 
-/* "Đi tàu được": điểm đến có ga tàu hỏa (đi tàu thay máy bay giảm phát thải) */
-function initRailFilter() {
-    const btn = document.getElementById('rail-filter')
-    if (!btn) return
-    btn.addEventListener('click', () => {
-        exploreState.railOnly = !exploreState.railOnly
-        btn.classList.toggle('chip--active', exploreState.railOnly)
-        btn.setAttribute('aria-pressed', exploreState.railOnly)
-        renderGrid()
-    })
-    /* Ô "điểm đến đi tàu được" ở trang chủ (?rail=1 khi mở từ trang khác) */
-    const turnOn = () => { if (!exploreState.railOnly) btn.click() }
-    document.querySelectorAll('[data-rail-on]').forEach(a => a.addEventListener('click', e => {
-        e.preventDefault()
-        turnOn()
-        document.getElementById('place')?.scrollIntoView({ behavior: 'smooth' })
-    }))
-    if (new URLSearchParams(location.search).get('rail') === '1') turnOn()
-}
-
 function initFavoriteFilter() {
     const btn = document.getElementById('fav-filter')
     const counter = document.getElementById('fav-count')
@@ -498,14 +467,6 @@ function initMonthFilter() {
     })
 }
 
-/* Ngân sách 3 ngày 2 đêm / người, mức tiết kiệm (DEST_COSTS sinh khi build, cùng công thức trang điểm đến) */
-const BUDGETS = { low: [0, 2e6], mid: [2e6, 2.5e6], high: [2.5e6, Infinity] }
-function inBudget(id) {
-    const range = BUDGETS[exploreState.budget]
-    const cost = typeof DEST_COSTS !== 'undefined' && DEST_COSTS[id] ? DEST_COSTS[id][0] : null
-    return !range || cost === null || (cost >= range[0] && cost < range[1])
-}
-
 function initBudgetFilter() {
     const select = document.getElementById('budget-filter')
     if (!select) return
@@ -523,58 +484,222 @@ function initBudgetFilter() {
     })
 }
 
+/*==================== BỘ LỌC: ĐIỀU KIỆN CHUNG ====================*/
+/*
+ * Mỗi điều kiện một hàm; passesFilters(d, skip) bỏ qua điều kiện skip – dùng để đếm số điểm của từng ô lọc
+ * theo các bộ lọc khác đang bật, và để gợi ý bỏ bớt một điều kiện khi không còn kết quả.
+ */
+const FILTER_TESTS = {
+    region: d => exploreState.region === 'all' || d.region === exploreState.region,
+    category: d => exploreState.category === 'all' || d.categories.includes(exploreState.category),
+    beach: d => exploreState.beach === 'all' || (d.beach || []).includes(exploreState.beach),
+    favorites: d => !exploreState.favoritesOnly || Favorites.has(d.id),
+    rail: d => !exploreState.railOnly || Boolean(railStationOf(d.id)),
+    month: d => !exploreState.month || d.bestMonths.includes(exploreState.month),
+    budget: d => inBudget(d.id),
+    co2: d => !exploreState.co2 || lowCo2(d.id, exploreState.co2),
+    green: d => exploreState.green.every(k => destGreen(d.id)[k]),
+}
+const passesFilters = (d, skip = '') => Object.entries(FILTER_TESTS).every(([key, test]) => key === skip || test(d))
+    && (!exploreState.query.trim() || Boolean(scoreDestination(d, splitWords(exploreState.query))))
+const countWith = (skip, extra) => DESTINATIONS.filter(d => passesFilters(d, skip) && extra(d)).length
+
+/* Ngân sách 3 ngày 2 đêm / người, mức tiết kiệm (DEST_COSTS sinh khi build, cùng công thức trang điểm đến) */
+const BUDGETS = { low: [0, 2e6], mid: [2e6, 2.5e6], high: [2.5e6, Infinity] }
+const BUDGET_LABELS = () => ({ low: t('3 ngày dưới 2 triệu'), mid: t('3 ngày 2 – 2,5 triệu'), high: t('3 ngày trên 2,5 triệu') })
+function inBudget(id) {
+    const range = BUDGETS[exploreState.budget]
+    const cost = typeof DEST_COSTS !== 'undefined' && DEST_COSTS[id] ? DEST_COSTS[id][0] : null
+    return !range || cost === null || (cost >= range[0] && cost < range[1])
+}
+
 /*
  * "Ít CO₂": cách đi ít phát thải nhất từ Hà Nội / TP.HCM / Đà Nẵng ≤ CO2_MAX_KG / người, một chiều (DEST_CO2 sinh khi build theo
  * hệ số đã công bố; điểm chỉ có số liệu tính một phần – có đoạn tàu thủy – không được tính là "ít CO₂").
  */
 const CO2_MAX_KG = 15
 const CO2_HUB_INDEX = { 'ha-noi': 0, 'sai-gon': 1, 'da-nang': 2 }
-function lowCo2(id) {
-    if (!exploreState.co2) return true
-    const kg = typeof DEST_CO2 !== 'undefined' && DEST_CO2[id] ? DEST_CO2[id][CO2_HUB_INDEX[exploreState.co2]] : null
+const CO2_DEFAULT_HUB = 'ha-noi'
+const co2From = (id, hub) => (typeof DEST_CO2 !== 'undefined' && DEST_CO2[id] ? DEST_CO2[id][CO2_HUB_INDEX[hub]] : null)
+function lowCo2(id, hub = exploreState.co2) {
+    if (!hub) return true
+    const kg = co2From(id, hub)
     return kg != null && kg > 0 && kg <= CO2_MAX_KG
 }
+const hubName = hub => (getDestination(hub) || {}).name || hub
+/* Dòng "vì sao khớp" trên thẻ khi lọc Ít CO₂: Từ Hà Nội: ~9 kg CO₂e */
+const co2Hint = id => (exploreState.co2 && co2From(id, exploreState.co2) > 0
+    ? t('Từ {city}: {co2}', { city: hubName(exploreState.co2), co2: co2Text(co2From(id, exploreState.co2)) }) : '')
 
-function initCo2Filter() {
-    const select = document.getElementById('co2-filter')
-    if (!select) return
-    select.innerHTML = [
-        ['', t('CO₂ khi đến: mọi mức')],
-        ['ha-noi', t('Ít CO₂ từ Hà Nội (≤ {kg} kg)', { kg: CO2_MAX_KG })],
-        ['sai-gon', t('Ít CO₂ từ TP.HCM (≤ {kg} kg)', { kg: CO2_MAX_KG })],
-        ['da-nang', t('Ít CO₂ từ Đà Nẵng (≤ {kg} kg)', { kg: CO2_MAX_KG })],
-    ].map(([v, label]) => `<option value="${v}">${label}</option>`).join('')
-    select.title = t('CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay)')
-    select.addEventListener('change', () => {
-        exploreState.co2 = select.value
-        select.parentElement.classList.toggle('month-filter--active', Boolean(exploreState.co2))
+/*
+ * Chỗ ở xanh: chứng nhận bên thứ ba / lựa chọn cộng đồng / Eco. Chỉ hiện ô có từ GREEN_FILTER_MIN điểm đến trở lên
+ * (ít hơn thì lọc ra gần như trống) – chưa đủ dữ liệu thì không có ô nào.
+ */
+const GREEN_FILTER_MIN = 3
+const GREEN_FILTERS = () => [
+    ['certified', 'ri-shield-check-line', t('Có chỗ ở có chứng nhận')],
+    ['community', 'ri-community-line', t('Có lựa chọn cộng đồng')],
+    ['eco', 'ri-leaf-line', t('Có lựa chọn Eco')],
+].filter(([key]) => DESTINATIONS.filter(d => destGreen(d.id)[key]).length >= GREEN_FILTER_MIN)
+
+/*==================== BỘ LỌC "ĐI XANH" + HÀNG LỌC NHANH ====================*/
+/*
+ * Nhóm "Đi xanh" trong bảng lọc: chip Đi tàu được, chip Ít CO₂ khi đến (bật thì mở hàng chọn nơi xuất phát), chip chỗ ở xanh.
+ * Hàng lọc nhanh trên lưới (thấy ngay cả trên điện thoại): Đi tàu được · Ít CO₂ từ Hà Nội · Đẹp tháng này – dùng chung exploreState.
+ */
+const ecoChip = (attrs, icon, label) => `
+    <button type="button" class="chip chip--eco" ${attrs} aria-pressed="false">
+        <i class="${icon} chip__icon" aria-hidden="true"></i><i class="ri-check-line chip__on" aria-hidden="true"></i>
+        <span>${label}</span> <small class="chip__count"></small>
+    </button>`
+const thisMonth = () => new Date().getMonth() + 1
+
+function initEcoFilters() {
+    const box = document.getElementById('eco-filters')
+    if (!box) return
+    const params = new URLSearchParams(location.search)
+    if (CO2_HUB_INDEX[params.get('co2')] != null) exploreState.co2 = params.get('co2')
+    if (params.get('rail') === '1') exploreState.railOnly = true
+    const greens = GREEN_FILTERS()
+    exploreState.green = (params.get('green') || '').split(',').filter(k => greens.some(([g]) => g === k))
+
+    box.innerHTML = `
+        <span class="filter-group__label"><i class="ri-leaf-line"></i> ${t('Đi xanh')}
+            <a class="filter-group__help" href="${SITE_ROOT}${LANG_PREFIX}tieu-chi-badge/index.html">${t('Tiêu chí là gì?')}</a></span>
+        <div class="chip-row" role="group" aria-label="${t('Đi xanh')}">
+            ${ecoChip(`id="rail-filter" data-eco="rail" title="${t('Điểm đến có ga tàu hỏa')}"`, 'ri-train-line', t('Đi tàu được'))}
+            ${ecoChip(`id="co2-filter" data-eco="co2" aria-controls="co2-origins" title="${t('CO₂e ước tính / người, một chiều, theo cách đi ít phát thải nhất (tàu hỏa, xe khách hoặc máy bay) – tối đa {kg} kg', { kg: CO2_MAX_KG })}"`, 'ri-leaf-line', t('Ít CO₂ khi đến'))}
+            ${greens.map(([key, icon, label]) => ecoChip(`data-eco="green" data-key="${key}"`, icon, label)).join('')}
+        </div>
+        <div class="co2-origins" id="co2-origins" role="group" aria-label="${t('Ít CO₂ khi đến')}">
+            <span class="co2-origins__label">${t('Từ')}</span>
+            ${Object.keys(CO2_HUB_INDEX).map(hub => `<button type="button" class="chip" data-hub="${hub}" aria-pressed="false"><span>${hubName(hub)}</span> <small class="chip__count"></small></button>`).join('')}
+        </div>`
+
+    const quick = document.getElementById('quick-filters')
+    if (quick) {
+        quick.setAttribute('role', 'group')
+        quick.setAttribute('aria-label', t('Lọc nhanh'))
+        quick.innerHTML = `
+            ${ecoChip('data-quick="rail"', 'ri-train-line', t('Đi tàu được'))}
+            ${ecoChip('data-quick="co2"', 'ri-leaf-line', t('Ít CO₂ từ {city}', { city: hubName(CO2_DEFAULT_HUB) }))}
+            <button type="button" class="chip" data-quick="month" aria-pressed="false"><i class="ri-sun-line"></i> <span>${t('Đẹp tháng này')}</span> <small class="chip__count"></small></button>`
+        quick.hidden = false
+    }
+
+    const toggle = action => {
+        if (action === 'rail') exploreState.railOnly = !exploreState.railOnly
+        else if (action === 'co2') exploreState.co2 = exploreState.co2 ? '' : CO2_DEFAULT_HUB
+        else if (action === 'quick-co2') exploreState.co2 = exploreState.co2 === CO2_DEFAULT_HUB ? '' : CO2_DEFAULT_HUB
+        else if (action === 'month') exploreState.month = exploreState.month === thisMonth() ? 0 : thisMonth()
+        syncFilterControls()
         renderGrid()
+    }
+    box.addEventListener('click', e => {
+        const chip = e.target.closest('[data-eco], [data-hub]')
+        if (!chip || chip.getAttribute('aria-disabled') === 'true') return
+        if (chip.dataset.hub) {
+            exploreState.co2 = chip.dataset.hub
+            return renderGrid()
+        }
+        if (chip.dataset.eco === 'green') {
+            const key = chip.dataset.key
+            exploreState.green = exploreState.green.includes(key) ? exploreState.green.filter(k => k !== key) : [...exploreState.green, key]
+            return renderGrid()
+        }
+        toggle(chip.dataset.eco)
     })
+    quick?.addEventListener('click', e => {
+        const chip = e.target.closest('[data-quick]')
+        if (!chip || chip.getAttribute('aria-disabled') === 'true') return
+        toggle(chip.dataset.quick === 'co2' ? 'quick-co2' : chip.dataset.quick)
+    })
+
+    /* Dải giới thiệu trên lưới (?rail=1 / ?co2=ha-noi khi mở từ trang khác): bấm thì bật lọc và cuộn tới lưới */
+    document.querySelectorAll('[data-rail-on], [data-co2-on]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault()
+        if (a.hasAttribute('data-rail-on')) exploreState.railOnly = true
+        else exploreState.co2 = a.dataset.co2On
+        renderGrid()
+        document.getElementById('place')?.scrollIntoView({ behavior: 'smooth' })
+    }))
+}
+
+/* Trạng thái bật / số đếm / vô hiệu của các chip xanh – gọi sau mỗi lần lọc (không vẽ lại nút để giữ focus bàn phím) */
+function updateEcoFilters() {
+    const set = (chip, on, count) => {
+        chip.classList.toggle('chip--active', on)
+        chip.setAttribute('aria-pressed', on)
+        const off = !on && count === 0
+        chip.classList.toggle('chip--disabled', off)
+        chip.setAttribute('aria-disabled', off)
+        const small = chip.querySelector('.chip__count')
+        if (small) small.textContent = count
+    }
+    const hub = exploreState.co2 || CO2_DEFAULT_HUB
+    document.querySelectorAll('[data-eco="rail"], [data-quick="rail"]').forEach(c => set(c, exploreState.railOnly, countWith('rail', d => Boolean(railStationOf(d.id)))))
+    document.querySelectorAll('[data-eco="co2"]').forEach(c => set(c, Boolean(exploreState.co2), countWith('co2', d => lowCo2(d.id, hub))))
+    document.querySelectorAll('[data-quick="co2"]').forEach(c => set(c, exploreState.co2 === CO2_DEFAULT_HUB, countWith('co2', d => lowCo2(d.id, CO2_DEFAULT_HUB))))
+    document.querySelectorAll('[data-quick="month"]').forEach(c => set(c, exploreState.month === thisMonth(), countWith('month', d => d.bestMonths.includes(thisMonth()))))
+    document.querySelectorAll('[data-hub]').forEach(c => set(c, exploreState.co2 === c.dataset.hub, countWith('co2', d => lowCo2(d.id, c.dataset.hub))))
+    document.querySelectorAll('[data-eco="green"]').forEach(c => {
+        const key = c.dataset.key
+        set(c, exploreState.green.includes(key), countWith('green', d => [...exploreState.green, key].every(k => destGreen(d.id)[k])))
+    })
+    const origins = document.getElementById('co2-origins')
+    if (origins) origins.classList.toggle('co2-origins--open', Boolean(exploreState.co2))
+    document.getElementById('co2-filter')?.setAttribute('aria-expanded', Boolean(exploreState.co2))
 }
 
 /*
- * Lọc chỗ ở xanh: chứng nhận bên thứ ba / lựa chọn cộng đồng / Eco. Chỉ hiện lựa chọn có từ GREEN_FILTER_MIN điểm đến trở lên
- * (ít hơn thì lọc ra gần như trống) – chưa đủ dữ liệu thì ẩn cả ô.
+ * Không còn kết quả: gợi ý bỏ đúng một điều kiện có lợi nhất (nhiều điểm đến nhất), kèm số điểm.
+ * Không gợi ý khi đang tìm bằng từ khóa (người dùng tự sửa từ khóa) hoặc khi chỉ có một điều kiện.
  */
-const GREEN_FILTER_MIN = 3
-function initGreenFilter() {
-    const select = document.getElementById('green-filter')
-    if (!select) return
-    const count = key => DESTINATIONS.filter(d => destGreen(d.id)[key]).length
-    const opts = [
-        ['certified', t('Có chỗ ở có chứng nhận')],
-        ['community', t('Có lựa chọn cộng đồng')],
-        ['eco', t('Có lựa chọn Eco')],
-    ].filter(([key]) => count(key) >= GREEN_FILTER_MIN)
-    if (!opts.length) return
-    select.innerHTML = [['', t('Chỗ ở xanh: tất cả')], ...opts.map(([key, label]) => [key, `${label} (${count(key)})`])]
-        .map(([v, label]) => `<option value="${v}">${label}</option>`).join('')
-    select.parentElement.hidden = false
-    select.addEventListener('change', () => {
-        exploreState.green = select.value
-        select.parentElement.classList.toggle('month-filter--active', Boolean(exploreState.green))
-        renderGrid()
-    })
+function relaxOptions() {
+    const s = exploreState
+    return [
+        s.railOnly && ['rail', t('Đi tàu được'), () => { s.railOnly = false }],
+        s.co2 && ['co2', t('Ít CO₂ từ {city}', { city: hubName(s.co2) }), () => { s.co2 = '' }],
+        s.green.length && ['green', GREEN_FILTERS().filter(([k]) => s.green.includes(k)).map(g => g[2]).join(', '), () => { s.green = [] }],
+        s.month && ['month', t('Đi vào tháng {m}', { m: monthLabel(s.month) }), () => { s.month = 0 }],
+        s.budget !== 'all' && ['budget', BUDGET_LABELS()[s.budget], () => { s.budget = 'all' }],
+        s.category !== 'all' && ['category', CATEGORIES[s.category], () => { s.category = 'all'; s.beach = 'all' }],
+        s.beach !== 'all' && ['beach', t(BEACH_TYPES[s.beach]), () => { s.beach = 'all' }],
+        s.region !== 'all' && ['region', REGIONS[s.region], () => { s.region = 'all' }],
+    ].filter(Boolean)
+}
+
+function renderRelax(count) {
+    const empty = document.getElementById('explore-empty')
+    if (!empty) return
+    let box = document.getElementById('explore-relax')
+    if (!box) {
+        box = document.createElement('p')
+        box.id = 'explore-relax'
+        box.className = 'explore__relax'
+        empty.appendChild(box)
+        box.addEventListener('click', e => {
+            const btn = e.target.closest('[data-relax]')
+            const option = btn && relaxOptions().find(o => o[0] === btn.dataset.relax)
+            if (!option) return
+            option[2]()
+            syncFilterControls()
+            renderGrid()
+        })
+    }
+    const options = count || exploreState.favoritesOnly || exploreState.query.trim() ? [] : relaxOptions()
+    /* Số điểm khi bỏ từng điều kiện: tạm bỏ, lọc lại, rồi trả trạng thái cũ (bỏ loại hình thì bỏ luôn kiểu biển) */
+    const scored = options.length > 1 ? options.map(o => {
+        const saved = { ...exploreState, green: [...exploreState.green] }
+        o[2]()
+        const n = DESTINATIONS.filter(d => passesFilters(d)).length
+        Object.assign(exploreState, saved)
+        return [o, n]
+    }).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]) : []
+    box.hidden = !scored.length
+    if (!scored.length) return
+    const [[option, n]] = scored
+    box.innerHTML = `<button type="button" class="filter-reset" data-relax="${option[0]}"><i class="ri-close-circle-line"></i> ${t('Bỏ "{label}" → {n} điểm đến', { label: option[1], n })}</button>`
 }
 
 /*==================== BẠN ĐÃ XEM GẦN ĐÂY ====================*/
@@ -609,8 +734,10 @@ function initExploreIntro() {
     const box = document.getElementById('explore-intro')
     if (!box) return
     const rail = DESTINATIONS.filter(d => railStationOf(d.id)).length
+    const low = DESTINATIONS.filter(d => lowCo2(d.id, CO2_DEFAULT_HUB)).length
     box.innerHTML = `<span>${t('{n} điểm đến', { n: DESTINATIONS.length })}</span>
         <a href="?rail=1#place" data-rail-on><i class="ri-train-line"></i> ${t('{n} điểm đi tàu được', { n: rail })}</a>
+        ${low ? `<a href="?co2=${CO2_DEFAULT_HUB}#place" data-co2-on="${CO2_DEFAULT_HUB}"><i class="ri-leaf-line"></i> ${t('{n} điểm ít CO₂ từ {city}', { n: low, city: hubName(CO2_DEFAULT_HUB) })}</a>` : ''}
         <a href="${SITE_ROOT}${LANG_PREFIX}tieu-chi-badge/index.html"><i class="ri-shield-check-line"></i> ${t('Badge là gì?')}</a>`
     box.hidden = false
 }
@@ -643,9 +770,7 @@ function initExplore() {
     initRecent()
     initBudgetFilter()
     initExploreIntro()
-    initRailFilter()
-    initCo2Filter()
-    initGreenFilter()
+    initEcoFilters()
     initFilterSheet()
     initNearFilter()
 

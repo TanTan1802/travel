@@ -745,6 +745,49 @@ span.trek-level {
   font-weight: var(--font-medium);
 }
 
+/* Tour xanh: chip bật / tắt (ô đánh dấu ẩn bên trong) */
+.trek-filter__green {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.trek-filter__green legend {
+  float: left;
+  margin-right: .25rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+.trek-filter__green .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  cursor: pointer;
+}
+
+.trek-filter__green .chip:has(input:checked) {
+  border-style: solid;
+  border-color: var(--eco-color);
+  background-color: var(--eco-color);
+  color: var(--eco-on);
+}
+
+.trek-filter__green .chip:has(input:checked) i {
+  color: inherit;
+}
+
+.trek-filter__green .chip:has(input:focus-visible) {
+  outline: 2px solid var(--eco-color);
+  outline-offset: 2px;
+}
+
 .trek-filter__count {
   grid-column: 1 / -1;
   margin: 0;

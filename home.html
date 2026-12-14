@@ -273,6 +273,7 @@
                                     <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> Vùng miền</span>
                                     <div class="segmented" id="region-filters" role="group" aria-label="Lọc theo vùng miền"></div>
                                 </div>
+                                <div class="filter-group filter-group--eco" id="eco-filters"></div>
                                 <div class="filter-group">
                                     <span class="filter-group__label"><i class="ri-compass-3-line"></i> Loại hình</span>
                                     <div class="chip-row" id="category-filters" role="group" aria-label="Lọc theo loại hình"></div>
@@ -290,19 +291,8 @@
                                         <i class="ri-wallet-3-line"></i>
                                         <select id="budget-filter" aria-label="Lọc theo ngân sách"></select>
                                     </label>
-                                    <label class="month-filter month-filter--eco">
-                                        <i class="ri-leaf-line"></i>
-                                        <select id="co2-filter" aria-label="Lọc theo CO₂ khi đến"></select>
-                                    </label>
-                                    <label class="month-filter month-filter--eco" hidden>
-                                        <i class="ri-community-line"></i>
-                                        <select id="green-filter" aria-label="Lọc theo chỗ ở xanh"></select>
-                                    </label>
                                     <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
                                         <i class="ri-heart-3-fill"></i> Yêu thích <span class="chip__count" id="fav-count">0</span>
-                                    </button>
-                                    <button type="button" class="chip chip--eco" id="rail-filter" aria-pressed="false" title="Điểm đến có ga tàu hỏa">
-                                        <i class="ri-train-line"></i> Đi tàu được
                                     </button>
                                     <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
                                         <i class="ri-focus-3-line"></i> Gần tôi
@@ -332,6 +322,7 @@
                             </div>
                         </div>
                     </div>
+                    <div class="quick-filters" id="quick-filters" hidden></div>
                     <p class="explore__tip" id="explore-tip" hidden></p>
 
                     <div class="explore__map" id="explore-map" hidden></div>

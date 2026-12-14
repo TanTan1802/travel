@@ -236,9 +236,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 const metric = name => typeof trackMetric === 'function' && trackMetric(name)
 document.addEventListener('click', e => {
     if (e.target.closest('.eco-badge, .dest-hero__why, .pkg-hero__why')) metric('badge')
-    else if (e.target.closest('#rail-filter, [data-rail-on]')) metric('green-filter')
+    else if (e.target.closest('[data-eco], [data-hub], [data-quick="rail"], [data-quick="co2"], [data-rail-on], [data-co2-on]')) metric('green-filter')
     else if (e.target.closest('[data-action="leg-mode"][data-mode="train"], [data-action="all-train"]')) metric('train-switch')
 })
 document.addEventListener('change', e => {
-    if (e.target.matches('#co2-filter, #green-filter') && e.target.value) metric('green-filter')
+    if (e.target.matches('#tour-filter [name="green"]') && e.target.checked) metric('green-filter')
 })
