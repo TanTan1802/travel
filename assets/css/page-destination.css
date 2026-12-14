@@ -1797,6 +1797,240 @@ body.no-scroll {
   color: var(--eco-color);
 }
 
+/* Dải tóm tắt "Đi xanh" cuối mục Tổng quan (destination-render.js – greenSummary) */
+.green-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: 1.25rem;
+  padding: .7rem 1rem;
+  border-left: 3px solid var(--eco-color);
+  border-radius: .5rem;
+  background-color: var(--eco-bg);
+  font-size: var(--small-font-size);
+}
+
+.green-summary__list {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  gap: .35rem 1.25rem;
+}
+
+.green-summary__item {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  color: var(--title-color);
+}
+
+.green-summary__item > i {
+  color: var(--eco-color);
+}
+
+.green-summary__item--muted {
+  color: var(--text-color-light);
+}
+
+.green-summary__item--muted > i {
+  color: inherit;
+}
+
+.green-summary__item a,
+.green-summary__more {
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.green-summary__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 576px) {
+  .green-summary__list {
+    flex-direction: column;
+  }
+
+  .green-summary__more {
+    width: 100%;
+  }
+}
+
+/* "Đến bằng gì": thanh CO₂ từng cách đi, tab Từ Hà Nội / Từ TP.HCM (desktop rộng: hai cột cạnh nhau) */
+.co2-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .4rem;
+  margin-bottom: .6rem;
+}
+
+.co2-rail > i {
+  color: var(--eco-color);
+}
+
+.co2-rail a,
+.co2-panel__actions a:not(.button) {
+  color: var(--first-color-text);
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.co2-tabs {
+  display: inline-flex;
+  margin-bottom: .75rem;
+  padding: .2rem;
+  border: 1px solid var(--eco-line);
+  border-radius: 2rem;
+  background-color: var(--container-color);
+}
+
+.co2-tabs__btn {
+  padding: .35rem .9rem;
+  border-radius: 2rem;
+  font: inherit;
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+}
+
+.co2-tabs__btn[aria-selected="true"] {
+  background-color: var(--eco-color);
+  color: var(--eco-on);
+  font-weight: var(--font-semi-bold);
+}
+
+.co2-panel:not(.co2-panel--active) {
+  display: none;
+}
+
+.co2-panel__hub {
+  display: none;
+  margin-bottom: .4rem;
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+.co2-bars {
+  display: grid;
+  gap: .45rem;
+}
+
+.co2-bar {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, auto) 1fr minmax(7rem, auto);
+  align-items: center;
+  gap: .6rem;
+  font-size: var(--small-font-size);
+}
+
+.co2-bar__label {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--title-color);
+}
+
+.co2-bar__track {
+  height: .6rem;
+  border-radius: 1rem;
+  background-color: var(--container-color);
+  overflow: hidden;
+}
+
+.co2-bar__fill {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--neutral-bar);
+  transition: width var(--motion-slow) var(--ease-out);
+}
+
+.co2-compare--wait .co2-bar__fill {
+  width: 0;
+}
+
+.co2-bar--best .co2-bar__fill {
+  background-color: var(--eco-color);
+}
+
+.co2-bar--best .co2-bar__value {
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}
+
+/* Chưa gồm đoạn tàu thủy: đuôi thanh sọc chéo – con số chỉ là phần đã tính */
+.co2-bar--partial .co2-bar__fill {
+  background: linear-gradient(90deg, var(--neutral-bar) 70%, transparent 70%),
+    repeating-linear-gradient(135deg, var(--neutral-bar) 0 3px, transparent 3px 6px);
+}
+
+.co2-bar__value {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.co2-bar__tag {
+  margin-left: .25rem;
+  padding: .05rem .4rem;
+  border-radius: 1rem;
+  font-size: var(--smaller-font-size);
+  background-color: var(--eco-color);
+  color: var(--eco-on);
+}
+
+.co2-panel__compare {
+  margin-top: .6rem;
+  color: var(--title-color);
+}
+
+.co2-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: .75rem;
+}
+
+@media screen and (min-width: 1024px) {
+  .co2-compare .co2-tabs {
+    display: none;
+  }
+
+  .co2-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .co2-panel:not(.co2-panel--active) {
+    display: block;
+  }
+
+  .co2-panel__hub {
+    display: block;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .co2-bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .co2-bar__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
 /* Hàng badge trên ảnh bìa + link giải thích */
 .dest-hero__eco {
   display: flex;

@@ -73,6 +73,7 @@ function overviewSection(d) {
                     <div class="dest-card__tags">
                         ${d.categories.map(c => `<span class="tag">${CATEGORIES[c]}</span>`).join('')}
                     </div>
+                    ${greenSummary(d)}
                 </div>
 
                 ${side ? `
@@ -220,6 +221,15 @@ function stayCard(s, city) {
     `
 }
 
+/* Chỗ ở có chứng nhận bên thứ ba lên đầu, rồi Cộng đồng / Eco (Việt Travel đánh giá), rồi còn lại – cùng nhóm giữ thứ tự */
+function sortStaysByGreen(stays) {
+    const rank = s => {
+        const certs = activeCertifications(s.certifications || [])
+        return certs.some(c => CERT_SCHEMES[c.scheme].third) ? 0 : certs.length ? 1 : 2
+    }
+    return stays.map((s, i) => [rank(s), i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2])
+}
+
 function staySection(d) {
     const places = placesOf(d.id)
     if (!places) return ''
@@ -234,7 +244,7 @@ function staySection(d) {
             <h2 class="section__title">${t('Ở đâu khi đến {name}', { name: d.name })}</h2>
 
             <div class="stay__container container">
-                <div class="stay__grid">${places.stays.map(s => stayCard(s, places.city)).join('')}</div>
+                <div class="stay__grid">${sortStaysByGreen(places.stays).map(s => stayCard(s, places.city)).join('')}</div>
 
                 <div class="getthere">
                     <h3 class="getthere__title"><i class="ri-map-2-line"></i> ${t('Cách đi tới {name}', { name: d.name })}</h3>
@@ -322,6 +332,7 @@ function greenArrivals(d) {
             .filter(hub => distanceKm(hub, d) > 30)
             .map(hub => ({
                 hub,
+                km: distanceKm(hub, d),
                 options: transportOptions(hub, d, 'saving').options
                     .filter((o, i, all) => all.findIndex(x => x.mode === o.mode) === i && o.co2 != null)
                     .sort((a, b) => a.co2 - b.co2),
@@ -332,18 +343,82 @@ function greenArrivals(d) {
     }
 }
 
+const GREEN_MODE_NAMES = () => ({ flight: t('Máy bay'), train: t('Tàu hỏa'), road: t('Xe khách'), boat: t('Tàu cao tốc') })
+const GREEN_MODE_ICONS = { flight: 'ri-plane-line', train: 'ri-train-line', road: 'ri-bus-2-line', boat: 'ri-ship-line' }
+/* Hub mặc định: gần điểm đến hơn (Sa Pa → Hà Nội, Phú Quốc → TP.HCM) */
+const nearestArrival = arrivals => [...arrivals].sort((a, b) => a.km - b.km)[0]
+/* Cách đi ít CO₂ nhất có thể so sánh: chỉ khi có ≥ 2 cách và cách thấp nhất tính đủ (không có đoạn tàu thủy) */
+const bestArrival = options => (options.length > 1 && !options[0].co2Partial ? options[0] : null)
+const certifiedStays = d => ((placesOf(d.id) || {}).stays || []).map(s => activeCertifications(s.certifications || [])).filter(l => l.length)
+
+/* Dải tóm tắt "Đi xanh" cuối mục Tổng quan: tối đa 3 ô, ô nào thiếu dữ liệu thật thì ẩn */
+function greenSummary(d) {
+    const station = railStationOf(d.id)
+    const arrivals = greenArrivals(d)
+    const near = arrivals.length && nearestArrival(arrivals)
+    const stays = certifiedStays(d).length
+    if (!station && !near) return ''
+    const names = GREEN_MODE_NAMES()
+    const low = near && near.options[0]
+    const cell = (icon, html, cls = '') => `<li class="green-summary__item${cls}"><i class="${icon}" aria-hidden="true"></i> <span>${html}</span></li>`
+    return `
+                    <div class="green-summary">
+                        <ul class="green-summary__list">
+                            ${station ? cell('ri-train-line', t('Có ga {station}', { station })) : ''}
+                            ${low ? cell('ri-leaf-line', `${t('Từ {city}', { city: near.hub.name })}: ${names[low.mode].toLocaleLowerCase(LANG)} ${co2Text(low.co2)}${low.co2Partial ? '*' : bestArrival(near.options) ? ` <small>(${t('ít nhất')})</small>` : ''}`) : ''}
+                            ${stays ? cell('ri-shield-check-line', `<a href="#stay">${t('{n} chỗ ở có chứng nhận', { n: stays })}</a>`, ' green-summary__item--ok') : cell('ri-hotel-line', t('Chưa có chỗ ở xanh xác minh'), ' green-summary__item--muted')}
+                        </ul>
+                        <a class="green-summary__more" href="#di-xanh">${t('Xem đi xanh')} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    </div>`
+}
+
+/* Planner dựng sẵn: đi và về hub bằng tàu hỏa (ke-hoach đọc p / o / t – planFromQuery trong planner.js) */
+/* Số ngày như planDefaultDays (favorites.js – không có lúc build): số lớn nhất trong "2 – 3 ngày", tối đa 3 */
+const planStopDays = d => Math.min(3, Math.max(1, ...(String(d.duration || '').match(/\d+/g) || ['2']).map(Number)))
+const trainPlanUrl = (hub, d) => plannerUrl(`?p=${d.id}.${planStopDays(d)}&o=${hub.id}&t=${hub.id}.${d.id}.t,${d.id}.${hub.id}.t`)
+
+/* Một hub: thanh ngang CO₂ từng cách đi (thanh dài nhất = 100%), câu so sánh với máy bay, nút đi tàu */
+function co2Panel(d, { hub, options }, station, active) {
+    const names = GREEN_MODE_NAMES()
+    const max = Math.max(...options.map(o => o.co2))
+    const best = bestArrival(options)
+    const flight = options.find(o => o.mode === 'flight' && !o.co2Partial)
+    const ground = options.find(o => o.mode !== 'flight' && !o.co2Partial)
+    const saved = flight && ground ? Math.round(flight.co2 - ground.co2) : 0
+    const train = station && options.some(o => o.mode === 'train' && !o.co2Partial)
+    const row = o => `
+                        <li class="co2-bar${o === best ? ' co2-bar--best' : ''}${o.co2Partial ? ' co2-bar--partial' : ''}">
+                            <span class="co2-bar__label"><i class="${GREEN_MODE_ICONS[o.mode]}" aria-hidden="true"></i> ${names[o.mode]}</span>
+                            <span class="co2-bar__track" aria-hidden="true"><span class="co2-bar__fill" style="--w:${Math.max(2, Math.round((o.co2 / max) * 100))}%"></span></span>
+                            <span class="co2-bar__value">${co2Text(o.co2)}${o.co2Partial ? '*' : ''}${o === best ? ` <small class="co2-bar__tag">${t('ít nhất')}</small>` : ''}</span>
+                        </li>`
+    return `
+                <div class="co2-panel${active ? ' co2-panel--active' : ''}" id="co2-${hub.id}" data-co2-panel="${hub.id}" role="tabpanel" aria-label="${t('Từ {city}', { city: hub.name })}">
+                    <p class="co2-panel__hub">${t('Từ {city}', { city: hub.name })}</p>
+                    <ul class="co2-bars">${options.map(row).join('')}</ul>
+                    ${saved > 0 ? `<p class="co2-panel__compare">${t('Đi {mode} thay máy bay: ít hơn ~{n} kg CO₂e mỗi người, một chiều.', { mode: names[ground.mode].toLocaleLowerCase(LANG), n: saved.toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US') })}</p>` : ''}
+                    <p class="co2-panel__actions">
+                        ${train ? `<a class="button button--flex button--eco" href="${trainPlanUrl(hub, d)}" data-train-plan><i class="ri-train-line" aria-hidden="true"></i> ${t('Lên kế hoạch đi tàu')}</a>` : ''}
+                        <a href="${routeUrl(hub.id, d.id)}">${t('Xem cách đi')} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    </p>
+                </div>`
+}
+
 function responsibleBlock(d) {
     const station = railStationOf(d.id)
-    const certified = ((placesOf(d.id) || {}).stays || []).map(s => activeCertifications(s.certifications || [])).filter(l => l.length)
+    const certified = certifiedStays(d)
     const until = certified.flat().map(certUntil).sort().pop()
     const page = slug => `${SITE_ROOT}${LANG_PREFIX}${slug}/index.html`
     const li = (icon, html, attrs = '') => `<li class="tip-item responsible__item"${attrs}><i class="${icon}" aria-hidden="true"></i> <span>${html}</span></li>`
     const arrivals = greenArrivals(d)
-    const modeName = { flight: t('Máy bay'), train: t('Tàu hỏa'), road: t('Xe khách'), boat: t('Tàu cao tốc') }
-    const getThere = [
-        station && li('ri-train-line', t('Có tàu hỏa tới ga {station}: đi tàu thay cho chuyến bay ngắn hoặc xe riêng giúp giảm phát thải.', { station })),
-        ...arrivals.map(({ hub, options }) => li('ri-route-line', `<strong>${t('Từ {city}', { city: hub.name })}:</strong> ${options.map((o, i) => (i === 0 && !o.co2Partial ? `<b class="responsible__best">${modeName[o.mode]} ${co2Text(o.co2)}</b>` : `${modeName[o.mode]} ${co2Text(o.co2)}${o.co2Partial ? '*' : ''}`)).join(' · ')} · <a href="${routeUrl(hub.id, d.id)}">${t('Xem cách đi')}</a>`)),
-    ].filter(Boolean)
+    const near = arrivals.length && nearestArrival(arrivals)
+    const tabs = arrivals.length > 1 ? `
+                <div class="co2-tabs" role="tablist" aria-label="${t('Đi từ')}">
+                    ${arrivals.map(a => `<button type="button" role="tab" class="co2-tabs__btn" data-co2-hub="${a.hub.id}" aria-controls="co2-${a.hub.id}" aria-selected="${a === near}">${t('Từ {city}', { city: a.hub.name })}</button>`).join('')}
+                </div>` : ''
+    const getThere = `
+                ${station ? `<p class="co2-rail"><i class="ri-train-line" aria-hidden="true"></i> ${t('Có tàu hỏa tới ga {station}', { station })} · <a href="https://dsvn.vn/" target="_blank" rel="noopener">${t('Vé tàu (dsvn.vn)')} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>` : ''}
+                ${arrivals.length ? `<div class="co2-compare" data-co2-default="${near.hub.id}">${tabs}<div class="co2-panels">${arrivals.map(a => co2Panel(d, a, station, a === near)).join('')}</div></div>` : ''}`
     const stay = certified.length
         ? li('ri-shield-check-line', `<a href="#stay">${t('{n} khu lưu trú có chứng nhận xanh còn hiệu lực', { n: certified.length })}</a>`, ` data-until="${until}"`)
         : li('ri-hotel-line', `${t('Chưa có chỗ ở có chứng nhận đã xác minh')}. <a href="${reportUrl({ dest: d.name, item: t('Gợi ý chỗ ở xanh') })}" target="_blank" rel="noopener">${t('Gợi ý cho chúng tôi')}</a>`)
@@ -352,7 +427,7 @@ function responsibleBlock(d) {
     return `
             <div class="tips responsible container" id="di-xanh">
                 <h3 class="tips__title"><i class="ri-leaf-line"></i> ${t('Đi xanh ở {dest}', { dest: d.name })}</h3>
-                ${group(t('Đến bằng gì'), getThere)}
+                ${station || arrivals.length ? `<h4 class="responsible__group">${t('Đến bằng gì')}</h4>${getThere}` : ''}
                 ${group(t('Ở đâu'), [stay])}
                 ${group(t('Ứng xử'), tips)}
                 <p class="responsible__more">

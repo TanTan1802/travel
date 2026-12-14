@@ -470,6 +470,42 @@ function initDestNav() {
     })
 }
 
+/*
+ * Khối "Đi xanh": tab Từ Hà Nội / Từ TP.HCM (nhớ lựa chọn trên máy này, không gửi đi đâu) và thanh CO₂ mọc
+ * từ 0 khi khối vào màn hình (một lần; giảm chuyển động thì token --motion-slow = 0 nên hiện ngay).
+ */
+const CO2_HUB_KEY = 'viet-travel:co2-hub'
+function initCo2Compare() {
+    const box = document.querySelector('.co2-compare')
+    if (!box) return
+    const tabs = [...box.querySelectorAll('[data-co2-hub]')]
+    const select = hub => {
+        if (!box.querySelector(`[data-co2-panel="${hub}"]`)) return
+        tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.co2Hub === hub)))
+        box.querySelectorAll('[data-co2-panel]').forEach(p => p.classList.toggle('co2-panel--active', p.dataset.co2Panel === hub))
+    }
+    try { select(localStorage.getItem(CO2_HUB_KEY)) } catch { /* bỏ qua */ }
+    tabs.forEach(b => b.addEventListener('click', () => {
+        select(b.dataset.co2Hub)
+        try { localStorage.setItem(CO2_HUB_KEY, b.dataset.co2Hub) } catch { /* bỏ qua */ }
+    }))
+    box.addEventListener('keydown', e => {
+        const i = tabs.indexOf(document.activeElement)
+        if (i < 0 || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]
+        next.focus()
+        next.click()
+    })
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    box.classList.add('co2-compare--wait')
+    const observer = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return
+        observer.disconnect()
+        requestAnimationFrame(() => box.classList.remove('co2-compare--wait'))
+    }, { threshold: 0.3 })
+    observer.observe(box)
+}
+
 function initComments() {
     const el = document.getElementById('giscus')
     if (!el || !giscusEnabled()) return
@@ -545,6 +581,7 @@ if (dest) {
     initWeather(document.getElementById('weather'), dest.lat, dest.lng)
     initComments()
     initDestNav()
+    initCo2Compare()
     markCurrentMonth(destRoot)
     initSeasonPicker(dest)
 } else {
