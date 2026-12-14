@@ -1301,17 +1301,13 @@ body.dark-theme .filter-reset {
 }
 
 /*=============== ĐI XANH CÙNG VIỆT TRAVEL (trang chủ) ===============*/
-.eco-home__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-}
-
 .eco-home__tile {
   display: flex;
-  flex-direction: column;
-  gap: .45rem;
-  padding: 1.25rem 1.25rem 1.1rem;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  max-width: 820px;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
   border: 1px solid var(--eco-border);
   border-radius: var(--radius);
   background: linear-gradient(160deg, var(--eco-bg), var(--container-color) 70%);
@@ -1325,8 +1321,16 @@ body.dark-theme .filter-reset {
   box-shadow: 0 14px 30px hsla(145, 40%, 15%, .14);
 }
 
+.eco-home__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .3rem;
+}
+
 .eco-home__icon {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
@@ -1347,10 +1351,9 @@ body.dark-theme .filter-reset {
 
 .eco-home__cta {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   column-gap: .3rem;
-  margin-top: auto;
-  padding-top: .35rem;
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
   color: var(--eco-color);
@@ -1362,6 +1365,21 @@ body.dark-theme .filter-reset {
 
 .eco-home__tile:hover .eco-home__cta i {
   transform: translateX(3px);
+}
+
+@media screen and (max-width: 640px) {
+  .eco-home__tile {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .eco-home__body {
+    flex-basis: calc(100% - 4rem);
+  }
+
+  .eco-home__cta {
+    margin-left: 4rem;
+  }
 }
 
 .eco-home__more {
