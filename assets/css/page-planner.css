@@ -1251,6 +1251,7 @@ body.dark-theme .offline-status {
   }
 
   .plan-bar__sum strong {
+    white-space: nowrap;
     color: var(--title-color);
     font-size: 1.05rem;
     font-variant-numeric: tabular-nums;
@@ -1542,4 +1543,34 @@ body.dark-theme .offline-status {
   background: none;
   font: inherit;
   cursor: pointer;
+}
+
+/* Đổi tất cả sang tàu: từng chặng sáng lên lần lượt */
+.leg__mode--switched {
+  animation: leg-switched var(--motion-slow, 400ms) var(--ease-out, ease-out) both;
+}
+
+@keyframes leg-switched {
+  0% { box-shadow: 0 0 0 0 var(--eco-color); transform: scale(.96); }
+  60% { box-shadow: 0 0 0 4px var(--eco-line, var(--eco-color)); transform: scale(1.02); }
+  100% { box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+
+@media screen and (max-width: 767px) {
+  .plan-bar__btn--eco {
+    padding: 0 .75rem;
+  }
+}
+
+.plan-bar__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.plan-bar__save {
+  font-size: .7rem;
+  font-weight: var(--font-semi-bold);
+  font-variant-numeric: tabular-nums;
 }
