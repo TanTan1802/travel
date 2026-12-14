@@ -21,6 +21,7 @@
         rail: ['ri-train-line', t('Đi tàu được')],
         animal: ['ri-bear-smile-line', t('Không khai thác động vật')],
         community: ['ri-community-line', t('Có lựa chọn cộng đồng')],
+        eco: ['ri-leaf-line', t('Có lựa chọn Eco')],
         certified: ['ri-shield-check-line', t('Chỗ ở có chứng nhận')],
     }
     const badgeIcons = b => ((b || []).filter(k => BADGES[k]).length

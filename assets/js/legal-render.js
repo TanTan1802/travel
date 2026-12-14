@@ -161,13 +161,15 @@ function badgeCriteriaHtml() {
     const row = (badge, text) => `<li class="badge-criteria__item"><span>${badge}</span><p>${text}</p></li>`
     const third = Object.entries(CERT_SCHEMES).filter(([, s]) => s.third)
     const self = Object.entries(CERT_SCHEMES).filter(([, s]) => !s.third)
-    const badge = ([, s]) => ecoBadge({ icon: s.icon, label: pickLang(s.name), self: !s.third })
+    const badge = ([, s]) => ecoBadge({ icon: s.icon, label: pickLang(s.name), tier: s.third ? 'cert' : 'self' })
     return `
         <section class="guide-section">
-            <h2 class="guide-section__title">${P('Hai loại badge', 'Two kinds of badge')}</h2>
+            <h2 class="guide-section__title">${P('Ba loại badge', 'Three kinds of badge')}</h2>
+            <p>${P('Bằng chứng càng mạnh, badge càng đậm.', 'The stronger the evidence, the bolder the badge.')}</p>
             <ul class="guide-section__list">
-                <li>${ecoBadge({ icon: 'ri-shield-check-line', label: 'Green Key' })} ${P('Viền đặc: chứng nhận của tổ chức độc lập, Việt Travel đã tra cứu tại nguồn.', 'Solid border: a certificate from an independent body, checked at the source by Viet Travel.')}</li>
-                <li>${ecoBadge({ icon: 'ri-community-line', label: P('Cộng đồng', 'Community-run'), self: true })} ${P('Viền nét đứt: Việt Travel tự đánh giá theo tiêu chí bên dưới, hoặc lấy từ dữ liệu.', 'Dashed border: assessed by Viet Travel against the criteria below, or derived from data.')}</li>
+                <li>${ecoBadge({ icon: 'ri-shield-check-line', label: 'Green Key' })} ${P('Nền xanh đậm: chứng nhận của tổ chức độc lập, Việt Travel đã tra cứu tại nguồn.', 'Solid green: a certificate from an independent body, checked at the source by Viet Travel.')}</li>
+                <li>${ecoBadge({ icon: 'ri-community-line', label: P('Cộng đồng', 'Community-run'), tier: 'self' })} ${P('Nền xanh nhạt: Việt Travel đánh giá theo tiêu chí bên dưới, hoặc tổng hợp từ chỗ ở của điểm đến.', 'Light green: assessed by Viet Travel against the criteria below, or summarised from a destination’s stays.')}</li>
+                <li>${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), tier: 'data' })} ${P('Viền nét đứt: tính tự động từ dữ liệu (ga tàu, lịch trình).', 'Dashed outline: derived automatically from data (railway stations, itineraries).')}</li>
             </ul>
         </section>
         <section class="guide-section">
@@ -178,18 +180,19 @@ function badgeCriteriaHtml() {
             <h2 class="guide-section__title">${P('Badge Việt Travel đánh giá hoặc lấy từ dữ liệu', 'Badges assessed by Viet Travel or derived from data')}</h2>
             <ul class="badge-criteria">
                 ${self.map(e => row(badge(e), pickLang(CERT_INFO[e[0]]))).join('')}
-                ${row(ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), self: true }), P('Tự động: điểm đến có ga tàu hỏa trên tuyến Thống Nhất hoặc Hà Nội – Lào Cai (với đảo: tàu tới ga gần cảng rồi đi tàu cao tốc).', 'Automatic: the destination has a station on the North–South or Hanoi–Lao Cai railway (for islands: train to the station nearest the port, then a speedboat).'))}
-                ${row(ecoBadge({ icon: 'ri-community-line', label: t('Có lựa chọn cộng đồng'), self: true }), P('Điểm đến: có ít nhất một chỗ ở mang đánh giá "Cộng đồng" còn hiệu lực. Tự ẩn khi đánh giá quá 12 tháng.', 'Destinations: at least one stay with a valid "Community-run" assessment. Hidden once the assessment is over 12 months old.'))}
-                ${row(ecoBadge({ icon: 'ri-shield-check-line', label: t('Chỗ ở có chứng nhận'), self: true }), P('Điểm đến: có ít nhất một chỗ ở mang chứng nhận của tổ chức độc lập (bảng trên) còn hiệu lực. Viền nét đứt vì đây là badge tổng hợp – bấm vào chỗ ở để xem chứng nhận gốc.', 'Destinations: at least one stay holds a valid certificate from an independent body (table above). Dashed because it is a summary badge – open the stay to see the original certificate.'))}
-                ${row(ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), self: true }), P('Tour: Việt Travel đã rà từng ngày trong lịch trình – không vườn thú, không cưỡi voi, ngựa hay xem biểu diễn động vật. Lịch trình có điểm như vậy thì ghi rõ "chưa đạt"; tour chưa rà xong thì không ghi gì.', 'Tours: Viet Travel has checked every day of the itinerary – no zoos, no elephant or horse rides, no animal shows. Itineraries that include one are marked "not met"; tours not yet checked show nothing.'))}
-                ${row(ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), self: true }), P(`Tour: đơn vị tổ chức xác nhận tối đa ${SMALL_GROUP_MAX} khách mỗi đoàn. Tour tự túc trên Việt Travel không có badge này.`, `Tours: the operator confirms a maximum of ${SMALL_GROUP_MAX} guests per group. Self-guided itineraries on Viet Travel do not carry this badge.`))}
+                ${row(ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), tier: 'data' }), P('Tự động: điểm đến có ga tàu hỏa trên tuyến Thống Nhất hoặc Hà Nội – Lào Cai (với đảo: tàu tới ga gần cảng rồi đi tàu cao tốc).', 'Automatic: the destination has a station on the North–South or Hanoi–Lao Cai railway (for islands: train to the station nearest the port, then a speedboat).'))}
+                ${row(ecoBadge({ icon: 'ri-community-line', label: t('Có lựa chọn cộng đồng'), tier: 'self' }), P('Điểm đến: có ít nhất một chỗ ở mang đánh giá "Cộng đồng" còn hiệu lực. Tự ẩn khi đánh giá quá 12 tháng.', 'Destinations: at least one stay with a valid "Community-run" assessment. Hidden once the assessment is over 12 months old.'))}
+                ${row(ecoBadge({ icon: 'ri-leaf-line', label: t('Có lựa chọn Eco'), tier: 'self' }), P('Điểm đến: có ít nhất một chỗ ở mang đánh giá "Eco" còn hiệu lực. Tự ẩn khi đánh giá quá 12 tháng.', 'Destinations: at least one stay with a valid "Eco" assessment. Hidden once the assessment is over 12 months old.'))}
+                ${row(ecoBadge({ icon: 'ri-shield-check-line', label: t('Chỗ ở có chứng nhận'), tier: 'self' }), P('Điểm đến: có ít nhất một chỗ ở mang chứng nhận của tổ chức độc lập (bảng trên) còn hiệu lực. Nền nhạt chứ không đậm vì đây là badge tổng hợp – bấm vào chỗ ở để xem chứng nhận gốc.', 'Destinations: at least one stay holds a valid certificate from an independent body (table above). Light rather than solid because it is a summary badge – open the stay to see the original certificate.'))}
+                ${row(ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), tier: 'data' }), P('Tour: Việt Travel đã rà từng ngày trong lịch trình – không vườn thú, không cưỡi voi, ngựa hay xem biểu diễn động vật. Lịch trình có điểm như vậy thì ghi rõ "chưa đạt"; tour chưa rà xong thì không ghi gì.', 'Tours: Viet Travel has checked every day of the itinerary – no zoos, no elephant or horse rides, no animal shows. Itineraries that include one are marked "not met"; tours not yet checked show nothing.'))}
+                ${row(ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), tier: 'data' }), P(`Tour: đơn vị tổ chức xác nhận tối đa ${SMALL_GROUP_MAX} khách mỗi đoàn. Tour tự túc trên Việt Travel không có badge này.`, `Tours: the operator confirms a maximum of ${SMALL_GROUP_MAX} guests per group. Self-guided itineraries on Viet Travel do not carry this badge.`))}
             </ul>
         </section>
         <section class="guide-section" id="tu-danh-gia">
             <h2 class="guide-section__title">${P('Tiêu chí Việt Travel tự đánh giá', 'Criteria Viet Travel assesses')}</h2>
-            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES.eco.icon, label: pickLang(CERT_SCHEMES.eco.name), self: true })} ${P(`Đạt ít nhất ${ECO_MIN}/${TRUST_SELF_CRITERIA.eco.length} tiêu chí`, `Meets at least ${ECO_MIN} of ${TRUST_SELF_CRITERIA.eco.length} criteria`)}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES.eco.icon, label: pickLang(CERT_SCHEMES.eco.name), tier: 'self' })} ${P(`Đạt ít nhất ${ECO_MIN}/${TRUST_SELF_CRITERIA.eco.length} tiêu chí`, `Meets at least ${ECO_MIN} of ${TRUST_SELF_CRITERIA.eco.length} criteria`)}</h3>
             <ol class="guide-section__list">${TRUST_SELF_CRITERIA.eco.map(x => `<li>${trustText(x)}</li>`).join('')}</ol>
-            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES['cong-dong'].icon, label: pickLang(CERT_SCHEMES['cong-dong'].name), self: true })} ${P('Cần đạt tất cả', 'Must meet all')}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES['cong-dong'].icon, label: pickLang(CERT_SCHEMES['cong-dong'].name), tier: 'self' })} ${P('Cần đạt tất cả', 'Must meet all')}</h3>
             <ul class="guide-section__list">${TRUST_SELF_CRITERIA.community.map(x => `<li>${trustText(x)}</li>`).join('')}</ul>
         </section>
         <section class="guide-section">
@@ -323,9 +326,9 @@ function sustainabilityHubHtml() {
         </section>
         <section class="guide-section" id="tour-xanh">
             <h2 class="guide-section__title">${P('Tour', 'Tours')}</h2>
-            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), self: true })} ${P(`${railTours.length}/${tours.length} tour bắt đầu ở nơi có ga tàu`, `${railTours.length}/${tours.length} tours start where there is a station`)}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), tier: 'data' })} ${P(`${railTours.length}/${tours.length} tour bắt đầu ở nơi có ga tàu`, `${railTours.length}/${tours.length} tours start where there is a station`)}</h3>
             ${tourLinks(railTours)}
-            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), self: true })} ${P(`${animalTours.length}/${tours.length} tour đã rà lịch trình`, `${animalTours.length}/${tours.length} tours with a checked itinerary`)}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), tier: 'data' })} ${P(`${animalTours.length}/${tours.length} tour đã rà lịch trình`, `${animalTours.length}/${tours.length} tours with a checked itinerary`)}</h3>
             ${tourLinks(animalTours)}
             <p>${P('Mỗi trang tour có mục "Tour này bền vững ở đâu?" ghi từng tiêu chí đạt và chưa đạt.', 'Each tour page has a "How sustainable is this tour?" section listing what is and is not met.')}</p>
         </section>
