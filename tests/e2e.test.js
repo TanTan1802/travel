@@ -642,6 +642,24 @@ test('điện thoại: bảng lọc trượt ở Khám phá, thanh tóm tắt �
     await plan.close()
 })
 
+test('trang lễ hội: khối Đang & sắp diễn ra tính theo ngày xem, bộ lọc loại vẫn chạy', async () => {
+    const { page, errors, close } = await openPage('le-hoi/index.html')
+    await page.waitForSelector('#fest-now:not([hidden]) .fest-now__item')
+    const items = await page.$$eval('.fest-now__item', a => a.map(x => ({ badge: x.querySelector('.fest-now__badge').textContent, href: x.querySelector('a').getAttribute('href') })))
+    assert.ok(items.length >= 1 && items.length <= 4, `${items.length} thẻ`)
+    for (const it of items) {
+        assert.match(it.badge, /^(Đang diễn ra|Ngày mai|Còn \d+ ngày|Đang vào mùa)$/)
+        assert.ok(await page.$(it.href), `thẻ ${it.href} có trong lịch`)
+    }
+    /* Tháng hiện tại được đánh dấu trên thanh tháng */
+    assert.equal(await page.$eval('.festival-nav .chip--now', a => a.dataset.month), String(new Date().getMonth() + 1))
+    await page.click('#festival-filter [data-value="nature"]')
+    assert.equal(await page.$$eval('.festival .fest-card:not([hidden])', a => a.filter(x => x.dataset.type !== 'nature').length), 0)
+    assert.ok(await page.$$eval('.festival .fest-card:not([hidden])', a => a.length) > 0)
+    assert.deepEqual(errors, [])
+    await close()
+})
+
 test('giao diện điện thoại không bị tràn ngang', async () => {
     for (const rel of ['index.html', 'diem-den/ha-giang/index.html', 'en/diem-den/phu-quoc/index.html', 'ke-hoach/index.html?p=hue.2,hoi-an.2,da-lat.2&d=2026-11-10']) {
         const { page, close } = await openPage(rel, { viewport: { width: 375, height: 800 } })

@@ -667,7 +667,7 @@ test('lịch lễ hội (le-hoi/): mọi sự kiện xuất hiện đúng một 
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
     for (const p of LANG_PREFIXES) assertSitemap(sitemap, p, `${SITE_URL}${p}le-hoi/<`, `${p}le-hoi/`)
     const html = fs.readFileSync(path.join(ROOT, 'le-hoi/index.html'), 'utf8')
-    const cards = [...html.matchAll(/<li class="event event--(\w+)"[^>]*data-type="(\w+)" data-regions="([a-z ]+)"/g)]
+    const cards = [...html.matchAll(/<li class="event event--(\w+) fest-card"[^>]*data-type="(\w+)" data-regions="([a-z ]+)"/g)]
     assert.equal(cards.length, EVENTS.length, 'số thẻ sự kiện khác số sự kiện trong data/events.json')
     cards.forEach(([, cls, type]) => assert.equal(cls, type))
     for (const type of ['festival', 'nature', 'holiday', 'weather']) assert.ok(html.includes(`data-filter="type" data-value="${type}"`), `thiếu bộ lọc ${type}`)

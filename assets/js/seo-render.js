@@ -369,34 +369,69 @@ function festivalTitle() {
     return t('Lịch lễ hội & sự kiện Việt Nam: {count} lễ hội, mùa hoa, mùa lúa theo tháng', { count: EVENTS.length })
 }
 
+/* Các lần diễn ra (ngày dương) từ năm build − 1 tới + 4, để trình duyệt tự tính "đang / sắp diễn ra" theo ngày xem */
+function festivalRanges(e) {
+    const y0 = new Date().getUTCFullYear()
+    const list = Array.from({ length: 6 }, (_, i) => eventRange(e, y0 - 1 + i)).filter(Boolean)
+    return list.length ? ` data-ranges="${list.map(r => `${r.start}_${r.end}`).join(' ')}"` : ''
+}
+
+/* Thẻ sự kiện của trang lễ hội: dải màu theo loại, nhãn loại + thời gian, nơi diễn ra, mẹo ở cuối thẻ */
+function festivalCard(e, places) {
+    const type = EVENT_TYPES[e.type]
+    const next = eventNextText(e)
+    return `
+        <li class="event event--${e.type} fest-card" id="su-kien-${e.id}" data-event-months="${eventMonths(e).join(',')}" data-type="${e.type}" data-regions="${eventRegions(e).join(' ')}"${festivalRanges(e)}>
+            <div class="fest-card__top">
+                <span class="fest-card__type"><i class="${type.icon}" aria-hidden="true"></i> ${pickLang(type.label)}</span>
+                <span class="fest-card__when"><i class="ri-calendar-line" aria-hidden="true"></i> ${eventWhenText(e)}${e.lunar ? ` · ${t('âm lịch')}` : ''}</span>
+            </div>
+            <h3 class="fest-card__name">${pickLang(e.name)}</h3>
+            <p class="fest-card__place"><i class="ri-map-pin-line" aria-hidden="true"></i> <span>${places}</span></p>
+            ${next ? `<p class="event__next"><i class="ri-calendar-event-line" aria-hidden="true"></i> ${next}</p>` : ''}
+            <p class="fest-card__desc">${pickLang(e.desc)}</p>
+            <p class="fest-card__tip"><i class="ri-lightbulb-line" aria-hidden="true"></i> ${pickLang(e.tip)}</p>
+        </li>
+    `
+}
+
 function festivalPage() {
     const groups = festivalGroups().filter(([m, list]) => list.length || m)
     const groupId = m => (m ? `thang-${m}` : 'quanh-nam')
     const groupLabel = m => (m ? t('Tháng {m}', { m: monthLabel(m) }) : t('Quanh năm'))
     const places = e => (e.where === 'all' ? t('Toàn quốc')
         : e.where.map(getDestination).filter(Boolean).map(d => `<a href="${destinationUrl(d.id)}">${d.name}</a>`).join(', '))
-    const card = e => eventCardHtml(e, { destName: places(e), attrs: ` id="su-kien-${e.id}" data-type="${e.type}" data-regions="${eventRegions(e).join(' ')}"` })
     /* Sự kiện bắt đầu từ tháng trước nhưng vẫn đang diễn ra trong tháng m */
     const ongoing = m => (m ? EVENTS.filter(e => !yearRound(e) && eventMonths(e)[0] !== m && eventMonths(e).includes(m)) : [])
     const chip = (filter, value, label, count, active) => `<button type="button" class="chip${active ? ' chip--active' : ''}" data-filter="${filter}" data-value="${value}" aria-pressed="${active}">${label}${count == null ? '' : ` <span class="chip__count">${count}</span>`}</button>`
     return `
-        <section class="planner-hero guide-hero">
+        <section class="planner-hero guide-hero fest-hero">
             <div class="container">
                 ${breadcrumbHtml([[t('Trang chủ'), homeUrl()], [t('Lễ hội & sự kiện'), festivalUrl()]])}
                 <span class="guide-hero__icon"><i class="ri-flag-2-line"></i></span>
-                <h1 class="planner-hero__title">${festivalTitle()}</h1>
+                <h1 class="planner-hero__title">${t('Lịch lễ hội & sự kiện Việt Nam')}</h1>
                 <p class="planner-hero__text">${t('Lễ hội truyền thống, mùa hoa, mùa lúa chín, dịp nghỉ lễ đông khách và thời tiết cần lưu ý – sắp theo tháng để bạn chọn đúng thời điểm vui chơi.')}</p>
+                <ul class="fest-hero__stats">
+                    ${EVENT_TYPE_ORDER.map(k => `<li><i class="${EVENT_TYPES[k].icon}" aria-hidden="true"></i> <b>${EVENTS.filter(e => e.type === k).length}</b> ${pickLang(EVENT_TYPES[k].label).toLowerCase()}</li>`).join('')}
+                </ul>
             </div>
         </section>
 
-        <div class="festival-filter container" id="festival-filter" hidden>
-            <div class="festival-filter__row" role="group" aria-label="${t('Loại sự kiện')}">
-                ${chip('type', '', t('Tất cả'), EVENTS.length, true)}
-                ${EVENT_TYPE_ORDER.map(k => chip('type', k, `<i class="${EVENT_TYPES[k].icon}"></i> ${pickLang(EVENT_TYPES[k].label)}`, EVENTS.filter(e => e.type === k).length, false)).join('')}
-            </div>
-            <div class="festival-filter__row" role="group" aria-label="${t('Vùng miền')}">
-                ${chip('region', '', t('Cả nước'), null, true)}
-                ${Object.entries(REGIONS).map(([k, name]) => chip('region', k, name, null, false)).join('')}
+        <section class="fest-now container" id="fest-now" aria-labelledby="fest-now-title" hidden>
+            <h2 class="fest-now__title" id="fest-now-title"><i class="ri-fire-line" aria-hidden="true"></i> ${t('Đang & sắp diễn ra')}</h2>
+            <ul class="fest-now__list" data-fest-now></ul>
+        </section>
+
+        <div class="festival-bar">
+            <div class="festival-filter container" id="festival-filter" hidden>
+                <div class="festival-filter__row" role="group" aria-label="${t('Loại sự kiện')}">
+                    ${chip('type', '', t('Tất cả'), EVENTS.length, true)}
+                    ${EVENT_TYPE_ORDER.map(k => chip('type', k, `<i class="${EVENT_TYPES[k].icon}"></i> ${pickLang(EVENT_TYPES[k].label)}`, EVENTS.filter(e => e.type === k).length, false)).join('')}
+                </div>
+                <div class="festival-filter__row" role="group" aria-label="${t('Vùng miền')}">
+                    ${chip('region', '', t('Cả nước'), null, true)}
+                    ${Object.entries(REGIONS).map(([k, name]) => chip('region', k, name, null, false)).join('')}
+                </div>
             </div>
         </div>
 
@@ -407,10 +442,12 @@ function festivalPage() {
         <div class="festival container">
             ${groups.map(([m, list]) => `
                 <section class="festival__month" id="${groupId(m)}" data-month-group="${m}">
-                    <h2 class="festival__title">${groupLabel(m)}${list.length ? ` <span class="festival__count">${list.length}</span>` : ''}</h2>
-                    ${list.length ? `<ul class="events__list festival__list">${list.map(card).join('')}</ul>` : ''}
+                    <div class="festival__head">
+                        <h2 class="festival__title">${m ? `<span class="festival__num" aria-hidden="true">${String(m).padStart(2, '0')}</span>` : `<span class="festival__num festival__num--icon" aria-hidden="true"><i class="ri-refresh-line"></i></span>`}${groupLabel(m)}${list.length ? ` <span class="festival__count">${list.length}</span>` : ''}</h2>
+                        ${m ? `<a class="festival__more" href="${monthUrl(m)}">${t('Điểm đến đẹp nhất tháng {m}', { m: monthLabel(m) })} <i class="ri-arrow-right-line"></i></a>` : ''}
+                    </div>
+                    ${list.length ? `<ul class="events__list festival__list">${list.map(e => festivalCard(e, places(e))).join('')}</ul>` : ''}
                     ${ongoing(m).length ? `<p class="festival__ongoing"><span>${t('Vẫn đang diễn ra:')}</span> ${ongoing(m).map(e => `<a href="#su-kien-${e.id}" class="tag" data-type="${e.type}" data-regions="${eventRegions(e).join(' ')}">${pickLang(e.name)}</a>`).join('')}</p>` : ''}
-                    ${m ? `<a class="festival__more" href="${monthUrl(m)}">${t('Điểm đến đẹp nhất tháng {m}', { m: monthLabel(m) })} <i class="ri-arrow-right-line"></i></a>` : ''}
                 </section>
             `).join('')}
             <p class="festival__empty" hidden>${t('Không có sự kiện phù hợp – thử bỏ bớt bộ lọc.')}</p>
