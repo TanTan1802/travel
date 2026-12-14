@@ -1799,6 +1799,199 @@ function greenStatsHtml(g) {
         </div>`
 }
 
+/*---------- Mẫu nhập đối tác xanh: CSV (mở bằng Excel / Google Sheets), phiếu thu thập in được, nhập lại từ CSV ----------*/
+const PARTNER_CSV_COLS = ['diem_den', 'ten_co_so', 'loai', 'khu_vuc_vi', 'khu_vuc_en', 'gia_thap', 'gia_cao', 'ghi_chu_vi', 'ghi_chu_en',
+    'chung_nhan', 'hang', 'thang_xac_minh', 'het_han', 'link_bang_chung', 'nguoi_xac_minh']
+const PARTNER_EXAMPLE = 'VÍ DỤ'
+const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const csvCell = v => (/[",\n\r;]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v))
+
+function downloadFile(name, text, type) {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([text], { type }))
+    a.download = name
+    document.body.append(a)
+    a.click()
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1000)
+}
+
+/* Mẫu CSV: tiêu đề + 2 dòng ví dụ (tên bắt đầu bằng "VÍ DỤ" – bị bỏ qua khi nhập) + đối tác đang có (để sửa / xác minh lại hàng loạt) */
+function partnerCsvTemplate() {
+    const ex = (name, extra) => ({ diem_den: 'sa-pa', ten_co_so: `${PARTNER_EXAMPLE} – ${name} (xóa dòng này)`, loai: 'homestay', khu_vuc_vi: 'Bản Tả Van', khu_vuc_en: 'Ta Van village',
+        gia_thap: 350000, gia_cao: 600000, ghi_chu_vi: 'Chủ nhà người Giáy, có bữa tối cùng gia đình', ghi_chu_en: 'Run by a Giay family, with family dinner', ...extra })
+    const rows = [
+        ex('Homestay A', { chung_nhan: 'cong-dong', thang_xac_minh: MONTH(), link_bang_chung: 'https://…/anh-giay-phep.jpg', nguoi_xac_minh: 'Tên người xác minh' }),
+        ex('Homestay A', { chung_nhan: 'eco', thang_xac_minh: MONTH(), link_bang_chung: 'https://…/bien-ban-danh-gia.pdf', nguoi_xac_minh: 'Tên người xác minh' }),
+    ]
+    state.bundle.partners.partners.forEach(x => {
+        const base = { diem_den: x.dest, ten_co_so: x.name, loai: x.type, khu_vuc_vi: x.area[0], khu_vuc_en: x.area[1], gia_thap: x.price[0], gia_cao: x.price[1], ghi_chu_vi: x.note[0], ghi_chu_en: x.note[1] }
+        const certs = x.certifications && x.certifications.length ? x.certifications : [{}]
+        certs.forEach(c => rows.push({ ...base, chung_nhan: c.scheme || '', hang: c.level || '', thang_xac_minh: c.verifiedAt || '', het_han: c.expires || '', link_bang_chung: c.proof || '', nguoi_xac_minh: c.verifiedBy || '' }))
+    })
+    return `﻿${[PARTNER_CSV_COLS, ...rows.map(r => PARTNER_CSV_COLS.map(k => r[k] ?? ''))].map(r => r.map(csvCell).join(',')).join('\r\n')}\r\n`
+}
+
+/* Đọc CSV (dấu phẩy hoặc chấm phẩy như Excel bản tiếng Việt, có ngoặc kép, xuống dòng trong ô) */
+function parseCsv(text) {
+    text = String(text).replace(/^﻿/, '')
+    const first = text.split(/\r?\n/)[0] || ''
+    const sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : first.includes('\t') && !first.includes(',') ? '\t' : ','
+    const rows = []
+    let row = [], cell = '', q = false
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i]
+        if (q) {
+            if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++ }
+            else if (ch === '"') q = false
+            else cell += ch
+        } else if (ch === '"') q = true
+        else if (ch === sep) { row.push(cell); cell = '' }
+        else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && text[i + 1] === '\n') i++
+            row.push(cell); rows.push(row); row = []; cell = ''
+        } else cell += ch
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row) }
+    return rows.filter(r => r.some(c => c.trim() !== ''))
+}
+
+const partnerMonth = v => {
+    const s = String(v || '').trim()
+    const m = s.match(/^(20\d{2})[-/.](\d{1,2})$/) || s.match(/^(\d{1,2})[-/.](20\d{2})$/)
+    if (!m) return s
+    const [y, mo] = m[1].length === 4 ? [m[1], m[2]] : [m[2], m[1]]
+    return `${y}-${mo.padStart(2, '0')}`
+}
+const partnerPrice = v => {
+    const s = String(v || '').toLowerCase().replace(/\s|đ|vnd/g, '')
+    const k = /k$/.test(s)
+    const n = Number(s.replace(/k$/, '').replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.'))
+    return Number.isFinite(n) ? Math.round(k ? n * 1000 : n) : 0
+}
+
+/* Gộp các dòng CSV vào danh sách đối tác đang sửa; trả về { added, updated, certs, errors } */
+function importPartnersCsv(text) {
+    const rows = parseCsv(text)
+    if (!rows.length) return { added: 0, updated: 0, certs: 0, errors: ['Tệp trống.'] }
+    const head = rows[0].map(h => fold(h).replace(/ /g, '_'))
+    const miss = ['diem_den', 'ten_co_so'].filter(k => !head.includes(k))
+    if (miss.length) return { added: 0, updated: 0, certs: 0, errors: [`Thiếu cột ${miss.join(', ')} – hãy dùng mẫu CSV tải ở đây.`] }
+    const dests = state.data.destinations.destinations
+    const destOf = v => { const f = fold(v); return (dests.find(d => d.id === String(v).trim() || fold(d.name) === f || fold(d.id) === f) || {}).id }
+    const typeOf = v => { const f = fold(v); return Object.entries(state.data.places.stayTypes).find(([k, l]) => k === f || l.some(x => fold(x) === f))?.[0] || (f.startsWith('du thuyen') ? 'boat' : '') }
+    const schemeOf = v => { const f = fold(v); return Object.entries(CERT_OPTIONS).find(([k, l]) => k === String(v).trim() || fold(k) === f || fold(l.split(/ [–(]/)[0]) === f)?.[0] || '' }
+    const list = state.bundle.partners.partners
+    const out = { added: 0, updated: 0, certs: 0, errors: [] }
+    const seen = new Set()
+    rows.slice(1).forEach((r, n) => {
+        const v = Object.fromEntries(head.map((h, i) => [h, String(r[i] ?? '').trim()]))
+        const line = `Dòng ${n + 2}`
+        if (!v.ten_co_so && !v.diem_den) return
+        if (fold(v.ten_co_so).startsWith(fold(PARTNER_EXAMPLE))) return
+        const dest = destOf(v.diem_den)
+        if (!dest) { out.errors.push(`${line}: không nhận ra điểm đến "${v.diem_den}" (dùng mã như sa-pa, hoi-an hoặc tên điểm đến)`); return }
+        if (!v.ten_co_so) { out.errors.push(`${line}: thiếu tên cơ sở`); return }
+        let x = list.find(p => p.dest === dest && fold(p.name) === fold(v.ten_co_so))
+        const key = `${dest}|${fold(v.ten_co_so)}`
+        if (!x) {
+            x = { ...newPartner(), dest, name: v.ten_co_so, certifications: [] }
+            list.push(x)
+            out.added++
+        } else if (!seen.has(key)) out.updated++
+        seen.add(key)
+        if (v.loai) { const t = typeOf(v.loai); t ? (x.type = t) : out.errors.push(`${line}: loại "${v.loai}" không hợp lệ (homestay, hotel, resort, boat)`) }
+        if (v.khu_vuc_vi) x.area[0] = v.khu_vuc_vi
+        if (v.khu_vuc_en) x.area[1] = v.khu_vuc_en
+        if (v.gia_thap) x.price[0] = partnerPrice(v.gia_thap)
+        if (v.gia_cao) x.price[1] = partnerPrice(v.gia_cao)
+        if (v.ghi_chu_vi) x.note[0] = v.ghi_chu_vi
+        if (v.ghi_chu_en) x.note[1] = v.ghi_chu_en
+        if (v.chung_nhan) {
+            const scheme = schemeOf(v.chung_nhan)
+            if (!scheme) { out.errors.push(`${line}: chứng nhận "${v.chung_nhan}" không hợp lệ (${Object.keys(CERT_OPTIONS).join(', ')})`); return }
+            const c = { scheme, verifiedAt: partnerMonth(v.thang_xac_minh), proof: v.link_bang_chung, verifiedBy: v.nguoi_xac_minh }
+            if (v.hang) c.level = v.hang
+            if (v.het_han) c.expires = partnerMonth(v.het_han)
+            const same = x.certifications.findIndex(y => y.scheme === scheme)
+            if (same >= 0) x.certifications[same] = c
+            else x.certifications.push(c)
+            out.certs++
+        }
+    })
+    return out
+}
+
+function partnerFormHtml() {
+    const tr = state.data.trust.selfCriteria
+    const box = '<span class="box"></span>'
+    const crit = list => list.map((p, i) => `<tr><td>${box}</td><td>${i + 1}. ${esc(p[0])}</td><td class="ev"></td></tr>`).join('')
+    const third = THIRD_PARTY_CERTS.map(k => `<li>${box} ${esc(CERT_OPTIONS[k].replace(/ \(bên thứ ba\)/, ''))} – hạng: ………… còn hạn tới: ……/………</li>`).join('')
+    const dests = state.data.destinations.destinations.map(d => `${esc(d.name)} (<code>${esc(d.id)}</code>)`).join(' · ')
+    const field = (label, wide) => `<div class="f${wide ? ' f--wide' : ''}"><span>${label}</span><i></i></div>`
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu thông tin đối tác xanh – Việt Travel</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2b26;background:#fff;max-width:820px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1f7a5c}
+.muted{color:#5b6b65;font-size:13px}.f{display:flex;gap:8px;align-items:flex-end;margin:8px 0}.f span{white-space:nowrap}.f i{flex:1;border-bottom:1px dotted #777;height:1.2em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.f--wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;margin-top:4px}td,th{border:1px solid #c9d3cf;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eef5f2;font-size:13px}
+td:first-child{width:28px;text-align:center}.ev{width:38%}.box{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:2px;vertical-align:-2px}
+ul{list-style:none;padding:0;margin:4px 0}li{margin:6px 0}code{font-size:12px}.note{background:#f6f9f8;border-left:3px solid #1f7a5c;padding:8px 12px;font-size:13px}
+@media print{body{padding:0}h2{break-after:avoid}table,tr{break-inside:avoid}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Phiếu thông tin đối tác xanh</h1>
+<p class="muted">Việt Travel · mẫu tháng ${MONTH()} · Mỗi cơ sở lưu trú điền một phiếu. Việt Travel chỉ hiển thị badge khi đã tự kiểm tra bằng chứng; badge tự ẩn sau 12 tháng nếu không xác minh lại.</p>
+
+<h2>1. Thông tin cơ sở</h2>
+<div class="grid">${field('Tên cơ sở:', true)}${field('Điểm đến:')}${field('Khu vực / thôn, bản:')}
+<div class="f f--wide"><span>Loại:</span> ${box} Homestay ${box} Khách sạn ${box} Resort ${box} Du thuyền ngủ đêm</div>
+${field('Giá phòng / đêm thấp nhất (VND):')}${field('Cao nhất (VND):')}${field('Người liên hệ:')}${field('Điện thoại / Zalo:')}
+${field('Mô tả ngắn để hiện trên trang (tiếng Việt):', true)}${field('', true)}${field('Mô tả ngắn (tiếng Anh, nếu có):', true)}</div>
+
+<h2>2. Chứng nhận của tổ chức bên thứ ba (nếu có)</h2>
+<ul>${third}</ul>
+<p class="note">Gửi kèm ảnh giấy chứng nhận hoặc link tra cứu trên trang của tổ chức cấp.</p>
+
+<h2>3. Tiêu chí badge Cộng đồng (cần đạt đủ ${tr.community.length}/${tr.community.length})</h2>
+<table><tr><th></th><th>Tiêu chí</th><th>Bằng chứng (ảnh, giấy tờ, ghi chú)</th></tr>${crit(tr.community)}</table>
+
+<h2>4. Tiêu chí badge Eco (cần đạt ít nhất 3/${tr.eco.length})</h2>
+<table><tr><th></th><th>Tiêu chí</th><th>Bằng chứng (ảnh, hóa đơn, mô tả)</th></tr>${crit(tr.eco)}</table>
+
+<h2>5. Phần Việt Travel xác minh</h2>
+<div class="grid">${field('Người xác minh:')}${field('Tháng xác minh (YYYY-MM):')}
+<div class="f f--wide"><span>Hình thức:</span> ${box} Đến tận nơi ${box} Gọi video ${box} Tra cứu trên trang tổ chức cấp</div>
+${field('Link bằng chứng đã lưu (https://…):', true)}
+<div class="f f--wide"><span>Kết quả:</span> ${box} Cộng đồng ${box} Eco ${box} Chứng nhận bên thứ ba ${box} Chưa đạt</div></div>
+
+<h2>6. Xác nhận của cơ sở</h2>
+<p>Tôi xác nhận thông tin trên là đúng và đồng ý để Việt Travel hiển thị tên cơ sở, khu vực, giá tham khảo và badge trên website. Việt Travel có thể gỡ badge nếu thông tin không còn đúng.</p>
+<div class="grid">${field('Họ tên, chức vụ:')}${field('Ngày:')}${field('Chữ ký:', true)}</div>
+
+<p class="muted" style="margin-top:28px">Mã điểm đến dùng khi nhập CSV: ${dests}</p>
+</body></html>`
+}
+
+function partnerImportHtml() {
+    const log = state.partnerImport
+    return `<div class="card" style="margin:12px 0">
+        <h3 style="margin-top:0">Mẫu nhập đối tác</h3>
+        <ol class="small">
+            <li><strong>Phiếu thông tin</strong> – in hoặc gửi cho cơ sở điền; đã kèm tiêu chí badge Cộng đồng và Eco hiện hành.</li>
+            <li><strong>Mẫu CSV</strong> – mở bằng Excel / Google Sheets, mỗi dòng là một chứng nhận của một cơ sở (cơ sở có 2 chứng nhận thì 2 dòng, cùng tên). Mẫu có sẵn các đối tác đang có để sửa hàng loạt; dòng bắt đầu bằng "${PARTNER_EXAMPLE}" bị bỏ qua.</li>
+            <li><strong>Nhập từ CSV</strong> – lưu dạng CSV rồi chọn tệp: đối tác mới được thêm, đối tác trùng tên ở cùng điểm đến được cập nhật. Kiểm tra lại rồi mới đăng.</li>
+        </ol>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn btn--ghost btn--sm" data-partner-form>⬇ Phiếu thông tin (in được)</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-partner-csv>⬇ Mẫu CSV</button>
+            <label class="btn btn--sm">⬆ Nhập từ CSV<input type="file" accept=".csv,text/csv" id="partner-csv-file" hidden></label>
+        </div>
+        ${log ? `<p class="small" role="status" style="margin-bottom:0">Lần nhập gần nhất: thêm ${log.added}, cập nhật ${log.updated} cơ sở, ${log.certs} chứng nhận.${log.errors.length ? `</p><ul class="small text-bad">${log.errors.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '</p>'}` : ''}
+    </div>`
+}
+
 function partnersTabs() {
     const list = state.bundle.partners.partners
     const g = greenStats()
@@ -1806,7 +1999,7 @@ function partnersTabs() {
         { type: 'html', html: `${greenStatsHtml(g)}
             <p class="muted small">Mỗi đối tác là một chỗ ở cụ thể (có tên) của một điểm đến. Chỉ nhập khi đã tự tra cứu chứng nhận tại nguồn hoặc tự đánh giá theo
             <a href="../tieu-chi-badge/" target="_blank" rel="noopener">tiêu chí badge</a>. Badge tự ẩn sau 12 tháng kể từ tháng xác minh – xác minh lại thì sửa tháng xác minh.
-            Số liệu bên trên tính theo dữ liệu đã đăng.</p>` },
+            Số liệu bên trên tính theo dữ liệu đã đăng.</p>${partnerImportHtml()}` },
         { type: 'list', path: ['partners', 'partners'], label: `Đối tác (${list.length})`, addLabel: 'Thêm đối tác', newItem: newPartner,
             itemLabel: x => `${x.name || 'Đối tác mới'} · ${destOptions()[x.dest] || 'chưa chọn điểm đến'}${certWarning(x.certifications)}`,
             fields: i => [
@@ -3727,8 +3920,17 @@ document.addEventListener('input', e => {
     } else return
     markDirty()
 })
-document.addEventListener('change', e => {
+document.addEventListener('change', async e => {
     if (e.target.matches('input[type="checkbox"][data-path]')) e.target.dispatchEvent(new Event('input', { bubbles: true }))
+    if (e.target.id === 'partner-csv-file' && state.bundle && state.bundle.partners) {
+        const file = e.target.files[0]
+        if (!file) return
+        const log = importPartnersCsv(await file.text())
+        state.partnerImport = log
+        if (log.added || log.updated) markDirty()
+        rerenderTab()
+        toast(`Đã nhập: thêm ${log.added}, cập nhật ${log.updated} cơ sở${log.errors.length ? ` · ${log.errors.length} dòng lỗi (xem bên dưới nút)` : ''}.`, 5000, log.errors.length ? 'error' : 'ok')
+    }
 })
 /* Nhớ mục danh sách đang mở / đóng (sự kiện toggle không nổi bọt nên bắt ở pha capture) */
 document.addEventListener('toggle', e => {
@@ -3847,6 +4049,14 @@ document.addEventListener('click', async e => {
         set(state.bundle, JSON.parse(verify.dataset.verify), MONTH())
         markDirty()
         rerenderTab()
+        return
+    }
+    if (t.closest('[data-partner-csv]') && state.bundle && state.bundle.partners) {
+        downloadFile(`doi-tac-xanh-${MONTH()}.csv`, partnerCsvTemplate(), 'text/csv;charset=utf-8')
+        return
+    }
+    if (t.closest('[data-partner-form]') && state.bundle) {
+        downloadFile('phieu-thong-tin-doi-tac-xanh.html', partnerFormHtml(), 'text/html;charset=utf-8')
         return
     }
     const verifyAll = t.closest('[data-verify-all]')
