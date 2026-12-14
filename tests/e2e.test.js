@@ -628,10 +628,15 @@ test('điện thoại: bảng lọc trượt ở Khám phá, thanh tóm tắt �
     const plan = await openPage('ke-hoach/index.html?p=ha-noi.2,hue.2,da-nang.2', mobile)
     await plan.page.waitForSelector('#plan-bar:not([hidden]) .plan-bar__sum')
     assert.match(await plan.page.textContent('#plan-bar'), /6 ngày/)
-    /* "Đi tàu": đổi mọi chặng có tàu sang tàu hỏa */
+    /* "Đi tàu": đổi mọi chặng có tàu sang tàu hỏa; nhãn nói trước số kg giảm */
+    assert.match(await plan.page.textContent('#plan-bar [data-action="all-train"]'), /Đi tàu\s*−\d+ kg/)
     await plan.page.click('#plan-bar [data-action="all-train"]')
     assert.equal(await plan.page.$$eval('.leg__mode--active', a => a.filter(b => b.dataset.mode !== 'train').length), 0)
     assert.equal(await plan.page.$('#plan-bar [data-action="all-train"]'), null, 'hết chặng đổi được thì ẩn nút')
+    /* Hoàn tác: thanh dưới cùng không nhắc lại lựa chọn vừa từ chối */
+    await plan.page.click('[data-action="undo-train"]')
+    assert.ok(await plan.page.$('.leg__mode--active[data-mode="flight"], .leg__mode--active[data-mode="road"]'), 'đã quay lại kế hoạch cũ')
+    assert.equal(await plan.page.$('#plan-bar [data-action="all-train"]'), null, 'sau hoàn tác không hiện nút Đi tàu')
     assert.match(await plan.page.textContent('#plan-bar'), /kg CO₂e/, 'thanh dưới cùng có CO₂')
     assert.deepEqual(plan.errors, [])
     await plan.close()

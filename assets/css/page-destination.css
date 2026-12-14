@@ -1941,7 +1941,8 @@ body.no-scroll {
 .co2-bar__track {
   height: .6rem;
   border-radius: 1rem;
-  background-color: var(--container-color);
+  /* Nền trung tính theo tông xanh của khối, đúng cả sáng lẫn tối */
+  background-color: color-mix(in srgb, var(--neutral-bar) 22%, transparent);
   overflow: hidden;
 }
 

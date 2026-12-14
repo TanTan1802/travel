@@ -942,14 +942,16 @@ const trainSwitchable = totals => [...totals.legs, totals.outbound, totals.inbou
 
 function renderPlanBar(plan, totals) {
     if (!plan.stops.length) return ''
-    const swap = trainSwitchable(totals)
+    /* Vừa hoàn tác đổi sang tàu thì không nhắc lại cho tới khi kế hoạch đổi */
+    const swap = planner.trainDeclined ? [] : trainSwitchable(totals)
+    const saving = trainSaving(swap)
     return `
         <div class="plan-bar__inner container">
             <a href="#planner-summary" class="plan-bar__sum">
                 <strong>${formatVnd(totals.total)} <small>/ ${t('người')}</small></strong>
                 <span>${t('{n} ngày', { n: totals.days })} · ${plan.stops.length} ${t('điểm đến')}${totals.co2 > 0 ? ` · <span class="plan-bar__co2">${co2Text(totals.co2)}</span>` : ''}</span>
             </a>
-            ${swap.length ? `<button type="button" class="plan-bar__btn plan-bar__btn--eco" data-action="all-train" title="${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}"><i class="ri-train-line"></i><span>${t('Đi tàu')}</span></button>` : ''}
+            ${swap.length ? `<button type="button" class="plan-bar__btn plan-bar__btn--eco" data-action="all-train" title="${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}"><i class="ri-train-line"></i><span class="plan-bar__stack"><span>${t('Đi tàu')}</span>${saving >= 1 ? `<small class="plan-bar__save">−${kgText(saving)} kg</small>` : ''}</span></button>` : ''}
             <button type="button" class="plan-bar__btn plan-bar__btn--main" data-action="share"><i class="ri-share-line"></i><span>${t('Chia sẻ')}</span></button>
         </div>
     `
@@ -1157,6 +1159,16 @@ function handlePlannerClick(e) {
             commit(next)
             planner.trainCompare = { n: swap.length, before, after, prev: plan }
             renderPlanner()
+            /* Từng chặng lần lượt chuyển sang tàu, cách nhau 60 ms */
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                swap.forEach((leg, i) => {
+                    const el = document.querySelector(`.leg__mode--active[data-leg="${CSS.escape(leg.key)}"]`)
+                    if (!el) return
+                    el.style.animationDelay = `${i * 60}ms`
+                    el.classList.add('leg__mode--switched')
+                    el.addEventListener('animationend', () => { el.classList.remove('leg__mode--switched'); el.style.animationDelay = '' }, { once: true })
+                })
+            }
             const box = document.querySelector('.train-compare')
             if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
             return
