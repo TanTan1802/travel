@@ -1000,10 +1000,13 @@ test('chứng nhận xanh: chỉ hiện khi xác minh trong 12 tháng và chưa 
     ]
     assert.deepEqual(ctx.activeCertifications(list, today).map(c => c.scheme), ['green-key'], 'quá 12 tháng, hết hạn, lạ hoặc xác minh ở tương lai đều bị ẩn')
     const [badge] = ctx.certBadges([cert('cong-dong', '2026-10')], today)
-    assert.match(badge, /eco-badge--self/, 'badge tự đánh giá có viền nét đứt')
+    assert.match(badge, /eco-badge--self/, 'badge tự đánh giá: tầng giữa (nền nhạt)')
     assert.match(badge, /href="https:\/\/example.org\/x"/)
-    assert.doesNotMatch(ctx.certBadges([cert('green-key', '2026-10')], today)[0], /eco-badge--self/)
+    assert.match(ctx.certBadges([cert('green-key', '2026-10')], today)[0], /eco-badge--cert/, 'chứng nhận bên thứ ba: nền đặc')
+    /* Chứng nhận bên thứ ba đứng trước đánh giá của Việt Travel */
+    assert.deepEqual(ctx.certBadges([cert('cong-dong', '2026-10'), cert('green-key', '2026-10')], today).map(b => b.match(/eco-badge--(\w+)/)[1]), ['cert', 'self'])
     assert.equal(ctx.destinationBadges({ id: 'sa-pa' }).length, 1)
+    assert.match(ctx.destinationBadges({ id: 'sa-pa' })[0], /eco-badge--data/, 'Đi tàu được: tính từ dữ liệu, viền nét đứt')
     assert.equal(ctx.destinationBadges({ id: 'vinh-ha-long' }).length, 0)
     assert.match(ctx.badgeRow(['a', 'b', 'c'], 'row'), /\+1/)
     assert.equal(ctx.badgeRow([], 'row'), '')
@@ -1294,24 +1297,28 @@ test('tuần 3 bền vững: badge cộng đồng / chứng nhận theo chỗ �
     const PLACES = {
         'sa-pa': { stays: [{ type: 'homestay', name: 'Nhà A', certifications: [cert('cong-dong', '2026-10')] }] },
         'hoi-an': { stays: [{ type: 'hotel', name: 'KS B', certifications: [cert('green-key', '2026-06'), cert('cong-dong', '2025-01')] }] },
+        'phu-quoc': { stays: [{ type: 'resort', name: 'Resort C', certifications: [cert('eco', '2026-09')] }] },
     }
     const ctx = { PLACES, LANG: 'vi', t: (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) }
     vm.createContext(ctx)
     vm.runInContext(`const placesOf = id => PLACES[id] || null; const pickLang = p => (Array.isArray(p) ? p[0] : p);
         ${code}; Object.assign(this, { destGreen, destinationBadges })`, ctx)
     const today = new Date(2026, 11, 3)
-    assert.deepEqual({ ...ctx.destGreen('sa-pa', today) }, { certified: '', community: '2027-09' })
-    assert.deepEqual({ ...ctx.destGreen('hoi-an', today) }, { certified: '2027-05', community: '' }, 'đánh giá cộng đồng quá 12 tháng bị bỏ')
-    assert.deepEqual({ ...ctx.destGreen('ha-noi', today) }, { certified: '', community: '' })
+    assert.deepEqual({ ...ctx.destGreen('sa-pa', today) }, { certified: '', community: '2027-09', eco: '' })
+    assert.deepEqual({ ...ctx.destGreen('hoi-an', today) }, { certified: '2027-05', community: '', eco: '' }, 'đánh giá cộng đồng quá 12 tháng bị bỏ')
+    assert.deepEqual({ ...ctx.destGreen('phu-quoc', today) }, { certified: '', community: '', eco: '2027-08' })
+    assert.deepEqual({ ...ctx.destGreen('ha-noi', today) }, { certified: '', community: '', eco: '' })
     /* Dữ liệu sinh sẵn (trang không nạp PLACES): tháng đã qua thì coi như hết */
-    const ctx2 = { DEST_GREEN: { 'sa-pa': { community: '2026-11' }, 'hoi-an': { certified: '2027-05' } }, LANG: 'vi', t: s => s }
+    const ctx2 = { DEST_GREEN: { 'sa-pa': { community: '2026-11' }, 'hoi-an': { certified: '2027-05' }, 'phu-quoc': { eco: '2027-08' } }, LANG: 'vi', t: s => s }
     vm.createContext(ctx2)
     vm.runInContext(`const placesOf = () => null; const pickLang = p => p; ${code}; Object.assign(this, { destGreen })`, ctx2)
     assert.equal(ctx2.destGreen('sa-pa', today).community, '')
     assert.equal(ctx2.destGreen('hoi-an', today).certified, '2027-05')
+    assert.equal(ctx2.destGreen('phu-quoc', today).eco, '2027-08')
     /* Badge trên thẻ điểm đến */
     const badges = ctx.destinationBadges({ id: 'sa-pa' }).join('')
     assert.match(badges, /Có lựa chọn cộng đồng/)
+    assert.match(ctx.destinationBadges({ id: 'phu-quoc' }).join(''), /eco-badge--self[^>]*>.*Có lựa chọn Eco/)
     /* Hiện chưa có đối tác xác minh: DEST_GREEN rỗng, ô lọc chỉ bật khi ≥ 3 điểm đến */
     assert.match(read('assets/js/data/dest-costs.js'), /const DEST_GREEN = \{/)
     assert.match(read('assets/js/home.js'), /GREEN_FILTER_MIN = 3/)

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/site.schema.json",
   "theme": {
-    "hue": 160,
+    "hue": 190,
     "accentHue": 30
   },
   "hero": {

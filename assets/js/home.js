@@ -553,7 +553,7 @@ function initCo2Filter() {
 }
 
 /*
- * Lọc chỗ ở xanh: chứng nhận bên thứ ba / lựa chọn cộng đồng. Chỉ hiện lựa chọn có từ GREEN_FILTER_MIN điểm đến trở lên
+ * Lọc chỗ ở xanh: chứng nhận bên thứ ba / lựa chọn cộng đồng / Eco. Chỉ hiện lựa chọn có từ GREEN_FILTER_MIN điểm đến trở lên
  * (ít hơn thì lọc ra gần như trống) – chưa đủ dữ liệu thì ẩn cả ô.
  */
 const GREEN_FILTER_MIN = 3
@@ -564,6 +564,7 @@ function initGreenFilter() {
     const opts = [
         ['certified', t('Có chỗ ở có chứng nhận')],
         ['community', t('Có lựa chọn cộng đồng')],
+        ['eco', t('Có lựa chọn Eco')],
     ].filter(([key]) => count(key) >= GREEN_FILTER_MIN)
     if (!opts.length) return
     select.innerHTML = [['', t('Chỗ ở xanh: tất cả')], ...opts.map(([key, label]) => [key, `${label} (${count(key)})`])]

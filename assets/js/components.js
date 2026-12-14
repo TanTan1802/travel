@@ -35,9 +35,10 @@ function favoriteButton(id, { withLabel = false } = {}) {
 
 /*==================== BADGE "ĐI CÓ TRÁCH NHIỆM" ====================*/
 /*
- * Hai loại badge, phân biệt bằng hình thức (xem trang Phần 5 của kế hoạch):
- * - Chứng nhận của bên thứ ba (Travelife, Green Key, Bông Sen Xanh, VITA Green, bộ tiêu chí tỉnh): viền đặc.
- * - Việt Travel tự đánh giá (Cộng đồng, Eco) hoặc lấy từ dữ liệu (Đi tàu được): viền nét đứt.
+ * Ba tầng badge theo độ mạnh của bằng chứng – bằng chứng càng mạnh, badge càng "đặc":
+ * - cert: chứng nhận của bên thứ ba (Travelife, Green Key, Bông Sen Xanh, VITA Green, bộ tiêu chí tỉnh) – nền xanh đặc.
+ * - self: Việt Travel đánh giá (Cộng đồng, Eco) và badge tổng hợp của điểm đến – nền xanh nhạt, viền liền.
+ * - data: tính từ dữ liệu (Đi tàu được, Không khai thác động vật, Nhóm nhỏ) – nền trong, viền nét đứt.
  * Chứng nhận chỉ hiện khi còn hạn và được xác minh trong 12 tháng gần nhất – quá hạn thì tự ẩn.
  */
 const CERT_SCHEMES = {
@@ -50,6 +51,7 @@ const CERT_SCHEMES = {
     'eco': { name: 'Eco', icon: 'ri-leaf-line', third: false },
 }
 const CERT_MAX_AGE_MONTHS = 12
+const BADGE_TIERS = ['cert', 'self', 'data']
 const monthNumber = ym => { const [y, m] = ym.split('-').map(Number); return y * 12 + m - 1 }
 
 /* Chứng nhận còn hiệu lực tại thời điểm today: đã xác minh, chưa quá 12 tháng, chưa hết hạn */
@@ -63,8 +65,8 @@ function activeCertifications(list = [], today = new Date()) {
 
 const monthYear = ym => { const [y, m] = ym.split('-'); return `${Number(m)}/${y}` }
 
-function ecoBadge({ icon, label, title = '', self = false, href = '', until = '' }) {
-    const cls = `eco-badge${self ? ' eco-badge--self' : ''}`
+function ecoBadge({ icon, label, title = '', tier = 'cert', href = '', until = '' }) {
+    const cls = `eco-badge eco-badge--${BADGE_TIERS.includes(tier) ? tier : 'cert'}`
     const inner = `<i class="${icon}" aria-hidden="true"></i> ${label}`
     const tip = `${title ? ` title="${title}"` : ''}${until ? ` data-until="${until}"` : ''}`
     return href
@@ -85,42 +87,53 @@ function pruneExpiredBadges(root = document, today = new Date()) {
 }
 
 /* Badge cho danh sách chứng nhận (chỗ ở, trải nghiệm): link tới trang tra cứu của tổ chức cấp */
-const certBadges = (list, today) => activeCertifications(list, today).map(c => {
+const certBadges = (list, today) => activeCertifications(list, today)
+    .sort((a, b) => CERT_SCHEMES[b.scheme].third - CERT_SCHEMES[a.scheme].third)
+    .map(c => {
     const scheme = CERT_SCHEMES[c.scheme]
     const name = `${pickLang(scheme.name)}${c.level ? ` ${c.level}` : ''}`
     const title = scheme.third
         ? t('{name} · Việt Travel xác minh {date}', { name, date: monthYear(c.verifiedAt) })
         : t('{name} · Việt Travel đánh giá {date}', { name, date: monthYear(c.verifiedAt) })
-    return ecoBadge({ icon: scheme.icon, label: name, title, self: !scheme.third, href: c.proof, until: certUntil(c) })
+    return ecoBadge({ icon: scheme.icon, label: name, title, tier: scheme.third ? 'cert' : 'self', href: c.proof, until: certUntil(c) })
 })
 
 /* Ga tàu hỏa gần điểm đến: DEST_RAIL (sinh khi build cho trang không nạp PLACES) hoặc PLACES */
 const railStationOf = id => (typeof DEST_RAIL !== 'undefined' && DEST_RAIL[id]) || (placesOf(id) || {}).rail || ''
 
-/* Badge của điểm đến (hiện tại lấy từ dữ liệu: có ga tàu hỏa) */
 /*
- * Chỗ ở xanh của điểm đến: { certified, community } = tháng cuối còn hiện (YYYY-MM) của chứng nhận bên thứ ba /
- * đánh giá "Cộng đồng" còn hiệu lực, '' nếu không có. DEST_GREEN sinh khi build cho trang không nạp PLACES.
+ * Chỗ ở xanh của điểm đến: { certified, community, eco } = tháng cuối còn hiện (YYYY-MM) của chứng nhận bên thứ ba /
+ * đánh giá "Cộng đồng" / đánh giá "Eco" còn hiệu lực, '' nếu không có. DEST_GREEN sinh khi build cho trang không nạp PLACES.
  */
 const ymNow = (today = new Date()) => `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`
 function destGreen(id, today = new Date()) {
     const now = ymNow(today)
     if (typeof DEST_GREEN !== 'undefined' && typeof PLACES === 'undefined') {
         const g = DEST_GREEN[id] || {}
-        return { certified: g.certified >= now ? g.certified : '', community: g.community >= now ? g.community : '' }
+        const live = key => (g[key] >= now ? g[key] : '')
+        return { certified: live('certified'), community: live('community'), eco: live('eco') }
     }
     const certs = ((placesOf(id) || {}).stays || []).flatMap(st => activeCertifications(st.certifications || [], today))
     const latest = list => list.map(certUntil).sort().pop() || ''
-    return { certified: latest(certs.filter(c => CERT_SCHEMES[c.scheme].third)), community: latest(certs.filter(c => c.scheme === 'cong-dong')) }
+    return {
+        certified: latest(certs.filter(c => CERT_SCHEMES[c.scheme].third)),
+        community: latest(certs.filter(c => c.scheme === 'cong-dong')),
+        eco: latest(certs.filter(c => c.scheme === 'eco')),
+    }
 }
 
+/*
+ * Badge của điểm đến, xếp theo độ mạnh của bằng chứng: chỗ ở có chứng nhận → lựa chọn cộng đồng / Eco → đi tàu được.
+ * Badge tổng hợp (chỗ ở có chứng nhận) không dùng nền đặc – nền đặc chỉ dành cho chính chứng nhận, ở thẻ chỗ ở.
+ */
 function destinationBadges(d) {
     const station = railStationOf(d.id)
     const green = destGreen(d.id)
     return [
-        station && ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), self: true }),
-        green.community && ecoBadge({ icon: 'ri-community-line', label: t('Có lựa chọn cộng đồng'), title: t('Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá'), self: true, until: green.community }),
-        green.certified && ecoBadge({ icon: 'ri-shield-check-line', label: t('Chỗ ở có chứng nhận'), title: t('Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh'), self: true, until: green.certified }),
+        green.certified && ecoBadge({ icon: 'ri-shield-check-line', label: t('Chỗ ở có chứng nhận'), title: t('Có chỗ ở mang chứng nhận bền vững của tổ chức độc lập, Việt Travel đã xác minh'), tier: 'self', until: green.certified }),
+        green.community && ecoBadge({ icon: 'ri-community-line', label: t('Có lựa chọn cộng đồng'), title: t('Có chỗ ở do người địa phương điều hành, Việt Travel đã đánh giá'), tier: 'self', until: green.community }),
+        green.eco && ecoBadge({ icon: 'ri-leaf-line', label: t('Có lựa chọn Eco'), title: t('Có chỗ ở đạt tiêu chí Eco công khai, Việt Travel đã đánh giá'), tier: 'self', until: green.eco }),
+        station && ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), tier: 'data' }),
     ].filter(Boolean)
 }
 

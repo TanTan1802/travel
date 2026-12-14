@@ -118,9 +118,9 @@ const ANIMAL_SIGHT_RE = /safari|vườn thú|sở thú|thảo cầm|xiếc|cá h
 function tourBadges(tp) {
     const station = railStationOf(tourStops(tp)[0].id)
     return [
-        station && ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), self: true }),
-        tp.animalFree === true && ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), title: t('Lịch trình không có vườn thú, cưỡi hay xem biểu diễn động vật'), self: true }),
-        tp.groupMax && tp.groupMax <= SMALL_GROUP_MAX && ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), title: t('Tối đa {n} khách mỗi đoàn', { n: tp.groupMax }), self: true }),
+        station && ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), title: t('Có tàu hỏa tới ga {station}', { station }), tier: 'data' }),
+        tp.animalFree === true && ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), title: t('Lịch trình không có vườn thú, cưỡi hay xem biểu diễn động vật'), tier: 'data' }),
+        tp.groupMax && tp.groupMax <= SMALL_GROUP_MAX && ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), title: t('Tối đa {n} khách mỗi đoàn', { n: tp.groupMax }), tier: 'data' }),
     ].filter(Boolean)
 }
 
