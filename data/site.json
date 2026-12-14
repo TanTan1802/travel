@@ -48,6 +48,19 @@
     "zh": "最\n受欢迎的目的地",
     "ja": "いちばん\n人気の旅行先"
   },
+  "eventDates": {
+    "tet": [
+      "2027-02-06",
+      "2028-01-26",
+      "2029-02-13"
+    ],
+    "le-30-4": [
+      "04-30"
+    ],
+    "quoc-khanh": [
+      "09-02"
+    ]
+  },
   "seasons": [
     {
       "id": "dat-ve-tet-2027",
@@ -199,70 +212,6 @@
       "decor": "hoa-dao"
     },
     {
-      "id": "he-bien",
-      "name": "Mùa hè biển đảo",
-      "enabled": true,
-      "from": "05-15",
-      "to": "08-20",
-      "theme": {
-        "hue": 200,
-        "accentHue": 30
-      },
-      "hero": {
-        "subtitle": {
-          "vi": "Mùa hè rực nắng",
-          "en": "Sunny summer",
-          "ko": "햇살 가득한 여름",
-          "zh": "阳光夏日",
-          "ja": "太陽の夏"
-        },
-        "title": {
-          "vi": "Hè Này\nRa *Biển Đảo\nViệt Nam*",
-          "en": "This Summer\nHead To *Vietnam’s\nIslands*",
-          "ko": "이번 여름엔\n베트남 *바다와\n섬으로*",
-          "zh": "这个夏天\n去 *越南的\n海岛*",
-          "ja": "この夏は\nベトナムの *海と\n島へ*"
-        },
-        "image": [
-          "Nha Trang Beach, Vietnam.jpg",
-          "Pulo Condore island beach.jpg"
-        ],
-        "alt": {
-          "vi": "Biển Nha Trang",
-          "en": "Nha Trang beach",
-          "ko": "나트랑 해변",
-          "zh": "芽庄海滩",
-          "ja": "ニャチャンのビーチ"
-        }
-      },
-      "banner": {
-        "text": {
-          "vi": "Tháng 5 – 8 biển miền Trung và miền Bắc đẹp nhất – xem các điểm biển đảo",
-          "en": "May – August is best for the central and northern coast – see beach destinations",
-          "ko": "5 – 8월은 중부·북부 바다가 가장 아름다워요 – 바다 여행지 보기",
-          "zh": "5 – 8 月中部和北部海滨最美 – 查看海岛目的地",
-          "ja": "5 – 8 月は中部・北部の海がベスト – 海と島の旅先を見る"
-        },
-        "link": "chu-de/bien/index.html"
-      },
-      "featured": [
-        "nha-trang",
-        "quy-nhon",
-        "con-dao",
-        "co-to",
-        "cat-ba",
-        "ly-son",
-        "phu-yen"
-      ],
-      "featuredTitle": {
-        "vi": "Biển đảo\nđẹp nhất mùa hè",
-        "en": "Best beaches\nfor summer",
-        "ko": "여름에\n가장 좋은 바다",
-        "zh": "夏季\n最美海岛",
-        "ja": "夏に\nおすすめの海"
-      }
-    },
-    {
       "id": "lua-chin",
       "name": "Mùa lúa chín Tây Bắc",
       "enabled": true,
@@ -325,6 +274,267 @@
         "zh": "金秋\n最美去处",
         "ja": "黄金の季節に\nおすすめ"
       }
+    },
+    {
+      "id": "q1-tet-xuan",
+      "name": "Q1 · Tết & Xuân",
+      "enabled": true,
+      "from": "01-01",
+      "to": "03-31",
+      "theme": {
+        "hue": 355,
+        "accentHue": 40
+      },
+      "hero": {
+        "subtitle": {
+          "vi": "Phố đèn lồng, cao nguyên hoa mận, biển Nam nắng ráo",
+          "en": "Lantern towns, plum-blossom highlands, sunny southern seas"
+        },
+        "title": {
+          "vi": "Xuân Về\nRong Ruổi *Khắp Ba Miền\nViệt Nam*",
+          "en": "Spring\nTravels *Across All\nThree Regions*"
+        },
+        "image": [
+          "Lanterns in Hoi An 4.jpg",
+          "Hội An, Ancient Town, 2020-01 CN-06.jpg"
+        ],
+        "alt": {
+          "vi": "Đèn lồng phố cổ Hội An",
+          "en": "Lanterns in Hoi An"
+        },
+        "overlayOpacity": 0.55,
+        "textColor": "#ffffff"
+      },
+      "banner": {
+        "text": {
+          "vi": "Còn {days} ngày đến Tết – xem nên đi đâu dịp xuân",
+          "en": "{days} days to Tết – see where to go this spring"
+        },
+        "textAfter": {
+          "vi": "Du xuân tháng Giêng – xem điểm đẹp tháng 2",
+          "en": "Spring trips – see what's best in February"
+        },
+        "link": "thang/2/index.html",
+        "countdown": {
+          "event": "tet",
+          "maxDays": 60
+        }
+      },
+      "decor": "hoa-dao",
+      "featured": [
+        "phu-quoc",
+        "hue",
+        "da-lat",
+        "moc-chau",
+        "mui-ne",
+        "sai-gon",
+        "ninh-thuan"
+      ],
+      "featuredTitle": {
+        "vi": "Đẹp nhất\nmùa xuân",
+        "en": "Best\nin spring"
+      },
+      "featuredTours": [
+        "phu-quoc-nghi-duong-3-ngay",
+        "da-lat-3-ngay",
+        "hue-da-nang-hoi-an-5-ngay",
+        "mui-ne-da-lat-4-ngay"
+      ]
+    },
+    {
+      "id": "q2-he-bien",
+      "name": "Q2 · Hè Biển",
+      "enabled": true,
+      "from": "04-01",
+      "to": "06-30",
+      "theme": {
+        "hue": 200,
+        "accentHue": 30
+      },
+      "hero": {
+        "subtitle": {
+          "vi": "Biển miền Trung lặng sóng, đảo miền Bắc vào mùa",
+          "en": "Calm central seas, northern islands in season"
+        },
+        "title": {
+          "vi": "Mùa Hè\nRực Nắng *Biển Xanh\nĐảo Ngọc*",
+          "en": "Sunny\nSummer *Blue Seas\nBright Islands*"
+        },
+        "image": [
+          "Nha Trang Beach, Vietnam.jpg",
+          "Pulo Condore island beach.jpg"
+        ],
+        "alt": {
+          "vi": "Bãi biển Nha Trang",
+          "en": "Nha Trang beach"
+        },
+        "overlayOpacity": 0.45,
+        "textColor": "#ffffff"
+      },
+      "banner": {
+        "text": {
+          "vi": "Còn {days} ngày đến nghỉ lễ 30/4 – 1/5 – đặt phòng biển sớm",
+          "en": "{days} days to the 30 April – 1 May holiday – book beach stays early"
+        },
+        "textAfter": {
+          "vi": "Tháng 5 – 6 biển miền Trung đẹp nhất – xem các điểm biển đảo",
+          "en": "May – June is prime time on the central coast – see beach destinations"
+        },
+        "link": "chu-de/bien/index.html",
+        "countdown": {
+          "event": "le-30-4",
+          "maxDays": 30
+        }
+      },
+      "featured": [
+        "nha-trang",
+        "quy-nhon",
+        "con-dao",
+        "co-to",
+        "cat-ba",
+        "ly-son",
+        "phu-yen"
+      ],
+      "featuredTitle": {
+        "vi": "Biển đảo\nvào mùa",
+        "en": "Beaches\nin season"
+      },
+      "featuredTours": [
+        "nha-trang-2-ngay",
+        "quy-nhon-phu-yen-5-ngay",
+        "ha-long-2-ngay",
+        "da-nang-hoi-an-gia-dinh-4-ngay"
+      ]
+    },
+    {
+      "id": "q3-mua-vang-nui",
+      "name": "Q3 · Mùa Vàng & Núi",
+      "enabled": true,
+      "from": "07-01",
+      "to": "09-30",
+      "theme": {
+        "hue": 28,
+        "accentHue": 38
+      },
+      "hero": {
+        "subtitle": {
+          "vi": "Tháng 7 – 8 trốn nóng ở Tam Đảo, Cô Tô; tháng 9 lúa bắt đầu chín",
+          "en": "Escape the heat in July – August; rice starts ripening in September"
+        },
+        "title": {
+          "vi": "Núi Mát\nVịnh Xanh *Chờ Mùa\nLúa Chín*",
+          "en": "Cool Hills\nGreen Bays *Golden\nFields Ahead*"
+        },
+        "image": [
+          "Mu Cang Chai 02.JPG",
+          "Mu Cang Chai.jpg"
+        ],
+        "alt": {
+          "vi": "Ruộng bậc thang Mù Cang Chải",
+          "en": "Mu Cang Chai rice terraces"
+        },
+        "overlayOpacity": 0.5,
+        "textColor": "#ffffff"
+      },
+      "banner": {
+        "text": {
+          "vi": "Còn {days} ngày đến nghỉ lễ 2/9 – lên lịch săn mùa vàng",
+          "en": "{days} days to the 2 September holiday – plan your golden-season trip"
+        },
+        "textAfter": {
+          "vi": "Lúa chín Tây Bắc từ giữa tháng 9 – xem điểm đẹp tháng 9",
+          "en": "Northwest rice ripens from mid-September – see what's best in September"
+        },
+        "link": "thang/9/index.html",
+        "countdown": {
+          "event": "quoc-khanh",
+          "maxDays": 70
+        }
+      },
+      "featured": [
+        "tam-dao",
+        "co-to",
+        "cat-ba",
+        "vinh-ha-long",
+        "ban-gioc",
+        "mu-cang-chai",
+        "sa-pa"
+      ],
+      "featuredTitle": {
+        "vi": "Trốn nóng\nđón mùa vàng",
+        "en": "Beat the heat\ncatch the gold"
+      },
+      "featuredTours": [
+        "ha-long-2-ngay",
+        "sa-pa-3-ngay",
+        "ha-noi-ninh-binh-ha-long-4-ngay"
+      ]
+    },
+    {
+      "id": "q4-thu-dong-le-hoi",
+      "name": "Q4 · Thu Đông & Lễ hội",
+      "enabled": true,
+      "from": "10-01",
+      "to": "12-31",
+      "theme": {
+        "hue": 15,
+        "accentHue": 42
+      },
+      "hero": {
+        "subtitle": {
+          "vi": "Tam giác mạch Hà Giang, mùa nước nổi miền Tây, biển Nam vào mùa khô",
+          "en": "Buckwheat in Ha Giang, Mekong floods, the dry season down south"
+        },
+        "title": {
+          "vi": "Thu Hà Nội\nĐông *Cao Nguyên\nĐá Hà Giang*",
+          "en": "Hanoi Autumn\nHighland *Winter\nin Ha Giang*"
+        },
+        "image": [
+          "MaPiLeng,HaGiang,Vietnam.jpg",
+          "Turtle Tower, Hoan Kiem Lake, Hanoi 4G4A7301.jpg"
+        ],
+        "alt": {
+          "vi": "Đèo Mã Pí Lèng, Hà Giang",
+          "en": "Ma Pi Leng Pass, Ha Giang"
+        },
+        "overlayOpacity": 0.5,
+        "textColor": "#ffffff"
+      },
+      "banner": {
+        "text": {
+          "vi": "Còn {days} ngày đến Tết – đặt vé sớm, giá còn tốt",
+          "en": "{days} days to Tết – book early while fares are good"
+        },
+        "textAfter": {
+          "vi": "Thu đông nên đi đâu – xem thời điểm đẹp từng vùng",
+          "en": "Where to go in autumn and winter – see the best time for each region"
+        },
+        "link": "cam-nang/thoi-diem-du-lich/index.html",
+        "countdown": {
+          "event": "tet",
+          "maxDays": 150
+        }
+      },
+      "decor": "la-vang",
+      "featured": [
+        "ha-giang",
+        "ha-noi",
+        "sa-pa",
+        "moc-chau",
+        "can-tho",
+        "da-lat",
+        "phu-quoc"
+      ],
+      "featuredTitle": {
+        "vi": "Đẹp nhất\nthu đông",
+        "en": "Best in\nautumn & winter"
+      },
+      "featuredTours": [
+        "ha-giang-vong-cung-4-ngay",
+        "sa-pa-3-ngay",
+        "can-tho-mien-tay-2-ngay",
+        "sai-gon-can-tho-chau-doc-4-ngay"
+      ]
     }
   ]
 }

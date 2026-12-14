@@ -881,6 +881,61 @@ test('trang quản trị – Trekking: mở không đổi dữ liệu, cung mớ
     await close()
 })
 
+test('trang quản trị – Giao diện & mùa: mở không đổi dữ liệu, trạng thái quý, bật / xóa override, tour nổi bật', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname === '/user') return json({ login: 'tester' })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    await page.evaluate(() => { location.hash = '#/site' })
+    await page.waitForSelector('.season-status')
+    /* Mở ra lưu lại ngay: không lỗi, data/site.json giữ nguyên từng ký tự */
+    assert.deepEqual(await page.evaluate(() => computeErrors()), [])
+    assert.deepEqual(await page.evaluate(() => Object.keys(MODES.site.files(workingCopy()))), [])
+    assert.match(await page.textContent('.season-status'), /Quý [1-4][\s\S]*còn \d+ ngày/)
+
+    /* Bật override mùa Q2: ghi seasonOverride (có ngày hết hạn), mùa Q2 thành "đang chạy" */
+    const site = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/site.json'), 'utf8'))
+    await page.selectOption(`[data-path='${JSON.stringify(['site', 'override', 'id'])}']`, 'q2-he-bien')
+    await page.click('[data-override="on"]')
+    const saved = await page.evaluate(() => MODES.site.working(state.bundle))
+    assert.equal(saved.seasonOverride.id, 'q2-he-bien')
+    assert.match(saved.seasonOverride.until, /^\d{4}-\d{2}-\d{2}$/)
+    assert.deepEqual(await page.evaluate(() => computeErrors()), [])
+    assert.match(await page.textContent('.season-status'), /Q2 · Hè Biển[\s\S]*do override/)
+    const q2 = site.seasons.findIndex(x => x.id === 'q2-he-bien')
+    assert.match(await page.textContent(`[data-tab="s${q2}"]`), /^● /)
+    /* Ngày kết thúc đã qua → báo lỗi */
+    await page.fill(`[data-path='${JSON.stringify(['site', 'override', 'until'])}']`, '2020-01-01')
+    assert.ok((await page.evaluate(() => computeErrors())).some(m => m.startsWith('Override')))
+    await page.click('[data-override="off"]')
+    assert.ok(!('seasonOverride' in await page.evaluate(() => MODES.site.working(state.bundle))))
+
+    /* Tour nổi bật theo thứ tự tích chọn; {days} thiếu đếm ngược thì báo lỗi */
+    await page.click(`[data-tab="s${q2}"]`)
+    const toursPath = JSON.stringify(['site', 'seasons', q2, 'featuredTours'])
+    await page.waitForSelector(`[data-path='${toursPath}']`)
+    await page.uncheck(`[data-path='${toursPath}'][value="nha-trang-2-ngay"]`)
+    await page.check(`[data-path='${toursPath}'][value="nha-trang-2-ngay"]`)
+    assert.equal((await page.evaluate(i => MODES.site.working(state.bundle).seasons[i].featuredTours, q2)).at(-1), 'nha-trang-2-ngay')
+    await page.selectOption(`[data-path='${JSON.stringify(['site', 'seasons', q2, 'countdown', 'event'])}']`, '')
+    assert.ok((await page.evaluate(() => computeErrors())).some(m => m.includes('{days}')))
+    assert.deepEqual(errors, [])
+    await close()
+})
+
 test('trang quản trị – Cẩm nang, Cảng tàu & đường sắt: mở không đổi dữ liệu, dòng ga sai bị chặn', async () => {
     const fs = require('fs')
     const path = require('path')

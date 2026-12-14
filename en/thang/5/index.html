@@ -34,7 +34,7 @@
     <body class="page-detail">
         <!-- Gắn chế độ tối trước khi vẽ trang (tránh nháy nền sáng) -->
         <script>try{if(localStorage.getItem('selected-theme')==='dark')document.body.classList.add('dark-theme')}catch(e){}
-(function(S,F){var r=document.documentElement,m,P,c=function(h,a){r.style.setProperty('--hue-color',h);r.style.setProperty('--accent-hue',a);if(m=document.querySelector('meta[name=theme-color]'))m.content='hsl('+h+', 64%, 22%)';if(m=document.querySelector('link[rel=icon]'))m.href='data:image/svg+xml,'+encodeURIComponent(F.replace(/\{h\}/g,h).replace(/\{a\}/g,a))};try{P=/[?&]preview=site/.test(location.search)&&JSON.parse(localStorage.getItem("vt-admin-preview-site"))}catch(e){}if(P){window.PREVIEW_SITE=P;S=P.s;c(P.d.h,P.d.a)}var q=/[?&]season=([a-z0-9-]+)/.exec(location.search),n=new Date(),p=function(v){return(v<10?'0':'')+v},md=p(n.getMonth()+1)+'-'+p(n.getDate()),ymd=n.getFullYear()+'-'+md;for(var i=0;i<S.length;i++){var s=S[i];if(q?q[1]===s.i:!s.x&&(s.f.length>5?ymd>=s.f&&ymd<=s.t:s.f<=s.t?md>=s.f&&md<=s.t:md>=s.f||md<=s.t)){window.SEASON=s.i;r.setAttribute('data-season',s.i);if(s.h!=null)c(s.h,s.a);return}}})([{"i":"dat-ve-tet-2027","f":"2026-11-15","t":"2027-01-24","h":15,"a":42},{"i":"tet-2027","f":"2027-01-25","t":"2027-02-14","h":355,"a":40},{"i":"he-bien","f":"05-15","t":"08-20","h":200,"a":30},{"i":"lua-chin","f":"09-01","t":"10-20","h":28,"a":38}],"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\">\u003cdefs>\u003clinearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\u003cstop offset=\"0\" stop-color=\"hsl({h},64%,30%)\"/>\u003cstop offset=\"1\" stop-color=\"hsl({a},90%,50%)\"/>\u003c/linearGradient>\u003c/defs>\u003ccircle cx=\"20\" cy=\"20\" r=\"20\" fill=\"url(#g)\"/>\u003cpath d=\"M20 28C15 29.1 10 27.1 7.8 23.1c3.6-.6 8.2 1 12.2 4.9zm0 0c5 1.1 10-.9 12.2-4.9-3.6-.6-8.2 1-12.2 4.9z\" fill=\"#fff\" opacity=\".72\"/>\u003cpath d=\"M20 27.5c-4.2-.9-7.6-4.6-8-9.6 3.8 1 6.8 4.3 8 9.6zm0 0c4.2-.9 7.6-4.6 8-9.6-3.8 1-6.8 4.3-8 9.6z\" fill=\"#fff\" opacity=\".9\"/>\u003cpath d=\"M20 12c3.6 4 3.6 10.6 0 15.5-3.6-4.9-3.6-11.5 0-15.5z\" fill=\"#fff\"/>\u003cpath d=\"M20 4.4l1.25 3.75h3.95l-3.2 2.3 1.25 3.75L20 11.9l-3.25 2.3 1.25-3.75-3.2-2.3h3.95z\" fill=\"hsl(50,100%,62%)\"/>\u003c/svg>")</script>
+(function(S,F,O){var r=document.documentElement,m,P,c=function(h,a){r.style.setProperty('--hue-color',h);r.style.setProperty('--accent-hue',a);if(m=document.querySelector('meta[name=theme-color]'))m.content='hsl('+h+', 64%, 22%)';if(m=document.querySelector('link[rel=icon]'))m.href='data:image/svg+xml,'+encodeURIComponent(F.replace(/\{h\}/g,h).replace(/\{a\}/g,a))};try{P=/[?&]preview=site/.test(location.search)&&JSON.parse(localStorage.getItem("vt-admin-preview-site"))}catch(e){}if(P){window.PREVIEW_SITE=P;S=P.s;O=P.o||null;c(P.d.h,P.d.a)}var q=/[?&]season=([a-z0-9-]+)/.exec(location.search),n=new Date(Date.now()+252e5),p=function(v){return(v<10?'0':'')+v},md=p(n.getUTCMonth()+1)+'-'+p(n.getUTCDate()),ymd=n.getUTCFullYear()+'-'+md,w=q?q[1]:O&&ymd<=O.u&&O.i;for(var i=0;i<S.length;i++){var s=S[i];if(w?w===s.i:!s.x&&(s.f.length>5?ymd>=s.f&&ymd<=s.t:s.f<=s.t?md>=s.f&&md<=s.t:md>=s.f||md<=s.t)){window.SEASON=s.i;r.setAttribute('data-season',s.i);if(s.h!=null)c(s.h,s.a);return}}})([{"i":"dat-ve-tet-2027","f":"2026-11-15","t":"2027-01-24","h":15,"a":42},{"i":"tet-2027","f":"2027-01-25","t":"2027-02-14","h":355,"a":40},{"i":"lua-chin","f":"09-01","t":"10-20","h":28,"a":38},{"i":"q1-tet-xuan","f":"01-01","t":"03-31","h":355,"a":40},{"i":"q2-he-bien","f":"04-01","t":"06-30","h":200,"a":30},{"i":"q3-mua-vang-nui","f":"07-01","t":"09-30","h":28,"a":38},{"i":"q4-thu-dong-le-hoi","f":"10-01","t":"12-31","h":15,"a":42}],"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\">\u003cdefs>\u003clinearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\u003cstop offset=\"0\" stop-color=\"hsl({h},64%,30%)\"/>\u003cstop offset=\"1\" stop-color=\"hsl({a},90%,50%)\"/>\u003c/linearGradient>\u003c/defs>\u003ccircle cx=\"20\" cy=\"20\" r=\"20\" fill=\"url(#g)\"/>\u003cpath d=\"M20 28C15 29.1 10 27.1 7.8 23.1c3.6-.6 8.2 1 12.2 4.9zm0 0c5 1.1 10-.9 12.2-4.9-3.6-.6-8.2 1-12.2 4.9z\" fill=\"#fff\" opacity=\".72\"/>\u003cpath d=\"M20 27.5c-4.2-.9-7.6-4.6-8-9.6 3.8 1 6.8 4.3 8 9.6zm0 0c4.2-.9 7.6-4.6 8-9.6-3.8 1-6.8 4.3-8 9.6z\" fill=\"#fff\" opacity=\".9\"/>\u003cpath d=\"M20 12c3.6 4 3.6 10.6 0 15.5-3.6-4.9-3.6-11.5 0-15.5z\" fill=\"#fff\"/>\u003cpath d=\"M20 4.4l1.25 3.75h3.95l-3.2 2.3 1.25 3.75L20 11.9l-3.25 2.3 1.25-3.75-3.2-2.3h3.95z\" fill=\"hsl(50,100%,62%)\"/>\u003c/svg>",null)</script>
         <header class="header" id="header">
             <nav class="nav container">
                 <a href="../../../en/index.html" class="nav__logo" aria-label="Việt Travel"><svg class="nav__logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="nav-logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="nav__logo-stop"/><stop offset="1" class="nav__logo-stop nav__logo-stop--accent"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#nav-logo-grad)"/><path d="M20 28C15 29.1 10 27.1 7.8 23.1c3.6-.6 8.2 1 12.2 4.9zm0 0c5 1.1 10-.9 12.2-4.9-3.6-.6-8.2 1-12.2 4.9z" class="nav__logo-petal nav__logo-petal--outer"/><path d="M20 27.5c-4.2-.9-7.6-4.6-8-9.6 3.8 1 6.8 4.3 8 9.6zm0 0c4.2-.9 7.6-4.6 8-9.6-3.8 1-6.8 4.3-8 9.6z" class="nav__logo-petal nav__logo-petal--inner"/><path d="M20 12c3.6 4 3.6 10.6 0 15.5-3.6-4.9-3.6-11.5 0-15.5z" class="nav__logo-petal"/><path d="M20 4.4l1.25 3.75h3.95l-3.2 2.3 1.25 3.75L20 11.9l-3.25 2.3 1.25-3.75-3.2-2.3h3.95z" class="nav__logo-star"/></svg><span class="nav__logo-text">Việt<span class="nav__logo-accent">Travel</span></span></a>
@@ -1059,7 +1059,7 @@
         <section class="section">
             <h2 class="section__title">Best tours in May</h2>
             <div class="dest__grid pkg-grid container">
-        <div class="dest-card-wrap" data-tour-style="family" data-tour-days="2" data-tour-region="trung" data-tour-months="1 2 3 4 5 6 7 8" data-tour-green="rail">
+        <div class="dest-card-wrap" data-tour-id="nha-trang-2-ngay" data-tour-style="family" data-tour-days="2" data-tour-region="trung" data-tour-months="1 2 3 4 5 6 7 8" data-tour-green="rail">
             <a href="../../../en/tour/nha-trang-2-ngay/index.html" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="Nha Trang Beach, Vietnam.jpg|Nha Trang Beach 1.jpg|Po Nagar Nha Trang Vietnam.JPG|Nha Trang, Po Nagar Cham, North Tower (6223880651).jpg|Nhatrang Beach at night.jpg|Beach at Nha Trang, Vietnam.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Nha Trang in 2 days: VinWonders + the bay islands" class="dest-card__img" loading="lazy">
@@ -1084,7 +1084,7 @@
             </a>
         </div>
     
-        <div class="dest-card-wrap" data-tour-style="family" data-tour-days="4" data-tour-region="trung" data-tour-months="3 4 5 6 7 8" data-tour-green="rail">
+        <div class="dest-card-wrap" data-tour-id="da-nang-hoi-an-gia-dinh-4-ngay" data-tour-style="family" data-tour-days="4" data-tour-region="trung" data-tour-months="3 4 5 6 7 8" data-tour-green="rail">
             <a href="../../../en/tour/da-nang-hoi-an-gia-dinh-4-ngay/index.html" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="The Golden Bridge, Ba Na Hills, Vietnam.jpg|Golden Bridge at Ba Na Hills 20250718.jpg|Dragon Bridge, Da Nang at night - 20230819.jpg|My Khe Beach Da Nang.jpg|Marble Mountains, Vietnam.jpg|Dragon Marble Mountain Da Nang Vietnam.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Da Nang – Hoi An family trip, 4 days" class="dest-card__img" loading="lazy">
@@ -1109,7 +1109,7 @@
             </a>
         </div>
     
-        <div class="dest-card-wrap" data-tour-style="island" data-tour-days="2" data-tour-region="bac" data-tour-months="4 5 6 7 8 9 10" data-tour-green="">
+        <div class="dest-card-wrap" data-tour-id="ha-long-2-ngay" data-tour-style="island" data-tour-days="2" data-tour-region="bac" data-tour-months="4 5 6 7 8 9 10" data-tour-green="">
             <a href="../../../en/tour/ha-long-2-ngay/index.html" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="Halong Bay in Vietnam.jpg|Ha Long Bay, Vietnam, Islands.jpg|Ha Long Bay, sunset.jpg|Ha Long Bay - North East Vietnam.JPG|Hạ Long Bay.jpg|Ha Long Bay - Bahía de Ha Long.JPG" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Ha Long in 2 days: bay, caves and cable car" class="dest-card__img" loading="lazy">
@@ -1134,7 +1134,7 @@
             </a>
         </div>
     
-        <div class="dest-card-wrap" data-tour-style="culture" data-tour-days="1" data-tour-region="bac" data-tour-months="5 6" data-tour-green="rail animal">
+        <div class="dest-card-wrap" data-tour-id="ninh-binh-1-ngay" data-tour-style="culture" data-tour-days="1" data-tour-region="bac" data-tour-months="5 6" data-tour-green="rail animal">
             <a href="../../../en/tour/ninh-binh-1-ngay/index.html" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1456 5313.jpg|Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1419 5252.jpg|Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1456 5316.jpg|Vietnam, Ninh Binh, Trang An Limestone Peaks.jpg|Tam Cốc-Bích Động in Ninh Binh province 2.jpg|Tam Coc, Ninh Binh ,Vietnam.jpg" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Ninh Binh in a day: Trang An – Mua Cave – Hoa Lu" class="dest-card__img" loading="lazy">
@@ -1159,7 +1159,7 @@
             </a>
         </div>
     
-        <div class="dest-card-wrap" data-tour-style="route" data-tour-days="5" data-tour-region="trung" data-tour-months="3 4 5 6 7 8" data-tour-green="rail animal">
+        <div class="dest-card-wrap" data-tour-id="quy-nhon-phu-yen-5-ngay" data-tour-style="route" data-tour-days="5" data-tour-region="trung" data-tour-months="3 4 5 6 7 8" data-tour-green="rail animal">
             <a href="../../../en/tour/quy-nhon-phu-yen-5-ngay/index.html" class="dest-card pkg-card">
                 <div class="pkg-card__media">
                     <img data-wiki="Quy-Nhon-morning-city-view-1300px.jpg|Skyline of Quy Nhon.jpg|Quy Nhơn, tp. Quy Nhơn, Vietnam (Unsplash).jpg|0040323 Thap Doi Cham Hindu complex, Quy Nhon, Binh Dinh Vietnam 248.jpg|Xuan Dieu Avenue Quy Nhon 2.JPG" data-width="960" data-sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 46vw, 360px" alt="Quy Nhon – Phu Yen in 5 days: blue sea and rock reefs" class="dest-card__img" loading="lazy">
@@ -1253,7 +1253,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../../../'; window.SITE_LANG = 'en'</script>
-        <script defer src="../../../assets/js/dist/530a350457.js"></script>
+        <script defer src="../../../assets/js/dist/4d410554b0.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

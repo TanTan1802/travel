@@ -525,7 +525,15 @@ a.home__promo[href]:hover {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, hsla(0, 0%, 0%, .45) 0%, hsla(0, 0%, 0%, .12) 22%, hsla(0, 0%, 0%, .08) 60%, hsla(0, 0%, 0%, .3) 100%);
+  /* --hero-overlay: độ đậm chỗ đậm nhất, đặt theo mùa (data/site.json hero.overlayOpacity); các điểm khác giữ tỉ lệ */
+  --o: var(--hero-overlay, .45);
+  background: linear-gradient(180deg, hsla(0, 0%, 0%, var(--o)) 0%, hsla(0, 0%, 0%, calc(var(--o) * .27)) 22%, hsla(0, 0%, 0%, calc(var(--o) * .18)) 60%, hsla(0, 0%, 0%, calc(var(--o) * .67)) 100%);
+}
+
+/* Màu chữ trên ảnh bìa theo mùa (hero.textColor) */
+.home .home__data-subtitle,
+.home .home__data-title {
+  color: var(--hero-text, var(--white-color));
 }
 
 .home__container {

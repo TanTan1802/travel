@@ -69,6 +69,40 @@ function seasonActive(season, iso) {
     return season.from <= season.to ? md >= season.from && md <= season.to : md >= season.from || md <= season.to
 }
 
+/* Hôm nay theo giờ Việt Nam (UTC+7, không có giờ mùa hè), dạng YYYY-MM-DD – mọi khách thấy cùng một mùa */
+const vnToday = (now = Date.now()) => new Date(now + 7 * 36e5).toISOString().slice(0, 10)
+
+/* Số ngày từ a tới b (YYYY-MM-DD); Date.UTC tự tính năm nhuận */
+function daysBetween(a, b) {
+    const utc = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10))
+    return Math.round((utc(b) - utc(a)) / 864e5)
+}
+
+/* Mùa đang hiện: ?season=<mã> > seasonOverride còn hạn > mùa bật đầu tiên khớp ngày > null (mặc định) */
+function pickSeason(site, iso, preview) {
+    const byId = id => site.seasons.find(s => s.id === id) || null
+    if (preview) return preview === 'none' ? null : byId(preview)
+    const o = site.seasonOverride
+    if (o && iso <= o.until) return byId(o.id)
+    return site.seasons.find(s => s.enabled && seasonActive(s, iso)) || null
+}
+
+/* Ngày đếm ngược của mùa: danh sách ngày (eventDates[event] hoặc [date]) */
+const countdownDates = (site, cd) => (cd.event ? (site.eventDates || {})[cd.event] || [] : [cd.date])
+
+/* Số ngày tới lần gần nhất (≥ hôm nay) trong danh sách; MM-DD lặp mỗi năm; không còn ngày nào → null */
+function daysToNext(dates, iso) {
+    const y = +iso.slice(0, 4)
+    const all = dates.flatMap(d => (d.length > 5 ? [d] : [`${y}-${d}`, `${y + 1}-${d}`])).filter(d => d >= iso).sort()
+    return all.length ? daysBetween(iso, all[0]) : null
+}
+
+/* Chữ dải thông báo có {days}: còn 1..maxDays ngày → thay số; ngoài khoảng đó → textAfter; không có → null (ẩn) */
+function bannerDaysText(text, after, days, maxDays = 120) {
+    if (!text.includes('{days}')) return text
+    return days != null && days > 0 && days <= maxDays ? text.replace('{days}', days) : after || null
+}
+
 /* Chữ theo ngôn ngữ, thiếu thì dùng tiếng Anh (vi, en bắt buộc) */
 const pickText = (map, lang) => (map ? map[lang] || map.en || map.vi || '' : '')
 
@@ -80,4 +114,4 @@ const sloganHtml = text => escapeHtml(text.trim())
     .replace(/\*([^*]+)\*/g, '<b>$1</b>')
     .replace(/\s*\n\s*/g, ' <br> ')
 
-module.exports = { logoSvg, LANG_CODES, DEFAULT_THEME, MIN_CONTRAST, contrastIssues, seasonActive, pickText, sloganHtml, escapeHtml }
+module.exports = { logoSvg, LANG_CODES, DEFAULT_THEME, MIN_CONTRAST, contrastIssues, seasonActive, vnToday, daysBetween, pickSeason, countdownDates, daysToNext, bannerDaysText, pickText, sloganHtml, escapeHtml }
