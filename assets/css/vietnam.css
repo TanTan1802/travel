@@ -33,6 +33,16 @@ body:not(.dark-theme) .itinerary__tab--active span {
   color: hsl(calc(var(--accent-hue) - 5), 90%, 31%);
 }
 
+/* Nút chính hành động bền vững (Lên kế hoạch đi tàu…) – chữ trên nền --eco-color đạt 6,2:1 */
+.button--eco {
+  background-color: var(--eco-color);
+  color: var(--eco-on);
+}
+
+.button--eco:hover {
+  background-color: var(--eco-strong);
+}
+
 .button--ghost {
   background-color: transparent;
   border: 2px solid var(--white-color);

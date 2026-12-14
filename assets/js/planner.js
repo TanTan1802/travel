@@ -197,8 +197,32 @@ function planFromQuery(search) {
 const legMode = leg => modeLabel(leg)
 
 /* Một chặng trong danh sách điểm dừng: chọn phương tiện (giá / người, ghi chú ga – cảng) */
+/* Cách đi ít CO₂ nhất của chặng: chỉ khi có ≥ 2 cách và cách thấp nhất tính đủ (không có đoạn tàu thủy) */
+function lowestCo2Option(options) {
+    const sorted = options.filter(o => o.co2 != null).sort((a, b) => a.co2 - b.co2)
+    return sorted.length > 1 && !sorted[0].co2Partial ? sorted[0] : null
+}
+
+const signed = (n, text) => `${n < 0 ? '−' : '+'}${text}`
+/* "So với máy bay: −120 kg CO₂e · −670.000đ · +14 giờ 40 phút" – có cả thời gian để người dùng tự cân nhắc */
+function legDiffHtml(leg) {
+    const d = planner.legDiff
+    if (!d || d.key !== leg.key || d.from === leg.mode) return ''
+    const prev = leg.options.find(o => o.mode === d.from)
+    if (!prev) return ''
+    const kg = Math.round(leg.co2 - prev.co2)
+    const parts = [
+        !leg.co2Partial && !prev.co2Partial && kg ? signed(kg, `${Math.abs(kg).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US')} kg CO₂e`) : '',
+        leg.cost !== prev.cost ? signed(leg.cost - prev.cost, formatVnd(Math.abs(leg.cost - prev.cost))) : '',
+        leg.hours !== prev.hours ? signed(leg.hours - prev.hours, formatHours(Math.abs(leg.hours - prev.hours))) : '',
+    ].filter(Boolean)
+    if (!parts.length) return ''
+    return `<p class="leg__diff${d.fresh ? ' leg__diff--fresh' : ''}"><i class="${MODE_ICONS[leg.mode]}" aria-hidden="true"></i> ${t('So với {mode}', { mode: MAP_MODE_NAMES()[d.from].toLocaleLowerCase(LANG) })}: ${parts.join(' · ')}</p>`
+}
+
 function legItem(leg, title = '') {
     const options = MODES.map(m => leg.options.find(o => o.mode === m)).filter(Boolean)
+    const best = lowestCo2Option(options)
     const note = modeNote(leg)
     return `
         <li class="leg" aria-label="${title || t('Di chuyển')}">
@@ -209,10 +233,12 @@ function legItem(leg, title = '') {
                         <i class="${MODE_ICONS[o.mode]}"></i>
                         <span>${modeLabel(o)}</span>
                         <small>${formatVnd(o.cost)}${o.mode === leg.recommended && options.length > 1 ? ` · ${t('gợi ý')}` : ''}</small>
-                        <small class="leg__co2">${o.co2Partial ? t('{co2} + đoạn tàu biển', { co2: co2Text(o.co2) }) : co2Text(o.co2)}</small>
+                        <small class="leg__co2${o === best ? ' leg__co2--best' : ''}">${o === best ? '<i class="ri-leaf-line" aria-hidden="true"></i> ' : ''}${o.co2Partial ? t('{co2} + đoạn tàu biển', { co2: co2Text(o.co2) }) : co2Text(o.co2)}</small>
+                        ${o === best ? `<small class="leg__best">${t('ít CO₂ nhất')}</small>` : ''}
                     </button>
                 `).join('')}
             </div>
+            ${legDiffHtml(leg)}
             <span class="leg__meta">~${leg.km} km${note ? ` · ${note}` : ''}</span>
         </li>
     `
@@ -379,11 +405,9 @@ function renderSummary(plan, totals) {
             <span>${t('Chi phí ước tính / người')}</span>
             <strong>${formatVnd(totals.total)}</strong>
             <small>${plan.tier === 'comfort' ? t('Khách sạn 3–4 sao, nhà hàng, Grab') : t('Homestay, ăn quán địa phương, xe máy')}</small>
-            ${totals.km > 0 ? (swap => `<p class="planner__co2 planner__green"><i class="ri-train-line"></i> ${t('Chuyến đi xanh: {pct}% quãng đường bằng tàu', { pct: trainShare(totals) })}${swap.length ? ` · <button type="button" class="planner__green-btn" data-action="all-train">${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}</button>` : ''}</p>`)(trainSwitchable(totals)) : ''}
-            ${totals.co2 > 0 ? `<p class="planner__co2"><i class="ri-leaf-line"></i> ${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` · ${t('chưa gồm đoạn tàu ra đảo')}` : ''} · <a href="${CO2_URL()}">${t('Cách tính')}</a></p>` : ''}
-            ${renderTrainCompare()}
             <p class="planner__group" id="planner-group"><i class="ri-group-line"></i> ${t('Cả nhóm {n} người: {total}', { n: totals.people, total: formatVnd(totals.groupTotal) })}${totals.people === 1 ? ` · ${t('ở một mình trả trọn giá phòng')}` : totals.people % 2 ? ` · ${t('lẻ người nên tính thêm 1 phòng')}` : ''}</p>
         </div>
+        ${co2Card(plan, totals)}
         ${plan.style ? `
             <details class="cost-details style-tips" open>
                 <summary><i class="${TRAVEL_STYLES[plan.style].icon}"></i> ${t('Gợi ý cho {style}', { style: pickLang(TRAVEL_STYLES[plan.style].label).toLowerCase() })}</summary>
@@ -832,6 +856,64 @@ const trainShare = totals => {
 }
 const CO2_URL = () => `${SITE_ROOT}${LANG_PREFIX}cach-tinh-chi-phi/index.html#co2`
 
+/* Các chặng đi lại theo thứ tự hành trình: đi từ nơi xuất phát → giữa các điểm → về */
+const planMoves = totals => [totals.outbound, ...totals.legs, totals.inbound].filter(Boolean)
+const travelHours = totals => planMoves(totals).reduce((sum, l) => sum + l.hours, 0)
+/* CO₂ thấp nhất có thể: mỗi chặng lấy cách đi ít CO₂ nhất trong các cách tính đủ (chặng không có cách tính đủ giữ cách đang chọn) */
+function co2Floor(totals) {
+    return planMoves(totals).reduce((sum, l) => {
+        const full = l.options.filter(o => o.co2 != null && !o.co2Partial)
+        return sum + (full.length ? Math.min(l.co2, ...full.map(o => o.co2)) : l.co2)
+    }, 0)
+}
+/* Đổi các chặng sang tàu bớt được bao nhiêu kg (chặng đang chọn cách tính chưa đủ thì không tính) */
+const trainSaving = swap => swap.reduce((sum, l) => sum + (l.co2Partial ? 0 : l.co2 - l.options.find(o => o.mode === 'train').co2), 0)
+const kgText = kg => Math.round(kg).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US')
+const legShortName = l => `${getDestination(l.key.split('>')[0]).name} → ${getDestination(l.key.split('>')[1]).name}`
+
+/*
+ * Thẻ "CO₂ đi lại" ngay dưới chi phí: tổng / người theo phương tiện đang chọn, thanh chia theo chặng, vạch mốc
+ * "ít nhất có thể" (so với chính chuyến đi này), nút đổi sang tàu nói trước số kg bớt được. Máy bay không tô đỏ.
+ */
+function co2Card(plan, totals) {
+    const moves = planMoves(totals)
+    if (!moves.length) {
+        return plan.stops.length === 1 && !plan.origin
+            ? `<p class="co2-card co2-card--hint"><i class="ri-leaf-line" aria-hidden="true"></i> <a href="#planner-origin">${t('Chọn nơi xuất phát để tính CO₂ đi lại')}</a></p>`
+            : ''
+    }
+    const total = totals.co2
+    const floor = co2Floor(totals)
+    const swap = trainSwitchable(totals)
+    const saving = trainSaving(swap)
+    const scale = Math.max(total, 1)
+    const enter = planner.co2Shown ? '' : ' co2-card--enter'
+    const segs = moves.map(l => `<span class="co2-card__seg${l.co2Partial ? ' co2-card__seg--partial' : ''}" data-seg="${l.key}" style="--w:${((l.co2 / scale) * 100).toFixed(2)}%" title="${legShortName(l)}: ${co2Text(l.co2)}"></span>`).join('')
+    const lower = total - floor >= 1
+    const trainBtn = swap.length
+        ? planner.trainDeclined
+            ? `<button type="button" class="btn-link" data-action="all-train">${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}</button>`
+            : `<button type="button" class="button button--flex button--eco co2-card__btn" data-action="all-train"><i class="ri-train-line" aria-hidden="true"></i> ${saving >= 1 ? t('Đi tàu cả {n} chặng · −{kg} kg', { n: swap.length, kg: kgText(saving) }) : t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}</button>`
+        : ''
+    return `
+        <div class="co2-card${enter}" id="planner-co2">
+            <p class="co2-card__title"><i class="ri-leaf-line" aria-hidden="true"></i> ${t('CO₂ đi lại')} <small>· ${t('theo phương tiện đang chọn')}</small></p>
+            <p class="co2-card__total"><strong data-co2-total="${total.toFixed(1)}">${co2Text(total)}</strong> <span>/ ${t('người')}</span></p>
+            <span class="visually-hidden" aria-live="polite" data-co2-live>${t('CO₂ đi lại')}: ${co2Text(total)}</span>
+            <div class="co2-card__bar" aria-hidden="true">
+                ${segs}
+                ${lower ? `<span class="co2-card__floor" style="--x:${((floor / scale) * 100).toFixed(2)}%"></span>` : ''}
+            </div>
+            <ul class="co2-card__legend">
+                ${moves.map(l => `<li><i class="${MODE_ICONS[l.mode]}" aria-hidden="true"></i> ${legShortName(l)} <b>${kgText(l.co2)}${l.co2Partial ? '*' : ''}</b></li>`).join('')}
+            </ul>
+            ${lower ? `<p class="co2-card__floor-text"><span class="co2-card__floor-key" aria-hidden="true"></span> ${t('Ít nhất có thể với các phương tiện có sẵn: {co2}', { co2: co2Text(floor) })}</p>` : ''}
+            ${trainBtn}
+            ${renderTrainCompare()}
+            <p class="co2-card__foot">${t('Tàu hỏa: {pct}% quãng đường', { pct: trainShare(totals) })}${totals.co2Partial ? ` · ${t('* chưa gồm đoạn tàu ra đảo')}` : ''} · <a href="${CO2_URL()}">${t('Cách tính')}</a></p>
+        </div>`
+}
+
 /* So sánh trước / sau khi bấm "Đi tàu" – giữ tới lần thay đổi kế hoạch tiếp theo */
 function renderTrainCompare() {
     const c = planner.trainCompare
@@ -846,6 +928,7 @@ function renderTrainCompare() {
                 <tbody>
                     ${row(t('Chi phí ước tính / người'), formatVnd(c.before.total), formatVnd(c.after.total))}
                     ${row(t('CO₂ / người'), co2(c.before), co2(c.after))}
+                    ${row(t('Thời gian di chuyển'), `~${formatHours(travelHours(c.before))}`, `~${formatHours(travelHours(c.after))}`)}
                     ${row(t('Quãng đường bằng tàu'), `${trainShare(c.before)}%`, `${trainShare(c.after)}%`)}
                 </tbody>
             </table>
@@ -864,7 +947,7 @@ function renderPlanBar(plan, totals) {
         <div class="plan-bar__inner container">
             <a href="#planner-summary" class="plan-bar__sum">
                 <strong>${formatVnd(totals.total)} <small>/ ${t('người')}</small></strong>
-                <span>${t('{n} ngày', { n: totals.days })} · ${plan.stops.length} ${t('điểm đến')}</span>
+                <span>${t('{n} ngày', { n: totals.days })} · ${plan.stops.length} ${t('điểm đến')}${totals.co2 > 0 ? ` · <span class="plan-bar__co2">${co2Text(totals.co2)}</span>` : ''}</span>
             </a>
             ${swap.length ? `<button type="button" class="plan-bar__btn plan-bar__btn--eco" data-action="all-train" title="${t('Đổi {n} chặng sang tàu hỏa', { n: swap.length })}"><i class="ri-train-line"></i><span>${t('Đi tàu')}</span></button>` : ''}
             <button type="button" class="plan-bar__btn plan-bar__btn--main" data-action="share"><i class="ri-share-line"></i><span>${t('Chia sẻ')}</span></button>
@@ -910,6 +993,7 @@ function renderPlanner() {
     document.getElementById('planner-page').classList.toggle('planner--empty', !plan.stops.length)
     hydrateWikiImages(document.getElementById('planner-stops'))
     document.querySelector('#planner-page .planner')?.classList.add('planner--ready')
+    animateCo2(totals)
     updatePlannerMap(plan, totals)
     if (plan.start) {
         fillForecasts(document.getElementById('planner-days'))
@@ -917,9 +1001,43 @@ function renderPlanner() {
     }
 }
 
-function commit(plan, { scroll = false } = {}) {
+/*
+ * Chuyển động thẻ CO₂ (giảm chuyển động thì bỏ qua): lần đầu thanh mọc từ 0; đổi phương tiện thì từng đoạn co / giãn
+ * từ độ dài cũ, tổng đếm từ số cũ sang số mới (450 ms), phần vừa giảm sáng xanh rồi nhạt dần.
+ */
+function animateCo2(totals) {
+    const card = document.getElementById('planner-co2')
+    const prev = planner.co2Prev
+    planner.co2Prev = card ? { total: totals.co2, segs: Object.fromEntries([...card.querySelectorAll('[data-seg]')].map(el => [el.dataset.seg, el.style.getPropertyValue('--w')])) } : null
+    planner.co2Shown = Boolean(card)
+    if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const segs = [...card.querySelectorAll('[data-seg]')]
+    segs.forEach(el => { el.style.transition = 'none'; el.style.width = prev ? prev.segs[el.dataset.seg] || '0%' : '0%' })
+    card.offsetWidth // áp độ dài cũ trước khi chuyển
+    segs.forEach(el => { el.style.transition = ''; el.style.width = '' })
+    const num = card.querySelector('[data-co2-total]')
+    const from = prev ? prev.total : 0
+    const to = totals.co2
+    if (prev && to < prev.total - 0.5) {
+        card.classList.add('co2-card--down')
+        setTimeout(() => card.classList.remove('co2-card--down'), 1200)
+    }
+    if (!num || Math.round(from) === Math.round(to)) return
+    const start = performance.now()
+    const step = now => {
+        const k = Math.min(1, (now - start) / 450)
+        const eased = 1 - (1 - k) ** 3
+        num.textContent = co2Text(from + (to - from) * eased)
+        if (k < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+}
+
+function commit(plan, { scroll = false, legDiff = null } = {}) {
     planner.plan = plan
     planner.trainCompare = null
+    planner.trainDeclined = false
+    planner.legDiff = legDiff
     TripPlan.save(plan)
     history.replaceState(null, '', plan.stops.length ? planToQuery(plan) : location.pathname)
     renderPlanner()
@@ -953,7 +1071,7 @@ function planAsText(plan) {
         t('Cả nhóm {n} người: {total}', { n: totals.people, total: formatVnd(totals.groupTotal) }),
     ]
     if (totals.co2 > 0) {
-        lines.push(`${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` (${t('chưa gồm đoạn tàu ra đảo')})` : ''} · ${t('Chuyến đi xanh: {pct}% quãng đường bằng tàu', { pct: trainShare(totals) })}`)
+        lines.push(`${t('Phát thải khi di chuyển: {co2} / người', { co2: co2Text(totals.co2) })}${totals.co2Partial ? ` (${t('chưa gồm đoạn tàu ra đảo')})` : ''} · ${t('Tàu hỏa: {pct}% quãng đường', { pct: trainShare(totals) })}`)
         lines.push(`${t('Cách tính')}: ${new URL(CO2_URL(), location.href).href}`)
     }
     if (totals.origin) lines.push(`${t('Xuất phát từ')}: ${totals.origin.name}`)
@@ -1012,8 +1130,17 @@ function handlePlannerClick(e) {
             return commit({ ...plan, stops: plan.stops.filter((_, i) => i !== index) })
         case 'tier':
             return commit({ ...plan, tier: btn.dataset.tier })
-        case 'leg-mode':
-            return commit({ ...plan, modes: { ...(plan.modes || {}), [btn.dataset.leg]: btn.dataset.mode } })
+        case 'leg-mode': {
+            const leg = planMoves(planTotals(plan)).find(l => l.key === btn.dataset.leg)
+            commit({ ...plan, modes: { ...(plan.modes || {}), [btn.dataset.leg]: btn.dataset.mode } }, { legDiff: leg && { key: leg.key, from: leg.mode, fresh: true } })
+            /* Dòng chênh lệch nổi 4 giây rồi thu thành chữ nhỏ (không mất hẳn) */
+            clearTimeout(planner.legDiffTimer)
+            planner.legDiffTimer = setTimeout(() => {
+                if (planner.legDiff) planner.legDiff.fresh = false
+                document.querySelectorAll('.leg__diff--fresh').forEach(el => el.classList.remove('leg__diff--fresh'))
+            }, 4000)
+            return
+        }
         case 'style': {
             const style = plan.style === btn.dataset.style ? '' : btn.dataset.style
             const suggested = style && TRAVEL_STYLES[style].tier
@@ -1035,7 +1162,11 @@ function handlePlannerClick(e) {
             return
         }
         case 'undo-train':
-            return planner.trainCompare && commit(planner.trainCompare.prev)
+            if (!planner.trainCompare) return
+            commit(planner.trainCompare.prev)
+            /* Vừa từ chối: nút đổi sang tàu thành link chữ cho tới khi kế hoạch đổi */
+            planner.trainDeclined = true
+            return renderPlanner()
         case 'copy-text':
             return copyText(planAsText(plan), t('Đã sao chép lịch trình dạng chữ'))
         case 'print':

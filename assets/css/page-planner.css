@@ -1312,52 +1312,209 @@ body.dark-theme .offline-status {
   }
 }
 
-/* CO₂ ước tính: trong ô tổng chi phí (nền màu) và trên từng nút phương tiện */
-.planner__co2 {
-  margin-top: .5rem;
-  font-size: var(--smaller-font-size);
-  color: var(--white-color);
-  opacity: .95;
-}
-
-.planner__co2 i {
-  margin-right: .25rem;
-  vertical-align: -.1em;
-}
-
-.planner__co2 a {
-  color: inherit;
-  text-decoration: underline;
-}
-
+/* CO₂ trên từng nút phương tiện: cách đi ít CO₂ nhất tô xanh + nhãn (tách với nhãn "gợi ý" theo thời gian / giá) */
 .leg__co2 {
   flex-basis: 100%;
   padding-left: 1.35rem;
 }
 
-.planner__green-btn {
+.leg__co2--best {
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.leg__mode--active .leg__co2--best {
+  color: inherit;
+}
+
+.leg__best {
+  flex-basis: 100%;
+  padding-left: 1.35rem;
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.leg__mode--active .leg__best {
+  color: inherit;
+}
+
+/* Dòng chênh lệch sau khi đổi phương tiện: nổi 4 giây rồi thu thành chữ nhỏ */
+.leg__diff {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color);
+  transition: font-size var(--motion-base) var(--ease-out), padding var(--motion-base) var(--ease-out), background-color var(--motion-base) var(--ease-out);
+}
+
+.leg__diff i {
+  color: var(--eco-color);
+}
+
+.leg__diff--fresh {
+  padding: .4rem .6rem;
+  border-radius: .5rem;
+  font-size: var(--small-font-size);
+  background-color: var(--eco-bg);
+  color: var(--title-color);
+  animation: co2-in var(--motion-base) var(--ease-out);
+}
+
+@keyframes co2-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+/* Thẻ "CO₂ đi lại" ngay dưới chi phí */
+.co2-card {
+  display: grid;
+  gap: .5rem;
+  padding: 1rem 1.25rem;
+  border-radius: .75rem;
+  background-color: var(--eco-bg);
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+}
+
+.co2-card--enter {
+  animation: co2-in var(--motion-base) var(--ease-out);
+}
+
+.co2-card--hint {
+  display: block;
+}
+
+.co2-card a,
+.co2-card .btn-link {
+  color: var(--first-color-text);
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.co2-card .btn-link {
+  justify-self: start;
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
   font: inherit;
-  font-weight: var(--font-semi-bold);
-  text-decoration: underline;
   cursor: pointer;
 }
 
-/* So sánh trước / sau khi đổi chặng sang tàu (trong ô tổng chi phí nền màu) */
+.co2-card__title {
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+.co2-card__title i {
+  color: var(--eco-color);
+}
+
+.co2-card__title small {
+  font-weight: 400;
+  color: var(--text-color);
+}
+
+.co2-card__total strong {
+  font-size: var(--h2-font-size);
+  color: var(--title-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.co2-card__bar {
+  position: relative;
+  display: flex;
+  height: .75rem;
+  border-radius: 1rem;
+  background-color: var(--container-color);
+}
+
+.co2-card__seg {
+  width: var(--w);
+  height: 100%;
+  background-color: var(--neutral-bar);
+  transition: width var(--motion-slow) var(--ease-out);
+}
+
+.co2-card__seg:first-child {
+  border-radius: 1rem 0 0 1rem;
+}
+
+.co2-card__seg:last-of-type {
+  border-radius: 0 1rem 1rem 0;
+}
+
+.co2-card__seg + .co2-card__seg {
+  border-left: 2px solid var(--eco-bg);
+}
+
+.co2-card__seg--partial {
+  background: repeating-linear-gradient(135deg, var(--neutral-bar) 0 3px, transparent 3px 6px);
+}
+
+/* Vừa giảm CO₂: thanh sáng xanh rồi nhạt dần */
+.co2-card--down .co2-card__seg {
+  animation: co2-down 1.2s var(--ease-out);
+}
+
+@keyframes co2-down {
+  from { background-color: var(--eco-color); }
+}
+
+/* Vạch mốc "ít nhất có thể" */
+.co2-card__floor {
+  position: absolute;
+  top: -.3rem;
+  bottom: -.3rem;
+  left: var(--x);
+  border-left: 2px dashed var(--eco-color);
+}
+
+.co2-card__floor-key {
+  display: inline-block;
+  height: .9em;
+  margin-right: .25rem;
+  border-left: 2px dashed var(--eco-color);
+  vertical-align: -.1em;
+}
+
+.co2-card__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  font-size: var(--smaller-font-size);
+}
+
+.co2-card__legend i {
+  color: var(--text-color-light);
+}
+
+.co2-card__floor-text {
+  color: var(--title-color);
+}
+
+.co2-card__btn {
+  justify-self: start;
+}
+
+.co2-card__foot {
+  font-size: var(--smaller-font-size);
+}
+
+.plan-bar__co2 {
+  white-space: nowrap;
+}
+
+/* So sánh trước / sau khi đổi chặng sang tàu (trong thẻ CO₂) */
 .train-compare {
-  margin-top: .5rem;
   padding: .65rem .75rem;
   border-radius: .5rem;
-  background: hsla(0, 0%, 100%, .12);
+  background-color: var(--container-color);
   font-size: var(--smaller-font-size);
+  animation: co2-in var(--motion-base) var(--ease-out);
 }
 
 .train-compare__title {
   margin-bottom: .35rem;
   font-weight: var(--font-semi-bold);
+  color: var(--title-color);
 }
 
 .train-compare__table {
@@ -1365,15 +1522,15 @@ body.dark-theme .offline-status {
   border-collapse: collapse;
 }
 
-.planner__cost .train-compare__table th,
-.planner__cost .train-compare__table td {
+.train-compare__table th,
+.train-compare__table td {
   padding: .2rem .35rem;
   font-size: inherit;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.planner__cost .train-compare__table th[scope="row"] {
+.train-compare__table th[scope="row"] {
   text-align: left;
   font-weight: 400;
 }
@@ -1383,8 +1540,6 @@ body.dark-theme .offline-status {
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
   font: inherit;
-  text-decoration: underline;
   cursor: pointer;
 }
