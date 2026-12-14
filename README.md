@@ -383,6 +383,14 @@ Sửa hoặc thêm điểm đến ngay trên trình duyệt, không cần cài g
 - **Trang tin cậy & Bền vững** (`#/trust`, `data/trust.json`): chữ của các trang tin cậy (về chúng tôi, cam kết, "điều chưa có",
   tiêu chí badge, tự đánh giá Eco / Cộng đồng, báo cáo minh bạch…), song ngữ Việt – Anh.
 - **Đối tác xanh** (`#/partners`): chỗ ở có chứng nhận (chương trình, ngày hết hạn, link bằng chứng) hoặc đánh giá "Cộng đồng".
+  Khối **Mẫu nhập đối tác** có ba nút:
+  - **Phiếu thông tin:** tệp HTML in được để gửi cơ sở điền; tự lấy tiêu chí Cộng đồng / Eco từ `data/trust.json` và kèm danh sách mã điểm đến.
+  - **Mẫu CSV:** mỗi dòng là một chứng nhận của một cơ sở, gồm các cột `diem_den, ten_co_so, loai, khu_vuc_vi, khu_vuc_en, gia_thap, gia_cao,
+    ghi_chu_vi, ghi_chu_en, chung_nhan, hang, thang_xac_minh, het_han, link_bang_chung, nguoi_xac_minh`. Mẫu có sẵn các đối tác đang có;
+    dòng bắt đầu bằng "VÍ DỤ" bị bỏ qua khi nhập.
+  - **Nhập từ CSV:** nhận dấu phẩy hoặc chấm phẩy (Excel bản tiếng Việt), tên hoặc mã điểm đến / loại / chứng nhận, giá dạng `350.000` hay `350k`,
+    tháng dạng `2026-11` hay `11/2026`. Cơ sở trùng tên ở cùng điểm đến được cập nhật, dòng lỗi được liệt kê. Dữ liệu chỉ vào bản nháp:
+    kiểm tra rồi mới đăng.
 - **Cấu hình tính năng** (`#/config`): điền các khóa trong `assets/js/config.js` (form nhận tin, báo sai, trợ lý, đếm tính năng xanh,
   mã affiliate, Giscus) – chỉ thay đúng dòng giá trị, giữ nguyên chú thích; để trống = tắt tính năng.
 - Tab **Tour** đánh dấu ✓ / ⚠ / ? cho mục "không khai thác động vật"; **Lễ hội & sự kiện** báo "⚠ chưa có ngày" cho lễ hội chỉ có tháng.

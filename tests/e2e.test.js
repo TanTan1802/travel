@@ -1440,3 +1440,63 @@ test('trang quản trị – điểm tham quan: mở không đổi dữ liệu, 
     assert.deepEqual(errors, [])
     await close()
 })
+
+test('trang quản trị – đối tác xanh: mẫu CSV, phiếu thông tin, nhập từ CSV', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    await page.evaluate(() => { location.hash = '#/partners' })
+    await page.waitForSelector('[data-partner-csv]')
+    assert.deepEqual(await page.evaluate(() => Object.keys(MODES.partners.files(workingCopy()))), [], 'mở ra lưu lại không đổi file nào')
+
+    /* Mẫu CSV: có BOM, đủ cột; nhập lại nguyên mẫu (chỉ có dòng ví dụ + đối tác đang có) không đổi dữ liệu */
+    const tpl = await page.evaluate(() => partnerCsvTemplate())
+    assert.ok(tpl.startsWith('﻿diem_den,ten_co_so,loai,'))
+    assert.match(tpl, /VÍ DỤ/)
+    await page.evaluate(t => importPartnersCsv(t), tpl)
+    assert.deepEqual(await page.evaluate(() => Object.keys(MODES.partners.files(workingCopy()))), [], 'nhập lại mẫu không đổi dữ liệu')
+
+    /* Phiếu thông tin lấy tiêu chí badge hiện hành */
+    const form = await page.evaluate(() => partnerFormHtml())
+    const trust = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/trust.json'), 'utf8'))
+    assert.ok(form.includes(trust.selfCriteria.eco[0][0]) && form.includes(trust.selfCriteria.community[0][0]))
+    assert.match(form, /<code>sa-pa<\/code>/)
+
+    /* Nhập CSV kiểu Excel tiếng Việt: chấm phẩy, giá có dấu chấm, tháng dạng MM/YYYY, tên điểm đến thay cho mã */
+    const csv = [
+        'diem_den;ten_co_so;loai;khu_vuc_vi;khu_vuc_en;gia_thap;gia_cao;ghi_chu_vi;ghi_chu_en;chung_nhan;hang;thang_xac_minh;het_han;link_bang_chung;nguoi_xac_minh',
+        'Sa Pa;Homestay Thử Nghiệm;Homestay;Bản Tả Van;Ta Van village;350.000;600k;"Chủ nhà người Giáy; có bữa tối";Run by a Giay family;Cộng đồng;;11/2026;;https://example.com/a.jpg;Người A',
+        'sa-pa;Homestay Thử Nghiệm;;;;;;;;eco;;2026-11;;https://example.com/b.pdf;Người A',
+        'Nơi không có;Cơ sở X;homestay;;;;;;;;;;;;',
+    ].join('\r\n')
+    await page.setInputFiles('#partner-csv-file', { name: 'doi-tac.csv', mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8') })
+    await page.waitForSelector('[role=status]')
+    const log = await page.evaluate(() => state.partnerImport)
+    assert.equal(log.added, 1)
+    assert.equal(log.certs, 2)
+    assert.equal(log.errors.length, 1)
+    assert.match(log.errors[0], /Dòng 4: không nhận ra điểm đến/)
+    const files = await page.evaluate(() => MODES.partners.files(workingCopy()))
+    assert.deepEqual(Object.keys(files), ['data/places.json'])
+    const stay = JSON.parse(files['data/places.json']).places['sa-pa'].stays.find(s => s.name === 'Homestay Thử Nghiệm')
+    assert.deepEqual(stay.price, [350000, 600000])
+    assert.equal(stay.type, 'homestay')
+    assert.equal(stay.note[0], 'Chủ nhà người Giáy; có bữa tối')
+    assert.deepEqual(stay.certifications.map(c => [c.scheme, c.verifiedAt]), [['cong-dong', '2026-11'], ['eco', '2026-11']])
+    assert.ok(!(await page.evaluate(() => computeErrors())).some(x => x.includes('Homestay Thử Nghiệm')), 'đối tác nhập từ CSV hợp lệ')
+    assert.deepEqual(errors, [])
+    await close()
+})
