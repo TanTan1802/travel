@@ -1390,3 +1390,187 @@ body.dark-theme .month-filter--eco.month-filter--active select {
 .filter-panel .month-filter[hidden] {
   display: none;
 }
+
+/*=============== BỘ LỌC "ĐI XANH" + HÀNG LỌC NHANH (home.js – initEcoFilters) ===============*/
+.filter-group--eco .filter-group__label i {
+  color: var(--eco-color);
+}
+
+.filter-group__help {
+  margin-left: auto;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Chip xanh trong hàng chip: viền nét đứt --eco-line, bật thì nền xanh đặc + dấu ✓ thay icon */
+.chip-row .chip.chip--eco,
+.quick-filters .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  flex-shrink: 0;
+  padding: .5rem .9rem;
+  border-radius: 2rem;
+  border: 1px dashed var(--eco-line);
+  background-color: var(--container-color);
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  cursor: pointer;
+  transition: background-color var(--motion-base), border-color var(--motion-base), transform var(--motion-fast);
+}
+
+.quick-filters .chip:not(.chip--eco) {
+  border-style: solid;
+  border-color: var(--input-color);
+}
+
+.chip-row .chip.chip--eco i,
+.quick-filters .chip--eco i {
+  color: var(--eco-color);
+}
+
+.chip-row .chip.chip--eco:hover,
+.quick-filters .chip--eco:hover {
+  border-style: solid;
+  background-color: var(--eco-bg);
+}
+
+.quick-filters .chip:not(.chip--eco):hover {
+  border-color: var(--first-color);
+}
+
+.chip-row .chip.chip--eco.chip--active,
+.quick-filters .chip--eco.chip--active {
+  border-style: solid;
+  border-color: var(--eco-color);
+  background-color: var(--eco-color);
+  color: var(--eco-on);
+}
+
+.chip-row .chip.chip--eco.chip--active i,
+.quick-filters .chip--eco.chip--active i {
+  color: inherit;
+}
+
+.quick-filters .chip:not(.chip--eco).chip--active {
+  border-color: var(--first-color);
+  background-color: var(--first-color);
+  color: var(--white-color);
+}
+
+.quick-filters .chip:not(.chip--eco).chip--active i {
+  color: inherit;
+}
+
+.chip--eco .chip__on {
+  display: none;
+}
+
+.chip--eco.chip--active .chip__on {
+  display: inline-block;
+}
+
+.chip--eco.chip--active .chip__icon {
+  display: none;
+}
+
+.quick-filters .chip:active,
+.co2-origins .chip:active {
+  transform: scale(.96);
+}
+
+/* Ô không còn kết quả với các bộ lọc khác: mờ nhưng vẫn giữ chỗ (không làm hàng chip nhảy) */
+.chip.chip--disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Chọn nơi xuất phát cho "Ít CO₂": giữ chỗ sẵn, bật chip thì hiện (không đẩy nội dung bên dưới) */
+.co2-origins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out), visibility 0s linear var(--motion-base);
+}
+
+.co2-origins--open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.co2-origins__label {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+.co2-origins .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .35rem .75rem;
+  border-radius: 2rem;
+  border: 1px solid var(--eco-line);
+  background-color: transparent;
+  color: var(--text-color);
+  font-size: var(--smaller-font-size);
+  cursor: pointer;
+  transition: background-color var(--motion-base), transform var(--motion-fast);
+}
+
+.co2-origins .chip.chip--active {
+  background-color: var(--eco-bg);
+  border-color: var(--eco-color);
+  color: var(--eco-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.co2-origins .chip__count,
+.quick-filters .chip__count {
+  min-width: auto;
+  padding: 0;
+  background: none;
+  font-weight: normal;
+  opacity: .75;
+}
+
+/* Hàng lọc nhanh trên lưới: một dòng, cuộn ngang trên điện thoại */
+.quick-filters {
+  display: flex;
+  gap: .5rem;
+  margin: .75rem 0 0;
+  overflow-x: auto;
+  padding-bottom: .25rem;
+  scrollbar-width: none;
+}
+
+.quick-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-filters[hidden] {
+  display: none;
+}
+
+/* Không còn kết quả: gợi ý bỏ một điều kiện */
+.explore__relax {
+  margin-top: .75rem;
+}
+
+.explore__relax[hidden] {
+  display: none;
+}
+
+.explore__relax .filter-reset {
+  font-size: var(--small-font-size);
+}

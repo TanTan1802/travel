@@ -142,8 +142,8 @@ function tourCard(tp) {
                     <span class="pkg-card__days"><i class="ri-time-line"></i> ${tourDaysText(tp)}</span>
                 </div>
                 <div class="pkg-card__body">
-                    ${badgeRow(tourBadges(tp), 'pkg-card__eco')}
                     <h3 class="pkg-card__title">${pickLang(tp.name)}</h3>
+                    ${badgeRow(tourBadges(tp), 'pkg-card__eco')}
                     <ol class="pkg-card__route${stops.length > 1 ? '' : ' pkg-card__route--single'}" aria-label="${t('Lộ trình')}">
                         ${stops.map(s => `<li>${stopShortName(s.id)}</li>`).join('')}
                     </ol>
@@ -179,7 +179,8 @@ function tourFilterHtml(tours) {
             ${select('days', t('Số ngày'), [opt('1', t('Trong ngày')), opt('2', t('2 ngày 1 đêm')), opt('3', t('3 ngày trở lên'))].join(''))}
             ${select('region', t('Miền'), regions.map(r => opt(r, REGIONS[r])).join(''))}
             ${select('month', t('Tháng đi'), Array.from({ length: 12 }, (_, i) => opt(i + 1, t('Tháng {m}', { m: monthLabel(i + 1) }))).join(''))}
-            ${(green => (green.length ? select('green', t('Tour xanh'), green.map(([k, label]) => opt(k, label)).join('')) : ''))([['rail', t('Đi tàu được')], ['animal', t('Không khai thác động vật')]]
+            ${(green => (green.length ? `<fieldset class="trek-filter__green"><legend>${t('Tour xanh')}</legend>${green.map(([k, icon, label]) => `
+                <label class="chip chip--eco"><input type="checkbox" class="visually-hidden" name="green" value="${k}"><i class="${icon}"></i> ${label}</label>`).join('')}</fieldset>` : ''))([['rail', 'ri-train-line', t('Đi tàu được')], ['animal', 'ri-bear-smile-line', t('Không khai thác động vật')]]
                 .filter(([k]) => tours.filter(x => tourGreenKeys(x).includes(k)).length >= TOUR_GREEN_MIN))}
             <p class="trek-filter__count" aria-live="polite" data-template="${t('{count} tour phù hợp')}"></p>
         </form>

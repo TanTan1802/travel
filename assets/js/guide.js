@@ -60,7 +60,10 @@ function setupCardFilter(form, kind, first) {
     const count = form.querySelector('.trek-filter__count')
     const empty = form.parentElement.querySelector('.trek-filter__empty')
     const apply = () => {
-        const f = Object.fromEntries(new FormData(form))
+        const data = new FormData(form)
+        const f = Object.fromEntries(data)
+        /* Tiêu chí xanh là ô đánh dấu (chip): bật nhiều cái thì thẻ phải đạt tất cả */
+        const green = data.getAll('green')
         let shown = 0
         cards.forEach(card => {
             const d = card.dataset
@@ -69,7 +72,7 @@ function setupCardFilter(form, kind, first) {
                 && (!f.days || (f.days === '3' ? days >= 3 : days === Number(f.days)))
                 && (!f.region || d[attr('region')] === f.region)
                 && (!f.month || d[attr('months')].split(' ').includes(f.month))
-                && (!f.green || (d[attr('green')] || '').split(' ').includes(f.green))
+                && green.every(g => (d[attr('green')] || '').split(' ').includes(g))
             card.hidden = !ok
             if (ok) shown++
         })

@@ -1235,7 +1235,8 @@ test('bền vững hiện hình: dải Đi xanh trang chủ, mục bền vững 
     assert.deepEqual(co2['ha-noi'].slice(0, 1), [0])
     assert.ok(co2['sa-pa'][0] > 0 && co2['sa-pa'][0] < co2['sa-pa'][1], 'Sa Pa gần Hà Nội hơn')
     assert.ok(Object.values(co2).every(v => v.every(x => x === null || Number.isInteger(x))))
-    assert.match(home, /id="co2-filter"/)
+    assert.match(home, /id="eco-filters"/)
+    assert.match(home, /id="quick-filters"/)
     /* Trang tour: có mục bền vững trong mục lục, ghi cả điểm chưa đạt */
     const tour = read('tour/sa-pa-3-ngay/index.html')
     assert.match(tour, /href="#di-xanh"/)
@@ -1322,7 +1323,7 @@ test('tuần 3 bền vững: badge cộng đồng / chứng nhận theo chỗ �
     /* Hiện chưa có đối tác xác minh: DEST_GREEN rỗng, ô lọc chỉ bật khi ≥ 3 điểm đến */
     assert.match(read('assets/js/data/dest-costs.js'), /const DEST_GREEN = \{/)
     assert.match(read('assets/js/home.js'), /GREEN_FILTER_MIN = 3/)
-    assert.match(read('index.html'), /<label class="month-filter month-filter--eco" hidden>\s*<i class="ri-community-line"><\/i>\s*<select id="green-filter"/)
+    assert.match(read('assets/js/home.js'), /DESTINATIONS\.filter\(d => destGreen\(d\.id\)\[key\]\)\.length >= GREEN_FILTER_MIN/)
     assert.match(read('tieu-chi-badge/index.html'), /Có lựa chọn cộng đồng[\s\S]*Chỗ ở có chứng nhận/)
     /* Đi trái mùa: Sa Pa (9 – 11) là đầu mùa tháng 9, cuối mùa tháng 11, không có ở tháng 10; Ninh Bình (5 – 6) quá ngắn */
     const section = m => (read(`thang/${m}/index.html`).match(/<section class="guide-section" id="trai-mua">[\s\S]*?<\/section>/) || [''])[0]

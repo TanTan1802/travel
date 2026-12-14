@@ -138,7 +138,7 @@ body:not(.dark-theme) .itinerary__tab--active span {
 }
 
 .dest-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
 }
 
 @keyframes card-in {
@@ -160,7 +160,20 @@ body:not(.dark-theme) .itinerary__tab--active span {
 }
 
 .dest-card:hover .dest-card__img {
-  transform: var(--img-scale);
+  transform: scale(1.05);
+}
+
+.dest-card:active {
+  transform: scale(.98);
+  transition-duration: 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-card:hover,
+  .dest-card:active,
+  .dest-card:hover .dest-card__img {
+    transform: none;
+  }
 }
 
 .dest-card__region,
@@ -229,21 +242,24 @@ body:not(.dark-theme) .itinerary__tab--active span {
   color: var(--first-color-text, var(--first-color));
 }
 
+/* Vì sao thẻ khớp (từ khóa, khoảng cách, CO₂ khi lọc): chữ thường có icon, không nền – chỉ badge xanh mới là "viên" */
 .dest-card__hint {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   column-gap: .3rem;
   margin-bottom: var(--mb-0-5);
-  padding: .15rem .55rem;
-  border-radius: .35rem;
   font-size: var(--smaller-font-size);
   font-weight: var(--font-semi-bold);
-  color: hsl(calc(var(--accent-hue) - 8), 80%, 30%);
-  background-color: hsla(var(--accent-hue), 92%, 55%, .2);
+  color: var(--text-color);
 }
 
-body.dark-theme .dest-card__hint {
-  color: var(--accent-color);
+.dest-card__hint i {
+  color: var(--accent-color-text, var(--accent-color));
+}
+
+.dest-card__hint--eco,
+.dest-card__hint--eco i {
+  color: var(--eco-color);
 }
 
 .dest-card__tagline {
@@ -263,7 +279,7 @@ body.dark-theme .dest-card__hint {
   border-radius: .35rem;
   background-color: var(--input-color);
   color: var(--first-color);
-  font-weight: var(--font-semi-bold);
+  font-weight: var(--font-medium);
 }
 
 body.dark-theme .tag {
@@ -1179,6 +1195,27 @@ body.search-is-open {
 
   .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card__hint {
     margin-bottom: .3rem;
+  }
+
+  /* Cột chữ hẹp: tháng đẹp và giá chung một dòng, chỉ 1 badge + "+n" */
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .6rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card__badges {
+    flex-wrap: nowrap;
+    margin: 0 0 .35rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card__badges > .eco-badge:nth-child(2),
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card__badges > .eco-badge--more:not(.eco-badge--more-sm) {
+    display: none;
+  }
+
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card__badges > .eco-badge--more-sm {
+    display: inline-flex;
   }
 }
 
@@ -3530,8 +3567,18 @@ a.eco-badge:active {
   gap: .375rem;
 }
 
+/* Hàng badge ngay dưới tỉnh (cụm định danh), trên dòng tháng đẹp / giá */
 .dest-card__badges {
-  margin: -.25rem 0 var(--mb-0-75);
+  margin: -.375rem 0 .625rem;
+}
+
+.dest-card__badges + .dest-card__meta {
+  margin-top: 0;
+}
+
+/* "+n" bản hẹp: chỉ dùng ở thẻ ngang trên điện thoại (1 badge) */
+.eco-badge--more-sm {
+  display: none;
 }
 
 /*
