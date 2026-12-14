@@ -929,6 +929,25 @@ test('trang quản trị – Giao diện & mùa: mở không đổi dữ liệu,
     await page.click('[data-override="off"]')
     assert.ok(!('seasonOverride' in await page.evaluate(() => MODES.site.working(state.bundle))))
 
+    /* Cảnh báo mùa không bao giờ hiện: kéo Lúa chín xuống dưới Q3 + Q4 → bị che hết ngày */
+    assert.ok(!(await page.textContent('.tabs, [role="tablist"], body')).includes('⚠ Lúa'), 'dữ liệu hiện tại: Lúa chín vẫn hiện được')
+    const lua = site.seasons.findIndex(x => x.id === 'lua-chin')
+    await page.click(`[data-tab="s${lua}"]`)
+    for (let i = lua; i < site.seasons.length - 1; i++) await page.click(`[data-season-op="down"][data-index="${i}"]`)
+    const last = site.seasons.length - 1
+    assert.match(await page.textContent(`[data-tab="s${last}"]`), /⚠/)
+    assert.match(await page.textContent('.editor, main, body'), /Sẽ không bao giờ hiện: mọi ngày của mùa này đều trùng mùa đứng trước \(.*Q3/)
+    await page.click('[data-tab="general"]')
+    assert.match(await page.textContent('.season-reach'), /1 mùa đang bật nhưng sẽ không hiện/)
+    /* Đưa lại lên đầu: hết cảnh báo; Q3 trùng một phần với Lúa chín chỉ là ghi chú */
+    await page.click(`.season-reach [data-tab="s${last}"]`)
+    for (let i = last; i > lua; i--) await page.click(`[data-season-op="up"][data-index="${i}"]`)
+    await page.click('[data-tab="general"]')
+    assert.equal(await page.$('.season-reach'), null)
+    const q3 = site.seasons.findIndex(x => x.id === 'q3-mua-vang-nui')
+    await page.click(`[data-tab="s${q3}"]`)
+    assert.match(await page.textContent('body'), /\d+ \/ \d+ ngày \(trong 3 năm tới\) trùng mùa đứng trước/)
+
     /* Tour nổi bật theo thứ tự tích chọn; {days} thiếu đếm ngược thì báo lỗi */
     await page.click(`[data-tab="s${q2}"]`)
     const toursPath = JSON.stringify(['site', 'seasons', q2, 'featuredTours'])

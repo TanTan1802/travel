@@ -566,6 +566,48 @@ function liveSeason(seasons, override, today = vnToday()) {
     const index = seasons.findIndex(x => x.enabled && validDays(x) && seasonActive(x, today))
     return index >= 0 ? { index, why: 'date' } : null
 }
+/*
+ * Mùa nào thực sự hiện được (bỏ qua override – chỉ tạm thời): duyệt từng ngày từ hôm nay tới 3 năm sau,
+ * mỗi ngày site chọn mùa bật đầu tiên khớp ngày. Mỗi mùa bật: số ngày khớp, số ngày thắng, các mùa đứng trước che nó.
+ */
+const COVER_DAYS = 3 * 366
+function seasonCoverage(seasons, today = vnToday()) {
+    const res = seasons.map(() => ({ active: 0, wins: 0, by: new Map() }))
+    const ok = seasons.map(x => x.enabled && validDays(x))
+    const start = Date.parse(today)
+    for (let k = 0; k < COVER_DAYS; k++) {
+        const iso = new Date(start + k * 864e5).toISOString().slice(0, 10)
+        let winner = -1
+        seasons.forEach((x, i) => {
+            if (!ok[i] || !seasonActive(x, iso)) return
+            res[i].active++
+            if (winner < 0) { winner = i; res[i].wins++ } else res[i].by.set(winner, (res[i].by.get(winner) || 0) + 1)
+        })
+    }
+    return res
+}
+/* Cảnh báo cho một mùa: { level: 'warn' | 'info', text } hoặc null */
+function seasonIssue(seasons, i, cover, today = vnToday()) {
+    const sea = seasons[i]
+    if (!sea.enabled || !validDays(sea)) return null
+    const c = cover[i]
+    const fmt = iso => iso.split('-').reverse().join('/')
+    const names = [...c.by.keys()].map(j => `"${esc(seasons[j].name || seasons[j].id)}"`).join(', ')
+    if (sea.to.length > 5 && sea.to < today) return { level: 'warn', text: `Đã qua (hết ${fmt(sea.to)}) – sẽ không chạy lại. Tắt hoặc xóa mùa này cho gọn.` }
+    if (!c.active) return null
+    if (!c.wins) return { level: 'warn', text: `Sẽ không bao giờ hiện: mọi ngày của mùa này đều trùng mùa đứng trước (${names}). Bấm "↑ Ưu tiên" để đưa lên trên, hoặc sửa ngày.` }
+    if (c.wins < c.active) return { level: 'info', text: `${c.active - c.wins} / ${c.active} ngày (trong 3 năm tới) trùng mùa đứng trước (${names}) – những ngày đó site hiện mùa kia.` }
+    return null
+}
+/* Ô cảnh báo ở tab Chung: các mùa đang bật nhưng không bao giờ hiện */
+function seasonReachNotice() {
+    const seasons = state.bundle.site.seasons
+    const cover = seasonCoverage(seasons)
+    const bad = seasons.map((x, i) => [i, seasonIssue(seasons, i, cover)]).filter(([, w]) => w && w.level === 'warn')
+    if (!bad.length) return ''
+    return `<div class="notice notice--warn season-reach"><span><b>${bad.length} mùa đang bật nhưng sẽ không hiện trên site:</b></span>
+        <ul>${bad.map(([i, w]) => `<li><button type="button" class="btn btn--ghost btn--sm" data-tab="s${i}">${esc(seasons[i].name || seasons[i].id)}</button> ${w.text}</li>`).join('')}</ul></div>`
+}
 /* Quý hiện tại và số ngày tới quý sau (giờ Việt Nam) */
 function quarterStatus(today = vnToday()) {
     const y = Number(today.slice(0, 4)), q = Math.floor((Number(today.slice(5, 7)) - 1) / 3) + 1
@@ -1066,6 +1108,7 @@ function siteGeneralFields() {
     return [
         { type: 'html', html: seasonStatus() },
         { type: 'html', html: seasonOverrideNotice() },
+        { type: 'html', html: seasonReachNotice() },
         ...overrideFields(),
         { type: 'html', html: '<h3>Ngày sự kiện (cho đếm ngược {days})</h3>' },
         { type: 'textarea', path: ['site', 'eventDates'], label: 'Mỗi dòng một sự kiện: mã: ngày, ngày…', rows: 3,
@@ -1087,19 +1130,21 @@ function seasonFields(i) {
     const n = state.bundle.site.seasons.length
     const current = liveSeason(state.bundle.site.seasons, state.bundle.site.override)
     const live = !!current && current.index === i
+    const issue = seasonIssue(state.bundle.site.seasons, i, seasonCoverage(state.bundle.site.seasons))
     const base = ['site', 'seasons', i]
     const events = Object.keys(parseEventDates(state.bundle.site.eventDates))
     const tourOptions = Object.fromEntries(state.data.tours.tours.map(x => [x.id, x.name[0]]))
     return [
         { type: 'html', html: `<div class="toolbar">
-                <span class="badge ${live ? 'badge--ok' : 'badge--miss'}">${live ? (current.why === 'override' ? 'Đang chạy (override)' : 'Đang chạy hôm nay') : sea.enabled ? 'Chưa tới / đã qua' : 'Đang tắt'}</span>
+                <span class="badge ${live ? 'badge--ok' : 'badge--miss'}">${live ? (current.why === 'override' ? 'Đang chạy (override)' : 'Đang chạy hôm nay') : !sea.enabled ? 'Đang tắt' : issue && issue.level === 'warn' ? 'Không bao giờ hiện' : 'Chưa tới'}</span>
                 ${ID_RE.test(sea.id) ? `<a href="${SITE_URL}?season=${sea.id}" target="_blank" rel="noopener">Xem thử trên site ↗</a><span class="muted small">(mùa mới / thay đổi chỉ thấy sau khi merge PR)</span>` : ''}
                 <span style="margin-left:auto"></span>
                 <button type="button" class="icon-btn" data-season-op="up" data-index="${i}"${i === 0 ? ' disabled' : ''} title="Ưu tiên hơn">↑ Ưu tiên</button>
                 <button type="button" class="icon-btn" data-season-op="down" data-index="${i}"${i === n - 1 ? ' disabled' : ''}>↓</button>
                 <button type="button" class="icon-btn icon-btn--danger" data-season-op="del" data-index="${i}">Xóa mùa</button>
             </div>
-            <p class="muted small">Mùa đứng trước được ưu tiên khi trùng ngày. Ô nào để trống thì dùng nội dung mặc định.</p>` },
+            <p class="muted small">Mùa đứng trước được ưu tiên khi trùng ngày. Ô nào để trống thì dùng nội dung mặc định.</p>
+            ${issue ? `<div class="notice ${issue.level === 'warn' ? 'notice--warn' : ''}"><span>${issue.text}</span></div>` : ''}` },
         { type: 'group', fields: [
             { type: 'text', path: [...base, 'name'], label: 'Tên mùa / chiến dịch (chỉ hiện ở đây)', placeholder: 'vd. Tết 2027' },
             { type: 'text', path: [...base, 'id'], label: 'Mã (dùng để xem thử ?season=…)', placeholder: 'vd. tet-2027' },
@@ -1152,9 +1197,11 @@ function currentTabs() {
 function siteTabs() {
     const tabs = { general: { label: 'Mặc định', fields: siteGeneralFields } }
     const current = liveSeason(state.bundle.site.seasons, state.bundle.site.override)
+    const cover = seasonCoverage(state.bundle.site.seasons)
     state.bundle.site.seasons.forEach((sea, i) => {
         const live = !!current && current.index === i
-        tabs[`s${i}`] = { label: `${live ? '● ' : ''}${sea.name || 'Mùa mới'}`, fields: () => seasonFields(i) }
+        const issue = seasonIssue(state.bundle.site.seasons, i, cover)
+        tabs[`s${i}`] = { label: `${live ? '● ' : ''}${issue && issue.level === 'warn' ? '⚠ ' : ''}${sea.name || 'Mùa mới'}`, fields: () => seasonFields(i) }
     })
     return tabs
 }

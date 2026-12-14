@@ -697,3 +697,5 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .cfg-status { width: 100%; border-collapse: collapse; margin: .25rem 0 .75rem; font-size: .875rem; }
 .cfg-status td { padding: .35rem .25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .cfg-status td:first-child { font-weight: 600; white-space: nowrap; padding-right: 1rem; }
+.season-reach ul { flex-basis: 100%; margin: 0; padding-left: 1.1rem; }
+.season-reach li { margin: .25rem 0; }
