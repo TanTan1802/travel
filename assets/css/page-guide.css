@@ -2042,3 +2042,342 @@ body.dark-theme .event--weather { --type-color: hsl(210, 75%, 72%); --type-bg: h
     display: none;
   }
 }
+
+/*=============== TREKKING: TRANG TỔNG (trekking/) & TRANG MỘT CUNG ===============*/
+/* Thước đo độ khó: 4 vạch cao dần, tô theo mức */
+.trek-meter[class] {
+  display: inline-flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 1.1rem;
+  background-color: transparent;
+  vertical-align: middle;
+}
+
+.trek-meter > span {
+  width: 5px;
+  border-radius: 2px;
+  background-color: hsla(0, 0%, 50%, .25);
+}
+
+.trek-meter > span:nth-child(1) { height: 35%; }
+.trek-meter > span:nth-child(2) { height: 55%; }
+.trek-meter > span:nth-child(3) { height: 78%; }
+.trek-meter > span:nth-child(4) { height: 100%; }
+
+.trek-meter > span.on {
+  background-color: currentColor;
+}
+
+/* Ô độ khó bấm được (đặt bộ lọc Độ khó) */
+.trek-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: .75rem;
+}
+
+.trek-pick {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--input-color);
+  border-radius: var(--radius);
+  background-color: var(--container-color);
+  color: var(--text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+.trek-pick:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px hsla(var(--hue-color), 40%, 15%, .1);
+}
+
+.trek-pick:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.trek-pick__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.trek-pick__head strong {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  font-size: var(--h3-font-size);
+}
+
+.trek-pick--easy .trek-pick__head { color: var(--trek-easy-text); }
+.trek-pick--moderate .trek-pick__head { color: var(--trek-moderate-text); }
+.trek-pick--hard .trek-pick__head { color: var(--trek-hard-text); }
+.trek-pick--expert .trek-pick__head { color: var(--trek-expert-text); }
+
+.trek-pick__count {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+.trek-pick__count b {
+  color: var(--title-color);
+}
+
+.trek-pick__desc {
+  font-size: var(--smaller-font-size);
+  line-height: 1.5;
+}
+
+/* Đang chọn: nền theo màu độ khó */
+.trek-pick--active { border-color: currentColor; }
+.trek-pick--easy.trek-pick--active { color: var(--trek-easy-text); background-color: var(--trek-easy-bg); }
+.trek-pick--moderate.trek-pick--active { color: var(--trek-moderate-text); background-color: var(--trek-moderate-bg); }
+.trek-pick--hard.trek-pick--active { color: var(--trek-hard-text); background-color: var(--trek-hard-bg); }
+.trek-pick--expert.trek-pick--active { color: var(--trek-expert-text); background-color: var(--trek-expert-bg); }
+
+.trek-pick--active .trek-pick__count,
+.trek-pick--active .trek-pick__count b {
+  color: inherit;
+}
+
+/* Điện thoại: một hàng vuốt ngang, ẩn mô tả */
+@media screen and (max-width: 767px) {
+  .trek-picks {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 0 1rem .4rem;
+  }
+
+  .trek-picks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trek-pick {
+    flex: none;
+    min-width: 9.5rem;
+    padding: .7rem .9rem;
+    scroll-snap-align: start;
+  }
+
+  .trek-pick__head strong {
+    font-size: var(--normal-font-size);
+  }
+
+  .trek-pick__desc {
+    display: none;
+  }
+}
+
+/* Nhóm cung theo độ khó */
+.trek-group + .trek-group {
+  margin-top: 2rem;
+}
+
+.trek-group__title {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: var(--h3-font-size);
+}
+
+.trek-group__title .trek-meter {
+  color: var(--text-color-light);
+}
+
+.trek-hub__lead {
+  margin: -.5rem 0 1rem;
+  color: var(--text-color);
+}
+
+/* Danh sách có biểu tượng đầu dòng */
+.trek-checks {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--small-font-size);
+  line-height: 1.55;
+}
+
+.trek-checks li {
+  display: flex;
+  gap: .5rem;
+  align-items: flex-start;
+}
+
+.trek-checks i {
+  flex: none;
+  margin-top: .15rem;
+  color: var(--first-color-text);
+}
+
+/* Đồ cần mang theo: 4 cột theo mức độ */
+.trek-gear-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: .75rem;
+}
+
+.trek-gear-col {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--input-color);
+  border-radius: var(--radius);
+  background-color: var(--container-color);
+}
+
+.trek-gear-col__title {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  margin-bottom: .8rem;
+  font-size: var(--normal-font-size);
+}
+
+/* An toàn + chọn đơn vị: 2 hộp cạnh nhau */
+.trek-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+}
+
+.trek-rules__box {
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius);
+  background-color: var(--input-color);
+}
+
+.trek-rules__box .pkg-hub__notes-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.trek-rules__title {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: var(--h3-font-size);
+  color: var(--title-color);
+}
+
+.trek-rules__box .trek-checks i {
+  color: var(--eco-color, var(--first-color-text));
+}
+
+/* Trang một cung */
+.trek-side__level {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin: .1rem 0 .2rem;
+}
+
+.trek-side__level .trek-meter {
+  height: 1.1rem;
+  color: var(--title-color);
+}
+
+.trek-stats--grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.trek-highlights {
+  margin-top: 1rem;
+  font-size: var(--normal-font-size);
+}
+
+.trek-highlights i {
+  color: var(--accent-color-text, var(--accent-color));
+}
+
+.trek-end {
+  display: flex;
+  gap: .5rem;
+  align-items: flex-start;
+  margin-top: 1.25rem;
+  padding: .8rem 1rem;
+  border-radius: var(--radius);
+  background-color: var(--input-color);
+}
+
+.trek-end i {
+  margin-top: .15rem;
+  color: var(--first-color-text);
+}
+
+.trek-months a {
+  padding: .65rem 0;
+}
+
+.trek-months__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  margin-top: .6rem;
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+}
+
+.trek-months__key {
+  display: inline-block;
+  width: .9rem;
+  height: .9rem;
+  border-radius: .2rem;
+  background-color: var(--input-color);
+}
+
+
+.trek-months__legend .trek-months__key:not(:first-child) {
+  margin-left: .6rem;
+}
+
+.trek-months__key--good {
+  background-color: var(--trek-easy-bg);
+  box-shadow: inset 0 0 0 1px var(--trek-easy-text);
+}
+
+.trek-box {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--input-color);
+}
+
+.trek-box .guide-section__list {
+  margin: 0;
+}
+
+.trek-box .pkg-hub__notes-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.trek-box--warn .pkg-hub__notes-icon {
+  color: var(--trek-expert-text);
+  background-color: var(--trek-expert-bg);
+}
+
+@media screen and (max-width: 575px) {
+  .trek-months {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .trek-box .pkg-hub__notes-icon {
+    display: none;
+  }
+}

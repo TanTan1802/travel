@@ -144,25 +144,28 @@ function setupCardFilter(form, kind, first) {
 setupCardFilter(document.getElementById('trek-filter'), 'trek', 'level')
 setupCardFilter(document.getElementById('tour-filter'), 'tour', 'style')
 
-/* Trang Tour: ô phong cách bấm được – chọn = đặt bộ lọc Phong cách; đổi ô chọn trong bộ lọc thì ô sáng theo */
-{
-    const picks = [...document.querySelectorAll('[data-style-pick]')]
-    const select = document.querySelector('#tour-filter select[name=style]')
-    if (picks.length && select) {
-        const sync = () => picks.forEach(b => {
-            const on = b.dataset.stylePick === select.value
-            b.classList.toggle('pkg-styles__item--active', on)
-            b.setAttribute('aria-pressed', String(on))
-        })
-        picks.forEach(b => b.addEventListener('click', () => {
-            select.value = b.dataset.stylePick
-            select.dispatchEvent(new Event('change', { bubbles: true }))
-            sync()
-            document.getElementById('tim-tour')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
-        }))
-        select.addEventListener('change', sync)
-    }
+/* Trang Tour / Trekking: ô phong cách / độ khó bấm được – chọn = đặt ô chọn tương ứng trong bộ lọc, bấm lại ô đang chọn thì bỏ chọn;
+   đổi ô chọn trong bộ lọc thì ô sáng theo */
+function setupPicks(attr, select, active, target) {
+    const picks = [...document.querySelectorAll(`[data-${attr}]`)]
+    if (!picks.length || !select) return
+    const key = attr.replace(/-(\w)/g, (_, c) => c.toUpperCase())
+    const sync = () => picks.forEach(b => {
+        const on = b.dataset[key] === select.value
+        b.classList.toggle(active, on)
+        b.setAttribute('aria-pressed', String(on))
+    })
+    picks.forEach(b => b.addEventListener('click', () => {
+        select.value = b.dataset[key] === select.value ? '' : b.dataset[key]
+        select.dispatchEvent(new Event('change', { bubbles: true }))
+        sync()
+        document.getElementById(target)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    }))
+    select.addEventListener('change', sync)
+    sync()
 }
+setupPicks('style-pick', document.querySelector('#tour-filter select[name=style]'), 'pkg-styles__item--active', 'tim-tour')
+setupPicks('level-pick', document.querySelector('#trek-filter select[name=level]'), 'trek-pick--active', 'tim-cung')
 
 /* Trang một cung: danh sách đồ cần mang – nhớ món đã tick trên máy này, in riêng danh sách */
 const gearBox = document.querySelector('[data-gear]')
