@@ -828,7 +828,15 @@
     "Tỉnh / thành": "省 / 市",
     "Chi tiết": "詳細",
     "Giới thiệu & cách tham quan": "概要と見学のしかた",
-    "nên dành {time}": "目安 {time}"
+    "nên dành {time}": "目安 {time}",
+    "Tìm gần đây": "最近の検索",
+    "Xóa lịch sử tìm": "検索履歴を消去",
+    "Tour 3 ngày": "3日間ツアー",
+    "Hội An ăn gì": "ホイアンの食べ物",
+    "Bỏ lọc: {label}": "フィルター解除：{label}",
+    "Yêu thích": "お気に入り",
+    "Gần tôi": "現在地の近く",
+    "Xóa bộ lọc": "フィルターをクリア"
   },
   "html": {
     "Vùng miền": "地域",
@@ -962,7 +970,10 @@
     "Xem kết quả": "結果を見る",
     "Lọc theo CO₂ khi đến": "到着時のCO₂で絞り込む",
     "Bền vững": "サステナビリティ",
-    "Lọc theo chỗ ở xanh": "グリーンな宿で絞り込み"
+    "Lọc theo chỗ ở xanh": "グリーンな宿で絞り込み",
+    "Tháng đi, ngân sách": "旅行月・予算",
+    "Của bạn": "あなたの",
+    "Bộ lọc đang bật": "適用中のフィルター"
   },
   "regions": {
     "bac": "北部ベトナム",

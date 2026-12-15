@@ -111,6 +111,7 @@ function trekFilterHtml(treks) {
             ${select('region', t('Miền'), regions.map(r => opt(r, REGIONS[r])).join(''))}
             ${select('month', t('Tháng đi'), Array.from({ length: 12 }, (_, i) => opt(i + 1, t('Tháng {m}', { m: monthLabel(i + 1) }))).join(''))}
             <p class="trek-filter__count" aria-live="polite" data-template="${t('{count} cung phù hợp')}"></p>
+            <button type="reset" class="trek-filter__reset" hidden><i class="ri-close-circle-line"></i> ${t('Xóa bộ lọc')}</button>
         </form>
         <p class="trek-filter__empty" hidden>${t('Không có cung nào phù hợp – thử bỏ bớt điều kiện.')}</p>`
 }

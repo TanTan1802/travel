@@ -135,9 +135,40 @@ function setupCardFilter(form, kind, first) {
         document.querySelectorAll('[data-trek-group]').forEach(sec => { sec.hidden = !sec.querySelector('[data-trek-level]:not([hidden])') })
         count.textContent = count.dataset.template.replace('{count}', shown)
         empty.hidden = shown > 0
+        const on = [...data.values()].some(Boolean)
+        if (reset) reset.hidden = !on
+        writeUrl(data)
     }
+    /* Bộ lọc nằm trên địa chỉ trang (?style=…&days=…&green=rail) để chia sẻ / quay lại đúng danh sách */
+    const names = [...new Set([...form.elements].map(el => el.name).filter(Boolean))]
+    const writeUrl = data => {
+        if (!history.replaceState) return
+        const params = new URLSearchParams(location.search)
+        names.forEach(n => params.delete(n))
+        names.forEach(n => { const v = data.getAll(n).filter(Boolean).join(','); if (v) params.set(n, v) })
+        const query = params.toString()
+        const url = location.pathname + (query ? `?${query}` : '') + location.hash
+        if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url)
+    }
+    const params = new URLSearchParams(location.search)
+    names.forEach(n => {
+        const v = params.get(n)
+        if (!v) return
+        const els = [...form.elements].filter(el => el.name === n)
+        els.forEach(el => {
+            if (el.type === 'checkbox') el.checked = v.split(',').includes(el.value)
+            else if ([...el.options].some(o => o.value === v)) el.value = v
+        })
+    })
+    const reset = form.querySelector('.trek-filter__reset')
     form.hidden = false
     form.addEventListener('change', apply)
+    /* type=reset đặt lại ô sau sự kiện – lọc lại ở lượt kế tiếp, rồi báo các ô chọn nhanh (data-style-pick…) sáng theo */
+    form.addEventListener('reset', () => setTimeout(() => {
+        apply()
+        form.querySelectorAll('select').forEach(sel => sel.dispatchEvent(new Event('change')))
+        form.querySelector('select')?.focus()
+    }))
     form.addEventListener('submit', e => e.preventDefault())
     apply()
 }

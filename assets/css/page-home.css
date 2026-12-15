@@ -1074,20 +1074,95 @@ body.dark-theme .filter-reset {
   .filter-panel__groups {
     grid-template-columns: minmax(300px, 400px) 1fr;
     grid-template-areas:
-      "region inline"
+      "region when"
       "type type"
-      "beach beach";
-    align-items: end;
+      "beach beach"
+      "eco extra";
+    align-items: start;
     column-gap: 1.5rem;
   }
 
-  .filter-panel__groups > .filter-group:nth-child(1) { grid-area: region; }
+  .filter-group--region { grid-area: region; }
 
-  .filter-panel__groups > .filter-group:nth-child(2) { grid-area: type; }
+  .filter-group--when { grid-area: when; justify-items: end; }
 
-  .filter-panel__groups > .filter-group:nth-child(3) { grid-area: beach; }
+  .filter-group--type { grid-area: type; }
 
-  .filter-panel__groups > .filter-group:nth-child(4) { grid-area: inline; justify-content: flex-end; }
+  .filter-group--beach { grid-area: beach; }
+
+  .filter-group--eco { grid-area: eco; }
+
+  .filter-group--extra { grid-area: extra; justify-items: end; }
+}
+
+/* Hàng "Bộ lọc đang bật": mỗi điều kiện một chip có nút × để bỏ nhanh */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .85rem;
+}
+
+.active-filters[hidden],
+.filter-group[hidden] {
+  display: none;
+}
+
+.active-filters__label {
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--text-color-light);
+  margin-right: .15rem;
+}
+
+.active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .45rem .3rem .75rem;
+  border-radius: 2rem;
+  border: 1px solid var(--first-color);
+  background-color: hsla(var(--hue-color), 60%, 50%, .1);
+  color: var(--title-color);
+  font-size: var(--smaller-font-size);
+  cursor: pointer;
+}
+
+.active-filter i {
+  font-size: 1rem;
+  color: var(--first-color-text);
+}
+
+.active-filter:hover {
+  background-color: hsla(var(--hue-color), 60%, 50%, .2);
+}
+
+.active-filters__clear {
+  padding: .3rem .6rem;
+  background: none;
+  border: none;
+  color: hsl(350, 65%, 42%);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+body.dark-theme .active-filters__clear {
+  color: hsl(350, 80%, 75%);
+}
+
+.chip-row .chip.chip--empty {
+  opacity: .45;
+}
+
+/* Bảng lọc trên điện thoại: chip xuống dòng thay vì cuộn ngang (khỏi bị che mất lựa chọn) */
+@media screen and (max-width: 767px) {
+  .filter-sheet .chip-row {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 
 .event-tag {

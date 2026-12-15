@@ -828,7 +828,15 @@
     "Tỉnh / thành": "성 / 시",
     "Chi tiết": "상세",
     "Giới thiệu & cách tham quan": "소개 및 관람 방법",
-    "nên dành {time}": "{time} 소요 권장"
+    "nên dành {time}": "{time} 소요 권장",
+    "Tìm gần đây": "최근 검색",
+    "Xóa lịch sử tìm": "검색 기록 지우기",
+    "Tour 3 ngày": "3일 투어",
+    "Hội An ăn gì": "호이안 먹거리",
+    "Bỏ lọc: {label}": "필터 해제: {label}",
+    "Yêu thích": "즐겨찾기",
+    "Gần tôi": "내 주변",
+    "Xóa bộ lọc": "필터 지우기"
   },
   "html": {
     "Vùng miền": "지역",
@@ -962,7 +970,10 @@
     "Xem kết quả": "결과 보기",
     "Lọc theo CO₂ khi đến": "도착 CO₂로 필터",
     "Bền vững": "지속 가능성",
-    "Lọc theo chỗ ở xanh": "친환경 숙소로 필터"
+    "Lọc theo chỗ ở xanh": "친환경 숙소로 필터",
+    "Tháng đi, ngân sách": "여행 월, 예산",
+    "Của bạn": "내 목록",
+    "Bộ lọc đang bật": "적용된 필터"
   },
   "regions": {
     "bac": "북부 베트남",

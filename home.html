@@ -269,34 +269,42 @@
                                 <button type="button" class="filter-sheet__close" id="filter-sheet-close" aria-label="Đóng bộ lọc"><i class="ri-close-line"></i></button>
                             </div>
                             <div class="filter-panel__groups">
-                                <div class="filter-group">
+                                <div class="filter-group filter-group--region">
                                     <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> Vùng miền</span>
                                     <div class="segmented" id="region-filters" role="group" aria-label="Lọc theo vùng miền"></div>
                                 </div>
-                                <div class="filter-group filter-group--eco" id="eco-filters"></div>
-                                <div class="filter-group">
+                                <div class="filter-group filter-group--when">
+                                    <span class="filter-group__label"><i class="ri-calendar-event-line"></i> Tháng đi, ngân sách</span>
+                                    <div class="filter-group--inline">
+                                        <label class="month-filter">
+                                            <i class="ri-calendar-event-line"></i>
+                                            <select id="month-filter" aria-label="Lọc theo tháng đi"></select>
+                                        </label>
+                                        <label class="month-filter">
+                                            <i class="ri-wallet-3-line"></i>
+                                            <select id="budget-filter" aria-label="Lọc theo ngân sách"></select>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="filter-group filter-group--type">
                                     <span class="filter-group__label"><i class="ri-compass-3-line"></i> Loại hình</span>
                                     <div class="chip-row" id="category-filters" role="group" aria-label="Lọc theo loại hình"></div>
                                 </div>
-                                <div class="filter-group filter-group--beach">
+                                <div class="filter-group filter-group--beach" id="beach-group" hidden>
                                     <span class="filter-group__label"><i class="ri-sun-line"></i> Kiểu biển</span>
                                     <div class="chip-row" id="beach-filters" role="group" aria-label="Lọc theo kiểu biển"></div>
                                 </div>
-                                <div class="filter-group filter-group--inline">
-                                    <label class="month-filter">
-                                        <i class="ri-calendar-event-line"></i>
-                                        <select id="month-filter" aria-label="Lọc theo tháng đi"></select>
-                                    </label>
-                                    <label class="month-filter">
-                                        <i class="ri-wallet-3-line"></i>
-                                        <select id="budget-filter" aria-label="Lọc theo ngân sách"></select>
-                                    </label>
-                                    <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
-                                        <i class="ri-heart-3-fill"></i> Yêu thích <span class="chip__count" id="fav-count">0</span>
-                                    </button>
-                                    <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
-                                        <i class="ri-focus-3-line"></i> Gần tôi
-                                    </button>
+                                <div class="filter-group filter-group--eco" id="eco-filters"></div>
+                                <div class="filter-group filter-group--extra">
+                                    <span class="filter-group__label"><i class="ri-heart-3-line"></i> Của bạn</span>
+                                    <div class="filter-group--inline">
+                                        <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
+                                            <i class="ri-heart-3-fill"></i> Yêu thích <span class="chip__count" id="fav-count">0</span>
+                                        </button>
+                                        <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
+                                            <i class="ri-focus-3-line"></i> Gần tôi
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="filter-sheet__foot">
@@ -322,6 +330,7 @@
                             </div>
                         </div>
                     </div>
+                    <div class="active-filters" id="active-filters" role="group" aria-label="Bộ lọc đang bật" hidden></div>
                     <div class="quick-filters" id="quick-filters" hidden></div>
                     <p class="explore__tip" id="explore-tip" hidden></p>
 

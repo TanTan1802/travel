@@ -271,6 +271,121 @@ function syncFilterControls() {
     }
 }
 
+/*
+ * Số đếm cạnh mỗi chip = số điểm đến nếu chọn chip đó, giữ nguyên các bộ lọc khác đang bật
+ * (đổi loại hình khác Biển đảo thì bỏ luôn kiểu biển nên không tính kiểu biển). Chip ra 0 điểm thì mờ đi.
+ */
+function updateChipCounts() {
+    const skips = { region: 'region', category: ['category', 'beach'], beach: 'beach' }
+    const ids = { region: 'region-filters', category: 'category-filters', beach: 'beach-filters' }
+    Object.entries(ids).forEach(([key, id]) => {
+        document.querySelectorAll(`#${id} .chip`).forEach(chip => {
+            const value = chip.dataset.value
+            const skip = key === 'category' && value === 'bien' ? 'category' : skips[key]
+            const n = countWith(skip, d => (value === 'all' ? key !== 'beach' || (d.beach || []).length > 0 : matchesFilter(key, value, d)))
+            const small = chip.querySelector('.chip__count')
+            if (small) small.textContent = n
+            chip.classList.toggle('chip--empty', n === 0 && value !== exploreState[key])
+        })
+    })
+    /* Kiểu biển chỉ hiện khi đang xem Biển đảo (đỡ rối cho các loại hình khác) */
+    const beach = document.getElementById('beach-group')
+    if (beach) beach.hidden = exploreState.category !== 'bien' && exploreState.beach === 'all'
+}
+
+/* Hàng chip "đang lọc" trên lưới: thấy ngay mình đang lọc gì, bấm × để bỏ từng điều kiện */
+function activeFilterList() {
+    const s = exploreState
+    const greens = GREEN_FILTERS()
+    return [
+        s.query.trim() && ['query', 'ri-search-line', `“${s.query.trim()}”`, () => {
+            s.query = ''
+            const search = document.getElementById('explore-search')
+            if (search) search.value = ''
+        }],
+        s.region !== 'all' && ['region', 'ri-map-pin-2-line', REGIONS[s.region], () => { s.region = 'all' }],
+        s.category !== 'all' && ['category', CATEGORY_ICONS[s.category] || 'ri-compass-3-line', CATEGORIES[s.category], () => { s.category = 'all'; s.beach = 'all' }],
+        s.beach !== 'all' && ['beach', BEACH_ICONS[s.beach] || 'ri-sun-line', t(BEACH_TYPES[s.beach]), () => { s.beach = 'all' }],
+        s.month && ['month', 'ri-calendar-event-line', t('Đi vào tháng {m}', { m: monthLabel(s.month) }), () => { s.month = 0 }],
+        s.budget !== 'all' && ['budget', 'ri-wallet-3-line', BUDGET_LABELS()[s.budget], () => { s.budget = 'all' }],
+        s.railOnly && ['rail', 'ri-train-line', t('Đi tàu được'), () => { s.railOnly = false }],
+        s.co2 && ['co2', 'ri-leaf-line', t('Ít CO₂ từ {city}', { city: hubName(s.co2) }), () => { s.co2 = '' }],
+        ...s.green.map(key => {
+            const g = greens.find(([k]) => k === key)
+            return g && [`green:${key}`, g[1], g[2], () => { s.green = s.green.filter(k => k !== key) }]
+        }),
+        s.favoritesOnly && ['favorites', 'ri-heart-3-fill', t('Yêu thích'), () => { s.favoritesOnly = false }],
+        s.near && ['near', 'ri-focus-3-line', t('Gần tôi'), () => {
+            s.near = null
+            const btn = document.getElementById('near-filter')
+            btn?.setAttribute('aria-pressed', 'false')
+            btn?.classList.remove('chip--active')
+        }],
+    ].filter(Boolean)
+}
+
+function renderActiveFilters() {
+    const box = document.getElementById('active-filters')
+    if (!box) return
+    const list = activeFilterList()
+    box.hidden = !list.length
+    const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+    const label = text => esc(t('Bỏ lọc: {label}', { label: text }))
+    box.innerHTML = list.map(([key, icon, text]) => `
+        <button type="button" class="active-filter" data-remove="${key}" aria-label="${label(text)}" title="${label(text)}">
+            <i class="${icon}" aria-hidden="true"></i> <span>${esc(text)}</span> <i class="ri-close-line" aria-hidden="true"></i>
+        </button>`).join('') + (list.length > 1 ? `<button type="button" class="active-filters__clear" data-remove="all">${t('Xóa tất cả')}</button>` : '')
+}
+
+function initActiveFilters() {
+    const box = document.getElementById('active-filters')
+    box?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-remove]')
+        if (!btn) return
+        if (btn.dataset.remove === 'all') {
+            exploreState.near = null
+            document.getElementById('near-filter')?.classList.remove('chip--active')
+            document.getElementById('near-filter')?.setAttribute('aria-pressed', 'false')
+            return resetFilters()
+        }
+        const item = activeFilterList().find(([key]) => key === btn.dataset.remove)
+        if (!item) return
+        item[3]()
+        syncFilterControls()
+        renderGrid()
+        /* Giữ focus trong hàng (chip vừa bấm đã mất) để người dùng bàn phím bỏ tiếp được */
+        const next = box.querySelector('[data-remove]')
+        if (next) next.focus()
+        else document.getElementById('explore-search')?.focus({ preventScroll: true })
+    })
+}
+
+/*
+ * Ghi bộ lọc vào địa chỉ trang (?region=bac&category=bien&month=6…) để chia sẻ / quay lại đúng kết quả.
+ * Chỉ ghi bằng replaceState (không thêm lịch sử), không ghi "Gần tôi" (vị trí chỉ nằm trên máy).
+ */
+const EXPLORE_PARAMS = ['q', 'region', 'category', 'beach', 'month', 'budget', 'rail', 'co2', 'green', 'favorites']
+function writeExploreUrl() {
+    if (!history.replaceState) return
+    const s = exploreState
+    const params = new URLSearchParams(location.search)
+    EXPLORE_PARAMS.forEach(k => params.delete(k))
+    const set = (k, v, on) => { if (on) params.set(k, v) }
+    set('q', s.query.trim(), s.query.trim())
+    set('region', s.region, s.region !== 'all')
+    set('category', s.category, s.category !== 'all')
+    set('beach', s.beach, s.beach !== 'all')
+    set('month', s.month, s.month > 0)
+    set('budget', s.budget, s.budget !== 'all')
+    set('rail', '1', s.railOnly)
+    set('co2', s.co2, s.co2)
+    set('green', s.green.join(','), s.green.length)
+    set('favorites', '1', s.favoritesOnly)
+    const query = params.toString()
+    const url = location.pathname + (query ? `?${query}` : '') + location.hash
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url)
+}
+
 /* Đường bộ dài hơn đường chim bay khoảng 30% (giống trình lập kế hoạch) */
 const ROAD_FACTOR_HOME = 1.3
 
@@ -380,6 +495,9 @@ function renderGrid({ more = false } = {}) {
         : t('Không tìm thấy điểm đến phù hợp. Hãy thử từ khóa khác nhé!')
     renderRelax(results.length)
     updateEcoFilters()
+    updateChipCounts()
+    renderActiveFilters()
+    writeExploreUrl()
     document.getElementById('explore-result').textContent =
         t('Hiển thị {count} / {total} điểm đến', { count: results.length, total: DESTINATIONS.length })
 
@@ -514,7 +632,7 @@ const FILTER_TESTS = {
     co2: d => !exploreState.co2 || lowCo2(d.id, exploreState.co2),
     green: d => exploreState.green.every(k => destGreen(d.id)[k]),
 }
-const passesFilters = (d, skip = '') => Object.entries(FILTER_TESTS).every(([key, test]) => key === skip || test(d))
+const passesFilters = (d, skip = '') => Object.entries(FILTER_TESTS).every(([key, test]) => [].concat(skip).includes(key) || test(d))
     && (!exploreState.query.trim() || Boolean(scoreDestination(d, splitWords(exploreState.query))))
 const countWith = (skip, extra) => DESTINATIONS.filter(d => passesFilters(d, skip) && extra(d)).length
 
@@ -761,6 +879,11 @@ function initExplore() {
     if (REGIONS[params.get('region')]) exploreState.region = params.get('region')
     /* ?beach=<kiểu> (liên kết từ trang chủ đề Biển): lọc sẵn kiểu biển */
     if (BEACH_TYPES[params.get('beach')]) Object.assign(exploreState, { beach: params.get('beach'), category: 'bien' })
+    else if (CATEGORIES[params.get('category')]) exploreState.category = params.get('category')
+    const month = Number(params.get('month'))
+    if (month >= 1 && month <= 12) exploreState.month = month
+    if (BUDGETS[params.get('budget')]) exploreState.budget = params.get('budget')
+    exploreState.query = (params.get('q') || '').slice(0, 80)
 
     renderChips('region-filters', { all: t('Tất cả'), ...REGIONS }, 'region')
     renderChips('category-filters', { all: t('Mọi loại hình'), ...CATEGORIES }, 'category', { icons: CATEGORY_ICONS })
@@ -769,6 +892,7 @@ function initExplore() {
 
     const search = document.getElementById('explore-search')
     if (search) {
+        search.value = exploreState.query
         search.addEventListener('input', () => {
             exploreState.query = search.value
             renderGrid()
@@ -787,6 +911,8 @@ function initExplore() {
     initEcoFilters()
     initFilterSheet()
     initNearFilter()
+    initActiveFilters()
+    syncFilterControls()
 
     const count = document.getElementById('dest-count')
     if (count) count.textContent = DESTINATIONS.length
