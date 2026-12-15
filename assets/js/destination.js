@@ -209,12 +209,43 @@ function setTourLength(tour, n) {
     const active = tour.querySelector('.itinerary__tab--active')
     if (active?.hidden) tour.selectDay(tour.querySelector('.itinerary__tab'))
     syncPanels(tour)
+    clipDayTimelines(tour)
+}
+
+/*
+ * Điện thoại: mỗi ngày chỉ hiện 3 mốc đầu, còn lại gập sau nút "Xem cả ngày" (một ngày đầy đủ dài cả chục màn hình).
+ * Gọi lại sau khi đổi số ngày (mục cuối ngày đổi); bấm mở một ngày thì ngày đó giữ nguyên mở.
+ */
+const DAY_CLIP = 3
+const phoneQuery = matchMedia('(max-width: 767px)')
+function clipDayTimelines(root) {
+    root.querySelectorAll('.day-tl').forEach(list => {
+        list.nextElementSibling?.matches('.day-tl__more') && list.nextElementSibling.remove()
+        const items = [...list.children].filter(li => !li.hidden)
+        list.querySelectorAll('.is-clipped').forEach(li => li.classList.remove('is-clipped'))
+        if (!phoneQuery.matches || list.dataset.open === '1' || items.length <= DAY_CLIP + 1) return
+        const rest = items.slice(DAY_CLIP)
+        rest.forEach(li => li.classList.add('is-clipped'))
+        const btn = document.createElement('button')
+        btn.type = 'button'
+        btn.className = 'day-tl__more'
+        btn.innerHTML = `${t('Xem cả ngày (thêm {n} mốc)', { n: rest.length })} <i class="ri-arrow-down-s-line"></i>`
+        btn.addEventListener('click', () => {
+            list.dataset.open = '1'
+            rest.forEach(li => li.classList.remove('is-clipped'))
+            btn.remove()
+            rest[0].querySelector('a, button, summary')?.focus({ preventScroll: true })
+        })
+        list.after(btn)
+    })
 }
 
 function initItineraryTabs() {
     const tours = [...document.querySelectorAll('.tour')]
     const buttons = [...document.querySelectorAll('.tour-picker__btn')]
     tours.forEach(initDayTabs)
+    tours.forEach(clipDayTimelines)
+    phoneQuery.addEventListener('change', () => tours.forEach(clipDayTimelines))
 
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {

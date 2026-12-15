@@ -108,6 +108,33 @@ if (festivalFilter) {
     })
 }
 
+/* Lịch lễ hội: thanh tháng dính trên đầu sáng theo tháng đang xem, tự cuộn ngang để chip đó luôn thấy được (điện thoại) */
+{
+    const nav = document.querySelector('.festival-nav')
+    const groups = [...document.querySelectorAll('.festival__month')]
+    if (nav && groups.length && 'IntersectionObserver' in window) {
+        const visible = new Set()
+        const mark = () => {
+            const current = groups.find(g => visible.has(g) && !g.hidden)
+            nav.querySelectorAll('.chip').forEach(chip => {
+                const on = !!current && chip.getAttribute('href') === `#${current.id}`
+                chip.classList.toggle('chip--current', on)
+                if (on) {
+                    chip.setAttribute('aria-current', 'true')
+                    const left = chip.offsetLeft - (nav.clientWidth - chip.offsetWidth) / 2
+                    if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left, behavior: 'smooth' })
+                } else chip.removeAttribute('aria-current')
+            })
+        }
+        /* "Đang xem" = phần cắt dải ngay dưới thanh tháng */
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)))
+            mark()
+        }, { rootMargin: '-120px 0px -65% 0px' })
+        groups.forEach(g => io.observe(g))
+    }
+}
+
 /* Trang Trekking / Tour: lọc thẻ theo độ khó hoặc phong cách / số ngày / miền / tháng đi (thẻ có data-<loại>-*) */
 function setupCardFilter(form, kind, first) {
     if (!form) return

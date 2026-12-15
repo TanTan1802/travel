@@ -1184,6 +1184,11 @@ body.search-is-open {
   flex: 1;
 }
 
+/* Thẻ dựng sẵn ở dạng ẩn (tour nổi bật của mùa khác…) – display: flex ở trên không được đè lên thuộc tính hidden */
+.dest-card-wrap[hidden] {
+  display: none;
+}
+
 /*
  * Điện thoại: lưới dọc (trang chủ, trang theo tháng / chủ đề...) dùng thẻ ngang gọn – ảnh trái, tên, tỉnh · miền,
  * tháng đẹp, giá từ, badge; bỏ mô tả và nhãn loại hình (xem ở trang chi tiết). Dải trượt ngang (gợi ý theo mùa,
@@ -1729,6 +1734,17 @@ body:not(.dark-theme) .planner-hero .section__subtitle {
   .nav__list {
     column-gap: .65rem;
   }
+}
+
+/* Máy tính bảng dọc: bỏ mục "Trang chủ" (logo đã về trang chủ) để menu, ngôn ngữ, nút tối và tìm kiếm vừa một hàng */
+@media screen and (min-width: 768px) and (max-width: 899px) {
+  .nav__list {
+    column-gap: .5rem;
+  }
+
+  .nav__item:first-child {
+    display: none;
+  }
 
   .nav__menu {
     margin-left: .9rem;
@@ -1751,7 +1767,7 @@ body:not(.dark-theme) .planner-hero .section__subtitle {
 
 @media screen and (min-width: 1200px) {
   .nav__list {
-    column-gap: 2.25rem;
+    column-gap: 1.75rem;
   }
 
   .nav__menu {
@@ -2241,6 +2257,39 @@ body.dark-theme {
 /* Hàng chip loại hình: vuốt ngang trên điện thoại */
 
 /*=============== TIMELINE THEO GIỜ ===============*/
+/* Điện thoại: mốc thứ 4 trở đi của một ngày gập lại sau nút "Xem cả ngày" (destination.js) – bản in vẫn đủ */
+.day-tl__item.is-clipped {
+  display: none;
+}
+
+.day-tl__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .7rem 1rem;
+  border: 1px dashed var(--first-color);
+  border-radius: var(--radius, .75rem);
+  background: none;
+  color: var(--first-color-text);
+  font: inherit;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+}
+
+@media print {
+  .day-tl__item.is-clipped {
+    display: grid;
+  }
+
+  .day-tl__more {
+    display: none;
+  }
+}
+
 .day-tl {
   position: relative;
   display: grid;

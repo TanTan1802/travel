@@ -836,7 +836,8 @@
     "Bỏ lọc: {label}": "필터 해제: {label}",
     "Yêu thích": "즐겨찾기",
     "Gần tôi": "내 주변",
-    "Xóa bộ lọc": "필터 지우기"
+    "Xóa bộ lọc": "필터 지우기",
+    "Xem cả ngày (thêm {n} mốc)": "하루 일정 전체 보기 ({n}곳 더)"
   },
   "html": {
     "Vùng miền": "지역",

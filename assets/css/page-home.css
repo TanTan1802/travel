@@ -290,6 +290,25 @@
       flex: 0 0 78%;
       scroll-snap-align: center;
     }
+
+  /* Tour & combo trên điện thoại: dải vuốt ngang như "Đi đâu tháng này" thay vì 6 thẻ xếp dọc */
+  .pkg-home .pkg-grid {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: .25rem 1rem .75rem;
+    }
+
+  .pkg-home .pkg-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+  .pkg-home .pkg-grid > .dest-card-wrap {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+    }
   
   .season__grid .dest-card__tagline,
     .season__grid .dest-card__tags {
@@ -1257,7 +1276,18 @@ body.dark-theme .active-filters__clear {
     background-color: var(--container-color);
     color: var(--title-color);
     font-weight: var(--font-semi-bold);
+    white-space: nowrap;
     cursor: pointer;
+  }
+
+  /* Ô tìm nhường chỗ cho nút "Bộ lọc" (không bị xuống 2 dòng); chữ gợi ý dài thì cắt bằng dấu … */
+  .filter-panel .explore__search {
+    min-width: 0;
+  }
+
+  .filter-panel .explore__input {
+    min-width: 0;
+    text-overflow: ellipsis;
   }
 
   .filter-toggle--active {

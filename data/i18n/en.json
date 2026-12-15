@@ -836,7 +836,8 @@
     "Bỏ lọc: {label}": "Remove filter: {label}",
     "Yêu thích": "Favorites",
     "Gần tôi": "Near me",
-    "Xóa bộ lọc": "Clear filters"
+    "Xóa bộ lọc": "Clear filters",
+    "Xem cả ngày (thêm {n} mốc)": "Show the whole day ({n} more stops)"
   },
   "html": {
     "Vùng miền": "Region",
