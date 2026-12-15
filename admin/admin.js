@@ -828,9 +828,13 @@ function field(spec) {
         case 'select':
             input = `<select ${attrs(spec.path, spec.numeric ? 'number' : 'text')}${spec.rerender ? ' data-rerender' : ''}>${Object.entries(spec.options).map(([k, l]) => `<option value="${esc(k)}"${String(v) === String(k) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`
             break
-        case 'checks':
-            input = `<div class="checks">${Object.entries(spec.options).map(([k, l]) => `<label><input type="checkbox" ${attrs(spec.path, spec.numeric ? 'check-number' : 'check')} value="${esc(k)}"${(v || []).map(String).includes(String(k)) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</div>`
+        case 'checks': {
+            const many = Object.keys(spec.options).length > 15
+            const key = esc(JSON.stringify(spec.path))
+            const picked = (v || []).length
+            input = `${many ? `<div class="checks-tools"><input type="search" class="checks-filter" data-filter-for="${key}" placeholder="Lọc nhanh trong ${Object.keys(spec.options).length} mục…" aria-label="Lọc nhanh"><span class="muted small" aria-live="polite">Đã chọn ${picked}</span></div>` : ''}<div class="checks"${many ? ` data-filter-key="${key}"` : ''}>${Object.entries(spec.options).map(([k, l]) => `<label><input type="checkbox" ${attrs(spec.path, spec.numeric ? 'check-number' : 'check')} value="${esc(k)}"${(v || []).map(String).includes(String(k)) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</div>`
             break
+        }
         case 'lines':
             input = `<textarea ${attrs(spec.path, 'lines')} rows="${Math.max(3, (v || []).length + 1)}">${esc((v || []).join('\n'))}</textarea>`
             break
@@ -940,21 +944,26 @@ function listField(spec, items) {
         const key = JSON.stringify([...path, i])
         const open = state.open.has(key) ? state.open.get(key) : (spec.filter ? items.filter(spec.filter).length : items.length) <= 3
         return `
-        <details class="list__item" data-key="${esc(key)}"${open ? ' open' : ''}>
+        <details class="list__item" data-key="${esc(key)}"${spec.flag && spec.flag(item) ? ' data-flag' : ''}${open ? ' open' : ''}>
             <summary class="list__head">
                 <span class="list__label"><span class="list__num">${i + 1}</span>${esc(spec.itemLabel ? spec.itemLabel(item, i) : `#${i + 1}`)}</span>
                 ${spec.fixed ? '' : `<span class="list__tools">
                     ${spec.filter ? '' : `<button type="button" class="icon-btn" data-op="up" ${attrs([...path, i], 'op')} title="Lên"${i === 0 ? ' disabled' : ''}>↑</button>
                     <button type="button" class="icon-btn" data-op="down" ${attrs([...path, i], 'op')} title="Xuống"${i === items.length - 1 ? ' disabled' : ''}>↓</button>`}
-                    <button type="button" class="icon-btn icon-btn--danger" data-op="del" ${attrs([...path, i], 'op')} title="Xóa">Xóa</button>
                 </span>`}
             </summary>
-            <div class="list__body">${spec.fields(i).map(field).join('')}</div>
+            <div class="list__body">${spec.fields(i).map(field).join('')}
+                ${spec.fixed ? '' : `<div class="list__foot"><button type="button" class="btn btn--ghost btn--sm btn--danger" data-op="del" ${attrs([...path, i], 'op')}>Xóa mục này</button></div>`}</div>
         </details>`
     }).join('')
     return `<div class="field">
         ${spec.label ? `<h3>${esc(spec.label)}</h3>` : ''}
         ${spec.help ? `<div class="field__help">${spec.help}</div>` : ''}
+        ${spec.search ? `<div class="list-tools" data-list-tools="${esc(JSON.stringify(path))}${spec.filter ? `:${esc(spec.searchKey || '')}` : ''}">
+            <input type="search" class="list-search" placeholder="Tìm theo tên…" aria-label="Tìm theo tên">
+            ${spec.flagLabel ? `<label class="checks"><input type="checkbox" class="list-flag"> ${esc(spec.flagLabel)}</label>` : ''}
+            <span class="muted small list-tools__count" aria-live="polite"></span>
+        </div>` : ''}
         <div class="list">${rows || '<p class="muted small">Chưa có mục nào.</p>'}</div>
         ${spec.fixed ? '' : `<p><button type="button" class="btn btn--ghost btn--sm" data-op="add" data-template="${esc(JSON.stringify(spec.newItem()))}" ${attrs(path, 'op')}>+ ${esc(spec.addLabel || 'Thêm')}</button></p>`}
     </div>`
@@ -1024,8 +1033,8 @@ function themeField(path, t) {
             <div class="pgroup__list">${list.map(p => presetCard(p, path, t)).join('')}</div>
         </div>`).join('')
     return `<div class="theme-field">
-        <details class="presets"${season && !season.useTheme ? '' : ' open'}>
-            <summary>Bảng màu mẫu theo mùa – bấm để áp dụng (mọi mẫu đều dễ đọc ở nền sáng lẫn tối)</summary>
+        <details class="presets">
+            <summary>Bảng màu mẫu (${THEME_GROUPS.reduce((n, g) => n + g[2].length, 0)} mẫu) – ${(cur => cur ? `đang dùng <strong>${esc(cur[0])}</strong>` : 'đang dùng màu tự chọn')(THEME_GROUPS.flatMap(g => g[2]).find(([, h, a]) => h === t.hue && a === t.accentHue))} · bấm để mở và áp dụng mẫu khác</summary>
             ${presets}
         </details>
         <div class="grid grid--2">
@@ -1316,6 +1325,7 @@ function eventFields(i) {
 }
 
 /* Lễ hội đi theo năm mà chưa có ngày cụ thể (dương hay âm) – site chỉ hiện theo tháng */
+const eventUndatedRaw = x => x.type === 'festival' && !(x.dates && x.dates.every(Boolean)) && !(x.lunar && x.lunarDates && x.lunarDates.every(Boolean))
 const eventUndated = x => x.type === 'festival' && !(x.useDates && x.dates.every(d => String(d || '').trim())) && !(x.lunar && x.lunarDates.every(d => String(d || '').trim()))
 
 function eventsTabs() {
@@ -1327,6 +1337,8 @@ function eventsTabs() {
         { type: 'list', path: ['events', 'events'], label: types[type] || 'Sự kiện', addLabel: 'Thêm sự kiện',
             newItem: () => ({ ...newEvent(), type }),
             filter: item => item.type === type,
+            search: true, searchKey: type,
+            ...(type === 'festival' ? { flag: eventUndated, flagLabel: 'Chỉ hiện lễ hội chưa có ngày' } : {}),
             itemLabel: x => `${eventUndated(x) ? '⚠ chưa có ngày · ' : ''}${x.name[0] || 'Sự kiện mới'} · ${x.whereAll ? 'cả nước' : `${x.where.length} điểm`} · ${x.useDates ? `${x.dates[0]} → ${x.dates[1]}` : `tháng ${x.months.join(', ')}${x.lunar ? ' (âm lịch)' : ''}`}`,
             fields: eventFields },
     ]
@@ -2920,15 +2932,15 @@ async function loadSiteHealth() {
         ])
         const run = runs.workflow_runs && runs.workflow_runs[0]
         const issue = issues[0]
-        if (!run) return '<p class="muted small">Chưa có lần kiểm tra nào – workflow chạy sau lần đẩy lên main tới hoặc 6:41 sáng mai.</p>'
+        if (!run) return '<p class="muted small" data-unset>Chưa có lần kiểm tra nào – workflow chạy sau lần đẩy lên main tới hoặc 6:41 sáng mai.</p>'
         const when = `${ago(run.updated_at)} · <a href="${esc(run.html_url)}" target="_blank" rel="noopener">xem lần chạy ↗</a>`
         if (run.status !== 'completed') return `<div class="health health--run"><span class="spin"></span><div><strong>Đang kiểm tra site…</strong><span class="muted small">Bắt đầu ${when}</span></div></div>`
         if (run.conclusion === 'success') return `<div class="health health--ok"><span class="health__icon" aria-hidden="true">✓</span><div><strong>Site không có lỗi</strong><span class="muted small">Mọi trang, file JS / CSS / ảnh và liên kết nội bộ đều ổn · kiểm tra ${when}</span></div></div>`
         if (run.conclusion === 'cancelled') return `<p class="muted small">Lần kiểm tra gần nhất bị hủy (có lần mới hơn đang chờ) · ${when}</p>`
         return `<div class="health health--bad"><span class="health__icon" aria-hidden="true">!</span><div><strong>Site đang có lỗi</strong><span class="muted small">Kiểm tra ${when}${issue ? ` · <a href="${esc(issue.html_url)}" target="_blank" rel="noopener">chi tiết trong Issue #${issue.number} ↗</a>` : ''}</span></div></div>`
     } catch (err) {
-        if (err.status === 404) return '<p class="muted small">Chưa có workflow kiểm tra site trên main.</p>'
-        if (err.status === 403) return '<p class="muted small">Token chưa có quyền <code>Actions: Read</code> – thêm quyền này để xem tình trạng site.</p>'
+        if (err.status === 404) return '<p class="muted small" data-unset>Chưa có workflow kiểm tra site trên main.</p>'
+        if (err.status === 403) return '<p class="muted small" data-unset>Token chưa có quyền <code>Actions: Read</code> – thêm quyền này để xem tình trạng site.</p>'
         return `<p class="muted small">Không tải được kết quả kiểm tra: ${esc(err.message)}</p>`
     }
 }
@@ -2942,7 +2954,7 @@ async function loadTraffic() {
     try {
         s = JSON.parse(await gh(`/repos/${REPO}/contents/analytics.json?ref=stats`, { raw: true }))
     } catch (err) {
-        if (err.status === 404) return `<p class="muted small">Chưa có số liệu. Bật bằng cách thêm 2 secret <code>CF_API_TOKEN</code> (Cloudflare → My Profile → API Tokens → Create Token, quyền <em>Account › Account Analytics › Read</em>) và <code>CF_ACCOUNT_ID</code> vào
+        if (err.status === 404) return `<p class="muted small" data-unset>Chưa có số liệu. Bật bằng cách thêm 2 secret <code>CF_API_TOKEN</code> (Cloudflare → My Profile → API Tokens → Create Token, quyền <em>Account › Account Analytics › Read</em>) và <code>CF_ACCOUNT_ID</code> vào
             <a href="https://github.com/${REPO}/settings/secrets/actions" target="_blank" rel="noopener">Settings → Secrets → Actions</a>, rồi chạy workflow
             <a href="https://github.com/${REPO}/actions/workflows/thong-ke.yml" target="_blank" rel="noopener">Số liệu người xem</a>.</p>`
         return `<p class="muted small">Không tải được số liệu: ${esc(err.message)}</p>`
@@ -2973,11 +2985,11 @@ async function loadTraffic() {
 const GREEN_METRICS = { badge: 'lần bấm badge bền vững', 'green-filter': 'lần dùng bộ lọc xanh', 'train-switch': 'lần đổi chặng sang tàu' }
 async function loadGreenMetrics() {
     const url = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.metricsEndpoint
-    if (!url) return '<p class="muted small">Chưa bật. Làm theo mục "Đếm lượt dùng tính năng xanh" trong <code>worker/README.md</code> rồi đặt <code>metricsEndpoint</code> trong <code>assets/js/config.js</code>.</p>'
+    if (!url) return '<p class="muted small" data-unset>Chưa bật. Làm theo mục "Đếm lượt dùng tính năng xanh" trong <code>worker/README.md</code> rồi đặt <code>metricsEndpoint</code> trong <code>assets/js/config.js</code>.</p>'
     try {
         const res = await fetch(url, { cache: 'no-store' })
         const body = await res.json()
-        if (!body.enabled) return '<p class="muted small">Worker chưa gắn KV <code>METRICS</code> – xem <code>worker/README.md</code>.</p>'
+        if (!body.enabled) return '<p class="muted small" data-unset>Worker chưa gắn KV <code>METRICS</code> – xem <code>worker/README.md</code>.</p>'
         return Object.entries(body.counts).map(([month, c]) => `
             <h3>Tháng ${esc(month.slice(5))}/${esc(month.slice(0, 4))}</h3>
             <div class="traffic__tiles">${Object.entries(GREEN_METRICS).map(([k, label]) => `<div class="traffic__tile"><strong>${fmtNum(c[k])}</strong><span>${label}</span></div>`).join('')}</div>`).join('')
@@ -3390,6 +3402,8 @@ function renderDashboard() {
     const next = nextSeason()
     const staleTreks = d.treks.treks.filter(t => monthsAgo(t.updated) > 12)
     const attention = health.filter(({ h }) => h.score > 0).sort((a, b) => b.h.score - a.h.score).slice(0, 8)
+    const undated = d.events.events.filter(eventUndatedRaw).length
+    const features = configFeatures(readConfig(state.texts.config))
     renderShell([['Tổng quan']], '<button type="button" class="btn btn--ghost btn--sm" id="reload">↻ Tải lại dữ liệu</button>')
     $('#app').innerHTML = `
         <div class="page-head">
@@ -3401,10 +3415,9 @@ function renderDashboard() {
         ${tokenDaysLeft() !== null && tokenDaysLeft() <= 14 ? tokenNotice() : ''}
         <div class="stats">
             <a class="stat" href="#/dest"><span class="stat__num">${dests.length}</span><span class="stat__label">Điểm đến</span></a>
-            <a class="stat" href="#/dest?f=lang"><span class="stat__num">${sum('missing')}</span><span class="stat__label">Điểm đến thiếu bản dịch ko / zh / ja</span></a>
-            <a class="stat" href="#/dest?f=illus"><span class="stat__num">${sum('illus')}</span><span class="stat__label">Món đang dùng ảnh minh họa</span></a>
-            <a class="stat" href="#/dest?f=stale"><span class="stat__num">${sum('stale')}</span><span class="stat__label">Quán / điểm quá 12 tháng chưa kiểm tra</span></a>
+            <a class="stat" href="#/tours"><span class="stat__num">${d.tours.tours.length}</span><span class="stat__label">Tour & combo</span></a>
             <a class="stat" href="#/treks"><span class="stat__num">${d.treks.treks.length}</span><span class="stat__label">Cung trekking${staleTreks.length ? ` · <span class="text-bad">${staleTreks.length} quá 12 tháng chưa kiểm tra</span>` : ''}</span></a>
+            <a class="stat" href="#/events"><span class="stat__num">${d.events.events.length}</span><span class="stat__label">Lễ hội & sự kiện${undated ? ` · <span class="text-bad">${undated} chưa có ngày</span>` : ''}</span></a>
         </div>
         <div class="cols">
             <section class="card">
@@ -3420,28 +3433,58 @@ function renderDashboard() {
                 <div id="dash-prs">${prListHtml(state.prs)}</div>
             </section>
         </div>
-        ${greenDashboardHtml()}
-        ${configDashboardHtml()}
-        <section class="card traffic">
-            <div class="card__head"><h2>Người xem 30 ngày</h2><span class="muted small" id="traffic-updated"></span></div>
-            <div id="dash-traffic"><p class="muted small"><span class="spin"></span> Đang tải số liệu…</p></div>
-        </section>
-        <section class="card traffic">
-            <div class="card__head"><h2>Tính năng xanh</h2><span class="muted small">số đếm tổng hợp, không theo dõi cá nhân</span></div>
-            <div id="dash-green"><p class="muted small"><span class="spin"></span> Đang tải…</p></div>
-        </section>
-        <section class="card">
-            <div class="card__head"><h2>Tình trạng site</h2><a href="https://github.com/${REPO}/actions/workflows/kiem-tra-site.yml" target="_blank" rel="noopener">Lịch sử ↗</a></div>
-            <div id="dash-health"><p class="muted small"><span class="spin"></span> Đang tải kết quả kiểm tra…</p></div>
-        </section>
         <section class="card">
             <div class="card__head"><h2>Cần chú ý</h2><a href="#/dest?f=attention">Xem tất cả →</a></div>
+            <div class="mini-stats">
+                <a href="#/dest?f=illus"><strong>${sum('illus')}</strong> món đang dùng ảnh minh họa</a>
+                <a href="#/dest?f=stale"><strong>${sum('stale')}</strong> quán / điểm quá 12 tháng chưa kiểm tra</a>
+                <a href="#/dest?f=lang"><strong>${sum('missing')}</strong> điểm đến thiếu bản dịch</a>
+            </div>
             ${attention.length ? `<ul class="attention">${attention.map(({ x, h }) => `<li><a href="#/edit/${x.id}"><img src="${esc(thumbUrl(x.hero))}" alt="" loading="lazy"><span><strong>${esc(x.name)}</strong><span class="chips">${healthChips(h, { ok: false })}</span></span></a></li>`).join('')}</ul>` : '<p class="empty">Mọi điểm đến đều đủ bản dịch và dữ liệu mới.</p>'}
-        </section>`
+        </section>
+        ${greenDashboardHtml()}
+        <details class="card setup" id="dash-setup">
+            <summary class="setup__head"><h2>Thiết lập & theo dõi</h2>
+                <span class="setup__chips">
+                    <span class="chip${features.some(x => x.on) ? ' chip--ok' : ''}">Tính năng ${features.filter(x => x.on).length}/${features.length}</span>
+                    <span class="chip" data-setup-chip="traffic">Người xem: …</span>
+                    <span class="chip" data-setup-chip="green">Tính năng xanh: …</span>
+                    <span class="chip" data-setup-chip="health">Tình trạng site: …</span>
+                </span>
+            </summary>
+            <p class="muted small">Các mục cần dịch vụ ngoài (Cloudflare, Worker…) – tự mở ra khi đã có số liệu.</p>
+            ${configDashboardHtml()}
+            <section class="card traffic">
+                <div class="card__head"><h2>Người xem 30 ngày</h2><span class="muted small" id="traffic-updated"></span></div>
+                <div id="dash-traffic"><p class="muted small"><span class="spin"></span> Đang tải số liệu…</p></div>
+            </section>
+            <section class="card traffic">
+                <div class="card__head"><h2>Tính năng xanh</h2><span class="muted small">số đếm tổng hợp, không theo dõi cá nhân</span></div>
+                <div id="dash-green"><p class="muted small"><span class="spin"></span> Đang tải…</p></div>
+            </section>
+            <section class="card">
+                <div class="card__head"><h2>Tình trạng site</h2><a href="https://github.com/${REPO}/actions/workflows/kiem-tra-site.yml" target="_blank" rel="noopener">Lịch sử ↗</a></div>
+                <div id="dash-health"><p class="muted small"><span class="spin"></span> Đang tải kết quả kiểm tra…</p></div>
+            </section>
+        </details>`
+    /* Mục thiết lập: chip tóm tắt trạng thái; có số liệu thật (hoặc site lỗi) thì mở sẵn */
+    const fill = (box, chip, label) => html => {
+        const el = $(box)
+        if (!el) return
+        el.innerHTML = html
+        const unset = html.includes('data-unset')
+        const bad = html.includes('health--bad')
+        const c = document.querySelector(`[data-setup-chip="${chip}"]`)
+        if (c) {
+            c.textContent = `${label}: ${bad ? 'đang có lỗi' : unset ? 'chưa bật' : 'có số liệu'}`
+            c.className = `chip${bad ? ' chip--bad' : unset ? '' : ' chip--ok'}`
+        }
+        if (!unset) $('#dash-setup').open = true
+    }
     refreshPrs('dash-prs')
-    loadSiteHealth().then(html => { const box = $('#dash-health'); if (box) box.innerHTML = html })
-    loadTraffic().then(html => { const box = $('#dash-traffic'); if (box) box.innerHTML = html })
-    loadGreenMetrics().then(html => { const box = $('#dash-green'); if (box) box.innerHTML = html })
+    loadSiteHealth().then(fill('#dash-health', 'health', 'Tình trạng site'))
+    loadTraffic().then(fill('#dash-traffic', 'traffic', 'Người xem'))
+    loadGreenMetrics().then(fill('#dash-green', 'green', 'Tính năng xanh'))
     loadPhotos().then(renderShellCount).catch(() => {})
 }
 
@@ -3612,6 +3655,8 @@ function renderEditor() {
     const mode = MODES[state.mode]
     const allTabs = currentTabs()
     if (!allTabs[state.tab]) state.tab = Object.keys(allTabs)[0]
+    /* Nhiều mục (tour, cung trekking, bài cẩm nang): danh sách dọc bên trái có ô tìm thay cho hàng tab dài */
+    const many = Object.keys(allTabs).length > 8
     state.errors = computeErrors()
     const by = errorsByTab(state.errors)
     const tabs = Object.entries(allTabs).map(([key, t]) => {
@@ -3634,16 +3679,66 @@ function renderEditor() {
             <p class="muted">${mode ? mode.desc : state.isNew ? 'Điền đủ các tab – số đỏ trên tab là mục còn thiếu.' : `${esc(b.dest.id)} · ${esc(b.dest.province)}`}</p></div>
         </div>
         ${draft}
-        <div class="tabs" role="tablist">${tabs}</div>
+        ${many ? '<div class="editor-split"><div class="tabs-side">' + `<input type="search" class="tabs-search" placeholder="Tìm trong ${Object.keys(allTabs).length} mục…" aria-label="Tìm mục" value="${esc(state.tabQuery || '')}">` : ''}
+        <div class="tabs${many ? ' tabs--list' : ''}" role="tablist">${tabs}</div>
+        ${many ? '<p class="tabs-empty muted small" hidden>Không có mục nào khớp.</p></div><div class="editor-main">' : ''}
         ${tabErrors}
         ${others.length ? `<p class="muted small">Còn lỗi ở: ${others.map(t => `<button type="button" class="link" data-tab="${t}">${esc(allTabs[t].label)} (${by[t].length})</button>`).join(', ')}</p>` : ''}
         <div class="card" id="tab-body">${allTabs[state.tab].fields().map(field).join('')}</div>
+        ${many ? '</div></div>' : ''}
         ${mode ? mode.datalist() : iconDatalist()}
         <div class="savebar">
             <span class="savebar__status" id="save-status">${saveStatusHtml()}</span>
             <span class="muted small savebar__hint">Ctrl + S</span>
             <button type="button" class="btn" id="save">Xem lại & tạo Pull Request</button>
         </div>`
+    applyTabQuery()
+    applyQuickFilters()
+}
+
+/* Ô tìm trong danh sách mục / ô tích dài: so chữ không dấu, không phân biệt hoa thường */
+function applyQuickFilters() {
+    const quick = state.quick || (state.quick = {})
+    document.querySelectorAll('.checks-filter').forEach(input => {
+        const key = input.dataset.filterFor
+        const q = fold(quick[key]).trim()
+        input.value = quick[key] || ''
+        const box = document.querySelector(`.checks[data-filter-key="${CSS.escape(key)}"]`)
+        if (!box) return
+        box.querySelectorAll('label').forEach(l => { l.hidden = !!q && !l.querySelector('input').checked && !fold(l.textContent).includes(q) })
+        input.nextElementSibling.textContent = `Đã chọn ${box.querySelectorAll('input:checked').length}`
+    })
+    document.querySelectorAll('.list-tools').forEach(tools => {
+        const key = tools.dataset.listTools
+        const f = quick[key] || {}
+        const search = tools.querySelector('.list-search')
+        const flag = tools.querySelector('.list-flag')
+        search.value = f.q || ''
+        if (flag) flag.checked = !!f.flag
+        const q = fold(f.q).trim()
+        const items = [...tools.nextElementSibling.querySelectorAll(':scope > .list__item')]
+        let shown = 0
+        items.forEach(it => {
+            const ok = (!q || fold(it.querySelector('.list__label').textContent).includes(q)) && (!f.flag || it.hasAttribute('data-flag'))
+            it.hidden = !ok
+            if (ok) shown++
+        })
+        tools.querySelector('.list-tools__count').textContent = q || f.flag ? `${shown} / ${items.length} mục` : ''
+    })
+}
+
+function applyTabQuery() {
+    const box = document.querySelector('.tabs--list')
+    if (!box) return
+    const q = fold(state.tabQuery).trim()
+    let shown = 0
+    box.querySelectorAll('[role=tab]').forEach(b => {
+        const ok = !q || fold(b.textContent).includes(q) || b.getAttribute('aria-selected') === 'true'
+        b.hidden = !ok
+        if (ok) shown++
+    })
+    const empty = document.querySelector('.tabs-empty')
+    if (empty) empty.hidden = shown > 0
 }
 
 function renderDone(pr) {
@@ -3732,6 +3827,91 @@ function closeModal() {
     document.body.classList.remove('no-scroll')
 }
 
+/* Tóm tắt thay đổi dễ đọc (cho người không đọc JSON): so từng giá trị, gọi mục theo tên, trường theo nhãn tiếng Việt */
+const FILE_LABELS = {
+    'data/destinations.json': 'Điểm đến', 'data/itineraries.json': 'Lịch trình', 'data/places.json': 'Quán & lưu trú', 'data/sights.json': 'Điểm tham quan',
+    'data/i18n/en.json': 'Bản dịch tiếng Anh', 'data/i18n/ko.json': 'Bản dịch tiếng Hàn', 'data/i18n/zh.json': 'Bản dịch tiếng Trung', 'data/i18n/ja.json': 'Bản dịch tiếng Nhật',
+    'data/site.json': 'Giao diện & mùa', 'data/events.json': 'Lễ hội & sự kiện', 'data/treks.json': 'Trekking', 'data/guides.json': 'Cẩm nang',
+    'data/tours.json': 'Tour & combo', 'data/trust.json': 'Trang tin cậy', 'assets/js/config.js': 'Cấu hình tính năng',
+}
+const KEY_LABELS = {
+    name: 'Tên', province: 'Tỉnh / thành', region: 'Vùng miền', categories: 'Loại hình', rating: 'Đánh giá', lat: 'Vĩ độ', lng: 'Kinh độ',
+    bestMonths: 'Tháng đẹp', tagline: 'Câu giới thiệu', description: 'Mô tả', highlights: 'Điểm nổi bật', bestTime: 'Thời điểm đẹp', duration: 'Số ngày nên đi',
+    hero: 'Ảnh bìa', images: 'Ảnh', image: 'Ảnh', price: 'Giá', prices: 'Giá', checked: 'Tháng kiểm tra', updated: 'Cập nhật', title: 'Tiêu đề', text: 'Nội dung',
+    desc: 'Mô tả', tip: 'Lời khuyên', short: 'Nhãn ngắn', months: 'Các tháng', dates: 'Ngày', where: 'Nơi diễn ra', type: 'Loại', days: 'Số ngày', plan: 'Lịch trình',
+    costs: 'Chi phí', safety: 'An toàn', level: 'Độ khó', summit: 'Độ cao', distanceKm: 'Quãng đường', guide: 'Người dẫn đường', start: 'Xuất phát', end: 'Kết thúc',
+    notice: 'Thông báo', near: 'Điểm đến gần', style: 'Phong cách', summary: 'Tóm tắt', stops: 'Điểm dừng', sights: 'Điểm tham quan', seasons: 'Mùa', theme: 'Màu',
+    enabled: 'Bật', from: 'Từ ngày', to: 'Đến ngày', slogan: 'Slogan', subtitle: 'Dòng phụ', banner: 'Dải thông báo', featured: 'Nổi bật', featuredTours: 'Tour nổi bật',
+    food: 'Ẩm thực', foods: 'Món ăn', stays: 'Lưu trú', restaurants: 'Quán ăn', address: 'Địa chỉ', area: 'Khu vực', note: 'Ghi chú', link: 'Liên kết', url: 'Liên kết',
+    hours: 'Giờ mở cửa', ticket: 'Vé', partners: 'Đối tác', certifications: 'Chứng nhận', body: 'Nội dung', sections: 'Các mục', ui: 'Chữ giao diện',
+}
+const itemName = x => {
+    if (!x || typeof x !== 'object') return ''
+    const n = x.name ?? x.title ?? x.label
+    const v = Array.isArray(n) ? n[0] : n && typeof n === 'object' ? n.vi || Object.values(n)[0] : n
+    return String(v || x.id || '').trim()
+}
+const showVal = v => {
+    if (v === undefined || v === null || v === '') return '(trống)'
+    if (Array.isArray(v)) return v.every(x => x === null || typeof x !== 'object') ? (v.length ? v.join(', ') : '(trống)') : `${v.length} mục`
+    if (typeof v === 'object') return itemName(v) || '{…}'
+    if (typeof v === 'boolean') return v ? 'có' : 'không'
+    return String(v)
+}
+const cut = (t, n = 90) => (t.length > n ? `${t.slice(0, n - 1)}…` : t)
+function changeSummary(oldText, newText) {
+    let a, b
+    try { a = oldText ? JSON.parse(oldText) : {}; b = JSON.parse(newText) } catch { return null }
+    const out = []
+    const same = (x, y) => JSON.stringify(x) === JSON.stringify(y)
+    const label = k => (typeof k === 'number' ? `#${k + 1}` : KEY_LABELS[k] || k)
+    const walk = (x, y, where) => {
+        if (same(x, y)) return
+        /* Danh sách mục có mã (id): ghép theo mã – thêm / xóa / sửa từng mục */
+        if (Array.isArray(x) && Array.isArray(y) && [...x, ...y].length && [...x, ...y].every(v => v && typeof v === 'object' && 'id' in v)) {
+            const ids = new Map(x.map(v => [v.id, v]))
+            const newIds = new Set(y.map(v => v.id))
+            y.forEach(v => { if (!ids.has(v.id)) out.push({ kind: 'add', where, what: itemName(v) || v.id }) })
+            x.forEach(v => { if (!newIds.has(v.id)) out.push({ kind: 'del', where, what: itemName(v) || v.id }) })
+            y.forEach(v => { if (ids.has(v.id)) walk(ids.get(v.id), v, [...where, itemName(v) || v.id]) })
+            if (x.filter(v => newIds.has(v.id)).map(v => v.id).join() !== y.filter(v => ids.has(v.id)).map(v => v.id).join()) out.push({ kind: 'order', where })
+            return
+        }
+        const plain = v => v && typeof v === 'object' && !Array.isArray(v)
+        if (plain(x) && plain(y)) {
+            /* Gốc file: bỏ tên danh sách (vd. "destinations") – tên mục đã đủ rõ */
+            new Set([...Object.keys(x), ...Object.keys(y)]).forEach(k => walk(x[k], y[k], [...where, !where.length && Array.isArray(y[k] ?? x[k]) && k !== 'seasons' ? '' : label(k)]))
+            return
+        }
+        if (Array.isArray(x) && Array.isArray(y) && x.length === y.length && x.some(v => v && typeof v === 'object')) {
+            x.forEach((v, i) => walk(v, y[i], [...where, itemName(y[i]) || label(i)]))
+            return
+        }
+        /* Cặp ngôn ngữ [vi, en]: gọi rõ bản nào đổi */
+        if (Array.isArray(x) && Array.isArray(y) && x.length === 2 && y.length === 2 && [...x, ...y].every(v => typeof v === 'string')) {
+            ['Tiếng Việt', 'English'].forEach((l, i) => { if (x[i] !== y[i]) out.push({ kind: 'set', where: [...where, l], from: showVal(x[i]), to: showVal(y[i]) }) })
+            return
+        }
+        out.push({ kind: x === undefined ? 'new' : y === undefined ? 'unset' : 'set', where, from: showVal(x), to: showVal(y) })
+    }
+    walk(a, b, [])
+    return out
+}
+function changeSummaryHtml(file, oldText, newText) {
+    const list = changeSummary(oldText, newText)
+    if (!list || !list.length) return ''
+    const MAX = 30
+    const where = w => esc(w.filter(Boolean).join(' › ')) || 'Chung'
+    list.forEach(c => { c.where = c.where.filter(Boolean) })
+    const row = c => `<li class="changes__item changes__item--${c.kind}">${
+        c.kind === 'add' ? `<strong>＋ Thêm</strong> ${esc(c.what)}${c.where.length ? ` <span class="muted">vào ${where(c.where)}</span>` : ''}`
+        : c.kind === 'del' ? `<strong>− Xóa</strong> ${esc(c.what)}${c.where.length ? ` <span class="muted">khỏi ${where(c.where)}</span>` : ''}`
+        : c.kind === 'order' ? `<strong>⇅ Đổi thứ tự</strong> ${where(c.where)}`
+        : `<span class="changes__where">${where(c.where)}</span> <span class="changes__from">${esc(cut(c.from))}</span> → <span class="changes__to">${esc(cut(c.to))}</span>`}</li>`
+    return `<div class="changes"><h3>${esc(FILE_LABELS[file] || file)} <span class="muted small">· ${list.length} thay đổi</span></h3>
+        <ul>${list.slice(0, MAX).map(row).join('')}${list.length > MAX ? `<li class="muted small">… và ${list.length - MAX} thay đổi khác – xem chi tiết kỹ thuật bên dưới.</li>` : ''}</ul></div>`
+}
+
 function openReview() {
     if (!state.bundle) return
     state.showErrors = true
@@ -3759,9 +3939,11 @@ function openReview() {
     openModal(`
         <div class="modal__head"><h2 id="modal-title">Xem lại thay đổi</h2><button type="button" class="icon-btn" data-modal-close aria-label="Đóng">✕</button></div>
         <p class="muted">${files.length} file · <span class="text-ok">+${total[0]}</span> <span class="text-bad">−${total[1]}</span> dòng. Pull Request sẽ được build và kiểm tra tự động trước khi đăng.</p>
+        ${(summary => summary ? `<div class="changes-box">${summary}</div>` : '')(diffs.filter(x => x.f.endsWith('.json')).map(x => changeSummaryHtml(x.f, texts[x.f], changed[x.f])).join(''))}
+        <details class="diffs-raw"${diffs.some(x => x.f.endsWith('.json')) ? '' : ' open'}><summary>Chi tiết kỹ thuật (từng dòng JSON)</summary>
         <div class="diffs">${diffs.map(x => `<details open class="diff">
             <summary><code>${esc(x.f)}</code><span><span class="text-ok">+${x.added}</span> <span class="text-bad">−${x.removed}</span></span></summary>
-            <pre>${x.lines.slice(0, MAX).map(([t, l]) => `<span class="diff__l diff__l--${t === '+' ? 'add' : t === '-' ? 'del' : t === '…' ? 'gap' : 'ctx'}">${t === '…' ? `⋯ ${esc(l)}` : `${t} ${esc(l)}`}</span>`).join('')}${x.lines.length > MAX ? `<span class="diff__l diff__l--gap">⋯ còn ${x.lines.length - MAX} dòng – xem đầy đủ trên GitHub sau khi tạo PR</span>` : ''}</pre></details>`).join('')}</div>
+            <pre>${x.lines.slice(0, MAX).map(([t, l]) => `<span class="diff__l diff__l--${t === '+' ? 'add' : t === '-' ? 'del' : t === '…' ? 'gap' : 'ctx'}">${t === '…' ? `⋯ ${esc(l)}` : `${t} ${esc(l)}`}</span>`).join('')}${x.lines.length > MAX ? `<span class="diff__l diff__l--gap">⋯ còn ${x.lines.length - MAX} dòng – xem đầy đủ trên GitHub sau khi tạo PR</span>` : ''}</pre></details>`).join('')}</div></details>
         <div class="field"><label for="save-note">Ghi chú cho người duyệt (tùy chọn)</label><textarea id="save-note" rows="2" placeholder="vd. Cập nhật giá vé theo bảng giá mới tháng 10"></textarea></div>
         <label class="checks auto-publish"><input type="checkbox" id="save-auto"${autoPublishPref() ? ' checked' : ''}> <span><strong>Tự đăng lên site khi kiểm tra xong</strong><br><span class="muted small">Build và test xanh → tự gộp vào main, không cần quay lại bấm Đăng. Lỗi thì PR giữ nguyên và hiện lý do.</span></span></label>
         <div class="modal__foot"><button type="button" class="btn btn--ghost" data-modal-close>Quay lại sửa</button><button type="button" class="btn" id="confirm-save">Tạo Pull Request</button></div>`)
@@ -4009,7 +4191,7 @@ function openSitePreview() {
 
 /*---------- Điều hướng ----------*/
 function openEditor(mode, id, isNew) {
-    Object.assign(state, { mode, id, isNew, dirty: false, errors: [], showErrors: false, open: new Map(), draftSavedAt: null })
+    Object.assign(state, { mode, id, isNew, dirty: false, errors: [], showErrors: false, open: new Map(), draftSavedAt: null, tabQuery: '', quick: {} })
     state.tab = MODES[mode] ? MODES[mode].firstTab : 'info'
     state.bundle = MODES[mode] ? MODES[mode].open() : isNew ? newBundle() : loadBundle(id)
     const draft = state.bundle && readDraft()
@@ -4058,6 +4240,22 @@ function rerenderTab() {
     renderEditor()
     window.scrollTo(0, y)
 }
+
+/* Ô tìm / lọc nhanh: chỉ ẩn hiện, không đổi dữ liệu */
+document.addEventListener('input', e => {
+    const el = e.target
+    if (!el.classList) return
+    if (el.closest && el.closest('.checks[data-filter-key]')) { setTimeout(applyQuickFilters); return }
+    if (el.classList.contains('tabs-search')) { state.tabQuery = el.value; applyTabQuery() }
+    else if (el.classList.contains('checks-filter')) { (state.quick ||= {})[el.dataset.filterFor] = el.value; applyQuickFilters() }
+    else if (el.classList.contains('list-search') || el.classList.contains('list-flag')) {
+        const tools = el.closest('.list-tools')
+        const key = tools.dataset.listTools
+        const quick = state.quick ||= {}
+        quick[key] = { q: tools.querySelector('.list-search').value, flag: !!tools.querySelector('.list-flag')?.checked }
+        applyQuickFilters()
+    }
+})
 
 document.addEventListener('input', e => {
     const el = e.target
@@ -4145,7 +4343,7 @@ document.addEventListener('click', async e => {
         if (next) document.documentElement.setAttribute('data-theme', next)
         else document.documentElement.removeAttribute('data-theme')
         try { next ? localStorage.setItem('vt-admin-theme', next) : localStorage.removeItem('vt-admin-theme') } catch { /* bỏ qua */ }
-        toast(next === 'dark' ? 'Giao diện tối' : next === 'light' ? 'Giao diện sáng' : 'Giao diện theo hệ thống', 1500)
+        themeLabel()
         return
     }
     if (t.closest('#reload')) {
@@ -4397,6 +4595,14 @@ window.addEventListener('beforeunload', () => {
         try { localStorage.setItem(draftKey(), JSON.stringify({ bundle: state.bundle, savedAt: Date.now(), baseSha: state.baseSha })) } catch { /* bỏ qua */ }
     }
 })
+
+/* Nút nền sáng / tối ở chân thanh bên: ghi rõ đang ở chế độ nào */
+function themeLabel() {
+    const cur = document.documentElement.getAttribute('data-theme')
+    const btn = $('#theme-toggle')
+    if (btn) btn.textContent = `Nền: ${cur === 'dark' ? 'tối' : cur === 'light' ? 'sáng' : 'tự động'}`
+}
+themeLabel()
 
 /* Khởi động: token đã lưu (nếu có) */
 try { state.token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) } catch { state.token = null }
