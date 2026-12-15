@@ -164,8 +164,10 @@ input {
   outline: none;
 }
 
+/* clip (không phải hidden): cắt tràn ngang mà không biến <main> thành vùng cuộn riêng – nhờ vậy các thanh sticky bám được */
 .main {
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /*=============== REUSABLE CSS CLASSES ===============*/

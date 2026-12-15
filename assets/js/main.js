@@ -35,12 +35,18 @@ navLink.forEach(n => n.addEventListener('click', linkAction))
 const header = document.getElementById('header')
 const scrollUpBtn = document.getElementById('scroll-up')
 let scrollTicking = false
+/* Điện thoại: nút lên đầu chỉ hiện khi đang cuộn ngược lên (lúc đọc xuống thì ẩn, khỏi đè lên chữ / nút trong thẻ) */
+const phoneScreen = matchMedia('(max-width: 767px)')
+let lastY = window.scrollY
+let upFrom = lastY
 
 function onScroll() {
     scrollTicking = false
     const y = window.scrollY
     header?.classList.toggle('scroll-header', y >= 100)
-    scrollUpBtn?.classList.toggle('show-scroll', y >= 200)
+    if (y > lastY) upFrom = y
+    lastY = y
+    scrollUpBtn?.classList.toggle('show-scroll', phoneScreen.matches ? y >= 600 && upFrom - y > 60 : y >= 200)
     if (sectionLinks.length) scrollActive(y)
 }
 window.addEventListener('scroll', () => {

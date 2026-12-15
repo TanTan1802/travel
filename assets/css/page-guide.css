@@ -697,6 +697,74 @@ span.trek-level {
   font-weight: var(--font-semi-bold);
 }
 
+/*
+ * Điện thoại: bỏ bảng cuộn ngang (chỉ thấy được một điểm đến) – mỗi tiêu chí thành một khối, tên tiêu chí làm tiêu đề,
+ * 2 – 3 điểm đến đứng cạnh nhau bên dưới để so được ngay.
+ */
+@media screen and (max-width: 640px) {
+  .compare-scroll {
+    overflow: visible;
+  }
+
+  .compare-table,
+  .compare-table thead,
+  .compare-table tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .compare-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--input-color);
+  }
+
+  .compare-table th,
+  .compare-table td {
+    border-bottom: 0;
+  }
+
+  .compare-table tbody th {
+    position: static;
+    flex: 1 1 100%;
+    width: auto;
+    padding: .7rem .5rem .15rem;
+    background: none;
+    font-size: var(--smaller-font-size);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-color-light);
+  }
+
+  .compare-table tbody th:empty,
+  .compare-table thead th:first-child {
+    display: none;
+  }
+
+  .compare-table td,
+  .compare-table thead th {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: .35rem .5rem .7rem;
+    overflow-wrap: anywhere;
+  }
+
+  .compare-table thead tr {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    background-color: var(--body-color);
+  }
+
+  .compare-head {
+    font-size: var(--small-font-size);
+  }
+
+  .compare-months {
+    grid-template-columns: repeat(4, minmax(0, 1.5rem));
+  }
+}
+
 .trek-filter {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1081,6 +1149,14 @@ body.dark-theme .month-nav__prevnext a {
   .festival-nav .chip {
     flex: none;
   }
+
+  /* Nhãn "Vẫn đang diễn ra" đủ lớn để bấm bằng ngón tay */
+  .festival .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: .3rem .75rem;
+  }
 }
 
 /*=============== LỊCH LỄ HỘI: GIAO DIỆN THẺ & KHỐI ĐANG DIỄN RA ===============*/
@@ -1294,6 +1370,17 @@ body.dark-theme .event--weather { --type-color: hsl(210, 75%, 72%); --type-bg: h
   border-radius: 50%;
   background-color: var(--accent-color);
   vertical-align: .15em;
+}
+
+/* Tháng đang xem khi cuộn (guide.js) */
+.festival-nav .chip--current {
+  background-color: var(--first-color);
+  border-color: var(--first-color);
+  color: var(--white-color);
+}
+
+.festival-nav .chip--current::after {
+  background-color: var(--white-color);
 }
 
 /* Tiêu đề tháng */

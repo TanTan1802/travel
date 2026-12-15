@@ -836,7 +836,8 @@
     "Bỏ lọc: {label}": "移除筛选：{label}",
     "Yêu thích": "收藏",
     "Gần tôi": "我附近",
-    "Xóa bộ lọc": "清除筛选"
+    "Xóa bộ lọc": "清除筛选",
+    "Xem cả ngày (thêm {n} mốc)": "查看全天行程（还有 {n} 站）"
   },
   "html": {
     "Vùng miền": "地区",
