@@ -137,68 +137,81 @@ function trekHubTitle() {
     return t('Trekking Việt Nam: cung đường, độ khó, lịch trình chi tiết')
 }
 
+/* Thước đo độ khó: 4 vạch, tô theo mức (dễ = 1 … rất khó = 4) */
+const trekMeter = level => `<span class="trek-meter trek-level--${level}" aria-hidden="true">${TREK_ORDER.map((_, i) => `<span${i <= TREK_ORDER.indexOf(level) ? ' class="on"' : ''}></span>`).join('')}</span>`
+
 function trekHubPage() {
     const treks = trekList()
-    const list = items => `<ul class="guide-section__list">${items.map(x => `<li>${pickLang(x)}</li>`).join('')}</ul>`
+    const levels = TREK_ORDER.filter(l => treks.some(x => x.level === l))
+    const days = treks.map(x => x.days)
+    const top = Math.max(...treks.map(x => x.summit || 0))
+    const guided = treks.filter(x => x.guide === 'required').length
+    const checks = (items, icon) => `<ul class="trek-checks">${items.map(x => `<li><i class="${icon}" aria-hidden="true"></i> <span>${pickLang(x)}</span></li>`).join('')}</ul>`
     return `
         <section class="planner-hero guide-hero">
             <div class="container">
-                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()]])}
+                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()], [t('Trekking'), trekHubUrl()]])}
                 <span class="guide-hero__icon"><i class="ri-footprint-line"></i></span>
-                <h1 class="planner-hero__title">${trekHubTitle()}</h1>
+                <h1 class="planner-hero__title">${t('Trekking Việt Nam')}</h1>
                 <p class="planner-hero__text">${t('{count} cung trekking từ dễ đến rất khó, mỗi cung có quãng đường, độ cao, mùa đẹp, lịch trình từng ngày, chi phí và quy định cần biết.', { count: treks.length })}</p>
+                <ul class="hero-stats">
+                    <li><i class="ri-footprint-line" aria-hidden="true"></i> <b>${treks.length}</b> ${t('cung')}</li>
+                    <li><i class="ri-time-line" aria-hidden="true"></i> <b>${Math.min(...days)} – ${Math.max(...days)}</b> ${t('ngày')}</li>
+                    ${top ? `<li><i class="ri-arrow-up-line" aria-hidden="true"></i> ${t('đỉnh cao nhất')} <b>${top.toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US')} m</b></li>` : ''}
+                    ${guided ? `<li><i class="ri-user-follow-line" aria-hidden="true"></i> <b>${guided}</b> ${t('cung bắt buộc người dẫn đường')}</li>` : ''}
+                </ul>
             </div>
         </section>
 
-        <div class="guide container">
-            <aside class="guide__toc">
-                <strong>${t('Nội dung')}</strong>
-                <ol>
-                    <li><a href="#do-kho">${t('Thang độ khó')}</a></li>
-                    <li><a href="#tim-cung">${t('Tìm cung phù hợp')}</a></li>
-                    ${TREK_ORDER.filter(l => treks.some(x => x.level === l)).map(l => `<li><a href="#${l}">${pickLang(TREK_LEVELS[l].label)}</a></li>`).join('')}
-                    <li><a href="#do-mang-theo">${t('Đồ cần mang theo')}</a></li>
-                    <li><a href="#an-toan">${t('Nguyên tắc an toàn')}</a></li>
-                    <li><a href="#don-vi-to-chuc">${t('Chọn đơn vị tổ chức')}</a></li>
-                </ol>
-            </aside>
-            <article class="guide__body">
-                <section class="guide-section" id="do-kho">
-                    <h2 class="guide-section__title">${t('Thang độ khó')}</h2>
-                    <div class="trek-levels">
-                        ${TREK_ORDER.map(l => `
-                            <a href="#${l}" class="trek-levels__item trek-level--${l}">
-                                <strong><i class="${TREK_LEVELS[l].icon}"></i> ${pickLang(TREK_LEVELS[l].label)}</strong>
-                                <span>${pickLang(TREK_LEVELS[l].desc)}</span>
-                            </a>
-                        `).join('')}
-                    </div>
-                </section>
-                <section class="guide-section" id="tim-cung">
-                    <h2 class="guide-section__title">${t('Tìm cung phù hợp')}</h2>
-                    ${trekFilterHtml(treks)}
-                </section>
-                ${TREK_ORDER.filter(l => treks.some(x => x.level === l)).map(l => `
-                    <section class="guide-section" id="${l}" data-trek-group>
-                        <h2 class="guide-section__title"><i class="${TREK_LEVELS[l].icon}"></i> ${pickLang(TREK_LEVELS[l].label)}</h2>
-                        <div class="dest__grid trek-grid">${treks.filter(x => x.level === l).map(trekCard).join('')}</div>
+        <div class="pkg-hub container">
+            <section id="do-kho">
+                <h2 class="pkg-hub__title">${t('Chọn độ khó')}</h2>
+                <div class="trek-picks" role="group" aria-label="${t('Độ khó')}">
+                    ${levels.map(l => `
+                        <button type="button" class="trek-pick trek-pick--${l}" data-level-pick="${l}" aria-pressed="false">
+                            <span class="trek-pick__head">
+                                <strong><i class="${TREK_LEVELS[l].icon}" aria-hidden="true"></i> ${pickLang(TREK_LEVELS[l].label)}</strong>
+                                ${trekMeter(l)}
+                            </span>
+                            <span class="trek-pick__count"><b>${treks.filter(x => x.level === l).length}</b> ${t('cung')}</span>
+                            <span class="trek-pick__desc">${pickLang(TREK_LEVELS[l].desc)}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            </section>
+            <section id="tim-cung">
+                <h2 class="pkg-hub__title">${t('Tìm cung phù hợp')}</h2>
+                <div class="pkg-hub__filter">${trekFilterHtml(treks)}</div>
+                ${levels.map(l => `
+                    <section class="trek-group" id="${l}" data-trek-group>
+                        <h3 class="trek-group__title"><span class="trek-level trek-level--${l}"><i class="${TREK_LEVELS[l].icon}"></i> ${pickLang(TREK_LEVELS[l].label)}</span> ${trekMeter(l)}</h3>
+                        <div class="dest__grid trek-grid pkg-grid">${treks.filter(x => x.level === l).map(trekCard).join('')}</div>
                     </section>
                 `).join('')}
-                <section class="guide-section" id="do-mang-theo">
-                    <h2 class="guide-section__title">${t('Đồ cần mang theo')}</h2>
-                    <p>${t('Danh sách theo mức độ – mức khó hơn mang thêm đồ của mức trước.')}</p>
-                    ${TREK_ORDER.map(l => `<h3 class="trek-subtitle">${pickLang(TREK_LEVELS[l].label)}</h3>${list(TREK_GEAR[l])}`).join('')}
+            </section>
+            <section id="do-mang-theo">
+                <h2 class="pkg-hub__title">${t('Đồ cần mang theo')}</h2>
+                <p class="trek-hub__lead">${t('Danh sách theo mức độ – mức khó hơn mang thêm đồ của mức trước.')}</p>
+                <div class="trek-gear-cols">
+                    ${TREK_ORDER.map(l => `
+                        <div class="trek-gear-col">
+                            <h3 class="trek-gear-col__title"><span class="trek-level trek-level--${l}"><i class="${TREK_LEVELS[l].icon}"></i> ${pickLang(TREK_LEVELS[l].label)}</span></h3>
+                            ${checks(TREK_GEAR[l], 'ri-check-line')}
+                        </div>
+                    `).join('')}
+                </div>
+            </section>
+            <div class="trek-rules">
+                <section class="trek-rules__box" id="an-toan">
+                    <h2 class="trek-rules__title"><span class="pkg-hub__notes-icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span> ${t('Nguyên tắc an toàn')}</h2>
+                    ${checks(TREK_RULES, 'ri-checkbox-circle-line')}
                 </section>
-                <section class="guide-section" id="an-toan">
-                    <h2 class="guide-section__title">${t('Nguyên tắc an toàn')}</h2>
-                    ${list(TREK_RULES)}
+                <section class="trek-rules__box" id="don-vi-to-chuc">
+                    <h2 class="trek-rules__title"><span class="pkg-hub__notes-icon"><i class="ri-group-line" aria-hidden="true"></i></span> ${t('Chọn đơn vị tổ chức')}</h2>
+                    ${checks(TREK_OPERATOR, 'ri-checkbox-circle-line')}
                 </section>
-                <section class="guide-section" id="don-vi-to-chuc">
-                    <h2 class="guide-section__title">${t('Chọn đơn vị tổ chức')}</h2>
-                    ${list(TREK_OPERATOR)}
-                    <p class="budget__note">${t('Quãng đường, chi phí và quy định là thông tin tham khảo tổng hợp từ nhiều nguồn và có thể thay đổi – hãy hỏi lại ban quản lý rừng hoặc đơn vị tổ chức trước khi đi.')}</p>
-                </section>
-            </article>
+            </div>
+            <p class="budget__note">${t('Quãng đường, chi phí và quy định là thông tin tham khảo tổng hợp từ nhiều nguồn và có thể thay đổi – hãy hỏi lại ban quản lý rừng hoặc đơn vị tổ chức trước khi đi.')}</p>
         </div>
     `
 }
@@ -239,7 +252,7 @@ function trekStats(tr) {
         ['ri-user-follow-line', t('Người dẫn đường'), tr.guide === 'required' ? t('Bắt buộc') : t('Nên thuê')],
         ['ri-flag-line', t('Xuất phát'), pickLang(tr.start)],
     ]
-    return `<dl class="trek-stats">${stats.map(([icon, label, value]) => `<div><dt><i class="${icon}"></i> ${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
+    return `<dl class="trek-stats trek-stats--grid">${stats.map(([icon, label, value]) => `<div><dt><i class="${icon}"></i> ${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
 }
 
 /* Dải 12 tháng: tháng đẹp tô đậm, có liên kết sang trang tháng */
@@ -272,15 +285,31 @@ function trekPage(tr) {
                 ${breadcrumbHtml([[t('Trang chủ'), homeUrl()], [t('Trekking'), trekHubUrl()]])}
                 <span class="guide-hero__icon"><i class="${trekLevel(tr).icon}"></i></span>
                 <h1 class="planner-hero__title">${t('Trekking {name}', { name: pickLang(tr.name) })}</h1>
-                <p class="planner-hero__text">${pickLang(tr.province)} · ${pickLang(trekLevel(tr).label)} · ${daysText(tr)} · ${kmText(tr)}${tr.summit ? ` · ${summitText(tr)}` : ''}</p>
+                <p class="planner-hero__text"><i class="ri-map-pin-2-line" aria-hidden="true"></i> ${pickLang(tr.province)}</p>
+                <ul class="hero-stats">
+                    <li><i class="${trekLevel(tr).icon}" aria-hidden="true"></i> <b>${pickLang(trekLevel(tr).label)}</b></li>
+                    <li><i class="ri-time-line" aria-hidden="true"></i> <b>${daysText(tr)}</b></li>
+                    <li><i class="ri-route-line" aria-hidden="true"></i> <b>${kmText(tr)}</b></li>
+                    ${tr.summit ? `<li><i class="ri-arrow-up-line" aria-hidden="true"></i> <b>${summitText(tr)}</b></li>` : ''}
+                </ul>
                 <p class="guide-hero__updated">${t('Cập nhật: tháng {date}', { date: `${tr.updated.slice(5)}/${tr.updated.slice(0, 4)}` })}</p>
             </div>
         </section>
 
         <div class="guide container">
-            <aside class="guide__toc">
-                <strong>${t('Nội dung')}</strong>
-                <ol>${sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol>
+            <aside class="guide__toc pkg-aside">
+                <div class="pkg-side trek-side">
+                    <span class="pkg-side__label">${t('Độ khó')}</span>
+                    <strong class="trek-side__level"><span class="trek-level trek-level--${tr.level}"><i class="${trekLevel(tr).icon}"></i> ${pickLang(trekLevel(tr).label)}</span> ${trekMeter(tr.level)}</strong>
+                    <span class="pkg-side__meta">${daysText(tr)} · ${kmText(tr)}${tr.summit ? ` · ${summitText(tr)}` : ''}</span>
+                    <span class="pkg-side__meta"><i class="ri-user-follow-line" aria-hidden="true"></i> ${t('Người dẫn đường')}: ${tr.guide === 'required' ? t('Bắt buộc') : t('Nên thuê')}</span>
+                    <a href="#do-mang-theo" class="button button--flex pkg-side__cta"><i class="ri-checkbox-circle-line" aria-hidden="true"></i> ${t('Chuẩn bị đồ mang theo')}</a>
+                    <a href="#lich-trinh" class="pkg-side__link">${t('Xem lịch trình từng ngày')} <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+                </div>
+                <nav class="pkg-toc" aria-label="${t('Nội dung')}">
+                    <strong>${t('Nội dung')}</strong>
+                    <ol>${sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol>
+                </nav>
             </aside>
             <article class="guide__body">
                 <section class="guide-section" id="tong-quan">
@@ -290,31 +319,32 @@ function trekPage(tr) {
                     </figure>
                     ${trekStats(tr)}
                     ${tr.notice ? `<p class="trek-notice"><i class="ri-alarm-warning-line"></i> <span>${pickLang(tr.notice)}</span></p>` : ''}
-                    ${list(tr.highlights)}
+                    <ul class="trek-checks trek-highlights">${tr.highlights.map(x => `<li><i class="ri-star-fill" aria-hidden="true"></i> <span>${pickLang(x)}</span></li>`).join('')}</ul>
                 </section>
                 <section class="guide-section" id="lich-trinh">
                     <h2 class="guide-section__title">${t('Lịch trình từng ngày')}</h2>
-                    <ol class="trek-plan">
+                    <ol class="trek-plan pkg-plan">
                         ${tr.plan.map((day, i) => `
-                            <li class="trek-plan__day">
+                            <li class="trek-plan__day" data-day-num="${i + 1}">
                                 <h3 class="trek-plan__title">${tr.days > 1 ? `${t('Ngày {n}', { n: i + 1 })}: ` : ''}${pickLang(day.title)}</h3>
                                 <p>${pickLang(day.text)}</p>
                             </li>
                         `).join('')}
                     </ol>
-                    <p><strong>${t('Kết thúc')}:</strong> ${pickLang(tr.end)}</p>
+                    <p class="trek-end"><i class="ri-flag-line" aria-hidden="true"></i> <span><strong>${t('Kết thúc')}:</strong> ${pickLang(tr.end)}</span></p>
                 </section>
                 <section class="guide-section" id="mua-dep">
                     <h2 class="guide-section__title">${t('Mùa đẹp')}</h2>
                     ${trekMonths(tr)}
+                    <p class="trek-months__legend"><span class="trek-months__key trek-months__key--good"></span> ${t('Mùa đẹp')} <span class="trek-months__key"></span> ${t('Ngoài mùa đẹp')}</p>
                 </section>
                 <section class="guide-section" id="chi-phi">
                     <h2 class="guide-section__title">${t('Chi phí & thủ tục')}</h2>
-                    ${list(tr.costs)}
+                    <div class="trek-box"><span class="pkg-hub__notes-icon"><i class="ri-wallet-3-line" aria-hidden="true"></i></span>${list(tr.costs)}</div>
                 </section>
                 <section class="guide-section" id="an-toan">
                     <h2 class="guide-section__title">${t('An toàn')}</h2>
-                    ${list(tr.safety)}
+                    <div class="trek-box trek-box--warn"><span class="pkg-hub__notes-icon"><i class="ri-first-aid-kit-line" aria-hidden="true"></i></span>${list(tr.safety)}</div>
                     <p><a href="${trekHubUrl('#an-toan')}">${t('Nguyên tắc an toàn chung khi trekking')} <i class="ri-arrow-right-line"></i></a></p>
                 </section>
                 ${gearChecklistHtml(tr)}

@@ -13,7 +13,7 @@
         <link rel="preload" href="../../assets/fonts/open-sans-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../../assets/fonts/open-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../../assets/fonts/remixicon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../../assets/css/site-304d3d4d7d.css">
+        <link rel="stylesheet" href="../../assets/css/site-dc6561c1d0.css">
 
         <title>越南徒步：路线、难度与详细行程 – Việt Travel</title>
     
@@ -99,57 +99,67 @@
             <div class="container">
                 
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="../../zh/index.html">首页</a>
+            <a href="../../zh/index.html">首页</a><i class="ri-arrow-right-s-line"></i><a href="../../zh/trekking/index.html">徒步</a>
         </nav>
     
                 <span class="guide-hero__icon"><i class="ri-footprint-line"></i></span>
-                <h1 class="planner-hero__title">越南徒步：路线、难度与详细行程</h1>
+                <h1 class="planner-hero__title">越南徒步</h1>
                 <p class="planner-hero__text">12条从易到极难的徒步路线，每条都有距离、海拔、最佳季节、每日行程、费用和须知规定。</p>
+                <ul class="hero-stats">
+                    <li><i class="ri-footprint-line" aria-hidden="true"></i> <b>12</b> 条路线</li>
+                    <li><i class="ri-time-line" aria-hidden="true"></i> <b>1 – 3</b> 天</li>
+                    <li><i class="ri-arrow-up-line" aria-hidden="true"></i> 最高峰 <b>3,143 m</b></li>
+                    <li><i class="ri-user-follow-line" aria-hidden="true"></i> <b>10</b> 条路线须请向导</li>
+                </ul>
             </div>
         </section>
 
-        <div class="guide container">
-            <aside class="guide__toc">
-                <strong>目录</strong>
-                <ol>
-                    <li><a href="#do-kho">难度等级</a></li>
-                    <li><a href="#tim-cung">寻找适合你的路线</a></li>
-                    <li><a href="#easy">Easy</a></li><li><a href="#moderate">Moderate</a></li><li><a href="#hard">Hard</a></li><li><a href="#expert">Very hard</a></li>
-                    <li><a href="#do-mang-theo">装备清单</a></li>
-                    <li><a href="#an-toan">安全守则</a></li>
-                    <li><a href="#don-vi-to-chuc">如何选择组织方</a></li>
-                </ol>
-            </aside>
-            <article class="guide__body">
-                <section class="guide-section" id="do-kho">
-                    <h2 class="guide-section__title">难度等级</h2>
-                    <div class="trek-levels">
-                        
-                            <a href="#easy" class="trek-levels__item trek-level--easy">
-                                <strong><i class="ri-walk-line"></i> Easy</strong>
-                                <span>Day hikes on clear trails with short climbs – fine for first-timers and older children.</span>
-                            </a>
-                        
-                            <a href="#moderate" class="trek-levels__item trek-level--moderate">
-                                <strong><i class="ri-footprint-line"></i> Moderate</strong>
-                                <span>Two days and one night, 6 – 8 hours of walking a day, sleeping in tents or huts – train with walks and stairs for a few weeks first.</span>
-                            </a>
-                        
-                            <a href="#hard" class="trek-levels__item trek-level--hard">
-                                <strong><i class="ri-landscape-line"></i> Hard</strong>
-                                <span>Summits of 2,800 – 3,100 m, long relentless climbs and narrow rocky sections – you need good fitness and an overnight trek behind you.</span>
-                            </a>
-                        
-                            <a href="#expert" class="trek-levels__item trek-level--expert">
-                                <strong><i class="ri-alarm-warning-line"></i> Very hard</strong>
-                                <span>Three days or more on muddy, slippery forest trails with strong, cold winds – only for experienced high-mountain trekkers.</span>
-                            </a>
-                        
-                    </div>
-                </section>
-                <section class="guide-section" id="tim-cung">
-                    <h2 class="guide-section__title">寻找适合你的路线</h2>
+        <div class="pkg-hub container">
+            <section id="do-kho">
+                <h2 class="pkg-hub__title">选择难度</h2>
+                <div class="trek-picks" role="group" aria-label="难度">
                     
+                        <button type="button" class="trek-pick trek-pick--easy" data-level-pick="easy" aria-pressed="false">
+                            <span class="trek-pick__head">
+                                <strong><i class="ri-walk-line" aria-hidden="true"></i> Easy</strong>
+                                <span class="trek-meter trek-level--easy" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></span>
+                            </span>
+                            <span class="trek-pick__count"><b>2</b> 条路线</span>
+                            <span class="trek-pick__desc">Day hikes on clear trails with short climbs – fine for first-timers and older children.</span>
+                        </button>
+                    
+                        <button type="button" class="trek-pick trek-pick--moderate" data-level-pick="moderate" aria-pressed="false">
+                            <span class="trek-pick__head">
+                                <strong><i class="ri-footprint-line" aria-hidden="true"></i> Moderate</strong>
+                                <span class="trek-meter trek-level--moderate" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span></span>
+                            </span>
+                            <span class="trek-pick__count"><b>3</b> 条路线</span>
+                            <span class="trek-pick__desc">Two days and one night, 6 – 8 hours of walking a day, sleeping in tents or huts – train with walks and stairs for a few weeks first.</span>
+                        </button>
+                    
+                        <button type="button" class="trek-pick trek-pick--hard" data-level-pick="hard" aria-pressed="false">
+                            <span class="trek-pick__head">
+                                <strong><i class="ri-landscape-line" aria-hidden="true"></i> Hard</strong>
+                                <span class="trek-meter trek-level--hard" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+                            </span>
+                            <span class="trek-pick__count"><b>5</b> 条路线</span>
+                            <span class="trek-pick__desc">Summits of 2,800 – 3,100 m, long relentless climbs and narrow rocky sections – you need good fitness and an overnight trek behind you.</span>
+                        </button>
+                    
+                        <button type="button" class="trek-pick trek-pick--expert" data-level-pick="expert" aria-pressed="false">
+                            <span class="trek-pick__head">
+                                <strong><i class="ri-alarm-warning-line" aria-hidden="true"></i> Very hard</strong>
+                                <span class="trek-meter trek-level--expert" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>
+                            </span>
+                            <span class="trek-pick__count"><b>2</b> 条路线</span>
+                            <span class="trek-pick__desc">Three days or more on muddy, slippery forest trails with strong, cold winds – only for experienced high-mountain trekkers.</span>
+                        </button>
+                    
+                </div>
+            </section>
+            <section id="tim-cung">
+                <h2 class="pkg-hub__title">寻找适合你的路线</h2>
+                <div class="pkg-hub__filter">
         <form class="trek-filter" id="trek-filter" hidden>
             <label class="trek-filter__field"><span>难度</span><select name="level"><option value="">全部</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="hard">Hard</option><option value="expert">Very hard</option></select></label>
             <label class="trek-filter__field"><span>天数</span><select name="days"><option value="">全部</option><option value="1">一日</option><option value="2">2天1夜</option><option value="3">3天及以上</option></select></label>
@@ -157,12 +167,11 @@
             <label class="trek-filter__field"><span>出行月份</span><select name="month"><option value="">全部</option><option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select></label>
             <p class="trek-filter__count" aria-live="polite" data-template="{count} 条符合的路线"></p>
         </form>
-        <p class="trek-filter__empty" hidden>没有符合的路线——请减少筛选条件。</p>
-                </section>
+        <p class="trek-filter__empty" hidden>没有符合的路线——请减少筛选条件。</p></div>
                 
-                    <section class="guide-section" id="easy" data-trek-group>
-                        <h2 class="guide-section__title"><i class="ri-walk-line"></i> Easy</h2>
-                        <div class="dest__grid trek-grid">
+                    <section class="trek-group" id="easy" data-trek-group>
+                        <h3 class="trek-group__title"><span class="trek-level trek-level--easy"><i class="ri-walk-line"></i> Easy</span> <span class="trek-meter trek-level--easy" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></span></h3>
+                        <div class="dest__grid trek-grid pkg-grid">
         <div class="dest-card-wrap" data-trek-level="easy" data-trek-days="1" data-trek-region="bac" data-trek-months="3 4 5 9 10 11">
             <a href="../../zh/trekking/sa-pa-ban-lang/index.html" class="dest-card trek-card">
                 <div class="dest-card__media">
@@ -205,9 +214,9 @@
     </div>
                     </section>
                 
-                    <section class="guide-section" id="moderate" data-trek-group>
-                        <h2 class="guide-section__title"><i class="ri-footprint-line"></i> Moderate</h2>
-                        <div class="dest__grid trek-grid">
+                    <section class="trek-group" id="moderate" data-trek-group>
+                        <h3 class="trek-group__title"><span class="trek-level trek-level--moderate"><i class="ri-footprint-line"></i> Moderate</span> <span class="trek-meter trek-level--moderate" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span></span></h3>
+                        <div class="dest__grid trek-grid pkg-grid">
         <div class="dest-card-wrap" data-trek-level="moderate" data-trek-days="2" data-trek-region="nam" data-trek-months="11 12 1 2 3 4">
             <a href="../../zh/trekking/ta-nang-phan-dung/index.html" class="dest-card trek-card">
                 <div class="dest-card__media">
@@ -270,9 +279,9 @@
     </div>
                     </section>
                 
-                    <section class="guide-section" id="hard" data-trek-group>
-                        <h2 class="guide-section__title"><i class="ri-landscape-line"></i> Hard</h2>
-                        <div class="dest__grid trek-grid">
+                    <section class="trek-group" id="hard" data-trek-group>
+                        <h3 class="trek-group__title"><span class="trek-level trek-level--hard"><i class="ri-landscape-line"></i> Hard</span> <span class="trek-meter trek-level--hard" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span></h3>
+                        <div class="dest__grid trek-grid pkg-grid">
         <div class="dest-card-wrap" data-trek-level="hard" data-trek-days="2" data-trek-region="bac" data-trek-months="10 11 12 1 2 3 4">
             <a href="../../zh/trekking/ta-xua/index.html" class="dest-card trek-card">
                 <div class="dest-card__media">
@@ -375,9 +384,9 @@
     </div>
                     </section>
                 
-                    <section class="guide-section" id="expert" data-trek-group>
-                        <h2 class="guide-section__title"><i class="ri-alarm-warning-line"></i> Very hard</h2>
-                        <div class="dest__grid trek-grid">
+                    <section class="trek-group" id="expert" data-trek-group>
+                        <h3 class="trek-group__title"><span class="trek-level trek-level--expert"><i class="ri-alarm-warning-line"></i> Very hard</span> <span class="trek-meter trek-level--expert" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span></h3>
+                        <div class="dest__grid trek-grid pkg-grid">
         <div class="dest-card-wrap" data-trek-level="expert" data-trek-days="3" data-trek-region="bac" data-trek-months="2 3 4 10 11">
             <a href="../../zh/trekking/pu-ta-leng/index.html" class="dest-card trek-card">
                 <div class="dest-card__media">
@@ -420,21 +429,45 @@
     </div>
                     </section>
                 
-                <section class="guide-section" id="do-mang-theo">
-                    <h2 class="guide-section__title">装备清单</h2>
-                    <p>按难度列出——难度越高，需在前一级基础上增加装备。</p>
-                    <h3 class="trek-subtitle">Easy</h3><ul class="guide-section__list"><li>Grippy shoes (hiking boots or deep-tread trainers) and thick socks</li><li>A light raincoat, hat and sunscreen</li><li>1.5 – 2 litres of water and snacks</li><li>Personal medicine, plasters and insect repellent</li></ul><h3 class="trek-subtitle">Moderate</h3><ul class="guide-section__list"><li>A 25 – 35 litre pack with a hip belt and a waterproof liner</li><li>A base layer and a warm jacket for the night</li><li>A head torch, spare batteries and a power bank</li><li>Trekking poles – they save your knees on descents</li><li>Dry socks and clothes in a plastic bag</li></ul><h3 class="trek-subtitle">Hard</h3><ul class="guide-section__list"><li>A waterproof shell, gloves and a beanie – above 2,500 m it can drop below 5°C</li><li>Broken-in high-ankle boots (never new ones)</li><li>A sleeping bag or liner if sleeping in huts</li><li>Electrolyte tablets and energy food</li></ul><h3 class="trek-subtitle">Very hard</h3><ul class="guide-section__list"><li>Layered clothing and spares for three wet days</li><li>A whistle, an emergency blanket and a full first-aid kit</li></ul>
+            </section>
+            <section id="do-mang-theo">
+                <h2 class="pkg-hub__title">装备清单</h2>
+                <p class="trek-hub__lead">按难度列出——难度越高，需在前一级基础上增加装备。</p>
+                <div class="trek-gear-cols">
+                    
+                        <div class="trek-gear-col">
+                            <h3 class="trek-gear-col__title"><span class="trek-level trek-level--easy"><i class="ri-walk-line"></i> Easy</span></h3>
+                            <ul class="trek-checks"><li><i class="ri-check-line" aria-hidden="true"></i> <span>Grippy shoes (hiking boots or deep-tread trainers) and thick socks</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>A light raincoat, hat and sunscreen</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>1.5 – 2 litres of water and snacks</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>Personal medicine, plasters and insect repellent</span></li></ul>
+                        </div>
+                    
+                        <div class="trek-gear-col">
+                            <h3 class="trek-gear-col__title"><span class="trek-level trek-level--moderate"><i class="ri-footprint-line"></i> Moderate</span></h3>
+                            <ul class="trek-checks"><li><i class="ri-check-line" aria-hidden="true"></i> <span>A 25 – 35 litre pack with a hip belt and a waterproof liner</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>A base layer and a warm jacket for the night</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>A head torch, spare batteries and a power bank</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>Trekking poles – they save your knees on descents</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>Dry socks and clothes in a plastic bag</span></li></ul>
+                        </div>
+                    
+                        <div class="trek-gear-col">
+                            <h3 class="trek-gear-col__title"><span class="trek-level trek-level--hard"><i class="ri-landscape-line"></i> Hard</span></h3>
+                            <ul class="trek-checks"><li><i class="ri-check-line" aria-hidden="true"></i> <span>A waterproof shell, gloves and a beanie – above 2,500 m it can drop below 5°C</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>Broken-in high-ankle boots (never new ones)</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>A sleeping bag or liner if sleeping in huts</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>Electrolyte tablets and energy food</span></li></ul>
+                        </div>
+                    
+                        <div class="trek-gear-col">
+                            <h3 class="trek-gear-col__title"><span class="trek-level trek-level--expert"><i class="ri-alarm-warning-line"></i> Very hard</span></h3>
+                            <ul class="trek-checks"><li><i class="ri-check-line" aria-hidden="true"></i> <span>Layered clothing and spares for three wet days</span></li><li><i class="ri-check-line" aria-hidden="true"></i> <span>A whistle, an emergency blanket and a full first-aid kit</span></li></ul>
+                        </div>
+                    
+                </div>
+            </section>
+            <div class="trek-rules">
+                <section class="trek-rules__box" id="an-toan">
+                    <h2 class="trek-rules__title"><span class="pkg-hub__notes-icon"><i class="ri-shield-check-line" aria-hidden="true"></i></span> 安全守则</h2>
+                    <ul class="trek-checks"><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Go with a local guide or an operator registered with the forest managers; many areas ban unorganised trekking and can fine you.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Leave your route and return time with family; there is often no phone signal in the mountains.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Check the forecast 1 – 2 days ahead; postpone or turn back in heavy rain, storms or thick fog.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Never leave the group or take shortcuts; follow the guide on narrow and slippery sections.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Buy travel insurance that covers hiking and trekking.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Carry your rubbish down, only light fires where allowed and do not pick flowers or break branches.</span></li></ul>
                 </section>
-                <section class="guide-section" id="an-toan">
-                    <h2 class="guide-section__title">安全守则</h2>
-                    <ul class="guide-section__list"><li>Go with a local guide or an operator registered with the forest managers; many areas ban unorganised trekking and can fine you.</li><li>Leave your route and return time with family; there is often no phone signal in the mountains.</li><li>Check the forecast 1 – 2 days ahead; postpone or turn back in heavy rain, storms or thick fog.</li><li>Never leave the group or take shortcuts; follow the guide on narrow and slippery sections.</li><li>Buy travel insurance that covers hiking and trekking.</li><li>Carry your rubbish down, only light fires where allowed and do not pick flowers or break branches.</li></ul>
+                <section class="trek-rules__box" id="don-vi-to-chuc">
+                    <h2 class="trek-rules__title"><span class="pkg-hub__notes-icon"><i class="ri-group-line" aria-hidden="true"></i></span> 如何选择组织方</h2>
+                    <ul class="trek-checks"><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Has a tour licence and is registered with the national park or local authorities.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Hires local porters and guides, with roughly one guide per 5 – 8 trekkers.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Carries first aid, has an evacuation plan and insures its guests.</span></li><li><i class="ri-checkbox-circle-line" aria-hidden="true"></i> <span>Is willing to postpone when the weather is bad rather than push on.</span></li></ul>
                 </section>
-                <section class="guide-section" id="don-vi-to-chuc">
-                    <h2 class="guide-section__title">如何选择组织方</h2>
-                    <ul class="guide-section__list"><li>Has a tour licence and is registered with the national park or local authorities.</li><li>Hires local porters and guides, with roughly one guide per 5 – 8 trekkers.</li><li>Carries first aid, has an evacuation plan and insures its guests.</li><li>Is willing to postpone when the weather is bad rather than push on.</li></ul>
-                    <p class="budget__note">距离、费用和规定为多方汇总的参考信息，可能变动——出发前请向森林管理处或组织方确认。</p>
-                </section>
-            </article>
+            </div>
+            <p class="budget__note">距离、费用和规定为多方汇总的参考信息，可能变动——出发前请向森林管理处或组织方确认。</p>
         </div>
     </main>
 
@@ -502,7 +535,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../../'; window.SITE_LANG = 'zh'</script>
-        <script defer src="../../assets/js/dist/e23b9e28b2.js"></script>
+        <script defer src="../../assets/js/dist/51190c331a.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>
