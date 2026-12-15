@@ -194,47 +194,55 @@ function tourHubPage() {
         t('Chưa gồm vé máy bay, tàu xe tới điểm đến – xem trang đường đi hoặc trình lập kế hoạch.'),
         t('Combo của resort, khu vui chơi (phòng + vé) thường rẻ hơn mua lẻ – so giá trước khi đặt.'),
     ]
+    const styles = TOUR_STYLE_ORDER().filter(s => tours.some(x => x.style === s))
+    const { min, max } = tourDayRange()
+    const rail = tours.filter(x => tourGreenKeys(x).includes('rail')).length
     return `
         <section class="planner-hero guide-hero">
             <div class="container">
-                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()]])}
+                ${breadcrumbHtml([[t('Trang chủ'), homeUrl()], [t('Tour & combo'), tourHubUrl()]])}
                 <span class="guide-hero__icon"><i class="ri-suitcase-3-line"></i></span>
-                <h1 class="planner-hero__title">${tourHubTitle()}</h1>
-                <p class="planner-hero__text">${t('{count} tour trọn gói từ {min} đến {max} ngày: lịch trình từng ngày, điểm tham quan kèm giá vé, chi phí ước tính và link đặt phòng.', { count: tours.length, ...tourDayRange() })}</p>
+                <h1 class="planner-hero__title">${t('Tour & combo du lịch Việt Nam')}</h1>
+                <p class="planner-hero__text">${t('{count} tour trọn gói từ {min} đến {max} ngày: lịch trình từng ngày, điểm tham quan kèm giá vé, chi phí ước tính và link đặt phòng.', { count: tours.length, min, max })}</p>
+                <ul class="hero-stats">
+                    <li><i class="ri-suitcase-3-line" aria-hidden="true"></i> <b>${tours.length}</b> ${t('tour')}</li>
+                    <li><i class="ri-time-line" aria-hidden="true"></i> <b>${min} – ${max}</b> ${t('ngày')}</li>
+                    <li><i class="ri-compass-3-line" aria-hidden="true"></i> <b>${styles.length}</b> ${t('phong cách')}</li>
+                    ${rail ? `<li><i class="ri-train-line" aria-hidden="true"></i> <b>${rail}</b> ${t('tour đi tàu được')}</li>` : ''}
+                </ul>
             </div>
         </section>
 
-        <div class="guide container">
-            <aside class="guide__toc">
-                <strong>${t('Nội dung')}</strong>
-                <ol>
-                    <li><a href="#phong-cach">${t('Phong cách')}</a></li>
-                    <li><a href="#tim-tour">${t('Tìm tour phù hợp')}</a></li>
-                    <li><a href="#cach-tinh">${t('Cách tính chi phí')}</a></li>
-                </ol>
-            </aside>
-            <article class="guide__body">
-                <section class="guide-section" id="phong-cach">
-                    <h2 class="guide-section__title">${t('Phong cách')}</h2>
-                    <div class="pkg-styles">
-                        ${TOUR_STYLE_ORDER().filter(s => tours.some(x => x.style === s)).map(s => `
-                            <div class="pkg-styles__item">
-                                <strong><i class="${TOUR_STYLES[s].icon}"></i> ${pickLang(TOUR_STYLES[s].label)}</strong>
-                                <span>${pickLang(TOUR_STYLES[s].desc)}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-                <section class="guide-section" id="tim-tour">
-                    <h2 class="guide-section__title">${t('Tìm tour phù hợp')}</h2>
-                    ${tourFilterHtml(tours)}
-                    <div class="dest__grid trek-grid pkg-grid">${tours.map(tourCard).join('')}</div>
-                </section>
-                <section class="guide-section" id="cach-tinh">
-                    <h2 class="guide-section__title">${t('Cách tính chi phí')}</h2>
+        <div class="pkg-hub container">
+            <section class="pkg-hub__section" id="phong-cach">
+                <h2 class="pkg-hub__title">${t('Chọn phong cách')}</h2>
+                <div class="pkg-styles" role="group" aria-label="${t('Phong cách')}">
+                    <button type="button" class="pkg-styles__item pkg-styles__item--active" data-style-pick="" aria-pressed="true">
+                        <span class="pkg-styles__icon"><i class="ri-apps-2-line" aria-hidden="true"></i></span>
+                        <strong>${t('Tất cả')} <small>${tours.length}</small></strong>
+                        <span>${t('Mọi tour trọn gói, từ đi trong ngày tới hành trình xuyên Việt.')}</span>
+                    </button>
+                    ${styles.map(s => `
+                        <button type="button" class="pkg-styles__item" data-style-pick="${s}" aria-pressed="false">
+                            <span class="pkg-styles__icon"><i class="${TOUR_STYLES[s].icon}" aria-hidden="true"></i></span>
+                            <strong>${pickLang(TOUR_STYLES[s].label)} <small>${tours.filter(x => x.style === s).length}</small></strong>
+                            <span>${pickLang(TOUR_STYLES[s].desc)}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            </section>
+            <section class="pkg-hub__section" id="tim-tour">
+                <h2 class="pkg-hub__title">${t('Tìm tour phù hợp')}</h2>
+                <div class="pkg-hub__filter">${tourFilterHtml(tours)}</div>
+                <div class="dest__grid trek-grid pkg-grid">${tours.map(tourCard).join('')}</div>
+            </section>
+            <section class="pkg-hub__notes" id="cach-tinh">
+                <span class="pkg-hub__notes-icon"><i class="ri-calculator-line" aria-hidden="true"></i></span>
+                <div>
+                    <h2 class="pkg-hub__notes-title">${t('Cách tính chi phí')}</h2>
                     <ul class="guide-section__list">${notes.map(x => `<li>${x}</li>`).join('')}</ul>
-                </section>
-            </article>
+                </div>
+            </section>
         </div>
     `
 }
@@ -271,7 +279,7 @@ function tourStats(tp) {
         ['ri-wallet-3-line', t('Chi phí ước tính / người'), priceRange(tourCost(tp).total)],
         ...(tp.stay.length ? [['ri-hotel-bed-line', t('Lưu trú'), tp.stay.map(s => pickLang(STAY_TYPES[s])).join(', ')]] : []),
     ]
-    return `<dl class="trek-stats">${stats.map(([icon, label, value]) => `<div><dt><i class="${icon}"></i> ${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
+    return `<dl class="trek-stats pkg-stats">${stats.map(([icon, label, value]) => `<div><dt><i class="${icon}"></i> ${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
 }
 
 /* Điểm có vé từ mức này (cáp treo, khu vui chơi, tour đảo…) hiện link tìm vé online */
@@ -402,9 +410,18 @@ function tourPage(tp) {
         </section>
 
         <div class="guide container">
-            <aside class="guide__toc">
-                <strong>${t('Nội dung')}</strong>
-                <ol>${sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol>
+            <aside class="guide__toc pkg-aside">
+                <div class="pkg-side">
+                    <span class="pkg-side__label">${t('Chi phí ước tính / người')}</span>
+                    <strong class="pkg-side__price" data-cost-side>${priceRange(total)}</strong>
+                    <span class="pkg-side__meta"><i class="ri-time-line" aria-hidden="true"></i> ${tourDaysText(tp)} · <i class="${tourStyle(tp).icon}" aria-hidden="true"></i> ${pickLang(tourStyle(tp).label)}</span>
+                    <a href="${tourPlannerUrl(tp)}" class="button button--flex pkg-side__cta"><i class="ri-calendar-todo-line" aria-hidden="true"></i> ${t('Thêm vào kế hoạch chuyến đi')}</a>
+                    <a href="#lich-trinh" class="pkg-side__link">${t('Xem lịch trình từng ngày')} <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+                </div>
+                <nav class="pkg-toc" aria-label="${t('Nội dung')}">
+                    <strong>${t('Nội dung')}</strong>
+                    <ol>${sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol>
+                </nav>
             </aside>
             <article class="guide__body">
                 <section class="guide-section" id="tong-quan">
@@ -426,9 +443,9 @@ function tourPage(tp) {
                         <button type="button" class="chip" data-tour-action="print"><i class="ri-printer-line"></i> ${t('In lịch trình')}</button>
                     </div>
                     <p class="print-only"><strong>${pickLang(tp.name)}</strong> · ${tourStopNames(tp)} · ${tourDaysText(tp)}</p>
-                    <ol class="trek-plan">
+                    <ol class="trek-plan pkg-plan">
                         ${tp.plan.map((day, i) => `
-                            <li class="trek-plan__day" data-day-title="${escapeAttr(`${tp.days > 1 ? `${t('Ngày {n}', { n: i + 1 })}: ` : ''}${pickLang(day.title)}`)}" data-day-dest="${escapeAttr(getDestination(tourDayDest(tp, i)).name)}">
+                            <li class="trek-plan__day" data-day-num="${i + 1}" data-day-title="${escapeAttr(`${tp.days > 1 ? `${t('Ngày {n}', { n: i + 1 })}: ` : ''}${pickLang(day.title)}`)}" data-day-dest="${escapeAttr(getDestination(tourDayDest(tp, i)).name)}">
                                 ${legs[i] ? legHtml(legs[i]) : ''}
                                 <h3 class="trek-plan__title">${tp.days > 1 ? `${t('Ngày {n}', { n: i + 1 })}: ` : ''}${pickLang(day.title)}</h3>
                                 <p>${pickLang(day.text)}</p>

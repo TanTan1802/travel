@@ -144,6 +144,26 @@ function setupCardFilter(form, kind, first) {
 setupCardFilter(document.getElementById('trek-filter'), 'trek', 'level')
 setupCardFilter(document.getElementById('tour-filter'), 'tour', 'style')
 
+/* Trang Tour: ô phong cách bấm được – chọn = đặt bộ lọc Phong cách; đổi ô chọn trong bộ lọc thì ô sáng theo */
+{
+    const picks = [...document.querySelectorAll('[data-style-pick]')]
+    const select = document.querySelector('#tour-filter select[name=style]')
+    if (picks.length && select) {
+        const sync = () => picks.forEach(b => {
+            const on = b.dataset.stylePick === select.value
+            b.classList.toggle('pkg-styles__item--active', on)
+            b.setAttribute('aria-pressed', String(on))
+        })
+        picks.forEach(b => b.addEventListener('click', () => {
+            select.value = b.dataset.stylePick
+            select.dispatchEvent(new Event('change', { bubbles: true }))
+            sync()
+            document.getElementById('tim-tour')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+        }))
+        select.addEventListener('change', sync)
+    }
+}
+
 /* Trang một cung: danh sách đồ cần mang – nhớ món đã tick trên máy này, in riêng danh sách */
 const gearBox = document.querySelector('[data-gear]')
 if (gearBox) {
@@ -211,6 +231,7 @@ if (tourCustom) {
         })
         if (ticketsCell) ticketsCell.textContent = priceRange([lo, hi])
         if (totalCell) totalCell.textContent = priceRange([lo + other[0], hi + other[1]])
+        document.querySelectorAll('[data-cost-side]').forEach(el => { el.textContent = priceRange([lo + other[0], hi + other[1]]) })
         try { Object.keys(changed).length ? localStorage.setItem(key, JSON.stringify(changed)) : localStorage.removeItem(key) } catch { /* bỏ qua */ }
         tourCustom.querySelector('[data-custom-reset]').hidden = !Object.keys(changed).length
     }
