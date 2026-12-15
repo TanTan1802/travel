@@ -183,6 +183,7 @@ function tourFilterHtml(tours) {
                 <label class="chip chip--eco"><input type="checkbox" class="visually-hidden" name="green" value="${k}"><i class="${icon}"></i> ${label}</label>`).join('')}</fieldset>` : ''))([['rail', 'ri-train-line', t('Đi tàu được')], ['animal', 'ri-bear-smile-line', t('Không khai thác động vật')]]
                 .filter(([k]) => tours.filter(x => tourGreenKeys(x).includes(k)).length >= TOUR_GREEN_MIN))}
             <p class="trek-filter__count" aria-live="polite" data-template="${t('{count} tour phù hợp')}"></p>
+            <button type="reset" class="trek-filter__reset" hidden><i class="ri-close-circle-line"></i> ${t('Xóa bộ lọc')}</button>
         </form>
         <p class="trek-filter__empty" hidden>${t('Không có tour nào phù hợp – thử bỏ bớt điều kiện.')}</p>`
 }

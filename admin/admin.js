@@ -2897,7 +2897,7 @@ function renderShell(crumbs = [], actions = '') {
     $('#side').hidden = false
     $('#topbar').hidden = false
     const active = navOf(route().split('?')[0])
-    $('#side-nav').innerHTML = NAV.map(([href, label, icon]) => `<a href="#${href}" class="side__link${active === href ? ' is-active' : ''}"${active === href ? ' aria-current="page"' : ''}>
+    $('#side-nav').innerHTML = (state.baseSha ? '<button type="button" class="side__jump" data-open-jump><span aria-hidden="true">⌕</span> Tìm nhanh<kbd>Ctrl K</kbd></button>' : '') + NAV.map(([href, label, icon]) => `<a href="#${href}" class="side__link${active === href ? ' is-active' : ''}"${active === href ? ' aria-current="page"' : ''}>
             <span class="side__icon" aria-hidden="true">${icon}</span>${label}${navCount(href)}</a>`).join('') +
         '<a href="#/new" class="side__link side__link--add"><span class="side__icon" aria-hidden="true">＋</span>Thêm điểm đến</a>'
     const left = tokenDaysLeft()
@@ -4215,7 +4215,16 @@ function render() {
     const modeKey = Object.keys(MODES).find(k => MODES[k].route === path)
     if (modeKey) {
         if (state.mode !== modeKey || !state.bundle) openEditor(modeKey, null, false)
-        return renderEditor()
+        const jump = state.jump
+        state.jump = null
+        if (jump && jump.tab) state.tab = jump.tab
+        renderEditor()
+        if (jump && jump.q) {
+            const tools = document.querySelector('.list-tools')
+            if (tools) { (state.quick ||= {})[tools.dataset.listTools] = { q: jump.q }; applyQuickFilters() }
+        }
+        if (jump) window.scrollTo(0, 0)
+        return
     }
     if (path === '/new' || edit) {
         const id = edit ? edit[1] : null
@@ -4232,6 +4241,90 @@ function render() {
     if (path === '/prs') return renderPrsPage()
     if (path === '/photos') return renderPhotosPage()
     return renderDashboard()
+}
+
+/*---------- Tìm nhanh (Ctrl + K): nhảy thẳng tới điểm đến, tour, cung, cẩm nang, lễ hội, mùa hay mục quản trị ----------*/
+function jumpItems() {
+    const d = state.data
+    if (!d.destinations) return NAV.map(([href, label]) => ({ kind: 'Mục', label, href: `#${href}` }))
+    /* Đang sửa mục nào thì lấy danh sách đang sửa (thứ tự tab khớp cả khi vừa thêm / xóa) */
+    const live = (mode, list) => (state.mode === mode && state.bundle && MODES[mode].items ? MODES[mode].items.list(state.bundle) : list)
+    const name = x => (Array.isArray(x) ? x[0] : x) || ''
+    const types = EVENT_TYPES()
+    return [
+        ...NAV.map(([href, label]) => ({ kind: 'Mục', label, href: `#${href}` })),
+        { kind: 'Mục', label: 'Thêm điểm đến', href: '#/new' },
+        ...d.destinations.destinations.map(x => ({ kind: 'Điểm đến', label: x.name, sub: [x.province, d.destinations.regions?.[x.region]].filter(Boolean).join(' · '), extra: x.id, href: `#/edit/${x.id}` })),
+        ...live('tours', d.tours.tours).map((x, i) => ({ kind: 'Tour', label: name(x.name), extra: x.id, mode: 'tours', tab: `u${i}` })),
+        ...live('treks', d.treks.treks).map((x, i) => ({ kind: 'Trekking', label: name(x.name), extra: x.id, mode: 'treks', tab: `t${i}` })),
+        ...live('guides', d.guides.guides).map((x, i) => ({ kind: 'Cẩm nang', label: name(x.title), extra: x.slug, mode: 'guides', tab: `g${i}` })),
+        ...d.events.events.map(x => ({ kind: types[x.type] || 'Sự kiện', label: name(x.name), extra: x.id, mode: 'events', tab: x.type, q: name(x.name) })),
+        ...d.site.seasons.map((x, i) => ({ kind: 'Mùa', label: x.name || x.id, extra: x.id, mode: 'site', tab: `s${i}` })),
+    ]
+}
+
+function jumpMatches(q) {
+    const words = fold(q).split(' ').filter(Boolean)
+    const items = jumpItems()
+    if (!words.length) return items.filter(x => x.kind === 'Mục').slice(0, 12)
+    return items.map(x => {
+        const label = fold(x.label)
+        const hay = ` ${label} ${fold(x.sub)} ${fold(x.extra)} ${fold(x.kind)} `
+        if (!words.every(w => hay.includes(w))) return null
+        /* Khớp đầu tên > khớp đầu một từ trong tên > khớp chỗ khác */
+        const score = (label.startsWith(words[0]) ? 30 : 0) + words.filter(w => ` ${label} `.includes(` ${w}`)).length * 10 + (x.kind === 'Mục' ? 5 : 0)
+        return { x, score }
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 30).map(r => r.x)
+}
+
+function openJump() {
+    openModal(`<div class="jump">
+        <label class="jump__field"><span aria-hidden="true">⌕</span>
+            <input type="search" id="jump-q" placeholder="Gõ tên điểm đến, tour, cung trek, cẩm nang, lễ hội, mùa…" autocomplete="off" aria-label="Tìm nhanh" aria-controls="jump-list" aria-activedescendant=""></label>
+        <ul class="jump__list" id="jump-list" role="listbox" aria-label="Kết quả"></ul>
+        <p class="muted small jump__hint">↑ ↓ để chọn · Enter để mở · Esc để đóng · mở nhanh bằng <kbd>Ctrl</kbd> + <kbd>K</kbd></p>
+    </div>`, 'jump')
+    const input = $('#jump-q')
+    let results = []
+    let active = 0
+    const draw = () => {
+        results = jumpMatches(input.value)
+        active = Math.min(active, Math.max(0, results.length - 1))
+        $('#jump-list').innerHTML = results.length ? results.map((x, i) => `<li role="option" id="jump-${i}" class="jump__item${i === active ? ' is-active' : ''}" aria-selected="${i === active}" data-jump="${i}">
+                <span class="jump__kind">${esc(x.kind)}</span><span class="jump__label">${esc(x.label)}</span>${x.sub ? `<span class="muted small">${esc(x.sub)}</span>` : ''}</li>`).join('')
+            : '<li class="muted small jump__none">Không tìm thấy – thử gõ ít chữ hơn hoặc không dấu.</li>'
+        input.setAttribute('aria-activedescendant', results.length ? `jump-${active}` : '')
+        $(`#jump-${active}`)?.scrollIntoView({ block: 'nearest' })
+    }
+    const go = i => {
+        const x = results[i]
+        if (!x) return
+        closeModal()
+        if (x.mode) {
+            state.jump = { tab: x.tab, q: x.q }
+            const href = `#${MODES[x.mode].route}`
+            if (location.hash === href) render()
+            else location.hash = href
+        } else if (location.hash === x.href) render()
+        else location.hash = x.href
+    }
+    input.addEventListener('input', () => { active = 0; draw() })
+    input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault()
+            active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % Math.max(1, results.length)
+            draw()
+        } else if (e.key === 'Enter') {
+            e.preventDefault()
+            go(active)
+        }
+    })
+    $('#jump-list').addEventListener('click', e => {
+        const li = e.target.closest('[data-jump]')
+        if (li) go(Number(li.dataset.jump))
+    })
+    draw()
+    input.focus()
 }
 
 /*---------- Sự kiện ----------*/
@@ -4317,6 +4410,11 @@ document.addEventListener('toggle', e => {
 }, true)
 
 document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && state.baseSha) {
+        e.preventDefault()
+        if ($('#modal').hidden) openJump()
+        return
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && state.bundle) {
         e.preventDefault()
         if ($('#modal').hidden) openReview()
@@ -4574,6 +4672,7 @@ document.addEventListener('click', async e => {
         return
     }
     if (t.closest('#save')) openReview()
+    if (t.closest('[data-open-jump]')) openJump()
 })
 
 /* Rời trang sửa: thay đổi vẫn còn trong bản nháp tự lưu, mở lại sẽ được hỏi khôi phục */

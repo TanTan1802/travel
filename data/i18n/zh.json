@@ -828,7 +828,15 @@
     "Tỉnh / thành": "省 / 市",
     "Chi tiết": "详情",
     "Giới thiệu & cách tham quan": "简介与游览方式",
-    "nên dành {time}": "建议预留 {time}"
+    "nên dành {time}": "建议预留 {time}",
+    "Tìm gần đây": "最近搜索",
+    "Xóa lịch sử tìm": "清除搜索记录",
+    "Tour 3 ngày": "3日游",
+    "Hội An ăn gì": "会安吃什么",
+    "Bỏ lọc: {label}": "移除筛选：{label}",
+    "Yêu thích": "收藏",
+    "Gần tôi": "我附近",
+    "Xóa bộ lọc": "清除筛选"
   },
   "html": {
     "Vùng miền": "地区",
@@ -962,7 +970,10 @@
     "Xem kết quả": "查看结果",
     "Lọc theo CO₂ khi đến": "按到达 CO₂ 筛选",
     "Bền vững": "可持续",
-    "Lọc theo chỗ ở xanh": "按绿色住宿筛选"
+    "Lọc theo chỗ ở xanh": "按绿色住宿筛选",
+    "Tháng đi, ngân sách": "出行月份、预算",
+    "Của bạn": "我的",
+    "Bộ lọc đang bật": "已启用的筛选"
   },
   "regions": {
     "bac": "越南北部",

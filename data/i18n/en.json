@@ -828,7 +828,15 @@
     "Tỉnh / thành": "Province / city",
     "Chi tiết": "Details",
     "Giới thiệu & cách tham quan": "About & how to visit",
-    "nên dành {time}": "allow {time}"
+    "nên dành {time}": "allow {time}",
+    "Tìm gần đây": "Recent searches",
+    "Xóa lịch sử tìm": "Clear search history",
+    "Tour 3 ngày": "3-day tour",
+    "Hội An ăn gì": "What to eat in Hoi An",
+    "Bỏ lọc: {label}": "Remove filter: {label}",
+    "Yêu thích": "Favorites",
+    "Gần tôi": "Near me",
+    "Xóa bộ lọc": "Clear filters"
   },
   "html": {
     "Vùng miền": "Region",
@@ -962,7 +970,10 @@
     "Xem kết quả": "Show results",
     "Lọc theo CO₂ khi đến": "Filter by arrival CO₂",
     "Bền vững": "Sustainability",
-    "Lọc theo chỗ ở xanh": "Filter by green stays"
+    "Lọc theo chỗ ở xanh": "Filter by green stays",
+    "Tháng đi, ngân sách": "Month, budget",
+    "Của bạn": "Yours",
+    "Bộ lọc đang bật": "Active filters"
   },
   "regions": {
     "bac": "Northern Vietnam",

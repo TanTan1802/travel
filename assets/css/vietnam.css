@@ -716,6 +716,51 @@ body.page-detail {
   border-top: 1px solid var(--input-color);
 }
 
+/* Ô trống: tìm gần đây + gợi ý */
+.search__suggest {
+  display: grid;
+  gap: .75rem;
+  padding: .5rem .6rem .7rem;
+}
+
+.search__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+}
+
+.search__group > span {
+  flex-basis: 100%;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--text-color-light);
+}
+
+.search__chip,
+.search__clear {
+  padding: .35rem .8rem;
+  border: 1px solid var(--input-color);
+  border-radius: 999px;
+  background-color: var(--container-color);
+  color: var(--title-color);
+  font: inherit;
+  font-size: var(--small-font-size);
+  cursor: pointer;
+}
+
+.search__chip:hover,
+.search__chip:focus-visible {
+  border-color: var(--first-color);
+}
+
+.search__clear {
+  border: 0;
+  background: none;
+  color: var(--text-color-light);
+  text-decoration: underline;
+}
+
 body.search-is-open {
   overflow: hidden;
 }

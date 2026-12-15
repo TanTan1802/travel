@@ -773,6 +773,31 @@ span.trek-level {
   color: var(--text-color);
 }
 
+.trek-filter__reset {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-top: -.25rem;
+  padding: .35rem .8rem;
+  border: none;
+  border-radius: 2rem;
+  background-color: hsla(350, 75%, 52%, .1);
+  color: hsl(350, 65%, 42%);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+}
+
+.trek-filter__reset[hidden] {
+  display: none;
+}
+
+body.dark-theme .trek-filter__reset {
+  color: hsl(350, 80%, 75%);
+}
+
 .trek-filter__empty {
   padding: 1rem;
   border-radius: var(--radius);

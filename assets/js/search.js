@@ -14,6 +14,7 @@
         tour: ['ri-suitcase-3-line', t('Tour')],
         trek: ['ri-footprint-line', t('Trekking')],
         guide: ['ri-book-open-line', t('Cẩm nang')],
+        topic: ['ri-compass-3-line', t('Chủ đề')],
         page: ['ri-compass-3-line', t('Trang')],
     }
     /* Badge xanh trong chỉ mục (x.b) – chỉ hiện icon, tên đầy đủ ở title / aria-label */
@@ -26,7 +27,22 @@
     }
     const badgeIcons = b => ((b || []).filter(k => BADGES[k]).length
         ? `<span class="search__badges">${b.filter(k => BADGES[k]).map(k => `<i class="${BADGES[k][0]}" title="${BADGES[k][1]}" role="img" aria-label="${BADGES[k][1]}"></i>`).join('')}</span>` : '')
-    const BONUS = { dest: 3, tour: 2, food: 1, trek: 1, guide: 0, page: 0 }
+    const BONUS = { dest: 3, topic: 3, tour: 2, food: 1, trek: 1, guide: 0, page: 0 }
+    /* Từ trong câu tìm cho biết người dùng muốn loại kết quả nào ("tour …", "trekking …", "cẩm nang …") */
+    const INTENT = [[/\b(tour|combo)\b/, 'tour'], [/\b(trekking|trek|leo nui|hiking)\b/, 'trek'], [/\b(cam nang|kinh nghiem|guide)\b/, 'guide']]
+    const RECENT_KEY = 'viet-travel:search-recent'
+    const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || [] } catch { return [] } }
+    const remember = q => {
+        q = q.trim()
+        if (!q) return
+        try { localStorage.setItem(RECENT_KEY, JSON.stringify([q, ...recent().filter(x => plain(x) !== plain(q))].slice(0, 5))) } catch { /* trình duyệt chặn lưu */ }
+    }
+    /* Gợi ý khi ô tìm còn trống */
+    const SUGGEST = () => [
+        typeof CATEGORIES !== 'undefined' ? CATEGORIES.bien : '',
+        typeof monthLabel === 'function' ? t('Tháng {m}', { m: monthLabel(new Date().getMonth() + 1) }) : '',
+        t('Tour 3 ngày'), 'Trekking', t('Hội An ăn gì'),
+    ].filter(Boolean)
     let index = null
     let results = []
     let active = -1
@@ -56,7 +72,13 @@
         if (index) return index
         try {
             const res = await fetch(`${SITE_ROOT}assets/js/data/search-${LANG}.json`)
-            index = (await res.json()).map(x => ({ ...x, words: x.k.split(' '), nameWords: plain(x.n).split(' ') }))
+            /* Thêm dạng viết liền của tên ("sapa", "halong", "dalat"): ghép cả tên và từng cặp chữ liền nhau */
+            const joined = w => [w.join(''), ...w.slice(1).map((x, i) => w[i] + x)].filter(x => x.length > 3)
+            index = (await res.json()).map(x => {
+                const nameWords = plain(x.n).split(' ').filter(Boolean)
+                const extra = joined(nameWords)
+                return { ...x, text: ` ${x.k} `, words: [...x.k.split(' '), ...extra], nameWords: [...nameWords, ...extra] }
+            })
         } catch {
             index = []
         }
@@ -71,11 +93,18 @@
     function search(q) {
         const tokens = tokenize(q)
         if (!tokens.length || !index) return []
-        const wantsFood = FOOD.test(plain(q))
+        const flat = plain(q)
+        const wantsFood = FOOD.test(flat)
+        const intent = (INTENT.find(([re]) => re.test(flat)) || [])[1]
+        /* Cả câu khớp liền một mạch (vd. "bun cha") thì được cộng điểm lớn – tránh khớp rời từng chữ ở chỗ khác */
+        const seq = plain(q).replace(/\b(\d+) ?(ngay|days?|n)\b/g, '$1ngay')
+        const phrase = tokens.length > 1 ? ` ${seq} ` : ''
         const scored = index.map(x => {
             const hit = tokens.filter(tok => matches(x.words, tok)).length
+            const exact = tokens.filter(tok => x.words.includes(tok)).length
             const inName = tokens.filter(tok => matches(x.nameWords, tok)).length
-            return { x, hit, score: hit * 10 + inName * 4 + BONUS[x.t] + (wantsFood && x.t === 'food' ? 20 : 0) }
+            const together = phrase && x.text.includes(phrase) ? (` ${plain(x.n)} `.includes(phrase) ? 30 : 20) : 0
+            return { x, hit, score: hit * 10 + exact * 3 + inName * 4 + together + BONUS[x.t] + (wantsFood && x.t === 'food' ? 20 : 0) + (intent === x.t ? 15 : 0) }
         })
         let pool = scored.filter(s => s.hit === tokens.length)
         if (!pool.length && tokens.length > 1) pool = scored.filter(s => s.hit >= tokens.length - 1)
@@ -94,8 +123,18 @@
                         <span><strong>${x.n}${badgeIcons(x.b)}</strong><small>${TYPES[x.t][1]} · ${x.s}</small></span>
                     </a>
                 </li>`).join('')
-            : q ? `<li class="search__empty">${t('Không tìm thấy – thử tên khác, viết không dấu hoặc ít từ hơn.')}</li>` : ''
+            : q ? `<li class="search__empty">${t('Không tìm thấy – thử tên khác, viết không dấu hoặc ít từ hơn.')}</li>` : suggestHtml()
         input.setAttribute('aria-activedescendant', active >= 0 ? `search-opt-${active}` : '')
+    }
+
+    /* Ô trống: tìm gần đây (lưu trên máy này) + gợi ý – bấm là điền vào ô tìm */
+    function suggestHtml() {
+        const chips = list => list.map(x => `<button type="button" class="search__chip" data-q="${String(x).replace(/"/g, '&quot;')}">${String(x).replace(/</g, '&lt;')}</button>`).join('')
+        const past = recent()
+        return `<li class="search__suggest">
+            ${past.length ? `<div class="search__group"><span>${t('Tìm gần đây')}</span>${chips(past)}<button type="button" class="search__clear" data-clear-recent>${t('Xóa lịch sử tìm')}</button></div>` : ''}
+            <div class="search__group"><span>${t('Gợi ý')}</span>${chips(SUGGEST())}</div>
+        </li>`
     }
 
     function move(step) {
@@ -118,6 +157,23 @@
         openBtn.focus()
     }
 
+    list.addEventListener('click', e => {
+        const chip = e.target.closest('[data-q]')
+        if (chip) {
+            input.value = chip.dataset.q
+            input.dispatchEvent(new Event('input'))
+            input.focus()
+            return
+        }
+        if (e.target.closest('[data-clear-recent]')) {
+            try { localStorage.removeItem(RECENT_KEY) } catch { /* bỏ qua */ }
+            render()
+            input.focus()
+            return
+        }
+        if (e.target.closest('.search__item')) remember(input.value)
+    })
+
     openBtn.addEventListener('click', open)
     box.querySelector('.search__close').addEventListener('click', close)
     box.addEventListener('click', e => { if (e.target === box) close() })
@@ -125,7 +181,7 @@
     input.addEventListener('keydown', e => {
         if (e.key === 'ArrowDown') { e.preventDefault(); move(1) }
         else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1) }
-        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); location.href = `${SITE_ROOT}${results[active].u}` }
+        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); remember(input.value); location.href = `${SITE_ROOT}${results[active].u}` }
         else if (e.key === 'Escape') close()
     })
     document.addEventListener('keydown', e => {

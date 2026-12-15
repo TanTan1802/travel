@@ -13,7 +13,7 @@
         <link rel="preload" href="../assets/fonts/open-sans-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/open-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="../assets/fonts/remixicon.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="../assets/css/site-21eeecb9ac.css">
+        <link rel="stylesheet" href="../assets/css/site-62552a4517.css">
 
         <link rel="canonical" href="https://viet-travel.congtan5918.workers.dev/ko/">
         <!-- build:alternate -->
@@ -284,34 +284,42 @@
                                 <button type="button" class="filter-sheet__close" id="filter-sheet-close" aria-label="필터 닫기"><i class="ri-close-line"></i></button>
                             </div>
                             <div class="filter-panel__groups">
-                                <div class="filter-group">
+                                <div class="filter-group filter-group--region">
                                     <span class="filter-group__label"><i class="ri-map-pin-2-line"></i> 지역</span>
                                     <div class="segmented" id="region-filters" role="group" aria-label="지역별 필터"></div>
                                 </div>
-                                <div class="filter-group filter-group--eco" id="eco-filters"></div>
-                                <div class="filter-group">
+                                <div class="filter-group filter-group--when">
+                                    <span class="filter-group__label"><i class="ri-calendar-event-line"></i> 여행 월, 예산</span>
+                                    <div class="filter-group--inline">
+                                        <label class="month-filter">
+                                            <i class="ri-calendar-event-line"></i>
+                                            <select id="month-filter" aria-label="여행 월별 필터"></select>
+                                        </label>
+                                        <label class="month-filter">
+                                            <i class="ri-wallet-3-line"></i>
+                                            <select id="budget-filter" aria-label="예산별 필터"></select>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="filter-group filter-group--type">
                                     <span class="filter-group__label"><i class="ri-compass-3-line"></i> 유형</span>
                                     <div class="chip-row" id="category-filters" role="group" aria-label="유형별 필터"></div>
                                 </div>
-                                <div class="filter-group filter-group--beach">
+                                <div class="filter-group filter-group--beach" id="beach-group" hidden>
                                     <span class="filter-group__label"><i class="ri-sun-line"></i> 해변 유형</span>
                                     <div class="chip-row" id="beach-filters" role="group" aria-label="해변 유형으로 필터"></div>
                                 </div>
-                                <div class="filter-group filter-group--inline">
-                                    <label class="month-filter">
-                                        <i class="ri-calendar-event-line"></i>
-                                        <select id="month-filter" aria-label="여행 월별 필터"></select>
-                                    </label>
-                                    <label class="month-filter">
-                                        <i class="ri-wallet-3-line"></i>
-                                        <select id="budget-filter" aria-label="예산별 필터"></select>
-                                    </label>
-                                    <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
-                                        <i class="ri-heart-3-fill"></i> 즐겨찾기 <span class="chip__count" id="fav-count">0</span>
-                                    </button>
-                                    <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
-                                        <i class="ri-focus-3-line"></i> 내 주변
-                                    </button>
+                                <div class="filter-group filter-group--eco" id="eco-filters"></div>
+                                <div class="filter-group filter-group--extra">
+                                    <span class="filter-group__label"><i class="ri-heart-3-line"></i> 내 목록</span>
+                                    <div class="filter-group--inline">
+                                        <button type="button" class="chip chip--fav" id="fav-filter" aria-pressed="false">
+                                            <i class="ri-heart-3-fill"></i> 즐겨찾기 <span class="chip__count" id="fav-count">0</span>
+                                        </button>
+                                        <button type="button" class="chip chip--near" id="near-filter" aria-pressed="false">
+                                            <i class="ri-focus-3-line"></i> 내 주변
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="filter-sheet__foot">
@@ -337,6 +345,7 @@
                             </div>
                         </div>
                     </div>
+                    <div class="active-filters" id="active-filters" role="group" aria-label="적용된 필터" hidden></div>
                     <div class="quick-filters" id="quick-filters" hidden></div>
                     <p class="explore__tip" id="explore-tip" hidden></p>
 
@@ -2057,7 +2066,7 @@
 
         <!--=============== DATA + PAGE JS ===============-->
         <script>window.SITE_ROOT = '../'; window.SITE_LANG = 'ko'</script>
-        <script defer src="../assets/js/dist/bb59cc7184.js"></script>
+        <script defer src="../assets/js/dist/f85059c98b.js"></script>
     <script>if(location.hostname==="viet-travel.congtan5918.workers.dev"){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',"{\"token\":\"21920acef23244ae86b2bf329b82871e\"}");document.head.appendChild(b)}</script>
 </body>
 </html>

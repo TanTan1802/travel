@@ -1173,7 +1173,12 @@ function buildSearchIndex(lang) {
     }
     for (const tr of site.TREKS) {
         items.push({ t: 'trek', n: site.pickLang(tr.name), s: `${site.pickLang(tr.province)} · ${site.pickLang(site.TREK_LEVELS[tr.level].label)}`, u: folder(trekPath(lang, tr.id)),
-            k: kw(tr.name, tr.province, 'trekking leo nui hiking', tr.summit ? `${tr.summit}m` : '') })
+            k: kw(tr.name, tr.province, 'trekking leo nui hiking', site.pickLang(site.TREK_LEVELS[tr.level].label), site.REGIONS[tr.region], tr.summit ? `${tr.summit}m` : '') })
+    }
+    /* Chủ đề (loại hình, vùng miền) → trang chu-de/<slug>/ có danh sách điểm đến */
+    for (const theme of site.themeList()) {
+        const n = site.DESTINATIONS.filter(d => (theme.kind === 'region' ? d.region === theme.key : d.categories.includes(theme.key))).length
+        items.push({ t: 'topic', n: theme.label, s: site.t('{n} điểm đến', { n }), u: folder(themePath(lang, theme.slug)), k: kw(theme.label, theme.kind === 'region' ? 'mien vung region' : 'loai hinh') })
     }
     for (const g of site.GUIDES) items.push({ t: 'guide', n: site.pickLang(g.title), s: site.pickLang(g.summary).slice(0, 90), u: folder(guidePath(lang, g.slug)), k: kw(g.title, g.summary) })
     for (let m = 1; m <= 12; m++) {
