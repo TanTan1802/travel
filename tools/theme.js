@@ -114,4 +114,28 @@ const sloganHtml = text => escapeHtml(text.trim())
     .replace(/\*([^*]+)\*/g, '<b>$1</b>')
     .replace(/\s*\n\s*/g, ' <br> ')
 
-module.exports = { logoSvg, LANG_CODES, DEFAULT_THEME, MIN_CONTRAST, contrastIssues, seasonActive, vnToday, daysBetween, pickSeason, countdownDates, daysToNext, bannerDaysText, pickText, sloganHtml, escapeHtml }
+/*
+ * Ảnh bìa có khớp chủ đề slogan không: tìm chủ đề (Tết, biển, núi…) trong slogan + dòng chữ nhỏ (vi) và trong mô tả ảnh (vi)
+ * + tên file ảnh. Cả hai cùng có chủ đề mà không trùng chủ đề nào → lệch (vd. slogan Tết, ảnh biển Phú Quốc).
+ * Bản sao trong admin/admin.js (seasonChecklist).
+ */
+const HERO_TOPICS = {
+    tet: ['tết', 'tet', 'xuân', 'lunar', 'đèn lồng', 'lantern', 'hoa đào', 'hoa mai', 'pháo hoa'],
+    bien: ['biển', 'beach', 'đảo', 'island', 'bãi', 'vịnh', 'bay', 'sea'],
+    nui: ['núi', 'mountain', 'ruộng', 'lúa', 'terrace', 'rice', 'đèo', 'pass', 'cao nguyên', 'trek'],
+}
+const plainLower = t => String(t || '').toLowerCase().normalize('NFC')
+function heroTopics(text) {
+    const t = ' ' + plainLower(text).replace(/[^\p{L}\p{N}]+/gu, ' ') + ' '
+    return Object.keys(HERO_TOPICS).filter(k => HERO_TOPICS[k].some(w => t.includes(' ' + w + ' ')))
+}
+function heroMismatch(season) {
+    const hero = season.hero || {}
+    if (!hero.image || !hero.image.length) return null
+    const said = heroTopics([hero.title && hero.title.vi, hero.subtitle && hero.subtitle.vi].join(' '))
+    const shown = heroTopics([hero.alt && hero.alt.vi, ...hero.image].join(' '))
+    if (!said.length || !shown.length || said.some(k => shown.includes(k))) return null
+    return { said, shown }
+}
+
+module.exports = { heroTopics, heroMismatch, logoSvg, LANG_CODES, DEFAULT_THEME, MIN_CONTRAST, contrastIssues, seasonActive, vnToday, daysBetween, pickSeason, countdownDates, daysToNext, bannerDaysText, pickText, sloganHtml, escapeHtml }

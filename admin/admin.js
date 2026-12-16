@@ -599,6 +599,43 @@ function seasonIssue(seasons, i, cover, today = vnToday()) {
     if (c.wins < c.active) return { level: 'info', text: `${c.active - c.wins} / ${c.active} ngày (trong 3 năm tới) trùng mùa đứng trước (${names}) – những ngày đó site hiện mùa kia.` }
     return null
 }
+/*
+ * Checklist bật mùa (form đang sửa): một mùa chỉ nên bật khi slogan, ảnh bìa, điểm nổi bật cùng một câu chuyện.
+ * HERO_TOPICS / heroTopics: bản sao tools/theme.js – test dữ liệu kiểm tra lại các mùa đang bật khi mở PR.
+ */
+const HERO_TOPICS = {
+    tet: ['tết', 'tet', 'xuân', 'lunar', 'đèn lồng', 'lantern', 'hoa đào', 'hoa mai', 'pháo hoa'],
+    bien: ['biển', 'beach', 'đảo', 'island', 'bãi', 'vịnh', 'bay', 'sea'],
+    nui: ['núi', 'mountain', 'ruộng', 'lúa', 'terrace', 'rice', 'đèo', 'pass', 'cao nguyên', 'trek'],
+}
+const TOPIC_NAMES = { tet: 'Tết / xuân', bien: 'biển', nui: 'núi / ruộng' }
+function heroTopics(text) {
+    const t = ' ' + String(text || '').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ') + ' '
+    return Object.keys(HERO_TOPICS).filter(k => HERO_TOPICS[k].some(w => t.includes(' ' + w + ' ')))
+}
+function seasonChecklist(sea) {
+    const h = sea.hero
+    const images = splitFiles(h.image)
+    const said = heroTopics(`${h.title.vi} ${h.subtitle.vi}`)
+    const shown = heroTopics([h.alt.vi, ...images].join(' '))
+    const match = !images.length || !said.length || !shown.length || said.some(k => shown.includes(k))
+    const names = list => list.map(k => TOPIC_NAMES[k]).join(', ')
+    return [
+        { ok: !!(h.title.vi.trim() && h.title.en.trim()), text: 'Slogan có tiếng Việt và tiếng Anh' },
+        { ok: images.length > 0 && !!h.alt.vi.trim(), text: 'Có ảnh bìa riêng kèm mô tả ảnh' },
+        { ok: match, text: match ? 'Ảnh bìa cùng chủ đề với slogan' : `Ảnh bìa lệch chủ đề: slogan nói về ${names(said)}, ảnh là ${names(shown)}` },
+        { ok: sea.featured.length >= 3, text: `Có ≥ 3 điểm nổi bật trong mùa (đang có ${sea.featured.length})` },
+        { ok: !!Object.values(sea.featuredTitle).some(v => String(v).trim()) || !sea.featured.length, text: 'Có tiêu đề cho mục nổi bật' },
+    ]
+}
+const checklistFails = sea => seasonChecklist(sea).filter(c => !c.ok).length
+function seasonChecklistHtml(sea) {
+    const items = seasonChecklist(sea)
+    const bad = items.filter(c => !c.ok).length
+    return `<div class="season-check${bad ? ' season-check--bad' : ''}"><b>Checklist bật mùa · ${items.length - bad}/${items.length}</b>
+        <ul>${items.map(c => `<li class="${c.ok ? 'is-ok' : 'is-bad'}"><span aria-hidden="true">${c.ok ? '✓' : '✗'}</span> ${esc(c.text)}</li>`).join('')}</ul>
+        ${bad && sea.enabled ? '<p class="small">Mùa đang bật nhưng chưa đủ – sửa các dòng ✗ trước khi merge PR (test dữ liệu sẽ báo lỗi).</p>' : ''}</div>`
+}
 /* Ô cảnh báo ở tab Chung: các mùa đang bật nhưng không bao giờ hiện */
 function seasonReachNotice() {
     const seasons = state.bundle.site.seasons
@@ -1153,7 +1190,8 @@ function seasonFields(i) {
                 <button type="button" class="icon-btn icon-btn--danger" data-season-op="del" data-index="${i}">Xóa mùa</button>
             </div>
             <p class="muted small">Mùa đứng trước được ưu tiên khi trùng ngày. Ô nào để trống thì dùng nội dung mặc định.</p>
-            ${issue ? `<div class="notice ${issue.level === 'warn' ? 'notice--warn' : ''}"><span>${issue.text}</span></div>` : ''}` },
+            ${issue ? `<div class="notice ${issue.level === 'warn' ? 'notice--warn' : ''}"><span>${issue.text}</span></div>` : ''}
+            ${seasonChecklistHtml(sea)}` },
         { type: 'group', fields: [
             { type: 'text', path: [...base, 'name'], label: 'Tên mùa / chiến dịch (chỉ hiện ở đây)', placeholder: 'vd. Tết 2027' },
             { type: 'text', path: [...base, 'id'], label: 'Mã (dùng để xem thử ?season=…)', placeholder: 'vd. tet-2027' },
@@ -1210,7 +1248,7 @@ function siteTabs() {
     state.bundle.site.seasons.forEach((sea, i) => {
         const live = !!current && current.index === i
         const issue = seasonIssue(state.bundle.site.seasons, i, cover)
-        tabs[`s${i}`] = { label: `${live ? '● ' : ''}${issue && issue.level === 'warn' ? '⚠ ' : ''}${sea.name || 'Mùa mới'}`, fields: () => seasonFields(i) }
+        tabs[`s${i}`] = { label: `${live ? '● ' : ''}${(issue && issue.level === 'warn') || (sea.enabled && checklistFails(sea)) ? '⚠ ' : ''}${sea.name || 'Mùa mới'}`, fields: () => seasonFields(i) }
     })
     return tabs
 }

@@ -281,22 +281,61 @@ function renderControls(plan) {
     `
 }
 
+/*
+ * Bước 1 khi kế hoạch trống: "Bạn có mấy ngày?" – chọn khoảng ngày thì chỉ còn gợi ý vừa số ngày đó.
+ * Chuyến ngắn (≤ 5 ngày): một điểm đẹp tháng này (theo bestMonths), bấm là có lịch luôn; dài hơn: các hành trình gợi ý.
+ */
+const DAY_RANGES = [['2-3', 2, 3], ['4-5', 4, 5], ['6-8', 6, 8], ['9+', 9, 99]]
+const routeDays = r => r.stops.reduce((s, [, n]) => s + n, 0)
+function quickPicks(max) {
+    const month = new Date(Date.now() + 7 * 36e5).getUTCMonth() + 1
+    return DESTINATIONS.filter(d => (d.bestMonths || []).includes(month))
+        .sort((a, b) => b.rating - a.rating).slice(0, 6)
+        .map(d => ({ d, days: Math.min(PLAN_MAX_DAYS, max) }))
+}
+function renderDayPicker() {
+    const pick = DAY_RANGES.find(r => r[0] === planner.wantDays)
+    const routes = SUGGESTED_ROUTES.map((r, i) => ({ r, i })).filter(({ r }) => !pick || (routeDays(r) >= pick[1] && routeDays(r) <= pick[2]))
+    const singles = pick && pick[2] <= 5 ? quickPicks(pick[2]) : []
+    return `
+                <div class="planner__ask">
+                    <span class="planner__label" id="planner-ask-label">${t('Bạn có mấy ngày?')}</span>
+                    <div class="chip-row" role="group" aria-labelledby="planner-ask-label">
+                        ${DAY_RANGES.map(([id]) => `<button type="button" class="chip${planner.wantDays === id ? ' chip--active' : ''}" data-action="want-days" data-days="${id}" aria-pressed="${planner.wantDays === id}">${t('{n} ngày', { n: id.replace('-', '–') })}</button>`).join('')}
+                    </div>
+                </div>
+                ${singles.length ? `
+                <p class="planner__ask-hint">${t('Đẹp nhất tháng này – bấm để có lịch {n} ngày ngay:', { n: singles[0].days })}</p>
+                <div class="planner__routes planner__routes--quick">
+                    ${singles.map(({ d, days }) => `
+                        <button type="button" class="planner__route" data-action="quick-dest" data-id="${d.id}" data-days="${days}">
+                            <i class="ri-map-pin-2-line"></i>
+                            <strong>${d.name}</strong>
+                            <small>${d.province} · ${REGIONS[d.region]}</small>
+                            <span>${t('{n} ngày', { n: days })}</span>
+                        </button>
+                    `).join('')}
+                </div>` : ''}
+                ${routes.length ? `${pick ? `<p class="planner__ask-hint">${singles.length ? t('Hoặc một hành trình nhiều điểm:') : t('Hành trình vừa số ngày này:')}</p>` : ''}
+                <div class="planner__routes">
+                    ${routes.map(({ r, i }) => `
+                        <button type="button" class="planner__route" data-action="route" data-route="${i}">
+                            <i class="${r.icon}"></i>
+                            <strong>${t(r.title)}</strong>
+                            <small>${r.stops.map(([id]) => getDestination(id).name).join(' → ')}</small>
+                            <span>${t('{n} ngày', { n: routeDays(r) })}</span>
+                        </button>
+                    `).join('')}
+                </div>` : pick && !singles.length ? `<p class="planner__ask-hint">${t('Chưa có hành trình gợi ý đúng {n} ngày – chọn khoảng ngày khác hoặc thêm điểm đến ở trên.', { n: pick[0].replace('-', '–') })}</p>` : ''}`
+}
+
 function renderStops(plan, totals) {
     if (!plan.stops.length) {
         return `
             <div class="planner__empty">
                 <i class="ri-map-2-line"></i>
                 <p>${t('Chưa có điểm đến nào. Thêm điểm đến ở trên hoặc bắt đầu từ một hành trình gợi ý:')}</p>
-                <div class="planner__routes">
-                    ${SUGGESTED_ROUTES.map((r, i) => `
-                        <button type="button" class="planner__route" data-action="route" data-route="${i}">
-                            <i class="${r.icon}"></i>
-                            <strong>${t(r.title)}</strong>
-                            <small>${r.stops.map(([id]) => getDestination(id).name).join(' → ')}</small>
-                            <span>${t('{n} ngày', { n: r.stops.reduce((s, [, n]) => s + n, 0) })}</span>
-                        </button>
-                    `).join('')}
-                </div>
+                ${renderDayPicker()}
             </div>
         `
     }
@@ -343,8 +382,12 @@ function renderStops(plan, totals) {
     `
 }
 
+/* Tinh chỉnh (ngày đi, nơi xuất phát, số người, phong cách, mức chi) gập lại khi chưa có điểm nào – không bắt chọn trước khi thấy lịch */
 function renderSettings(plan) {
+    const open = planner.refineOpen != null ? planner.refineOpen : plan.stops.length > 0
     return `
+        <details class="planner__refine" id="planner-refine"${open ? ' open' : ''}>
+        <summary class="planner__refine-sum"><i class="ri-equalizer-line" aria-hidden="true"></i> ${t('Tinh chỉnh')} <small>${t('ngày đi, số người, phong cách, mức chi')}</small></summary>
         <div class="planner__setting">
             <label class="planner__label" for="planner-start">${t('Ngày khởi hành')}</label>
             <input type="date" id="planner-start" class="planner__select" value="${plan.start || ''}">
@@ -390,6 +433,7 @@ function renderSettings(plan) {
                 `).join('')}
             </div>
         </div>
+        </details>
     `
 }
 
@@ -1114,6 +1158,12 @@ function handlePlannerClick(e) {
         case 'clear':
             if (window.confirm(t('Xóa toàn bộ kế hoạch?'))) commit({ ...plan, stops: [] })
             return
+        case 'want-days':
+            planner.wantDays = planner.wantDays === btn.dataset.days ? '' : btn.dataset.days
+            document.getElementById('planner-stops').innerHTML = renderStops(plan, planTotals(plan))
+            return document.querySelector(`[data-action="want-days"][data-days="${planner.wantDays}"]`)?.focus()
+        case 'quick-dest':
+            return commit({ ...plan, stops: [{ id: btn.dataset.id, days: Number(btn.dataset.days) }] }, { scroll: true })
         case 'route': {
             const route = SUGGESTED_ROUTES[Number(btn.dataset.route)]
             return commit({ ...plan, stops: route.stops.map(([id, days]) => ({ id, days })) }, { scroll: true })
@@ -1203,6 +1253,11 @@ function initPlanner() {
     if (location.search && planner.plan.stops.length) TripPlan.save(planner.plan)
 
     root.addEventListener('click', handlePlannerClick)
+    /* Nhớ lựa chọn mở / gập khối Tinh chỉnh do người dùng bấm (vẽ lại không làm mất) */
+    root.addEventListener('click', e => {
+        const sum = e.target.closest('.planner__refine-sum')
+        if (sum) planner.refineOpen = !sum.parentElement.open
+    })
     root.addEventListener('toggle', e => {
         if (e.target.classList && e.target.classList.contains('cost-details')) planner.costOpen = e.target.open
     }, true)

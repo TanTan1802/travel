@@ -1574,3 +1574,102 @@ body.dark-theme .offline-status {
   font-weight: var(--font-semi-bold);
   font-variant-numeric: tabular-nums;
 }
+
+/* Bước 1 khi kế hoạch trống: "Bạn có mấy ngày?" */
+.planner__ask {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.planner__ask .planner__label {
+  font-size: var(--h3-font-size);
+  color: var(--title-color);
+}
+
+.planner__ask .chip-row {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: visible;
+}
+
+.planner__ask .chip {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__ask-hint {
+  margin: 1rem 0 .6rem;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--text-color);
+  text-align: left;
+}
+
+.planner__routes--quick {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+/* Khối Tinh chỉnh gập được */
+.planner__refine-sum {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  min-height: 2.75rem;
+  padding: .55rem 0;
+  cursor: pointer;
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  list-style: none;
+}
+
+.planner__refine-sum::-webkit-details-marker {
+  display: none;
+}
+
+.planner__refine-sum::after {
+  content: "▾";
+  margin-left: auto;
+  color: var(--text-color-light);
+  transition: transform var(--motion-fast, .15s);
+}
+
+.planner__refine[open] > .planner__refine-sum::after {
+  transform: rotate(180deg);
+}
+
+.planner__refine-sum small {
+  color: var(--text-color-light);
+  font-weight: var(--font-regular, 400);
+}
+
+.planner__refine[open] > .planner__refine-sum {
+  margin-bottom: .5rem;
+}
+
+.planner__refine[open] {
+  display: grid;
+  gap: 1rem;
+}
+
+.weather__error {
+  flex-direction: column;
+  row-gap: .5rem;
+  text-align: center;
+}
+
+.weather__error p {
+  margin: 0;
+}
+
+.weather__error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  font-size: var(--small-font-size);
+}

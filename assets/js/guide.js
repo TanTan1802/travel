@@ -2,6 +2,7 @@
 /* Nội dung đã được build sẵn – chỉ cần nạp ảnh thẻ điểm đến và trạng thái yêu thích */
 hydrateWikiImages(document.getElementById('guide-page'))
 syncFavoriteButtons()
+syncPlanButtons()
 
 /* Lịch du lịch 12 tháng: đánh dấu tháng hiện tại (theo ngày trên máy người xem) */
 document.querySelector(`.travel-cal [data-cal-month="${new Date().getMonth() + 1}"]`)?.classList.add('travel-cal__month--now')
@@ -347,7 +348,7 @@ if (tourCustom) {
 const tourMap = document.querySelector('[data-tour-map]')
 if (tourMap && typeof whenVisible === 'function') {
     whenVisible(tourMap, async () => {
-        if (!(await loadLeaflet())) return
+        if (!(await loadLeaflet())) return showMapUnavailable(tourMap)
         const stops = JSON.parse(tourMap.dataset.tourMap)
         const legs = JSON.parse(tourMap.dataset.legs || '[]')
         const map = createMap(tourMap, { zoom: 6 })

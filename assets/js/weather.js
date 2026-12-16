@@ -90,17 +90,37 @@ function renderWeather(el, data) {
     `
 }
 
+/*
+ * Lỗi mạng không để lại khối trống: nói rõ chuyện gì xảy ra, cho thử lại, và chỉ tới dữ liệu khí hậu theo tháng
+ * (có sẵn trong trang, không cần mạng) nếu trang có mục đó.
+ */
+function weatherErrorHtml() {
+    const climate = document.getElementById('climate')
+    return `<div class="weather__error" role="status">
+            <p><i class="ri-cloud-off-line" aria-hidden="true"></i> ${t('Chưa lấy được thời tiết lúc này.')}</p>
+            <p class="weather__error-actions">
+                <button type="button" class="chip" data-weather-retry><i class="ri-refresh-line" aria-hidden="true"></i> ${t('Thử lại')}</button>
+                ${climate ? `<a href="#climate">${t('Xem khí hậu theo tháng')} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>` : ''}
+            </p>
+        </div>`
+}
+
 function initWeather(el, lat, lng) {
     if (!el) return
-    whenVisible(el, async () => {
+    const load = async () => {
         try {
             renderWeather(el, await fetchWeather(lat, lng))
             el.classList.remove('weather--loading')
         } catch {
             el.classList.remove('weather--loading')
-            el.innerHTML = `<p class="weather__error"><i class="ri-cloud-off-line"></i> ${t('Chưa lấy được thời tiết lúc này.')}</p>`
+            el.innerHTML = weatherErrorHtml()
+            el.querySelector('[data-weather-retry]')?.addEventListener('click', () => {
+                el.classList.add('weather--loading')
+                load()
+            }, { once: true })
         }
-    })
+    }
+    whenVisible(el, load)
 }
 
 /*==================== DỰ BÁO THEO NGÀY ĐI ====================*/

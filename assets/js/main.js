@@ -55,6 +55,39 @@ window.addEventListener('scroll', () => {
     requestAnimationFrame(onScroll)
 }, { passive: true })
 
+/*==================== THANH HÀNH ĐỘNG DÍNH ĐÁY (ĐIỆN THOẠI) ====================*/
+/*
+ * [data-sticky-cta]: hiện khi đã cuộn qua data-after (khối giá / tóm tắt đầu trang), ẩn khi nút chính gốc
+ * (data-hide-near) đang trên màn hình – không hai nút giống nhau cùng lúc – và khi bàn phím mở (đang gõ vào ô nhập).
+ * Chỉ một thanh dính đáy mỗi lúc: body.has-sticky-cta đẩy nút lên đầu trang và thông báo lên trên thanh.
+ */
+function initStickyCta() {
+    const bar = document.querySelector('[data-sticky-cta]')
+    if (!bar || !('IntersectionObserver' in window)) return
+    const after = document.querySelector(bar.dataset.after)
+    const near = [...document.querySelectorAll(bar.dataset.hideNear || '')]
+    let passed = false
+    const visible = new Set()
+    const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'radio' }
+    const update = () => {
+        const show = phoneScreen.matches && passed && !visible.size && !typing()
+        bar.hidden = false
+        bar.classList.toggle('sticky-cta--show', show)
+        bar.setAttribute('aria-hidden', String(!show))
+        bar.inert = !show
+        document.body.classList.toggle('has-sticky-cta', show)
+    }
+    if (after) new IntersectionObserver(([e]) => { passed = !e.isIntersecting && e.boundingClientRect.top < 0; update() }).observe(after)
+    else passed = true
+    const io = new IntersectionObserver(entries => { entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))); update() })
+    near.forEach(el => io.observe(el))
+    document.addEventListener('focusin', update)
+    document.addEventListener('focusout', () => setTimeout(update, 50))
+    phoneScreen.addEventListener?.('change', update)
+    update()
+}
+initStickyCta()
+
 /*==================== THANH CUỘN NGANG (thay Swiper) ====================*/
 /* Vuốt bằng CSS scroll-snap; nút mũi tên cho chuột, tự ẩn khi đã tới đầu/cuối */
 document.querySelectorAll('.hscroll-wrap').forEach(wrap => {

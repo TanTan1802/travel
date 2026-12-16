@@ -859,6 +859,16 @@ test('giao diện & mùa: màu đủ tương phản, chọn mùa theo ngày, tra
     for (const theme of [site.theme, ...site.seasons.filter(s => s.theme).map(s => s.theme)]) assert.deepEqual(contrastIssues(theme), [])
     assert.ok(contrastIssues({ hue: 190, accentHue: 60 }).length > 0, 'màu nhấn vàng chanh phải bị chặn')
 
+    /* Mùa đang bật: đủ slogan, ảnh bìa, điểm nổi bật; ảnh bìa cùng chủ đề với slogan (không slogan Tết + ảnh biển) */
+    const { heroMismatch } = require('../tools/theme')
+    for (const s of site.seasons.filter(x => x.enabled)) {
+        assert.ok(s.hero && s.hero.title && s.hero.title.vi && s.hero.title.en, `mùa ${s.id}: thiếu slogan vi/en`)
+        assert.ok(s.hero.image && s.hero.image.length && s.hero.alt && s.hero.alt.vi, `mùa ${s.id}: thiếu ảnh bìa hoặc mô tả ảnh`)
+        assert.ok(s.featured && s.featured.length >= 3, `mùa ${s.id}: cần ≥ 3 điểm nổi bật`)
+        assert.equal(heroMismatch(s), null, `mùa ${s.id}: ảnh bìa không cùng chủ đề slogan`)
+    }
+    assert.deepEqual(heroMismatch({ hero: { title: { vi: 'Tết này đi đâu' }, alt: { vi: 'Biển Phú Quốc' }, image: ['Beach.jpg'] } }), { said: ['tet'], shown: ['bien'] })
+
     const wrap = { from: '12-20', to: '01-05' }
     assert.ok(seasonActive(wrap, '2026-12-25') && seasonActive(wrap, '2027-01-03') && !seasonActive(wrap, '2027-01-06'))
     const once = { from: '2027-01-25', to: '2027-02-14' }
