@@ -7,11 +7,37 @@
   --accent-color-text: hsl(calc(var(--accent-hue) - 6), 90%, 34%);
   --shadow: 0 8px 24px hsla(var(--hue-color), 64%, 18%, .12);
   --radius: .75rem;
+
+  /*
+   * Token chung của design system (kế hoạch UI/UX 2027, mục 2): component mới dùng các biến này, không viết giá trị cứng.
+   * Màu ngữ nghĩa (--danger, --info, eco, vùng, lịch, trekking) không đổi theo mùa – mùa chỉ đổi --hue-color / --accent-hue.
+   */
+  --danger: hsl(4, 72%, 42%);
+  --danger-bg: hsl(4, 85%, 96%);
+  --info: hsl(212, 70%, 38%);
+  --info-bg: hsl(212, 80%, 96%);
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --radius-s: .375rem;
+  --radius-l: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-raised: 0 -6px 20px hsla(var(--hue-color), 30%, 10%, .12);
+  --tap: 2.75rem;
 }
 
 body.dark-theme {
   --container-color: hsl(var(--hue-color), 29%, 16%);
   --shadow: 0 8px 24px hsla(0, 0%, 0%, .35);
+  --shadow-raised: none;
+  --danger: hsl(4, 80%, 72%);
+  --danger-bg: hsla(4, 70%, 40%, .18);
+  --info: hsl(212, 80%, 76%);
+  --info-bg: hsla(212, 70%, 40%, .18);
   --first-color-text: var(--accent-color);
   --accent-color-text: var(--accent-color);
 }
@@ -31,6 +57,11 @@ body.dark-theme {
 body:not(.dark-theme) .section__subtitle,
 body:not(.dark-theme) .itinerary__tab--active span {
   color: hsl(calc(var(--accent-hue) - 5), 90%, 31%);
+}
+
+/* Con số (giá, km, CO₂) dùng chữ số đều cột để thẳng hàng */
+.num {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Nút chính hành động bền vững (Lên kế hoạch đi tàu…) – chữ trên nền --eco-color đạt 6,2:1 */
@@ -1283,6 +1314,137 @@ body.search-is-open {
   right: 3.4rem;
 }
 
+/* Nút "Thêm vào kế hoạch" ở góc dưới thẻ (thay mũi tên trang trí – cả thẻ vẫn là liên kết) */
+.dest-card-wrap .dest-card__body {
+  padding-bottom: 3.6rem;
+}
+
+.card-plan {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: var(--tap);
+  padding: .55rem .95rem;
+  border-top-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+  transition: background-color var(--motion-fast, .15s), transform var(--motion-fast, .15s);
+}
+
+.card-plan i {
+  font-size: 1.1rem;
+}
+
+.card-plan:hover,
+.card-plan:focus-visible {
+  background-color: hsl(calc(var(--accent-hue) - 6), 90%, 32%);
+}
+
+.card-plan__on,
+.card-plan--added .card-plan__off {
+  display: none;
+}
+
+.card-plan--added .card-plan__on {
+  display: inline;
+}
+
+.card-plan--added {
+  background-color: hsl(145, 55%, 24%);
+}
+
+.card-plan:active {
+  transform: scale(.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-plan {
+    transition: none;
+  }
+}
+
+/* Thẻ ngang trên điện thoại: nút tròn chỉ có biểu tượng, nằm góc phải ảnh (cạnh nút yêu thích) */
+@media screen and (max-width: 576px) {
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .dest-card-wrap .dest-card__body {
+    padding-bottom: .75rem;
+  }
+
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .card-plan:not(.card-plan--tour) {
+    top: .4rem;
+    right: auto;
+    bottom: auto;
+    left: calc(36% - 3.15rem);
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px hsla(0, 0%, 0%, .2);
+  }
+
+  .dest__grid:not(.season__grid):not(.pkg-grid):not(.related .dest__grid) .card-plan__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Thẻ tour: mở cả tour trong trình lập kế hoạch – nút tròn góc phải ảnh */
+.card-plan--tour {
+  top: .6rem;
+  right: .6rem;
+  bottom: auto;
+  left: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px hsla(0, 0%, 0%, .2);
+}
+
+/* Số điểm trong kế hoạch cạnh menu "Lên kế hoạch" */
+.nav__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 .3rem;
+  border-radius: 1rem;
+  background-color: hsl(var(--accent-hue), 90%, 30%);
+  color: var(--white-color);
+  font-size: .7rem;
+  font-weight: var(--font-semi-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: .1em;
+}
+
+.nav__count--pop {
+  animation: nav-count-pop var(--motion-base, .25s) var(--ease-out, ease-out);
+}
+
+@keyframes nav-count-pop {
+  50% { transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__count--pop {
+    animation: none;
+  }
+}
+
 .fav-btn {
   position: absolute;
   top: .55rem;
@@ -1403,6 +1565,18 @@ body.search-is-open {
 .toast--show {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.toast--action {
+  pointer-events: auto;
+}
+
+.toast__action {
+  margin-left: .35rem;
+  color: inherit;
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /*=============== THỜI TIẾT & MÙA ĐẸP ===============*/
@@ -3188,7 +3362,7 @@ body.dark-theme .quiz .button--ghost {
 }
 
 .assistant__msg--error {
-  color: hsl(0, 70%, 45%);
+  color: var(--danger);
 }
 
 .assistant__msg a {
@@ -3774,4 +3948,145 @@ a.eco-badge:focus-visible,
   margin-top: .75rem;
   font-size: var(--smaller-font-size);
   color: var(--text-color-light);
+}
+
+/*=============== THANH HÀNH ĐỘNG DÍNH ĐÁY (ĐIỆN THOẠI) ===============*/
+/* Một nút chính trong vùng ngón cái; không chồng lên nội dung (main.js ẩn khi nút gốc đang hiện hoặc đang gõ) */
+.sticky-cta {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: calc(var(--z-fixed) + 10);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 3.75rem;
+    padding: .55rem 1rem calc(.55rem + env(safe-area-inset-bottom, 0px));
+    background-color: var(--container-color);
+    border-top: 1px solid hsla(var(--hue-color), 20%, 50%, .18);
+    box-shadow: var(--shadow-raised);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform var(--motion-base, .25s) var(--ease-out, ease-out), visibility 0s linear var(--motion-base, .25s);
+  }
+
+  .sticky-cta[hidden] {
+    display: none;
+  }
+
+  .sticky-cta--show {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--motion-base, .25s) var(--ease-out, ease-out);
+  }
+
+  .sticky-cta__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .sticky-cta__info strong {
+    overflow: hidden;
+    color: var(--title-color);
+    font-size: var(--normal-font-size);
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sticky-cta__info span {
+    color: var(--text-color-light);
+    font-size: var(--smaller-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sticky-cta__btn {
+    flex: none;
+    min-height: 2.75rem;
+    padding: .6rem 1rem;
+    border-radius: .6rem;
+    font-size: var(--small-font-size);
+  }
+
+  body.has-sticky-cta .scrollup.show-scroll {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.has-sticky-cta .toast {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.dark-theme .sticky-cta {
+    border-top-color: hsla(var(--hue-color), 15%, 60%, .2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-cta,
+  .sticky-cta--show {
+    transition: none;
+  }
+}
+
+/* Khối tóm tắt 3 giây dưới ảnh bìa trang điểm đến */
+.dest-hero__rating {
+  margin-left: .5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dest-facts--summary .dest-facts__item {
+  align-items: flex-start;
+}
+
+.dest-facts--summary .dest-facts__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.dest-facts__note {
+  display: block;
+  margin-top: .15rem;
+  color: var(--text-color-light);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-regular, 400);
+}
+
+.dest-facts__note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dest-facts__missing {
+  color: var(--text-color-light);
+  font-weight: var(--font-regular, 400);
+  font-style: italic;
+}
+
+.mini-co2 {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  max-width: 9rem;
+  margin-top: .3rem;
+}
+
+.mini-co2__bar {
+  display: block;
+  width: var(--w);
+  height: 5px;
+  border-radius: 3px;
+  background-color: hsla(var(--hue-color), 10%, 45%, .55);
+}
+
+.mini-co2__bar--low {
+  background-color: var(--eco-color);
 }

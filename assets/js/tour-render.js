@@ -157,6 +157,9 @@ function tourCard(tp) {
                     </div>
                 </div>
             </a>
+            <a href="${tourPlannerUrl(tp)}" class="card-plan card-plan--tour" aria-label="${t('Mở {name} trong kế hoạch', { name: pickLang(tp.name) })}" title="${t('Mở trong kế hoạch')}">
+                <i class="ri-calendar-todo-line" aria-hidden="true"></i>
+            </a>
         </div>
     `
 }
@@ -493,6 +496,13 @@ function tourPage(tp) {
                     <p><a href="${tourHubUrl()}">${t('Xem tất cả tour & combo')} <i class="ri-arrow-right-line"></i></a></p>
                 </section>` : ''}
             </article>
+        </div>
+        <div class="sticky-cta" data-sticky-cta data-after=".pkg-side" data-hide-near=".pkg-side, #dat-cho" hidden>
+            <div class="sticky-cta__info">
+                <strong data-cost-side>${priceRange(total)}</strong>
+                <span>${t('mỗi người')} · ${tourDaysText(tp)}</span>
+            </div>
+            <a href="${tourPlannerUrl(tp)}" class="button button--flex sticky-cta__btn"><i class="ri-calendar-todo-line" aria-hidden="true"></i> ${t('Thêm vào kế hoạch')}</a>
         </div>
     `
 }

@@ -18,7 +18,7 @@ function heroSection(d) {
                     <span>${d.name}</span>
                 </nav>
 
-                <span class="dest-hero__subtitle"><i class="ri-map-pin-2-fill"></i> ${d.province}</span>
+                <span class="dest-hero__subtitle"><i class="ri-map-pin-2-fill"></i> ${d.province} <span class="dest-hero__rating" aria-label="${t('Đánh giá')} ${d.rating.toFixed(1)} / 5"><i class="ri-star-fill" aria-hidden="true"></i> ${d.rating.toFixed(1)}</span></span>
                 <h1 class="dest-hero__title">${d.name}</h1>
                 <p class="dest-hero__tagline">${d.tagline}</p>
                 ${destinationBadges(d).length ? `<div class="dest-hero__eco">${badgeRow(destinationBadges(d), 'dest-hero__badges')}<a class="dest-hero__why" href="#di-xanh"><i class="ri-question-line"></i> ${t('Badge này nghĩa là gì?')}</a></div>` : ''}
@@ -32,14 +32,67 @@ function heroSection(d) {
         </section>
 
         <div class="container">
-            <div class="dest-facts">
-                ${fact('ri-star-fill', t('Đánh giá'), `${d.rating.toFixed(1)} / 5`)}
-                ${fact('ri-calendar-event-line', t('Thời điểm đẹp'), d.bestTime)}
-                ${fact('ri-time-line', t('Thời gian gợi ý'), d.duration)}
-                ${fact('ri-compass-3-line', t('Vùng miền'), REGIONS[d.region])}
-            </div>
+            ${quickSummary(d)}
         </div>
     `
+}
+
+/* Điện thoại: thanh dính đáy – giá 3 ngày bên trái, "Thêm vào kế hoạch" bên phải (main.js: initStickyCta) */
+function destStickyCta(d) {
+    const cost = summaryCost(d)
+    return `
+        <div class="sticky-cta" data-sticky-cta data-after=".dest-facts" data-hide-near=".plan-cta" hidden>
+            <div class="sticky-cta__info">
+                <strong>${d.name}</strong>
+                <span>${cost ? t('3 ngày · từ {price}', { price: formatVnd(cost.lo) }) : d.duration}</span>
+            </div>
+            <button type="button" class="button button--flex sticky-cta__btn" data-plan-add="${d.id}">
+                <i class="ri-add-circle-line" aria-hidden="true"></i> <span class="plan-btn__short">${t('Thêm vào kế hoạch')}</span>
+            </button>
+        </div>`
+}
+
+/*
+ * Tóm tắt "đọc trong 3 giây" ngay dưới ảnh bìa: tháng đẹp · chi phí 3 ngày / người · CO₂ đường tới (so với máy bay)
+ * · đi tàu được không. Ô nào thiếu dữ liệu thật thì ghi rõ "Chưa có số liệu" thay vì ẩn (người đọc biết là thiếu).
+ */
+function summaryCost(d) {
+    try {
+        const lo = tripCost(d.id, 3, 'saving').total, hi = tripCost(d.id, 3, 'comfort').total
+        return lo ? { lo, hi } : null
+    } catch { return null }
+}
+function summaryCo2(d) {
+    const arrivals = greenArrivals(d)
+    const near = arrivals.length && nearestArrival(arrivals)
+    if (!near) return null
+    const flight = near.options.find(o => o.mode === 'flight' && !o.co2Partial)
+    const ground = near.options.find(o => o.mode !== 'flight' && !o.co2Partial)
+    return { hub: near.hub, low: near.options[0], flight, ground }
+}
+function quickSummary(d) {
+    const cost = summaryCost(d)
+    const co2 = summaryCo2(d)
+    const station = railStationOf(d.id)
+    const names = GREEN_MODE_NAMES()
+    const nf = n => Math.round(n).toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US')
+    const missing = `<span class="dest-facts__missing">${t('Chưa có số liệu')}</span>`
+    const co2Html = !co2 ? missing : co2.flight && co2.ground
+        ? `${names[co2.ground.mode]} ${co2Text(co2.ground.co2)}
+            <span class="mini-co2" aria-hidden="true"><span class="mini-co2__bar mini-co2__bar--low" style="--w:${Math.max(4, Math.round(co2.ground.co2 / co2.flight.co2 * 100))}%"></span><span class="mini-co2__bar" style="--w:100%"></span></span>
+            <small class="dest-facts__note">${t('Máy bay {kg}', { kg: co2Text(co2.flight.co2) })}${co2.flight.co2 > co2.ground.co2 * 1.5 ? ` · ${t('ít hơn ~{x} lần', { x: nf(co2.flight.co2 / co2.ground.co2) })}` : ''}</small>`
+        : `${names[co2.low.mode]} ${co2Text(co2.low.co2)}`
+    return `
+            <div class="dest-facts dest-facts--summary">
+                ${fact('ri-calendar-event-line', t('Thời điểm đẹp'), d.bestTime)}
+                ${fact('ri-wallet-3-line', t('3 ngày / người'), cost
+                    ? `<span class="num">${formatVnd(cost.lo)} – ${formatVnd(cost.hi)}</span><small class="dest-facts__note"><a href="#itinerary">${t('Chưa gồm vé tới nơi · chi tiết')}</a></small>`
+                    : missing)}
+                ${fact('ri-leaf-line', co2 ? t('CO₂ từ {city}, một chiều', { city: co2.hub.name }) : t('CO₂ đường tới'), co2Html)}
+                ${station
+                    ? fact('ri-train-line', t('Đi tàu được'), `${t('Ga {station}', { station })}<small class="dest-facts__note">${t('Thời gian gợi ý')}: ${d.duration}</small>`)
+                    : fact('ri-time-line', t('Thời gian gợi ý'), `${d.duration}<small class="dest-facts__note">${t('Chưa có ga tàu gần')}</small>`)}
+            </div>`
 }
 
 function fact(icon, label, value) {
@@ -804,5 +857,6 @@ function renderDestinationPage(d) {
         locationSection(d),
         commentsSection(d),
         relatedSection(d),
+        destStickyCta(d),
     ].join('')
 }

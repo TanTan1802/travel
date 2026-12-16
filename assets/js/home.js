@@ -487,12 +487,15 @@ function renderGrid({ more = false } = {}) {
     }
     hydrateWikiImages(grid)
     syncFavoriteButtons(grid)
+    syncPlanButtons(grid)
     updateExploreMap(results)
 
     document.getElementById('explore-empty').hidden = results.length > 0
     document.getElementById('explore-empty-text').textContent = exploreState.favoritesOnly && !Favorites.count()
         ? t('Bạn chưa lưu điểm đến nào. Nhấn biểu tượng ♥ trên thẻ để lưu lại nhé!')
-        : t('Không tìm thấy điểm đến phù hợp. Hãy thử từ khóa khác nhé!')
+        : !exploreState.query.trim() && activeFilterList().length
+            ? (activeFilterList().length > 1 ? t('Chưa có nơi nào khớp cả {n} điều kiện. Bỏ bớt một điều kiện:', { n: activeFilterList().length }) : t('Chưa có nơi nào khớp điều kiện này.'))
+            : t('Không tìm thấy điểm đến phù hợp. Hãy thử từ khóa khác nhé!')
     renderRelax(results.length)
     updateEcoFilters()
     updateChipCounts()
@@ -821,7 +824,7 @@ function renderRelax(count) {
     }
     const options = count || exploreState.favoritesOnly || exploreState.query.trim() ? [] : relaxOptions()
     /* Số điểm khi bỏ từng điều kiện: tạm bỏ, lọc lại, rồi trả trạng thái cũ (bỏ loại hình thì bỏ luôn kiểu biển) */
-    const scored = options.length > 1 ? options.map(o => {
+    const scored = options.length ? options.map(o => {
         const saved = { ...exploreState, green: [...exploreState.green] }
         o[2]()
         const n = DESTINATIONS.filter(d => passesFilters(d)).length
@@ -830,8 +833,8 @@ function renderRelax(count) {
     }).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]) : []
     box.hidden = !scored.length
     if (!scored.length) return
-    const [[option, n]] = scored
-    box.innerHTML = `<button type="button" class="filter-reset" data-relax="${option[0]}"><i class="ri-close-circle-line"></i> ${t('Bỏ "{label}" → {n} điểm đến', { label: option[1], n })}</button>`
+    /* Tối đa 3 cách gỡ, cách nhiều kết quả nhất đứng đầu */
+    box.innerHTML = scored.slice(0, 3).map(([option, n]) => `<button type="button" class="filter-reset" data-relax="${option[0]}"><i class="ri-close-circle-line"></i> ${t('Bỏ "{label}" → {n} điểm đến', { label: option[1], n })}</button>`).join('')
 }
 
 /*==================== BẠN ĐÃ XEM GẦN ĐÂY ====================*/
@@ -948,6 +951,7 @@ function renderSeason() {
     list.innerHTML = chosen.map(d => destinationCard(d)).join('')
     renderSeasonEvents(month)
     syncFavoriteButtons(list)
+    syncPlanButtons(list)
     /* Trang tĩnh "Tháng N nên đi đâu" của tháng hiện tại */
     const monthLink = document.getElementById('season-month-link')
     if (monthLink) monthLink.href = `${SITE_ROOT}${LANG_PREFIX}thang/${month}/index.html`

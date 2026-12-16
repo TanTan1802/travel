@@ -60,7 +60,8 @@ document.addEventListener('click', e => {
 window.addEventListener('favorites:change', () => syncFavoriteButtons())
 
 /* Thông báo nhỏ ở góc màn hình */
-function showToast(message) {
+/* Thông báo ngắn; action = { href, label } thêm một liên kết (vd. "Xem kế hoạch") và để lâu hơn cho kịp bấm */
+function showToast(message, action) {
     let toast = document.getElementById('toast')
     if (!toast) {
         toast = document.createElement('div')
@@ -70,9 +71,17 @@ function showToast(message) {
         document.body.appendChild(toast)
     }
     toast.textContent = message
+    toast.classList.toggle('toast--action', !!action)
+    if (action) {
+        const link = document.createElement('a')
+        link.className = 'toast__action'
+        link.href = action.href
+        link.textContent = action.label
+        toast.append(' ', link)
+    }
     toast.classList.add('toast--show')
     clearTimeout(showToast.timer)
-    showToast.timer = setTimeout(() => toast.classList.remove('toast--show'), 1800)
+    showToast.timer = setTimeout(() => toast.classList.remove('toast--show'), action ? 4000 : 1800)
 }
 
 /*==================== KẾ HOẠCH CHUYẾN ĐI (NHIỀU ĐIỂM ĐẾN) ====================*/
@@ -120,15 +129,44 @@ const TripPlan = (() => {
     }
 })()
 
-/* Nút "Thêm vào kế hoạch": lần đầu thêm, lần sau mở trang kế hoạch */
+/* Nút "Thêm vào kế hoạch": lần đầu thêm, lần sau mở trang kế hoạch. Menu "Lên kế hoạch" hiện số điểm đã thêm. */
 function syncPlanButtons(root = document) {
     root.querySelectorAll('[data-plan-add]').forEach(btn => {
         const added = TripPlan.has(btn.dataset.planAdd)
         btn.classList.toggle('plan-btn--added', added)
         const label = btn.querySelector('.plan-btn__label')
         if (label) label.textContent = added ? t('Xem kế hoạch chuyến đi') : t('Thêm vào kế hoạch chuyến đi')
+        const short = btn.querySelector('.plan-btn__short')
+        if (short) short.textContent = added ? t('Xem kế hoạch') : t('Thêm vào kế hoạch')
+        if (btn.classList.contains('card-plan')) {
+            btn.classList.toggle('card-plan--added', added)
+            btn.querySelector('.card-plan__label').textContent = added ? t('Trong kế hoạch') : t('Thêm vào kế hoạch')
+            btn.setAttribute('aria-label', added ? t('{name} đã có trong kế hoạch – mở kế hoạch', { name: btn.dataset.planName }) : t('Thêm {name} vào kế hoạch', { name: btn.dataset.planName }))
+        }
+    })
+    syncPlanCount()
+}
+
+function syncPlanCount() {
+    const n = TripPlan.get().stops.length
+    document.querySelectorAll('.nav__link[href$="ke-hoach/index.html"]').forEach(link => {
+        let badge = link.querySelector('.nav__count')
+        if (!n) { if (badge) badge.remove(); return }
+        if (!badge) {
+            badge = document.createElement('span')
+            badge.className = 'nav__count'
+            link.append(' ', badge)
+        }
+        if (badge.textContent !== String(n)) {
+            badge.textContent = n
+            badge.setAttribute('aria-label', t('{n} điểm trong kế hoạch', { n }))
+            badge.classList.remove('nav__count--pop')
+            void badge.offsetWidth
+            badge.classList.add('nav__count--pop')
+        }
     })
 }
+document.addEventListener('DOMContentLoaded', () => syncPlanButtons())
 
 document.addEventListener('click', e => {
     const btn = e.target.closest('[data-plan-add]')
@@ -139,7 +177,10 @@ document.addEventListener('click', e => {
         location.href = plannerUrl()
         return
     }
-    if (TripPlan.add(id)) showToast(t('Đã thêm {name} vào kế hoạch', { name: getDestination(id).name }))
+    if (TripPlan.add(id)) {
+        showToast(t('Đã thêm {name} vào kế hoạch', { name: getDestination(id).name }), { href: plannerUrl(), label: t('Xem kế hoạch') })
+        if (navigator.vibrate && !matchMedia('(prefers-reduced-motion: reduce)').matches) try { navigator.vibrate(10) } catch { /* bỏ qua */ }
+    }
     else showToast(t('Kế hoạch tối đa {n} điểm đến', { n: PLAN_MAX_STOPS }))
     syncPlanButtons()
 })

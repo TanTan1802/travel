@@ -33,6 +33,16 @@ function favoriteButton(id, { withLabel = false } = {}) {
     `
 }
 
+/* Nút "Thêm vào kế hoạch" ở chân thẻ (ngoài liên kết của thẻ): thêm ngay, không phải mở trang chi tiết; đã thêm → mở kế hoạch */
+function cardPlanButton(id, name) {
+    return `
+        <button type="button" class="card-plan" data-plan-add="${id}" data-plan-name="${name}" aria-label="${t('Thêm {name} vào kế hoạch', { name })}">
+            <i class="ri-add-line card-plan__off" aria-hidden="true"></i><i class="ri-check-line card-plan__on" aria-hidden="true"></i>
+            <span class="card-plan__label">${t('Thêm vào kế hoạch')}</span>
+        </button>
+    `
+}
+
 /*==================== BADGE "ĐI CÓ TRÁCH NHIỆM" ====================*/
 /*
  * Ba tầng badge theo độ mạnh của bằng chứng – bằng chứng càng mạnh, badge càng "đặc":
@@ -204,9 +214,9 @@ function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
                         ${d.categories.map(c => `<span class="tag">${CATEGORIES[c]}</span>`).join('')}
                     </div>
                 </div>
-                <span class="dest-card__button" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
             </a>
             ${favoriteButton(d.id)}
+            ${cardPlanButton(d.id, d.name)}
         </div>
     `
 }

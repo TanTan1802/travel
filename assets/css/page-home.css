@@ -1695,6 +1695,10 @@ body.dark-theme .month-filter--eco.month-filter--active select {
 
 /* Không còn kết quả: gợi ý bỏ một điều kiện */
 .explore__relax {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
   margin-top: .75rem;
 }
 
