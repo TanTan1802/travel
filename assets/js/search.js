@@ -231,7 +231,8 @@ if (typeof module !== 'undefined') module.exports = SearchCore;
     function close() {
         box.hidden = true
         document.body.classList.remove('search-is-open')
-        openBtn.focus()
+        ;(trigger || openBtn).focus()
+        trigger = null
     }
 
     list.addEventListener('click', e => {
@@ -252,6 +253,12 @@ if (typeof module !== 'undefined') module.exports = SearchCore;
     })
 
     openBtn.addEventListener('click', open)
+    /* Nút mở tìm kiếm khác trên trang (vd. lối vào "Tôi biết muốn đi đâu" ở trang chủ): đóng lại thì trả focus về đúng nút đó */
+    let trigger = null
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-search-open]')
+        if (btn) { trigger = btn; open() }
+    })
     box.querySelector('.search__close').addEventListener('click', close)
     box.addEventListener('click', e => { if (e.target === box) close() })
     input.addEventListener('input', async () => { await load(); results = search(input.value); render() })

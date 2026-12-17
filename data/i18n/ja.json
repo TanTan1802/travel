@@ -883,7 +883,9 @@
     "Thêm vào kế hoạch: {name}": "プランに追加: {name}",
     "Trong kế hoạch: {name} – Xem kế hoạch": "プランに追加済み: {name} – プランを見る",
     "In / PDF: {tour}": "印刷 / PDF: {tour}",
-    "Thêm vào lịch: {tour} (.ics)": "カレンダーに追加: {tour} (.ics)"
+    "Thêm vào lịch: {tour} (.ics)": "カレンダーに追加: {tour} (.ics)",
+    "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "ルートを並べ替えました – 約 {km} km 短縮",
+    "Tuyến hiện tại đã là ngắn nhất": "今のルートがすでに最短です"
   },
   "html": {
     "Vùng miền": "地域",
@@ -1020,7 +1022,15 @@
     "Lọc theo chỗ ở xanh": "グリーンな宿で絞り込み",
     "Tháng đi, ngân sách": "旅行月・予算",
     "Của bạn": "あなたの",
-    "Bộ lọc đang bật": "適用中のフィルター"
+    "Bộ lọc đang bật": "適用中のフィルター",
+    "Lên lịch trình": "旅程を計画",
+    "Bắt đầu từ đâu?": "どこから始める？",
+    "Tôi biết muốn đi đâu": "行き先は決まっている",
+    "Tìm điểm đến, món ăn, tỉnh thành": "目的地・料理・省を検索",
+    "Gợi ý cho tôi": "おすすめを見る",
+    "Trắc nghiệm 6 câu": "6 問のクイズ",
+    "Có sẵn lịch trình": "モデルプラン",
+    "Lịch mẫu theo số ngày": "日数別のモデルプラン"
   },
   "regions": {
     "bac": "北部ベトナム",

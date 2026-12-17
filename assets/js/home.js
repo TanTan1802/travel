@@ -456,7 +456,8 @@ function renderTripBanner() {
 }
 
 /* Danh sách hiện theo trang để trang chủ không quá dài (nhất là trên điện thoại) */
-const GRID_PAGE = 8
+/* Điện thoại: 6 thẻ (3 hàng) mỗi lần thay vì 8 – trang chủ ngắn lại, "Xem thêm" vẫn mở tiếp */
+const GRID_PAGE = typeof matchMedia === 'function' && matchMedia('(max-width: 576px)').matches ? 6 : 8
 
 function renderGrid({ more = false } = {}) {
     const grid = document.getElementById('dest-grid')
