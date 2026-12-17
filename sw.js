@@ -3,7 +3,7 @@
  * Bộ nhớ 'trip-offline' do nút "Tải về dùng offline" (today.js) tạo – không bị xóa khi cập nhật.
  * VERSION được `npm run build` cập nhật tự động mỗi khi mã nguồn thay đổi.
  */
-const VERSION = '14a776f17a'
+const VERSION = '054c433757'
 const CORE_CACHE = `core-${VERSION}`
 const PAGE_CACHE = 'pages'
 const PAGE_LIMIT = 80
@@ -21,10 +21,10 @@ const CORE_ASSETS = [
     './offline.html',
     './manifest.webmanifest',
     './assets/fonts/remixicon.woff2',
-    './assets/fonts/open-sans-latin-400.woff2',
-    './assets/fonts/open-sans-vietnamese-400.woff2',
+    './assets/fonts/open-sans-latin-var.woff2',
+    './assets/fonts/open-sans-vietnamese-var.woff2',
     /* build:core-assets */
-    './assets/css/site-aefc132073.css',
+    './assets/css/site-577b05c034.css',
     './assets/js/dist/80bfa707de.js',
     /* /build:core-assets */
     './assets/img/favicon.svg',

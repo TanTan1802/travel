@@ -81,8 +81,8 @@ Các nhóm token khác:
 ### Chữ
 
 - Font tự host (`assets/css/fonts.css`) với `font-display: swap`. Chỉ có bộ ký tự latin và tiếng Việt.
-- Thân bài: Open Sans 400/600.
-- Tiêu đề: Raleway 500/600/700.
+- Thân bài: Open Sans 400/600 – một file biến thiên (trục `wght` cắt còn 400–600) cho mỗi bộ ký tự.
+- Tiêu đề: Raleway 500/600/700 – một file biến thiên (trục `wght` cắt còn 500–700) cho mỗi bộ ký tự.
 - Cỡ chữ:
   - `--biggest-font-size` 2.25rem
   - `--h1-font-size` 1.5rem

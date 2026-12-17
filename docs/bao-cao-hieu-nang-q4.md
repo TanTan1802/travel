@@ -119,3 +119,27 @@ Thí nghiệm trên bản copy trang chủ, mỗi thí nghiệm đo 1 lần:
 | Giữ font nhưng bỏ `preload` | 3,0–3,9s | 2,3–2,8s | Chậm hơn, nên giữ `preload` |
 
 Mỗi trang dùng tới 11 file font (Open Sans 400/600, Raleway 500/600/700, mỗi kiểu 2 bộ ký tự, cộng font icon), tổng khoảng 165KB. Muốn đạt ≤ 2,5s cần giảm số kiểu chữ (ví dụ bỏ một độ đậm của Raleway, hoặc dùng font hệ thống cho thân bài). Việc này đổi giao diện nên cần chủ site quyết định.
+
+## Đợt 3: giảm file font
+
+### Đã thử và bỏ: chỉ giữ Raleway 600
+
+Bỏ hẳn Raleway 500 và 700 (còn 7 file font) làm LCP trang chủ trên Lighthouse còn 2,98s. Nhưng tiêu đề trang chủ mất độ tương phản: phần chữ nhạt (500) và phần chữ đậm (`<b>`, 700) đều thành 600. Logo và tiêu đề trang điểm đến cũng đổi. Vì vậy không dùng cách này.
+
+### Đã làm: font biến thiên (variable)
+
+- Thay 3 file tĩnh Raleway 500/600/700 bằng 1 file Raleway biến thiên. Thay 2 file tĩnh Open Sans 400/600 bằng 1 file Open Sans biến thiên. Mỗi file có 2 bộ ký tự (latin và tiếng Việt).
+- Nguồn: Fontsource `@fontsource-variable/*` 5.3.1, cùng giấy phép OFL. Trục `wght` được cắt bằng `fontTools varLib.instancer`: Raleway còn 500–700, Open Sans còn 400–600. Ba độ đậm đang dùng hiển thị như cũ.
+- So ảnh chụp 17 URL × sáng/tối × 390/1280px: chữ giống bản cũ. Trang lễ hội trên điện thoại dài thêm 38px trên tổng 22.098px vì một dòng xuống hàng khác đi.
+
+| | Trước | Sau |
+|---|---|---|
+| File font mỗi trang (kể cả font icon) | 11 file | 5 file |
+| Font chữ (không tính icon) | 144KB | 83KB |
+| Font truyền tải theo Lighthouse | ~165KB | 97,5KB |
+
+### LCP sau đợt 3
+
+- **Lighthouse ở máy local:** kết quả chia thành hai mức, khoảng 2,7s và khoảng 3,6s, gần một nửa số lần đo mỗi mức. Vì vậy trung vị không ổn định. Ở mức nhanh, trang chủ đạt 2,68s, trước đây khoảng 3,0s.
+- **Chrome thật, giả lập 4G chậm + CPU chậm 4 lần, chặn mạng ngoài (7 lần mỗi trang):** LCP bản cũ và bản mới gần như bằng nhau (chênh khoảng 25ms). Ở phép đo này phần tử LCP là chữ hiển thị bằng font dự phòng (`font-display: swap`), nên font web không chặn LCP.
+- **Kết luận:** con số "bỏ font → LCP 2,06s" ở đợt 2 là từ mô phỏng của Lighthouse, vốn tính cả dung lượng font. Lợi ích chắc chắn của đợt này là ít byte và ít file hơn, nhất là trên mạng di động. Muốn LCP thực tế ≤ 2,5s, việc tiếp theo nên nhắm vào ảnh bìa (tải từ Wikimedia).
