@@ -141,7 +141,7 @@ function syncPlanButtons(root = document) {
         if (btn.classList.contains('card-plan')) {
             btn.classList.toggle('card-plan--added', added)
             btn.querySelector('.card-plan__label').textContent = added ? t('Trong kế hoạch') : t('Thêm vào kế hoạch')
-            btn.setAttribute('aria-label', added ? t('{name} đã có trong kế hoạch – mở kế hoạch', { name: btn.dataset.planName }) : t('Thêm {name} vào kế hoạch', { name: btn.dataset.planName }))
+            btn.setAttribute('aria-label', added ? t('Trong kế hoạch: {name} – Xem kế hoạch', { name: btn.dataset.planName }) : t('Thêm vào kế hoạch: {name}', { name: btn.dataset.planName }))
         }
     })
     syncPlanCount()

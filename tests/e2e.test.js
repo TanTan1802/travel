@@ -1829,3 +1829,51 @@ test('planner: thanh CO₂ từng chặng, kéo để đổi thứ tự, hiệu 
     assert.deepEqual(errors, [])
     await close()
 })
+
+/* Quý 4 – WCAG 2.2 AA: axe-core trên 10 trang chính, giao diện sáng + tối, khổ điện thoại.
+   Lỗi mức serious / critical làm test thất bại (minor / moderate chỉ in ra để theo dõi). */
+test('a11y: axe-core không có lỗi serious/critical trên 10 trang chính (sáng + tối)', async () => {
+    const axeSource = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
+    const pages = ['index.html', 'diem-den/hoi-an/index.html', 'ke-hoach/index.html', 'cam-nang/index.html', 'cam-nang/am-thuc/index.html',
+        'le-hoi/index.html', 'tour/index.html', 'tour/da-lat-3-ngay/index.html', 'trekking/index.html', 'en/index.html']
+    const problems = []
+    for (const theme of ['light', 'dark']) for (const url of pages) {
+        const { page, close } = await openPage(url, { viewport: { width: 390, height: 844 }, theme })
+        await page.waitForLoadState('networkidle')
+        await page.addScriptTag({ content: axeSource })
+        const violations = await page.evaluate(async () => (await window.axe.run(document, {
+            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+        })).violations.map(v => ({ id: v.id, impact: v.impact, targets: v.nodes.slice(0, 3).map(n => n.target.join(' ')) })))
+        for (const v of violations) {
+            const line = `${theme} ${url}: [${v.impact}] ${v.id} → ${v.targets.join(', ')}`
+            if (v.impact === 'serious' || v.impact === 'critical') problems.push(line)
+            else console.log('a11y (không chặn):', line)
+        }
+        await close()
+    }
+    assert.deepEqual(problems, [])
+})
+
+/* Quý 4 – 5 ngôn ngữ × sáng/tối × 360/1440px: không cuộn ngang, chip/nút không bị cắt chữ */
+test('bố cục: 5 ngôn ngữ không tràn ngang và không cắt chữ ở 360px và 1440px', async () => {
+    const problems = []
+    const langs = ['', 'en/', 'ko/', 'zh/', 'ja/']
+    for (const lang of langs) for (const rel of ['index.html', 'ke-hoach/index.html', 'cam-nang/index.html']) for (const width of [360, 1440]) {
+        const { page, close } = await openPage(lang + rel, { viewport: { width, height: 800 }, theme: width === 360 ? 'dark' : 'light' })
+        const found = await page.evaluate(() => {
+            const out = []
+            const root = document.scrollingElement
+            if (root.scrollWidth > root.clientWidth + 1) out.push(`cuộn ngang ${root.scrollWidth}>${root.clientWidth}`)
+            const hidden = el => { for (let a = el; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.position === 'fixed' || s.visibility === 'hidden' || s.display === 'none') return true } return false }
+            for (const el of document.querySelectorAll('.chip, .button, .nav__link')) {
+                if (!el.offsetParent || hidden(el)) continue
+                const s = getComputedStyle(el)
+                if (s.overflow !== 'visible' && s.textOverflow !== 'ellipsis' && el.scrollWidth > el.clientWidth + 1) out.push(`cắt chữ: ${el.className} "${el.textContent.trim().slice(0, 30)}"`)
+            }
+            return out.slice(0, 5)
+        })
+        found.forEach(f => problems.push(`${lang + rel} @${width}: ${f}`))
+        await close()
+    }
+    assert.deepEqual(problems, [])
+})

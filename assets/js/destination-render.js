@@ -212,7 +212,7 @@ function foodSection(d) {
             <span class="section__subtitle">${t('Ẩm thực')}</span>
             <h2 class="section__title">${t('Món ngon phải thử')}</h2>
 
-            <div class="food__grid container">
+            <div class="food__grid container" tabindex="0" role="region" aria-label="${t('Ẩm thực')}">
                 ${d.foods.map(f => foodCard(f, d)).join('')}
             </div>
             ${eatsBlock(d)}
@@ -264,7 +264,7 @@ function stayCard(s, city) {
     return `
         <article class="stay-card">
             <span class="stay-card__type stay-card__type--${s.type}">${pickLang(STAY_TYPES[s.type])}</span>
-            <h4 class="stay-card__area">${s.name ? s.name : pickLang(s.area)}</h4>
+            <h3 class="stay-card__area">${s.name ? s.name : pickLang(s.area)}</h3>
             ${s.name ? `<p class="stay-card__where"><i class="ri-map-pin-line" aria-hidden="true"></i> ${pickLang(s.area)}</p>` : ''}
             ${badgeRow(certBadges(s.certifications || []), 'stay-card__badges')}
             <p class="stay-card__price">${priceRange(s.price)} <small>/ ${t('đêm')}</small></p>
@@ -497,7 +497,7 @@ function activitiesSection(d) {
             <span class="section__subtitle">${t('Vui chơi')}</span>
             <h2 class="section__title">${t('Trải nghiệm đáng nhớ')}</h2>
 
-            <div class="activities__grid container">
+            <div class="activities__grid container" tabindex="0" role="region" aria-label="${t('Trải nghiệm')}">
                 ${d.activities.map(a => `
                     <article class="activity-card">
                         <span class="activity-card__icon"><i class="${a.icon}"></i></span>
@@ -671,10 +671,10 @@ function itinerarySection(d) {
                             <button type="button" class="tour__expand" data-expanded="false">
                                 <i class="ri-list-check-2"></i> <span>${t('Xem tất cả các ngày')}</span>
                             </button>
-                            <button type="button" class="tour__expand" data-tour-action="print" aria-label="${t('In lịch trình {tour}', { tour: tourLabel(first) })}">
+                            <button type="button" class="tour__expand" data-tour-action="print" aria-label="${t('In / PDF: {tour}', { tour: tourLabel(first) })}">
                                 <i class="ri-printer-line"></i> <span>${t('In / PDF')}</span>
                             </button>
-                            <button type="button" class="tour__expand" data-tour-action="ics" aria-label="${t('Thêm lịch trình {tour} vào lịch (.ics)', { tour: tourLabel(first) })}">
+                            <button type="button" class="tour__expand" data-tour-action="ics" aria-label="${t('Thêm vào lịch: {tour} (.ics)', { tour: tourLabel(first) })}">
                                 <i class="ri-calendar-2-line"></i> <span>${t('Thêm vào lịch')}</span>
                             </button>
                             <button type="button" class="tour__expand" data-tour-action="share" aria-label="${t('Chia sẻ lịch trình')}">

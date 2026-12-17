@@ -879,7 +879,11 @@
     "Lọc lịch trình mẫu": "モデル旅程を絞り込む",
     "Lịch trình mẫu ({n}) – bấm là có sẵn trong kế hoạch:": "モデル旅程（{n}）– タップするとプランに読み込まれます：",
     "Chưa có lịch trình mẫu khớp – bỏ bớt điều kiện hoặc thêm điểm đến ở trên.": "該当するモデル旅程がありません – 条件を減らすか、上で目的地を追加してください。",
-    "Kéo để đổi thứ tự": "ドラッグして並べ替え"
+    "Kéo để đổi thứ tự": "ドラッグして並べ替え",
+    "Thêm vào kế hoạch: {name}": "プランに追加: {name}",
+    "Trong kế hoạch: {name} – Xem kế hoạch": "プランに追加済み: {name} – プランを見る",
+    "In / PDF: {tour}": "印刷 / PDF: {tour}",
+    "Thêm vào lịch: {tour} (.ics)": "カレンダーに追加: {tour} (.ics)"
   },
   "html": {
     "Vùng miền": "地域",
