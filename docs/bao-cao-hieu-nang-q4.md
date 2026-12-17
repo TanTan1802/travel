@@ -143,3 +143,32 @@ Bỏ hẳn Raleway 500 và 700 (còn 7 file font) làm LCP trang chủ trên Lig
 - **Lighthouse ở máy local:** kết quả chia thành hai mức, khoảng 2,7s và khoảng 3,6s, gần một nửa số lần đo mỗi mức. Vì vậy trung vị không ổn định. Ở mức nhanh, trang chủ đạt 2,68s, trước đây khoảng 3,0s.
 - **Chrome thật, giả lập 4G chậm + CPU chậm 4 lần, chặn mạng ngoài (7 lần mỗi trang):** LCP bản cũ và bản mới gần như bằng nhau (chênh khoảng 25ms). Ở phép đo này phần tử LCP là chữ hiển thị bằng font dự phòng (`font-display: swap`), nên font web không chặn LCP.
 - **Kết luận:** con số "bỏ font → LCP 2,06s" ở đợt 2 là từ mô phỏng của Lighthouse, vốn tính cả dung lượng font. Lợi ích chắc chắn của đợt này là ít byte và ít file hơn, nhất là trên mạng di động. Muốn LCP thực tế ≤ 2,5s, việc tiếp theo nên nhắm vào ảnh bìa (tải từ Wikimedia).
+
+## Đợt 4: ảnh bìa cho màn hình máy tính
+
+Ảnh bìa nằm sẵn trên site (`assets/img/wiki/`), không tải từ Wikimedia.
+
+**Vấn đề:** ảnh bìa trước đây chỉ có 3 cỡ: 480, 960 và 1920px. Màn hình 1280–1600px vì thế phải tải bản 1920, thường nặng 280–430 KB.
+
+**Đã làm:**
+- `npm run images` (`tools/optimize-images.js`) tạo thêm cỡ 1280 và 1600px. Chỉ áp dụng cho ảnh bìa: ảnh bìa điểm đến, ảnh bìa trang chủ, ảnh bìa theo mùa. Tổng cộng 85 file, thêm khoảng 14 MB vào repo.
+- `wikiSrcset` đưa các cỡ này vào `srcset`. `LOCAL_IMAGES` dạng gọn có thêm phần tử thứ 4 (`"md,xl"`) cho các ảnh này.
+
+**File ảnh bìa trình duyệt tải** (đo bằng Chrome):
+
+| Trang | Màn hình | Trước | Sau |
+|---|---|---|---|
+| Trang chủ | 1280px | 1920 – 281 KB | 1280 – 90 KB |
+| Trang chủ | 1440px | 1920 – 281 KB | 1600 – 122 KB |
+| Hội An | 1280px | 1920 – 432 KB | 1280 – 205 KB |
+| Hội An | 1440px | 1920 – 432 KB | 1600 – 287 KB |
+| Mọi trang | 390px, 1920px | không đổi | không đổi |
+
+**Lighthouse bản máy tính** (trung vị 5 lần):
+
+| Trang | Trước | Sau |
+|---|---|---|
+| Trang chủ | 1,00s | 0,80s |
+| Hội An | 1,31s | 1,19s |
+
+**Bản điện thoại** không đổi: vẫn dùng tối đa bản 960 (61–129 KB). Muốn giảm thêm cho điện thoại thì phải hạ chất lượng nén ảnh bìa hoặc dùng AVIF. Cả hai đều ảnh hưởng chất lượng ảnh hoặc độ phức tạp, nên cần chủ site quyết định.

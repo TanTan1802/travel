@@ -29,7 +29,7 @@ function wikiImg(file, width = 1280) {
 }
 
 /*
- * srcset cho ảnh đã tối ưu (WebP 480/960/1920 theo cạnh dài) – trình duyệt tự chọn ảnh vừa với màn hình.
+ * srcset cho ảnh đã tối ưu (WebP 480/960/1920 theo cạnh dài, ảnh bìa thêm 1280/1600) – trình duyệt tự chọn ảnh vừa với màn hình.
  * Mô tả bằng chiều rộng thật (ảnh dọc/ảnh gốc nhỏ hẹp hơn 480/960/1920), bỏ cỡ trùng nhau.
  * maxBox: bỏ các cỡ lớn hơn (ảnh thẻ / ảnh nhỏ không cần bản 1920 – nặng gấp ~3 bản 960 trên màn hình mật độ cao).
  */
@@ -39,8 +39,9 @@ function wikiSrcset(file, maxBox = 1920) {
     const long = Math.max(local.w || 0, local.h || 0)
     const widthAt = box => (!long || long <= box ? local.w || box : Math.round(local.w * box / long))
     const seen = new Set()
-    return [['xs', 480], ['sm', 960], ['lg', 1920]]
-        .filter(([, box]) => box <= maxBox)
+    /* md / xl (1280 / 1600): chỉ ảnh bìa có (tools/optimize-images.js) – máy tính 1280 – 1600px không phải tải bản 1920 */
+    return [['xs', 480], ['sm', 960], ['md', 1280], ['xl', 1600], ['lg', 1920]]
+        .filter(([key, box]) => box <= maxBox && local[key])
         .map(([key, box]) => [key, widthAt(box)])
         .filter(([, w]) => !seen.has(w) && seen.add(w))
         .map(([key, w]) => `${SITE_ROOT}${local[key]} ${w}w`).join(', ')

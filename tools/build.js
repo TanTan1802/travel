@@ -965,13 +965,17 @@ function pruneBundles(current) {
 const bundles = new Map()
 
 /* LOCAL_IMAGES dạng gọn: chỉ lưu tên gốc + kích thước, đường dẫn 3 cỡ dựng lại trên trình duyệt (~64 KB → ~25 KB) */
+const HERO_KEYS = { md: 1280, xl: 1600 }
 function compactLocalImages(images) {
     const compact = {}
     const full = {}
     for (const [file, e] of Object.entries(images)) {
         const base = (e.lg || '').match(/^assets\/img\/wiki\/(.+)-1920\.webp$/)
-        if (base && e.sm === `assets/img/wiki/${base[1]}-960.webp` && e.xs === `assets/img/wiki/${base[1]}-480.webp`) {
-            compact[file] = [base[1], e.w, e.h]
+        const extra = Object.keys(e).filter(k => !['xs', 'sm', 'lg', 'w', 'h'].includes(k))
+        const hero = extra.length && extra.every(k => HERO_KEYS[k] && e[k] === `assets/img/wiki/${base?.[1]}-${HERO_KEYS[k]}.webp`)
+        if (base && e.sm === `assets/img/wiki/${base[1]}-960.webp` && e.xs === `assets/img/wiki/${base[1]}-480.webp` && (!extra.length || hero)) {
+            /* Phần tử thứ 4 (nếu có): các cỡ ảnh bìa trung gian, ví dụ "md,xl" */
+            compact[file] = extra.length ? [base[1], e.w, e.h, extra.join(',')] : [base[1], e.w, e.h]
         } else {
             full[file] = e
         }
@@ -979,8 +983,10 @@ function compactLocalImages(images) {
     return `const LOCAL_IMAGES = (() => {
     const out = ${JSON.stringify(full)}
     const path = (base, size) => \`assets/img/wiki/\${base}-\${size}.webp\`
-    Object.entries(${JSON.stringify(compact)}).forEach(([file, [base, w, h]]) => {
+    const extra = ${JSON.stringify(HERO_KEYS)}
+    Object.entries(${JSON.stringify(compact)}).forEach(([file, [base, w, h, more]]) => {
         out[file] = { xs: path(base, 480), sm: path(base, 960), lg: path(base, 1920), w, h }
+        if (more) more.split(',').forEach(k => { out[file][k] = path(base, extra[k]) })
     })
     return out
 })()`
