@@ -4258,19 +4258,3 @@ a.eco-badge:focus-visible,
   outline: 2px solid var(--first-color);
   outline-offset: 4px;
 }
-
-/* Chân trang trên điện thoại: 3 cột vùng miền nằm cạnh nhau thay vì xếp chồng (trang ngắn lại ~300px) */
-@media screen and (max-width: 576px) {
-  .footer__container {
-    row-gap: 2.5rem;
-  }
-
-  .footer__content {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--sp-4);
-  }
-
-  .footer__content > .footer__data:first-child {
-    grid-column: 1 / -1;
-  }
-}
