@@ -79,7 +79,14 @@ test('trang chủ: tìm kiếm, lọc vùng miền, lọc tháng, yêu thích', 
     assert.equal(await page.$('video'), null, 'trang chủ không còn video mẫu')
     const month = new Date().getMonth() + 1
     assert.ok(await page.$$eval('#season-list .dest-card', a => a.length) >= 1, 'cần gợi ý điểm đến theo tháng')
-    assert.equal(await page.isVisible('#season-events'), await page.evaluate(() => EVENTS.some(e => e.where !== 'all' && e.months?.length !== 12 && eventInMonth(e, new Date().getMonth() + 1))))
+    /* Lễ hội trong tháng: dữ liệu không nằm trong gói JS trang chủ, chỉ tải (home-events/vi.json) khi cuộn gần tới mục */
+    assert.equal(await page.evaluate(() => typeof EVENTS), 'undefined', 'trang chủ không gộp data/events.js')
+    const homeEvents = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'assets/js/data/home-events/vi.json'), 'utf8'))
+    const hasEvents = homeEvents.events.some(e => (e.months ? e.months.includes(month) : month >= Number(e.dates[0].slice(0, 2)) && month <= Number(e.dates[1].slice(0, 2))))
+    await page.$eval('#season', el => el.scrollIntoView())
+    if (hasEvents) await page.waitForSelector('#season-events:not([hidden]) .event-tag')
+    else await page.waitForTimeout(300)
+    assert.equal(await page.isVisible('#season-events'), hasEvents)
     await page.click('#season-more')
     assert.equal(await page.$eval('#month-filter', s => s.value), String(month))
     assert.ok((await count()) < total, 'bấm xem tất cả phải lọc theo tháng')

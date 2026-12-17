@@ -1,5 +1,52 @@
 /* Chỉ dùng ở trang lập kế hoạch (planner.html) – tách từ vietnam.css (quy tắc chỉ nhắm lớp có riêng ở trang này) để các trang khác không phải tải. */
 
+/* --- Dời từ styles.css / vietnam.css (Quý 4: chỉ dùng ở loại trang này, các trang khác không phải tải) --- */
+
+.stop__days,
+.stop__tools {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.planner__settings {
+  display: grid;
+  gap: 1rem;
+}
+
+.planner__share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.planner__share .button--ghost {
+  background-color: var(--input-color);
+  color: var(--title-color);
+  border: none;
+}
+
+.booking--done {
+  opacity: .65;
+}
+
+.today--upcoming {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.today--upcoming p {
+  font-size: var(--small-font-size);
+}
+
+.planner__styles .chip--active {
+  background-color: var(--first-color);
+  color: var(--white-color);
+}
+
+
 /* --- Dời từ vietnam.css (trang cẩm nang không dùng); giữ nguyên thứ tự gốc --- */
 
 .view-toggle {

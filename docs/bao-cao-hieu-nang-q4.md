@@ -61,3 +61,61 @@ Quý 4 chỉ sửa khả năng truy cập và giao diện tối. Mã tải trang
    - Hướng khả thi: dùng `<link rel="preload">` có điều kiện do script nội tuyến trong `<head>` chèn vào.
 
 Báo cáo Lighthouse đầy đủ của mỗi PR nằm trong tab Actions → Lighthouse → Artifacts → `lighthouse-reports`.
+
+## Đợt 2 – nhóm hiệu năng (đo ngày 17/12/2026, cùng cách đo)
+
+### Đã làm
+
+1. **Tách CSS theo loại trang.**
+   - Các quy tắc trong `styles.css` / `vietnam.css` chỉ khớp lớp có ở trang chủ, trang điểm đến hoặc trang kế hoạch được dời sang `page-home.css` / `page-destination.css` / `page-planner.css`.
+   - Có 22 quy tắc của mẫu giao diện cũ không trang nào dùng (`experience__*`, `*__social`) đã được xóa.
+   - Cách xác định: quét lớp CSS trong toàn bộ HTML đã build, các gói JS, và mã render lúc build. Mã render tính cho mọi loại trang để thận trọng.
+   - Kiểm chứng: chụp toàn trang 17 URL × sáng/tối × 390/1280px trước và sau, so từng điểm ảnh. Các trang cẩm nang, lễ hội, tour, trekking, tháng, giá vé, so sánh, chi phí, bền vững, kế hoạch **giống hệt**. Trang chủ và trang điểm đến khác ở đúng những chỗ ảnh tải nhanh/chậm khác nhau giữa 2 lần chụp; hai lần chụp cùng một bản cũng khác như vậy.
+2. **Dữ liệu lễ hội ra khỏi gói JS trang chủ.**
+   - `data/events.js` (~16KB gzip) không còn gộp vào gói.
+   - Build ghi `assets/js/data/home-events/<lang>.json`, chỉ gồm các sự kiện cần dùng và đã dịch sẵn một ngôn ngữ.
+   - Trang chủ tải file này khi cuộn gần tới mục "Đi đâu tháng này".
+3. **Ảnh bìa trang chủ theo mùa tải sớm.**
+   - Script trong `<head>` (chạy trước CSS) chọn mùa và chèn `<link rel="preload">` cho đúng ảnh bìa.
+   - Khi có mùa mang ảnh riêng, ảnh mặc định không còn bị tải thừa (trước đây tải cả Hạ Long ~77KB rồi mới đổi).
+4. **Không gán lại `src` cho ảnh bìa đã có sẵn.**
+   - Trước đây JS gán lại `src` cho ảnh bìa đã ghi sẵn lúc build, khiến ảnh được vẽ lại sau khi JS chạy.
+   - Giờ JS chỉ gắn xử lý lỗi. Nếu ảnh đã lỗi trước khi JS chạy thì chuyển ngay sang ảnh dự phòng.
+
+### Kích thước (gzip)
+
+| | Trước | Sau | |
+|---|---|---|---|
+| CSS trang cẩm nang/lễ hội/tour/trekking… | 22,4KB | 21,4KB | −4,9% |
+| CSS trang điểm đến | 21,7KB | 20,8KB | −3,9% |
+| CSS trang kế hoạch | 21,0KB | 20,0KB | −4,4% |
+| CSS trang chủ | 21,4KB | 21,1KB | −1,6% |
+| JS trang chủ (vi) | 86,3KB | 71,1KB | −17,6% |
+| JS trang chủ (en) | 111,0KB | 95,9KB | −13,6% |
+
+### LCP mobile sau đợt 2
+
+| Trang | LCP | Ghi chú |
+|---|---|---|
+| Trang chủ | **3,29s** (trung vị 5 lần; trước 3,75s) | 1 trong 5 lần đo ra 3,84s |
+| Hội An | 3,61s | |
+| Huế (EN) | 3,53s | |
+| Kế hoạch | 2,97s | |
+| Cẩm nang ẩm thực | 2,44s | |
+| Lễ hội | 2,83s | |
+| Tour | 2,98s | |
+| Trekking | 3,14s | |
+
+CLS ≤ 0,016 và TBT ≤ 150ms ở mọi trang.
+
+### Vì sao chưa đạt 2,5s: font web
+
+Thí nghiệm trên bản copy trang chủ, mỗi thí nghiệm đo 1 lần:
+
+| Thí nghiệm | LCP | FCP | Kết luận |
+|---|---|---|---|
+| Bỏ toàn bộ JS | 2,71s | 1,96s | JS chiếm khoảng 0,6s |
+| Bỏ font web (dùng font hệ thống) | **2,06s** | 0,91s | Font web là yếu tố lớn nhất |
+| Giữ font nhưng bỏ `preload` | 3,0–3,9s | 2,3–2,8s | Chậm hơn, nên giữ `preload` |
+
+Mỗi trang dùng tới 11 file font (Open Sans 400/600, Raleway 500/600/700, mỗi kiểu 2 bộ ký tự, cộng font icon), tổng khoảng 165KB. Muốn đạt ≤ 2,5s cần giảm số kiểu chữ (ví dụ bỏ một độ đậm của Raleway, hoặc dùng font hệ thống cho thân bài). Việc này đổi giao diện nên cần chủ site quyết định.
