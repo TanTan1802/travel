@@ -874,7 +874,12 @@
     "Phần này cần mạng. Khi có mạng lại, bấm Thử lại.": "This part needs a connection. Once you're back online, tap Try again.",
     "Đang tải…": "Loading…",
     "Bạn đang ngoại tuyến – trang đã mở và chuyến đi đã tải về vẫn xem được.": "You're offline – pages you've opened and downloaded trips still work.",
-    "Đã có mạng lại": "You're back online"
+    "Đã có mạng lại": "You're back online",
+    "Nhiều miền": "Several regions",
+    "Lọc lịch trình mẫu": "Filter sample itineraries",
+    "Lịch trình mẫu ({n}) – bấm là có sẵn trong kế hoạch:": "Sample itineraries ({n}) – tap one to load it into your plan:",
+    "Chưa có lịch trình mẫu khớp – bỏ bớt điều kiện hoặc thêm điểm đến ở trên.": "No sample itinerary matches – remove a filter or add destinations above.",
+    "Kéo để đổi thứ tự": "Drag to reorder"
   },
   "html": {
     "Vùng miền": "Region",

@@ -89,7 +89,7 @@ const EXPORTS = ['costPairs', 'costPage', 'costTitle', 'costDescription', 'costF
     'festivalPage', 'festivalTitle', 'festivalGroups', 'festivalEventsLd', 'destinationSeoTitle', 'destinationSeoDescription',
     'routePairs', 'routePage', 'routeTitle', 'routeDescription', 'routeFaq', 'EVENTS', 'EVENT_TYPES',
     'TREKS', 'trekHubPage', 'trekHubTitle', 'trekPage', 'trekTitle', 'trekDescription', 'trekFaq', 'getDestination',
-    'TOUR_PACKAGES', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From', 'destGreen', 'railStationOf', 'tourGreenKeys', 'tourDayRange', 'costCsv', 'COST_CSV']
+    'TOUR_PACKAGES', 'tourStops', 'tourHubPage', 'tourHubTitle', 'tourPage', 'tourTitle', 'tourDescription', 'tourJsonLd', 'homeToursSection', 'tourStopNames', 'tourDaysText', 'tourCost', 'priceRange', 'TREK_LEVELS', 'TOUR_STYLES', 'privacyPage', 'privacyTitle', 'TRUST_PAGES', 'trustPage', 'homeEcoSection', 'trustTitle', 'trustDescription', 'comparePage', 'compareTitle', 'tripCost', 'minCo2From', 'destGreen', 'railStationOf', 'tourGreenKeys', 'tourDayRange', 'costCsv', 'COST_CSV']
 
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const write = (rel, content) => {
@@ -588,10 +588,15 @@ function buildPlanner(template, lang, site) {
         <meta property="og:image" content="${SITE_URL}assets/img/og/hoi-an.jpg">
         <meta name="twitter:card" content="summary_large_image">
     `
+    /* Thư viện lịch trình mẫu của planner: các tour nhiều điểm đến (tên theo ngôn ngữ trang + chặng) – không nạp cả tours.js */
+    const tourRoutes = site.TOUR_PACKAGES
+        .map(tp => ({ id: tp.id, name: site.pickLang(tp.name), stops: site.tourStops(tp).map(s => [s.id, s.days]) }))
+        .filter(r => r.stops.length > 1)
+    const tourJson = JSON.stringify(tourRoutes).replace(/</g, '\\u003c')
     return setLangSwitch(html, lang, siteRoot, plannerPath)
         .replace('</head>', `${head}</head>`)
         .replace(/(\s*)<script defer src="/,
-            `$1<script>window.SITE_ROOT = '${siteRoot}'; window.SITE_LANG = '${lang}'; window.PLAN_DATA = '${siteRoot}${PLAN_DATA_DIR}/${lang}/'</script>$1<script defer src="`)
+            `$1<script>window.SITE_ROOT = '${siteRoot}'; window.SITE_LANG = '${lang}'; window.PLAN_DATA = '${siteRoot}${PLAN_DATA_DIR}/${lang}/'; window.TOUR_ROUTES = ${tourJson}</script>$1<script defer src="`)
 }
 
 /* Trang cẩm nang (danh sách hoặc một bài): nội dung render sẵn từ guide-render.js */

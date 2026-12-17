@@ -224,6 +224,10 @@ function legItem(leg, title = '') {
     const options = MODES.map(m => leg.options.find(o => o.mode === m)).filter(Boolean)
     const best = lowestCo2Option(options)
     const note = modeNote(leg)
+    /* Thanh ngang so sánh CO₂ các cách đi của cùng chặng (dài nhất = 100%) – chỉ khi có ≥ 2 cách */
+    const maxCo2 = Math.max(...options.map(o => o.co2 || 0))
+    const co2Bar = o => (options.length > 1 && maxCo2 > 0
+        ? `<span class="leg__co2-bar${o === best ? ' leg__co2-bar--best' : ''}${o.co2Partial ? ' leg__co2-bar--partial' : ''}" aria-hidden="true"><span style="--w:${Math.max(3, Math.round((o.co2 / maxCo2) * 100))}%"></span></span>` : '')
     return `
         <li class="leg" aria-label="${title || t('Di chuyển')}">
             ${title ? `<span class="leg__title">${title}</span>` : ''}
@@ -234,6 +238,7 @@ function legItem(leg, title = '') {
                         <span>${modeLabel(o)}</span>
                         <small>${formatVnd(o.cost)}${o.mode === leg.recommended && options.length > 1 ? ` · ${t('gợi ý')}` : ''}</small>
                         <small class="leg__co2${o === best ? ' leg__co2--best' : ''}">${o === best ? '<i class="ri-leaf-line" aria-hidden="true"></i> ' : ''}${o.co2Partial ? t('{co2} + đoạn tàu biển', { co2: co2Text(o.co2) }) : co2Text(o.co2)}</small>
+                        ${co2Bar(o)}
                         ${o === best ? `<small class="leg__best">${t('ít CO₂ nhất')}</small>` : ''}
                     </button>
                 `).join('')}
@@ -287,6 +292,34 @@ function renderControls(plan) {
  */
 const DAY_RANGES = [['2-3', 2, 3], ['4-5', 4, 5], ['6-8', 6, 8], ['9+', 9, 99]]
 const routeDays = r => r.stops.reduce((s, [, n]) => s + n, 0)
+
+/*
+ * Thư viện lịch trình mẫu = hành trình gợi ý (SUGGESTED_ROUTES, giữ nguyên thứ tự – data-route là chỉ số)
+ * + các tour nhiều điểm đến của site (window.TOUR_ROUTES, build.js chèn vào trang). Không thêm lịch trình bịa.
+ * Miền: miền chiếm quá nửa số điểm; không có thì "Nhiều miền". Đi tàu được: chặng nào cũng có tàu hỏa.
+ */
+let itineraryLibrary = null
+function itineraryLibrary_() {
+    if (itineraryLibrary) return itineraryLibrary
+    const routes = [
+        ...SUGGESTED_ROUTES.map(r => ({ title: t(r.title), icon: r.icon, stops: r.stops })),
+        ...(window.TOUR_ROUTES || []).filter(r => r.stops.every(([id]) => getDestination(id)))
+            .map(r => ({ title: r.name, icon: 'ri-suitcase-3-line', stops: r.stops, tour: r.id })),
+    ]
+    itineraryLibrary = routes.map(r => {
+        const dests = r.stops.map(([id]) => getDestination(id))
+        const counts = {}
+        dests.forEach(d => { counts[d.region] = (counts[d.region] || 0) + 1 })
+        const [top, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]
+        let train = false
+        try {
+            train = dests.slice(1).every((d, i) => transportOptions(dests[i], d).options.some(o => o.mode === 'train'))
+        } catch { /* thiếu dữ liệu chặng: coi như không đi tàu */ }
+        return { ...r, region: n * 2 > dests.length ? top : 'multi', train, days: routeDays(r) }
+    })
+    return itineraryLibrary
+}
+const ROUTE_REGIONS = () => [['bac', REGIONS.bac], ['trung', REGIONS.trung], ['nam', REGIONS.nam], ['multi', t('Nhiều miền')]]
 function quickPicks(max) {
     const month = new Date(Date.now() + 7 * 36e5).getUTCMonth() + 1
     return DESTINATIONS.filter(d => (d.bestMonths || []).includes(month))
@@ -295,13 +328,19 @@ function quickPicks(max) {
 }
 function renderDayPicker() {
     const pick = DAY_RANGES.find(r => r[0] === planner.wantDays)
-    const routes = SUGGESTED_ROUTES.map((r, i) => ({ r, i })).filter(({ r }) => !pick || (routeDays(r) >= pick[1] && routeDays(r) <= pick[2]))
+    const routes = itineraryLibrary_().map((r, i) => ({ r, i })).filter(({ r }) => (!pick || (r.days >= pick[1] && r.days <= pick[2]))
+        && (!planner.wantRegion || r.region === planner.wantRegion) && (!planner.wantTrain || r.train))
+    const regionLabel = Object.fromEntries(ROUTE_REGIONS())
     const singles = pick && pick[2] <= 5 ? quickPicks(pick[2]) : []
     return `
                 <div class="planner__ask">
                     <span class="planner__label" id="planner-ask-label">${t('Bạn có mấy ngày?')}</span>
                     <div class="chip-row" role="group" aria-labelledby="planner-ask-label">
                         ${DAY_RANGES.map(([id]) => `<button type="button" class="chip${planner.wantDays === id ? ' chip--active' : ''}" data-action="want-days" data-days="${id}" aria-pressed="${planner.wantDays === id}">${t('{n} ngày', { n: id.replace('-', '–') })}</button>`).join('')}
+                    </div>
+                    <div class="chip-row planner__lib-filters" role="group" aria-label="${t('Lọc lịch trình mẫu')}">
+                        ${ROUTE_REGIONS().map(([id, label]) => `<button type="button" class="chip${planner.wantRegion === id ? ' chip--active' : ''}" data-action="want-region" data-region="${id}" aria-pressed="${planner.wantRegion === id}">${label}</button>`).join('')}
+                        <button type="button" class="chip chip--eco${planner.wantTrain ? ' chip--active' : ''}" data-action="want-train" aria-pressed="${Boolean(planner.wantTrain)}"><i class="ri-train-line" aria-hidden="true"></i> ${t('Đi tàu được')}</button>
                     </div>
                 </div>
                 ${singles.length ? `
@@ -316,17 +355,17 @@ function renderDayPicker() {
                         </button>
                     `).join('')}
                 </div>` : ''}
-                ${routes.length ? `${pick ? `<p class="planner__ask-hint">${singles.length ? t('Hoặc một hành trình nhiều điểm:') : t('Hành trình vừa số ngày này:')}</p>` : ''}
+                ${routes.length ? `<p class="planner__ask-hint">${pick && singles.length ? t('Hoặc một hành trình nhiều điểm:') : t('Lịch trình mẫu ({n}) – bấm là có sẵn trong kế hoạch:', { n: routes.length })}</p>
                 <div class="planner__routes">
                     ${routes.map(({ r, i }) => `
                         <button type="button" class="planner__route" data-action="route" data-route="${i}">
                             <i class="${r.icon}"></i>
-                            <strong>${t(r.title)}</strong>
+                            <strong>${r.title}</strong>
                             <small>${r.stops.map(([id]) => getDestination(id).name).join(' → ')}</small>
-                            <span>${t('{n} ngày', { n: routeDays(r) })}</span>
+                            <span class="planner__route-meta">${t('{n} ngày', { n: r.days })} · ${regionLabel[r.region]}${r.train ? ` · <i class="ri-train-line" aria-hidden="true"></i><span class="visually-hidden">${t('Đi tàu được')}</span>` : ''}${r.tour ? ` · ${t('Tour')}` : ''}</span>
                         </button>
                     `).join('')}
-                </div>` : pick && !singles.length ? `<p class="planner__ask-hint">${t('Chưa có hành trình gợi ý đúng {n} ngày – chọn khoảng ngày khác hoặc thêm điểm đến ở trên.', { n: pick[0].replace('-', '–') })}</p>` : ''}`
+                </div>` : (pick || planner.wantRegion || planner.wantTrain) && !singles.length ? `<p class="planner__ask-hint">${t('Chưa có lịch trình mẫu khớp – bỏ bớt điều kiện hoặc thêm điểm đến ở trên.')}</p>` : ''}`
 }
 
 function renderStops(plan, totals) {
@@ -354,7 +393,7 @@ function renderStops(plan, totals) {
                 const offSeason = plan.month && !d.bestMonths.includes(plan.month)
                 const leg = totals.legs[i]
                 return `
-                    <li class="stop" data-index="${i}">
+                    <li class="stop${planner.flash && planner.flash.has(stop.id) ? ' stop--enter' : ''}" data-index="${i}">
                         <span class="stop__number">${i + 1}</span>
                         <img data-wiki="${wikiAttr(heroCandidates(d))}" data-width="500" data-sizes="96px" alt="" class="stop__img">
                         <div class="stop__info">
@@ -369,6 +408,7 @@ function renderStops(plan, totals) {
                             <button type="button" data-action="days" data-delta="1" aria-label="${t('Thêm một ngày')}"${stop.days >= PLAN_MAX_DAYS ? ' disabled' : ''}><i class="ri-add-line"></i></button>
                         </div>
                         <div class="stop__tools">
+                            ${plan.stops.length > 1 ? `<span class="stop__drag" data-drag title="${t('Kéo để đổi thứ tự')}" aria-hidden="true"><i class="ri-drag-move-2-line"></i></span>` : ''}
                             <button type="button" data-action="move" data-delta="-1" aria-label="${t('Lên trên')}"${i === 0 ? ' disabled' : ''}><i class="ri-arrow-up-line"></i></button>
                             <button type="button" data-action="move" data-delta="1" aria-label="${t('Xuống dưới')}"${i === plan.stops.length - 1 ? ' disabled' : ''}><i class="ri-arrow-down-line"></i></button>
                             <button type="button" data-action="remove" aria-label="${t('Xóa {name}', { name: d.name })}"><i class="ri-close-line"></i></button>
@@ -1079,7 +1119,62 @@ function animateCo2(totals) {
     requestAnimationFrame(step)
 }
 
-function commit(plan, { scroll = false, legDiff = null } = {}) {
+/*
+ * Kéo để đổi thứ tự điểm dừng (chuột và cảm ứng, Pointer Events): nắm biểu tượng ⠿, kéo lên / xuống, thả là lưu.
+ * Bàn phím và trình đọc màn hình dùng nút Lên trên / Xuống dưới (biểu tượng kéo ẩn với công nghệ hỗ trợ).
+ */
+function initStopDrag(root) {
+    let drag = null
+    root.addEventListener('pointerdown', e => {
+        const handle = e.target.closest('[data-drag]')
+        if (!handle || e.button > 0) return
+        const li = handle.closest('.stop')
+        const items = [...root.querySelectorAll('.planner__stops > .stop')]
+        if (!li || items.length < 2) return
+        e.preventDefault()
+        handle.setPointerCapture(e.pointerId)
+        drag = { li, handle, from: Number(li.dataset.index), y: e.clientY, items, to: Number(li.dataset.index) }
+        li.classList.add('stop--dragging')
+    })
+    root.addEventListener('pointermove', e => {
+        if (!drag) return
+        const dy = e.clientY - drag.y
+        drag.li.style.transform = `translateY(${dy}px)`
+        /* Chỗ thả = số điểm khác có tâm nằm phía trên con trỏ */
+        const others = drag.items.filter(x => x !== drag.li)
+        drag.to = others.filter(x => {
+            const r = x.getBoundingClientRect()
+            return r.top + r.height / 2 < e.clientY
+        }).length
+        const moved = drag.to !== drag.from
+        others.forEach((x, i) => {
+            x.classList.toggle('stop--drop-before', moved && i === drag.to)
+            x.classList.toggle('stop--drop-after', moved && drag.to === others.length && i === others.length - 1)
+        })
+    })
+    const end = () => {
+        if (!drag) return
+        const { li, from, to, items } = drag
+        drag = null
+        li.style.transform = ''
+        items.forEach(x => x.classList.remove('stop--dragging', 'stop--drop-before', 'stop--drop-after'))
+        if (to === from) return
+        const stops = [...planner.plan.stops]
+        const [moved] = stops.splice(from, 1)
+        stops.splice(to, 0, moved)
+        commit({ ...planner.plan, stops }, { flash: new Set([moved.id]) })
+        if (navigator.vibrate && !reduceMotion()) navigator.vibrate(8)
+    }
+    root.addEventListener('pointerup', end)
+    root.addEventListener('pointercancel', end)
+}
+
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function commit(plan, { scroll = false, legDiff = null, flash = null } = {}) {
+    /* Điểm vừa thêm (hoặc vừa kéo sang chỗ mới) nhấp nháy nhẹ một lần để mắt theo kịp */
+    const before = new Set((planner.plan?.stops || []).map(x => x.id))
+    planner.flash = flash || new Set(plan.stops.map(x => x.id).filter(id => before.size && !before.has(id)))
     planner.plan = plan
     planner.trainCompare = null
     planner.trainDeclined = false
@@ -1162,10 +1257,17 @@ function handlePlannerClick(e) {
             planner.wantDays = planner.wantDays === btn.dataset.days ? '' : btn.dataset.days
             document.getElementById('planner-stops').innerHTML = renderStops(plan, planTotals(plan))
             return document.querySelector(`[data-action="want-days"][data-days="${planner.wantDays}"]`)?.focus()
+        case 'want-region':
+        case 'want-train': {
+            if (btn.dataset.action === 'want-train') planner.wantTrain = !planner.wantTrain
+            else planner.wantRegion = planner.wantRegion === btn.dataset.region ? '' : btn.dataset.region
+            document.getElementById('planner-stops').innerHTML = renderStops(plan, planTotals(plan))
+            return document.querySelector(btn.dataset.action === 'want-train' ? '[data-action="want-train"]' : `[data-action="want-region"][data-region="${btn.dataset.region}"]`)?.focus()
+        }
         case 'quick-dest':
             return commit({ ...plan, stops: [{ id: btn.dataset.id, days: Number(btn.dataset.days) }] }, { scroll: true })
         case 'route': {
-            const route = SUGGESTED_ROUTES[Number(btn.dataset.route)]
+            const route = itineraryLibrary_()[Number(btn.dataset.route)]
             return commit({ ...plan, stops: route.stops.map(([id, days]) => ({ id, days })) }, { scroll: true })
         }
         case 'days': {
@@ -1176,10 +1278,16 @@ function handlePlannerClick(e) {
             const stops = [...plan.stops]
             const [moved] = stops.splice(index, 1)
             stops.splice(index + delta, 0, moved)
-            return commit({ ...plan, stops })
+            commit({ ...plan, stops }, { flash: new Set([moved.id]) })
+            return document.querySelector(`.stop[data-index="${index + delta}"] [data-action="move"][data-delta="${delta}"]:not([disabled])`)?.focus()
         }
-        case 'remove':
-            return commit({ ...plan, stops: plan.stops.filter((_, i) => i !== index) })
+        case 'remove': {
+            const next = { ...plan, stops: plan.stops.filter((_, i) => i !== index) }
+            const li = btn.closest('.stop')
+            if (!li || reduceMotion()) return commit(next)
+            li.classList.add('stop--leave')
+            return setTimeout(() => commit(next), 180)
+        }
         case 'tier':
             return commit({ ...plan, tier: btn.dataset.tier })
         case 'leg-mode': {
@@ -1253,6 +1361,7 @@ function initPlanner() {
     if (location.search && planner.plan.stops.length) TripPlan.save(planner.plan)
 
     root.addEventListener('click', handlePlannerClick)
+    initStopDrag(root)
     /* Nhớ lựa chọn mở / gập khối Tinh chỉnh do người dùng bấm (vẽ lại không làm mất) */
     root.addEventListener('click', e => {
         const sum = e.target.closest('.planner__refine-sum')
