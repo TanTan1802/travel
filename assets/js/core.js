@@ -141,6 +141,13 @@ function hydrateWikiImages(root = document) {
         if (!img.hasAttribute('decoding')) img.decoding = 'async'
         if ('priority' in img.dataset) img.fetchPriority = 'high'
         else if (!img.hasAttribute('loading')) img.loading = 'lazy'
+        /* Ảnh bìa đã có src/srcset ghi sẵn lúc build (hoặc do script mùa đổi): không gán lại – gán lại làm trình duyệt
+           vẽ lại ảnh sau khi JavaScript chạy, LCP bị tính muộn. Ảnh lỗi vẫn chuyển sang ảnh dự phòng như thường. */
+        if ('priority' in img.dataset && img.getAttribute('src')) {
+            /* Ảnh đã lỗi trước khi script chạy (sự kiện error đã qua): chuyển ngay sang ảnh dự phòng */
+            if (img.complete && !img.naturalWidth) img.dispatchEvent(new Event('error'))
+            return
+        }
         load(files[0])
     })
 }

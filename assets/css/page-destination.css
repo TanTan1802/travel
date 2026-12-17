@@ -1,5 +1,65 @@
 /* Chỉ dùng ở trang điểm đến (destination.html) – tách từ vietnam.css (quy tắc chỉ nhắm lớp có riêng ở trang này) để các trang khác không phải tải. */
 
+/* --- Dời từ styles.css / vietnam.css (Quý 4: chỉ dùng ở loại trang này, các trang khác không phải tải) --- */
+
+.header--solid {
+  background-color: var(--body-color);
+  box-shadow: 0 0 4px rgba(14, 55, 63, 0.15);
+}
+
+.header--solid .nav__logo,
+.header--solid .nav__search,
+.header--solid .nav__toggle {
+  color: var(--title-color);
+}
+
+@media screen and (min-width: 768px) {
+
+  
+  
+  
+  .header--solid .nav__link,
+  .header--solid .change-theme {
+    color: var(--text-color);
+  }
+}
+
+.day-tl__item.is-clipped {
+  display: none;
+}
+
+.day-tl__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .7rem 1rem;
+  border: 1px dashed var(--first-color);
+  border-radius: var(--radius, .75rem);
+  background: none;
+  color: var(--first-color-text);
+  font: inherit;
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+}
+
+@media print {
+  .day-tl__item.is-clipped {
+    display: grid;
+  }
+}
+
+@media print {
+
+  .day-tl__more {
+    display: none;
+  }
+}
+
+
 /* --- Dời từ vietnam.css (trang cẩm nang không dùng); giữ nguyên thứ tự gốc --- */
 
 .food-card__media.img-fallback::after {

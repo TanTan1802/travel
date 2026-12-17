@@ -134,6 +134,27 @@ function themeScript() {
         `${inlineJson(seasonList(SITE_CONFIG.seasons))},${inlineJson(logoSvg('{h}', '{a}'))},${inlineJson(seasonOverride(SITE_CONFIG.seasonOverride))})</script>`)
 }
 
+/*
+ * Trang chủ – ảnh bìa theo mùa (LCP): script trong <head>, chạy trước khi tải CSS, chọn mùa giống themeScript
+ * (?season=, seasonOverride, ngày giờ Việt Nam; bỏ qua ?preview=site) và chèn <link rel="preload"> cho ảnh bìa của mùa
+ * để trình duyệt tải ngay từ đầu thay vì đợi script mùa trong <body> đổi ảnh (sau khi CSS tải xong).
+ */
+function heroPreloadScript(lang, site, fallback) {
+    const imgs = { '': fallback }
+    for (const s of SITE_CONFIG.seasons) {
+        const file = s.hero?.image?.[0]
+        if (!file) continue
+        imgs[s.id] = { src: site.wikiImg(file, 1920), srcset: site.wikiSrcset(file) || '', sm: site.wikiSrcset(file, 960) || '', sizes: site.imageSizes(1920) }
+    }
+    if (Object.keys(imgs).length < 2) return ''
+    return `<script>(function(S,O,I){var q=/[?&]season=([a-z0-9-]+)/.exec(location.search),n=new Date(Date.now()+252e5),p=function(v){return(v<10?'0':'')+v},` +
+        `md=p(n.getUTCMonth()+1)+'-'+p(n.getUTCDate()),ymd=n.getUTCFullYear()+'-'+md,w=q?q[1]:O&&ymd<=O.u&&O.i;for(var i=0;i<S.length;i++){var s=S[i];` +
+        `if(w?w===s.i:!s.x&&(s.f.length>5?ymd>=s.f&&ymd<=s.t:s.f<=s.t?md>=s.f&&md<=s.t:md>=s.f||md<=s.t)){if(I[s.i])break;s=null;break}s=null}` +
+        `var g=s?I[s.i]:I[''],m=g&&g.sm&&matchMedia('(max-width: 768px)').matches,l;if(!g)return;l=document.createElement('link');l.rel='preload';l.as='image';l.setAttribute('fetchpriority','high');` +
+        `if(g.srcset){l.setAttribute('imagesrcset',m?g.sm:g.srcset);l.setAttribute('imagesizes',m?'100vw':g.sizes)}l.href=g.src;document.head.appendChild(l)})(` +
+        `${inlineJson(seasonList(SITE_CONFIG.seasons))},${inlineJson(seasonOverride(SITE_CONFIG.seasonOverride))},${inlineJson(imgs)})</script>`
+}
+
 /* Mọi trang: script màu theo mùa + màu thanh trình duyệt theo màu chủ đạo */
 function applyTheme(html) {
     if (!html.includes(DARK_THEME_SCRIPT)) throw new Error('Mẫu HTML thiếu script chế độ tối ngay sau <body>')
@@ -564,10 +585,25 @@ function buildHome(template, lang, site) {
         }])}\n    </head>`)
 
     html = prioritizeImages(html, site)
-    if (lang !== 'vi') {
-        html = html.replace(/(\s*)<script defer src="/,
-            `$1<script>window.SITE_ROOT = '${siteRoot}'; window.SITE_LANG = '${lang}'</script>$1<script defer src="`)
+    /* Trước thẻ <link> đầu tiên của <head> (font, CSS) để chạy ngay, không phải chờ CSS */
+    /*
+     * Có mùa mang ảnh bìa riêng: ảnh mặc định không ghi src/srcset thật (data-src, data-srcset) để trình duyệt không tải
+     * ảnh sẽ bị thay ngay; script trong <head> tải trước đúng ảnh cần dùng, script ngay sau ảnh bìa gán src (mùa hoặc mặc định).
+     */
+    const pic = html.match(/<picture class="hero-pic"><source media="\(max-width: 768px\)" srcset="([^"]*)" sizes="100vw"><img ([^>]*class="home__img"[^>]*)>/)
+    const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1] || ''
+    const fallback = pic && { src: attr(pic[2], 'src'), srcset: attr(pic[2], 'srcset'), sm: pic[1], sizes: attr(pic[2], 'sizes') }
+    const preload = fallback ? heroPreloadScript(lang, site, fallback) : ''
+    if (preload) {
+        html = html.replace(pic[0], pic[0].replace(' srcset="', ' data-srcset="').replace(/<img ([^>]*?)\ssrc="/, '<img $1 data-src="').replace(/(<img [^>]*?)\ssrcset="/, '$1 data-srcset="'))
+        html = html.replace('<!-- /build:season -->', `<script>(function(e){if(!e||e.getAttribute('src'))return;var o=e.parentElement.querySelector('source[data-srcset]');` +
+            `if(o)o.srcset=o.dataset.srcset;if(e.dataset.srcset)e.srcset=e.dataset.srcset;e.src=e.dataset.src})(document.querySelector('.home__img'))</script><!-- /build:season -->`)
+        if (!/\n\s*<link rel="preload"/.test(html)) throw new Error('home.html thiếu <link rel="preload"> (font) trong <head>')
+        html = html.replace(/(\n\s*)(<link rel="preload")/, (m, ws, tag) => `${ws}${preload}${ws}${tag}`)
     }
+    const homeEvents = `window.HOME_EVENTS = '${siteRoot}${HOME_EVENTS_DIR}/${lang}.json'`
+    html = html.replace(/(\s*)<script defer src="/,
+        `$1<script>${lang !== 'vi' ? `window.SITE_ROOT = '${siteRoot}'; window.SITE_LANG = '${lang}'; ` : ''}${homeEvents}</script>$1<script defer src="`)
     return html
 }
 
@@ -977,6 +1013,21 @@ const mapValues = (obj, fn) => Object.fromEntries(Object.entries(obj).map(([k, v
  * assets/js/data/plan/<lang>/<id>.json của các điểm trong kế hoạch khi cần (đã một ngôn ngữ, lịch trình đã dịch).
  */
 const PLAN_DATA_DIR = 'assets/js/data/plan'
+
+/*
+ * Lễ hội & mùa đặc sắc trong tháng ở trang chủ: không gộp data/events.js (~16 KB gzip) vào gói JS trang chủ,
+ * build ghi sẵn các sự kiện cần dùng (đã một ngôn ngữ) vào assets/js/data/home-events/<lang>.json,
+ * trang chủ tải khi người xem cuộn gần tới mục "Đi đâu tháng này" (window.HOME_EVENTS – assets/js/home.js).
+ */
+const HOME_EVENTS_DIR = 'assets/js/data/home-events'
+function homeEventsFile(site) {
+    const icons = Object.fromEntries(Object.entries(site.EVENT_TYPES).map(([type, v]) => [type, v.icon]))
+    const events = site.EVENTS.filter(e => e.where !== 'all' && e.months?.length !== 12).map(e => ({
+        name: site.pickLang(e.name), desc: site.pickLang(e.desc), type: e.type, where: e.where,
+        ...(e.months ? { months: e.months } : { dates: e.dates }),
+    }))
+    return JSON.stringify({ icons, events }) + '\n'
+}
 const isPlannerPage = pageFiles => pageFiles.includes('assets/js/planner.js')
 const planDataFile = (site, lang, id) => JSON.stringify({
     places: monoPlaces(site.PLACES[id], lang),
@@ -1236,6 +1287,7 @@ function main() {
             write(rel, bundleScripts(build(site), rootFor(rel), site))
         }
         page(homePath(lang), site => buildHome(homeTemplate, lang, site))
+        write(`${HOME_EVENTS_DIR}/${lang}.json`, homeEventsFile(loadSite(lang, '')))
         page(plannerPath(lang), site => buildPlanner(plannerTemplate, lang, site))
         const planSite = loadSite(lang, '')
         fs.rmSync(path.join(ROOT, PLAN_DATA_DIR, lang), { recursive: true, force: true })

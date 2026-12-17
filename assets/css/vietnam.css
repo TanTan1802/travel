@@ -602,17 +602,6 @@ body.page-detail {
   margin: 0;
 }
 
-.header--solid {
-  background-color: var(--body-color);
-  box-shadow: 0 0 4px rgba(14, 55, 63, 0.15);
-}
-
-.header--solid .nav__logo,
-.header--solid .nav__search,
-.header--solid .nav__toggle {
-  color: var(--title-color);
-}
-
 /* Hộp tìm kiếm toàn site (search.js) */
 .search {
   position: fixed;
@@ -949,14 +938,6 @@ body.search-is-open {
   .dest-facts {
     grid-template-columns: repeat(4, 1fr);
     padding: 1.75rem 2rem;
-  }
-
-  
-  
-  
-  .header--solid .nav__link,
-  .header--solid .change-theme {
-    color: var(--text-color);
   }
 }
 
@@ -1668,24 +1649,6 @@ body.dark-theme .leaflet-bar a {
 
 /* Bộ lọc yêu thích */
 
-.chip--fav {
-  display: inline-flex;
-  align-items: center;
-  column-gap: .35rem;
-}
-
-.chip--fav i {
-  color: hsl(350, 75%, 52%);
-}
-
-.chip--fav.chip--active {
-  background-color: hsl(350, 75%, 52%);
-}
-
-.chip--fav.chip--active i {
-  color: var(--white-color);
-}
-
 .chip__count {
   min-width: 1.4rem;
   padding: 0 .35rem;
@@ -1901,13 +1864,6 @@ body:not(.dark-theme) .planner-hero .section__subtitle {
 
 /* Danh sách điểm dừng */
 
-.stop__days,
-.stop__tools {
-  display: flex;
-  align-items: center;
-  gap: .35rem;
-}
-
 .leg {
   display: flex;
   flex-wrap: wrap;
@@ -1994,24 +1950,6 @@ body:not(.dark-theme) .planner-hero .section__subtitle {
 /* Trạng thái trống + hành trình gợi ý */
 
 /* Cột tổng quan */
-
-.planner__settings {
-  display: grid;
-  gap: 1rem;
-}
-
-.planner__share {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-top: 1rem;
-}
-
-.planner__share .button--ghost {
-  background-color: var(--input-color);
-  color: var(--title-color);
-  border: none;
-}
 
 .map-pin--numbered span {
   display: grid;
@@ -2321,10 +2259,6 @@ body.dark-theme .book-link:hover {
   transition: opacity .2s;
 }
 
-.booking--done {
-  opacity: .65;
-}
-
 @media screen and (min-width: 768px) {
   
   .booking {
@@ -2588,37 +2522,6 @@ body.dark-theme {
 
 /*=============== TIMELINE THEO GIỜ ===============*/
 /* Điện thoại: mốc thứ 4 trở đi của một ngày gập lại sau nút "Xem cả ngày" (destination.js) – bản in vẫn đủ */
-.day-tl__item.is-clipped {
-  display: none;
-}
-
-.day-tl__more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .3rem;
-  width: 100%;
-  margin-top: .5rem;
-  padding: .7rem 1rem;
-  border: 1px dashed var(--first-color);
-  border-radius: var(--radius, .75rem);
-  background: none;
-  color: var(--first-color-text);
-  font: inherit;
-  font-size: var(--small-font-size);
-  font-weight: var(--font-semi-bold);
-  cursor: pointer;
-}
-
-@media print {
-  .day-tl__item.is-clipped {
-    display: grid;
-  }
-
-  .day-tl__more {
-    display: none;
-  }
-}
 
 .day-tl {
   position: relative;
@@ -2977,43 +2880,13 @@ body.dark-theme .sight__price--free {
   scroll-snap-align: start;
 }
 
-.hscroll__btn {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--container-color);
-  color: var(--title-color);
-  font-size: 1.5rem;
-  box-shadow: 0 4px 16px hsla(0, 0%, 0%, .18);
-  transform: translateY(-50%);
-  cursor: pointer;
-  transition: opacity .3s;
-}
-
 .hscroll__btn--prev { left: -.5rem; }
 .hscroll__btn--next { right: -.5rem; }
-
-.hscroll__btn:disabled {
-  opacity: 0;
-  pointer-events: none;
-}
 
 /* Điểm đến nổi bật: bỏ khung hẹp của Swiper cũ, thẻ trượt tràn hết chiều ngang */
 .discover__container {
   width: auto;
   max-width: 1024px;
-}
-
-@media (hover: none) {
-  .hscroll__btn {
-    display: none;
-  }
 }
 
 /*=============== DANH SÁCH ĐIỂM ĐẾN: XEM THÊM ===============*/
@@ -3242,28 +3115,9 @@ body.dark-theme .sight__price--free {
   border: 1px solid hsla(160, 45%, 35%, .25);
 }
 
-.today--upcoming {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.today--upcoming p {
-  font-size: var(--small-font-size);
-}
-
 /*=============== NHẮC CHUYẾN ĐI (trang chủ) ===============*/
 
 /*=============== "GẦN TÔI" ===============*/
-.chip--near.chip--active {
-  background-color: var(--first-color);
-  color: var(--white-color);
-}
-
-.chip--loading {
-  opacity: .6;
-  pointer-events: none;
-}
 
 @media print {
   .today,
@@ -3274,22 +3128,7 @@ body.dark-theme .sight__price--free {
 
 /*=============== HỒ SƠ CHUYẾN ĐI (trang lập kế hoạch) ===============*/
 
-.planner__styles .chip--active {
-  background-color: var(--first-color);
-  color: var(--white-color);
-}
-
 /*=============== TRẮC NGHIỆM "ĐI ĐÂU HỢP VỚI BẠN?" ===============*/
-
-.button--light {
-  background-color: hsla(0, 0%, 100%, .9);
-  /* Nền luôn trắng → chữ luôn tối (không theo --title-color của chế độ tối) */
-  color: hsl(var(--hue-color), 64%, 18%);
-}
-
-.button--light:hover {
-  background-color: var(--white-color);
-}
 
 .quiz {
   width: min(560px, calc(100vw - 2rem));

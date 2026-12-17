@@ -999,18 +999,56 @@ function renderSeason() {
     })
 }
 
-/* Lễ hội & mùa đặc sắc trong tháng: mỗi sự kiện dẫn tới điểm đến tiêu biểu */
+/*
+ * Lễ hội & mùa đặc sắc trong tháng: mỗi sự kiện dẫn tới điểm đến tiêu biểu.
+ * Trang đã build không gộp data/events.js vào gói JS: tải home-events/<lang>.json (window.HOME_EVENTS – tools/build.js)
+ * khi người xem cuộn gần tới mục này. Mở home.html chưa build thì dùng EVENTS có sẵn.
+ */
+let homeEvents = null
+function loadHomeEvents() {
+    if (homeEvents) return homeEvents
+    if (typeof EVENTS !== 'undefined') {
+        homeEvents = Promise.resolve({ events: EVENTS, icons: Object.fromEntries(Object.entries(EVENT_TYPES).map(([k, v]) => [k, v.icon])) })
+    } else if (window.HOME_EVENTS) {
+        homeEvents = fetch(window.HOME_EVENTS).then(res => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+        homeEvents.catch(() => { homeEvents = null })
+    } else {
+        homeEvents = Promise.resolve({ events: [], icons: {} })
+    }
+    return homeEvents
+}
+
+let seasonEventsMonth = null
+let seasonEventsWatch = null
 function renderSeasonEvents(month) {
     const box = document.getElementById('season-events')
-    if (!box || typeof EVENTS === 'undefined') return
-    const events = EVENTS.filter(e => e.where !== 'all' && e.months?.length !== 12 && eventInMonth(e, month))
+    if (!box) return
+    seasonEventsMonth = month
+    const draw = () => loadHomeEvents().then(data => {
+        if (seasonEventsMonth !== month) return
+        drawSeasonEvents(box, month, data)
+    }, () => { box.hidden = true })
+    if (homeEvents || typeof IntersectionObserver === 'undefined') return draw()
+    /* Chưa tải: chờ mục "Đi đâu tháng này" gần vào màn hình (khối đang ẩn nên quan sát cả mục) */
+    if (seasonEventsWatch) return
+    const target = box.closest('section') || box
+    seasonEventsWatch = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return
+        seasonEventsWatch.disconnect()
+        loadHomeEvents().then(data => drawSeasonEvents(box, seasonEventsMonth, data), () => { box.hidden = true })
+    }, { rootMargin: '600px 0px' })
+    seasonEventsWatch.observe(target)
+}
+
+function drawSeasonEvents(box, month, { events: all, icons }) {
+    const events = all.filter(e => e.where !== 'all' && e.months?.length !== 12 && eventInMonth(e, month))
     box.hidden = !events.length
     box.innerHTML = events.length ? `
         <span class="season__events-title"><i class="ri-flag-2-line"></i> ${t('Lễ hội & mùa đặc sắc tháng {m}:', { m: monthLabel(month) })}</span>
         ${events.slice(0, 8).map(e => {
             const d = getDestination(e.where[0])
             return `<a href="${destinationUrl(d.id)}#climate" class="tag event-tag event-tag--${e.type}" title="${pickLang(e.desc)}">
-                <i class="${EVENT_TYPES[e.type].icon}"></i> ${pickLang(e.name)} · ${d.name}
+                <i class="${icons[e.type]}"></i> ${pickLang(e.name)} · ${d.name}
             </a>`
         }).join('')}
         <a href="${SITE_ROOT}${LANG_PREFIX}le-hoi/index.html#thang-${month}" class="season__events-more">${t('Xem lịch lễ hội cả năm')} <i class="ri-arrow-right-line"></i></a>
