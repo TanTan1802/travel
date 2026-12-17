@@ -866,7 +866,15 @@
     "Chưa có nơi nào khớp cả {n} điều kiện. Bỏ bớt một điều kiện:": "No place matches all {n} filters. Remove one:",
     "Chưa có nơi nào khớp điều kiện này.": "No place matches this filter yet.",
     "Thử lại": "Try again",
-    "Xem khí hậu theo tháng": "See climate by month"
+    "Xem khí hậu theo tháng": "See climate by month",
+    "{cat} tháng {m}": "{cat} in {m}",
+    "Không thấy? Thử:": "Not finding it? Try:",
+    "Có phải bạn muốn tìm:": "Did you mean:",
+    "Bạn đang ngoại tuyến": "You're offline",
+    "Phần này cần mạng. Khi có mạng lại, bấm Thử lại.": "This part needs a connection. Once you're back online, tap Try again.",
+    "Đang tải…": "Loading…",
+    "Bạn đang ngoại tuyến – trang đã mở và chuyến đi đã tải về vẫn xem được.": "You're offline – pages you've opened and downloaded trips still work.",
+    "Đã có mạng lại": "You're back online"
   },
   "html": {
     "Vùng miền": "Region",

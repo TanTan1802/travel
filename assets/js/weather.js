@@ -96,13 +96,12 @@ function renderWeather(el, data) {
  */
 function weatherErrorHtml() {
     const climate = document.getElementById('climate')
-    return `<div class="weather__error" role="status">
-            <p><i class="ri-cloud-off-line" aria-hidden="true"></i> ${t('Chưa lấy được thời tiết lúc này.')}</p>
-            <p class="weather__error-actions">
-                <button type="button" class="chip" data-weather-retry><i class="ri-refresh-line" aria-hidden="true"></i> ${t('Thử lại')}</button>
-                ${climate ? `<a href="#climate">${t('Xem khí hậu theo tháng')} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>` : ''}
-            </p>
-        </div>`
+    return stateBlock('error', {
+        title: t('Chưa lấy được thời tiết lúc này.'),
+        icon: 'ri-cloud-off-line',
+        retry: true,
+        link: climate ? { href: '#climate', label: t('Xem khí hậu theo tháng') } : null,
+    })
 }
 
 function initWeather(el, lat, lng) {
@@ -114,10 +113,11 @@ function initWeather(el, lat, lng) {
         } catch {
             el.classList.remove('weather--loading')
             el.innerHTML = weatherErrorHtml()
-            el.querySelector('[data-weather-retry]')?.addEventListener('click', () => {
+            onStateRetry(el, () => {
                 el.classList.add('weather--loading')
+                el.innerHTML = stateBlock('loading', { title: t('Đang tải thời tiết...') })
                 load()
-            }, { once: true })
+            })
         }
     }
     whenVisible(el, load)

@@ -1480,3 +1480,26 @@ test('giới thiệu & hướng dẫn tham quan: đủ 2 thứ tiếng, hiện t
     }
     assert.match(read(`diem-den/${id}/index.html`), /<ol class="sight__steps">(\s*<li>[^<]+<\/li>){2,}/)
 })
+
+test('ô tìm kiếm: bộ 50 truy vấn mẫu có kết quả (≥ 95%), đúng mục mong đợi; gõ sai chữ thì gợi ý tên gần đúng', () => {
+    const SearchCore = require('../assets/js/search.js')
+    const index = SearchCore.prepare(JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/js/data/search-vi.json'), 'utf8')))
+    const queries = JSON.parse(fs.readFileSync(path.join(__dirname, 'search-queries.json'), 'utf8'))
+    assert.equal(queries.length, 50, 'bộ truy vấn mẫu giữ đúng 50 câu')
+    const misses = []
+    let answered = 0
+    for (const { q, expect, typo } of queries) {
+        const results = SearchCore.search(index, q)
+        /* Gõ sai: giao diện hiện "Có phải bạn muốn tìm…" (khớp một phần) hoặc "Không thấy? Thử…" (không khớp) */
+        const shown = typo ? [...(results.partial || !results.length ? SearchCore.nearest(index, q) : []), ...results.slice(0, 3)] : results.slice(0, 3)
+        if (shown.length) answered++
+        if (expect && !shown.some(x => x.n.includes(expect))) misses.push(`${q} → ${shown.map(x => x.n).join(' ; ') || '(trống)'}`)
+    }
+    assert.ok(answered / queries.length >= 0.95, `chỉ ${answered}/${queries.length} truy vấn có kết quả`)
+    assert.deepEqual(misses, [])
+
+    assert.equal(SearchCore.editDistance('tarng', 'trang', 2), 1, 'đảo 2 chữ liền nhau tính là 1 lỗi')
+    assert.deepEqual(SearchCore.nearest(index, 'xyzabc'), [], 'chuỗi vô nghĩa thì không gợi ý bừa')
+    assert.equal(SearchCore.search(index, 'phu qoc').partial, true)
+    assert.match(SearchCore.nearest(index, 'phu qoc')[0].n, /Phú Quốc/)
+})

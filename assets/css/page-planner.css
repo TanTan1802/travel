@@ -1655,21 +1655,3 @@ body.dark-theme .offline-status {
   gap: 1rem;
 }
 
-.weather__error {
-  flex-direction: column;
-  row-gap: .5rem;
-  text-align: center;
-}
-
-.weather__error p {
-  margin: 0;
-}
-
-.weather__error-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .75rem;
-  font-size: var(--small-font-size);
-}

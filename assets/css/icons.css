@@ -1,5 +1,5 @@
 /* Sinh tự động bởi tools/build-icons.js (npm run icons) – không sửa tay.
-   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 169 icon site đang dùng. */
+   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 171 icon site đang dùng. */
 @font-face {
   font-family: "remixicon";
   src: url("../fonts/remixicon.woff2") format("woff2");
@@ -111,6 +111,7 @@
 .ri-hotel-line:before { content: "\ee3b"; }
 .ri-image-add-line:before { content: "\ee47"; }
 .ri-image-line:before { content: "\ee4b"; }
+.ri-inbox-line:before { content: "\ee4f"; }
 .ri-information-line:before { content: "\ee59"; }
 .ri-landscape-line:before { content: "\ee7d"; }
 .ri-layout-grid-line:before { content: "\ee90"; }
@@ -180,5 +181,6 @@
 .ri-walk-line:before { content: "\f2a8"; }
 .ri-wallet-3-line:before { content: "\f2ac"; }
 .ri-water-flash-line:before { content: "\f2b0"; }
+.ri-wifi-off-line:before { content: "\f2c2"; }
 .ri-windy-line:before { content: "\f2ca"; }
 .ri-zoom-in-line:before { content: "\f2db"; }

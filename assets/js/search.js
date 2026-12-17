@@ -4,10 +4,110 @@
  * chỉ tải lần đầu mở hộp. Tìm không dấu, theo đầu từ; mọi từ gõ vào phải khớp (không có thì lấy mục khớp nhiều nhất).
  * Phím tắt: "/" hoặc Ctrl / ⌘ + K; ↑ ↓ chọn, Enter mở, Esc đóng.
  */
+/*==================== LÕI TÌM KIẾM (hàm thuần – test Node dùng chung, xem tests/data.test.js) ====================*/
+const SearchCore = (() => {
+    const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+    const BONUS = { dest: 3, topic: 3, tour: 2, food: 1, trek: 1, guide: 0, page: 0 }
+    /* Từ trong câu tìm cho biết người dùng muốn loại kết quả nào ("tour …", "trekking …", "cẩm nang …") */
+    const INTENT = [[/\b(tour|combo)\b/, 'tour'], [/\b(trekking|trek|leo nui|hiking)\b/, 'trek'], [/\b(cam nang|kinh nghiem|guide)\b/, 'guide']]
+    const FOOD = /\b(an gi|am thuc|mon ngon|dac san|food|eat)\b/
+
+    /* Thêm dạng viết liền của tên ("sapa", "halong", "dalat"): ghép cả tên và từng cặp chữ liền nhau */
+    const joined = w => [w.join(''), ...w.slice(1).map((x, i) => w[i] + x)].filter(x => x.length > 3)
+    const prepare = raw => raw.map(x => {
+        const nameWords = plain(x.n).split(' ').filter(Boolean)
+        const extra = joined(nameWords)
+        return { ...x, text: ` ${x.k} `, words: [...x.k.split(' '), ...extra], nameWords: [...nameWords, ...extra] }
+    })
+
+    /* "3 ngày" / "3 days" / "3n" → một từ "3ngay" (khớp đúng số ngày của tour); từ ≤ 2 ký tự phải khớp nguyên chữ */
+    const tokenize = q => [...new Set(plain(q).replace(/\b(\d+) ?(ngay|days?|n)\b/g, '$1ngay').split(' ').filter(Boolean))]
+    const matches = (words, tok) => words.some(w => (tok.length <= 2 || /^\d/.test(tok) ? w === tok : w.startsWith(tok)))
+
+    function search(index, q) {
+        const tokens = tokenize(q)
+        if (!tokens.length || !index) return []
+        const flat = plain(q)
+        const wantsFood = FOOD.test(flat)
+        const intent = (INTENT.find(([re]) => re.test(flat)) || [])[1]
+        /* Cả câu khớp liền một mạch (vd. "bun cha") thì được cộng điểm lớn – tránh khớp rời từng chữ ở chỗ khác */
+        const seq = plain(q).replace(/\b(\d+) ?(ngay|days?|n)\b/g, '$1ngay')
+        const phrase = tokens.length > 1 ? ` ${seq} ` : ''
+        const scored = index.map(x => {
+            const hit = tokens.filter(tok => matches(x.words, tok)).length
+            const exact = tokens.filter(tok => x.words.includes(tok)).length
+            const inName = tokens.filter(tok => matches(x.nameWords, tok)).length
+            const together = phrase && x.text.includes(phrase) ? (` ${plain(x.n)} `.includes(phrase) ? 30 : 20) : 0
+            return { x, hit, score: hit * 10 + exact * 3 + inName * 4 + together + BONUS[x.t] + (wantsFood && x.t === 'food' ? 20 : 0) + (intent === x.t ? 15 : 0) }
+        })
+        let pool = scored.filter(s => s.hit === tokens.length)
+        const partial = !pool.length && tokens.length > 1
+        if (partial) pool = scored.filter(s => s.hit >= tokens.length - 1)
+        const list = pool.sort((a, b) => b.score - a.score).slice(0, 8).map(s => s.x)
+        /* partial: không mục nào khớp đủ mọi từ – giao diện hỏi thêm "Có phải bạn muốn tìm…" */
+        list.partial = partial && list.length > 0
+        return list
+    }
+
+    /* Khoảng cách sửa chữ (Damerau – Levenshtein rút gọn: thêm, bớt, thay, đảo 2 chữ liền nhau), tối đa max + 1 */
+    function editDistance(a, b, max) {
+        if (Math.abs(a.length - b.length) > max) return max + 1
+        let before = null
+        let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+        for (let i = 1; i <= a.length; i++) {
+            const cur = [i]
+            let best = i
+            for (let j = 1; j <= b.length; j++) {
+                cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+                if (before && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], before[j - 2] + 1)
+                best = Math.min(best, cur[j])
+            }
+            if (best > max) return max + 1
+            before = prev
+            prev = cur
+        }
+        return Math.min(prev[b.length], max + 1)
+    }
+
+    /*
+     * Gõ sai chữ ("hoi na", "phu qoc", "nha tarng"): mỗi từ gõ vào (> 2 ký tự) phải gần một từ trong tên (bỏ dấu) –
+     * sai tối đa 1 chữ với từ ≤ 5 ký tự, 2 chữ với từ dài hơn; cũng nhận khi từ gõ là đầu của từ trong tên mà chỉ sai 1 chữ.
+     * Trả về tối đa n mục khác tên nhau, gần nhất trước (ngang nhau thì ưu tiên điểm đến).
+     */
+    function nearest(index, q, n = 3) {
+        const tokens = tokenize(q).filter(tok => tok.length > 2)
+        if (!tokens.length || !index) return []
+        const seen = new Set()
+        return index
+            .map(x => {
+                let cost = 0
+                for (const tok of tokens) {
+                    const max = tok.length <= 5 ? 1 : 2
+                    const d = Math.min(...x.nameWords.map(w => Math.min(
+                        editDistance(tok, w, max),
+                        w.length > tok.length && editDistance(tok, w.slice(0, tok.length), 1) <= 1 ? 1 : max + 1,
+                    )))
+                    if (d > max) return null
+                    cost += d
+                }
+                return { x, cost: cost * 10 - BONUS[x.t] }
+            })
+            .filter(Boolean)
+            .sort((a, b) => a.cost - b.cost)
+            .filter(({ x }) => !seen.has(x.n) && seen.add(x.n))
+            .slice(0, n)
+            .map(({ x }) => x)
+    }
+
+    return { plain, prepare, tokenize, search, nearest, editDistance }
+})()
+if (typeof module !== 'undefined') module.exports = SearchCore;
+
 (function () {
+    if (typeof document === 'undefined') return
     const openBtn = document.getElementById('search-open')
     if (!openBtn) return
-    const plain = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+    const { plain } = SearchCore
     const TYPES = {
         dest: ['ri-map-pin-2-line', t('Điểm đến')],
         food: ['ri-restaurant-line', t('Ẩm thực')],
@@ -27,9 +127,6 @@
     }
     const badgeIcons = b => ((b || []).filter(k => BADGES[k]).length
         ? `<span class="search__badges">${b.filter(k => BADGES[k]).map(k => `<i class="${BADGES[k][0]}" title="${BADGES[k][1]}" role="img" aria-label="${BADGES[k][1]}"></i>`).join('')}</span>` : '')
-    const BONUS = { dest: 3, topic: 3, tour: 2, food: 1, trek: 1, guide: 0, page: 0 }
-    /* Từ trong câu tìm cho biết người dùng muốn loại kết quả nào ("tour …", "trekking …", "cẩm nang …") */
-    const INTENT = [[/\b(tour|combo)\b/, 'tour'], [/\b(trekking|trek|leo nui|hiking)\b/, 'trek'], [/\b(cam nang|kinh nghiem|guide)\b/, 'guide']]
     const RECENT_KEY = 'viet-travel:search-recent'
     const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || [] } catch { return [] } }
     const remember = q => {
@@ -72,50 +169,21 @@
         if (index) return index
         try {
             const res = await fetch(`${SITE_ROOT}assets/js/data/search-${LANG}.json`)
-            /* Thêm dạng viết liền của tên ("sapa", "halong", "dalat"): ghép cả tên và từng cặp chữ liền nhau */
-            const joined = w => [w.join(''), ...w.slice(1).map((x, i) => w[i] + x)].filter(x => x.length > 3)
-            index = (await res.json()).map(x => {
-                const nameWords = plain(x.n).split(' ').filter(Boolean)
-                const extra = joined(nameWords)
-                return { ...x, text: ` ${x.k} `, words: [...x.k.split(' '), ...extra], nameWords: [...nameWords, ...extra] }
-            })
+            index = SearchCore.prepare(await res.json())
         } catch {
             index = []
         }
         return index
     }
 
-    /* "3 ngày" / "3 days" / "3n" → một từ "3ngay" (khớp đúng số ngày của tour); từ ≤ 2 ký tự phải khớp nguyên chữ */
-    const tokenize = q => [...new Set(plain(q).replace(/\b(\d+) ?(ngay|days?|n)\b/g, '$1ngay').split(' ').filter(Boolean))]
-    const matches = (words, tok) => words.some(w => (tok.length <= 2 || /^\d/.test(tok) ? w === tok : w.startsWith(tok)))
-    const FOOD = /\b(an gi|am thuc|mon ngon|dac san|food|eat)\b/
-
-    function search(q) {
-        const tokens = tokenize(q)
-        if (!tokens.length || !index) return []
-        const flat = plain(q)
-        const wantsFood = FOOD.test(flat)
-        const intent = (INTENT.find(([re]) => re.test(flat)) || [])[1]
-        /* Cả câu khớp liền một mạch (vd. "bun cha") thì được cộng điểm lớn – tránh khớp rời từng chữ ở chỗ khác */
-        const seq = plain(q).replace(/\b(\d+) ?(ngay|days?|n)\b/g, '$1ngay')
-        const phrase = tokens.length > 1 ? ` ${seq} ` : ''
-        const scored = index.map(x => {
-            const hit = tokens.filter(tok => matches(x.words, tok)).length
-            const exact = tokens.filter(tok => x.words.includes(tok)).length
-            const inName = tokens.filter(tok => matches(x.nameWords, tok)).length
-            const together = phrase && x.text.includes(phrase) ? (` ${plain(x.n)} `.includes(phrase) ? 30 : 20) : 0
-            return { x, hit, score: hit * 10 + exact * 3 + inName * 4 + together + BONUS[x.t] + (wantsFood && x.t === 'food' ? 20 : 0) + (intent === x.t ? 15 : 0) }
-        })
-        let pool = scored.filter(s => s.hit === tokens.length)
-        if (!pool.length && tokens.length > 1) pool = scored.filter(s => s.hit >= tokens.length - 1)
-        return pool.sort((a, b) => b.score - a.score).slice(0, 8).map(s => s.x)
-    }
+    const search = q => SearchCore.search(index, q)
 
     function render() {
         const q = input.value.trim()
         active = results.length ? 0 : -1
         input.setAttribute('aria-expanded', String(results.length > 0))
-        list.innerHTML = results.length
+        const didYouMean = results.partial ? SearchCore.nearest(index, q, 1).filter(x => x !== results[0]) : []
+        list.innerHTML = (didYouMean.length ? `<li class="search__empty search__empty--hint"><span>${t('Có phải bạn muốn tìm:')}</span> ${chipsFor(didYouMean)}</li>` : '') + (results.length
             ? results.map((x, i) => `
                 <li role="option" id="search-opt-${i}" aria-selected="${i === active}">
                     <a href="${SITE_ROOT}${x.u}" class="search__item">
@@ -123,8 +191,17 @@
                         <span><strong>${x.n}${badgeIcons(x.b)}</strong><small>${TYPES[x.t][1]} · ${x.s}</small></span>
                     </a>
                 </li>`).join('')
-            : q ? `<li class="search__empty">${t('Không tìm thấy – thử tên khác, viết không dấu hoặc ít từ hơn.')}</li>` : suggestHtml()
+            : q ? emptyHtml(q) : suggestHtml())
         input.setAttribute('aria-activedescendant', active >= 0 ? `search-opt-${active}` : '')
+    }
+
+    /* Không có kết quả: "Không thấy? Thử…" + tối đa 3 tên gần đúng nhất (gõ sai chữ, thiếu/thừa ký tự) */
+    const chipsFor = list => list.map(x => `<button type="button" class="search__chip" data-q="${x.n.replace(/"/g, '&quot;')}">${x.n.replace(/</g, '&lt;')}</button>`).join('')
+    function emptyHtml(q) {
+        const near = SearchCore.nearest(index, q)
+        return `<li class="search__empty">${near.length
+            ? `<span>${t('Không thấy? Thử:')}</span> ${chipsFor(near)}`
+            : t('Không tìm thấy – thử tên khác, viết không dấu hoặc ít từ hơn.')}</li>`
     }
 
     /* Ô trống: tìm gần đây (lưu trên máy này) + gợi ý – bấm là điền vào ô tìm */

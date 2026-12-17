@@ -103,5 +103,5 @@ function whenVisible(el, callback) {
 
 function showMapUnavailable(el) {
     el.classList.add('map--unavailable')
-    el.innerHTML = `<p><i class="ri-map-2-line"></i> ${t('Không tải được bản đồ. Vui lòng kiểm tra kết nối mạng.')}</p>`
+    el.innerHTML = stateBlock('error', { title: t('Không tải được bản đồ. Vui lòng kiểm tra kết nối mạng.'), icon: 'ri-map-2-line' })
 }

@@ -747,6 +747,22 @@ body.page-detail {
   border-top: 1px solid var(--input-color);
 }
 
+/* Không có / khớp một phần: "Không thấy? Thử…", "Có phải bạn muốn tìm…" + nút tên gần đúng */
+.search__empty:has(.search__chip) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.search__empty > span {
+  flex-basis: 100%;
+}
+
+.search__empty--hint {
+  border-bottom: 1px solid var(--input-color);
+}
+
 /* Ô trống: tìm gần đây + gợi ý */
 .search__suggest {
   display: grid;
@@ -974,6 +990,118 @@ body.search-is-open {
   font-size: 2.5rem;
   margin-bottom: .5rem;
 }
+
+/*==================== BỘ TRẠNG THÁI CHUẨN (stateBlock trong components.js) ====================*/
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 160px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.state--compact {
+  min-height: 0;
+  padding: .75rem;
+}
+
+.state__icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text-color-light);
+}
+
+.state--error .state__icon { color: var(--danger); }
+.state--offline .state__icon { color: var(--info); }
+
+.state__title {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.state__text,
+.state__actions {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--small-font-size);
+}
+
+.state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: .25rem;
+}
+
+.state__actions a {
+  color: var(--first-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Trong thẻ thời tiết (nền xanh đậm, chữ trắng): giữ màu chữ của thẻ */
+.weather .state,
+.weather .state__title,
+.weather .state__icon,
+.weather .state__actions a {
+  color: inherit;
+}
+
+.weather .state__bone {
+  background: linear-gradient(90deg, hsla(0, 0%, 100%, .18) 0%, hsla(0, 0%, 100%, .32) 50%, hsla(0, 0%, 100%, .18) 100%);
+  background-size: 200% 100%;
+}
+
+/* Khung xương: thanh xám mờ nhấp nháy nhẹ, giữ đúng chiều cao để không nhảy bố cục */
+.state--loading {
+  align-items: stretch;
+  gap: .6rem;
+}
+
+.state__bone {
+  display: block;
+  width: var(--w, 80%);
+  height: .85rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--input-color) 0%, var(--container-color) 50%, var(--input-color) 100%);
+  background-size: 200% 100%;
+  animation: bone 1.4s ease-in-out infinite;
+}
+
+@keyframes bone {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state__bone { animation: none; }
+}
+
+/* Thanh "Bạn đang ngoại tuyến" (main.js) – ngay dưới menu, không đè thanh dính đáy */
+.offline-bar {
+  position: fixed;
+  inset: var(--header-height, 3.5rem) 0 auto;
+  z-index: calc(var(--z-fixed) + 5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .5rem 1rem;
+  background-color: var(--info-bg);
+  color: var(--title-color);
+  border-bottom: 1px solid var(--info);
+  font-size: var(--small-font-size);
+  text-align: center;
+}
+
+.offline-bar[hidden] { display: none; }
+.offline-bar i { color: var(--info); font-size: 1.1rem; }
 
 /* Ghim điểm đến */
 .map-pin span {
