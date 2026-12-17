@@ -1163,7 +1163,7 @@ body.dark-theme .month-nav__prevnext a {
 /* Màu theo loại sự kiện (dùng cho dải màu, nhãn, biểu tượng) */
 .event--festival { --type-color: hsl(350, 65%, 46%); --type-bg: hsla(350, 70%, 55%, .1); }
 .event--nature { --type-color: hsl(135, 45%, 30%); --type-bg: hsla(135, 45%, 40%, .1); }
-.event--holiday { --type-color: hsl(30, 85%, 36%); --type-bg: hsla(35, 90%, 50%, .13); }
+.event--holiday { --type-color: hsl(30, 85%, 31%); --type-bg: hsla(35, 90%, 50%, .13); }
 .event--weather { --type-color: hsl(210, 60%, 40%); --type-bg: hsla(210, 70%, 50%, .1); }
 
 body.dark-theme .event--festival { --type-color: hsl(350, 80%, 72%); --type-bg: hsla(350, 70%, 60%, .14); }

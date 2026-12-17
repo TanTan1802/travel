@@ -879,7 +879,11 @@
     "Lọc lịch trình mẫu": "Filter sample itineraries",
     "Lịch trình mẫu ({n}) – bấm là có sẵn trong kế hoạch:": "Sample itineraries ({n}) – tap one to load it into your plan:",
     "Chưa có lịch trình mẫu khớp – bỏ bớt điều kiện hoặc thêm điểm đến ở trên.": "No sample itinerary matches – remove a filter or add destinations above.",
-    "Kéo để đổi thứ tự": "Drag to reorder"
+    "Kéo để đổi thứ tự": "Drag to reorder",
+    "Thêm vào kế hoạch: {name}": "Add to plan: {name}",
+    "Trong kế hoạch: {name} – Xem kế hoạch": "In your plan: {name} – View plan",
+    "In / PDF: {tour}": "Print / PDF: {tour}",
+    "Thêm vào lịch: {tour} (.ics)": "Add to calendar: {tour} (.ics)"
   },
   "html": {
     "Vùng miền": "Region",

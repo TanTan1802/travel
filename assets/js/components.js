@@ -78,7 +78,7 @@ function onStateRetry(el, reload) {
 /* Nút "Thêm vào kế hoạch" ở chân thẻ (ngoài liên kết của thẻ): thêm ngay, không phải mở trang chi tiết; đã thêm → mở kế hoạch */
 function cardPlanButton(id, name) {
     return `
-        <button type="button" class="card-plan" data-plan-add="${id}" data-plan-name="${name}" aria-label="${t('Thêm {name} vào kế hoạch', { name })}">
+        <button type="button" class="card-plan" data-plan-add="${id}" data-plan-name="${name}" aria-label="${t('Thêm vào kế hoạch: {name}', { name })}">
             <i class="ri-add-line card-plan__off" aria-hidden="true"></i><i class="ri-check-line card-plan__on" aria-hidden="true"></i>
             <span class="card-plan__label">${t('Thêm vào kế hoạch')}</span>
         </button>

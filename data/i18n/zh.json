@@ -879,7 +879,11 @@
     "Lọc lịch trình mẫu": "筛选示例行程",
     "Lịch trình mẫu ({n}) – bấm là có sẵn trong kế hoạch:": "示例行程（{n}）——点击即可载入计划：",
     "Chưa có lịch trình mẫu khớp – bỏ bớt điều kiện hoặc thêm điểm đến ở trên.": "没有匹配的示例行程——请减少条件或在上方添加目的地。",
-    "Kéo để đổi thứ tự": "拖动以调整顺序"
+    "Kéo để đổi thứ tự": "拖动以调整顺序",
+    "Thêm vào kế hoạch: {name}": "加入行程: {name}",
+    "Trong kế hoạch: {name} – Xem kế hoạch": "已在行程中: {name} – 查看计划",
+    "In / PDF: {tour}": "打印 / PDF: {tour}",
+    "Thêm vào lịch: {tour} (.ics)": "添加到日历: {tour} (.ics)"
   },
   "html": {
     "Vùng miền": "地区",

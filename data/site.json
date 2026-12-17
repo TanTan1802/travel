@@ -212,6 +212,155 @@
       "decor": "hoa-dao"
     },
     {
+      "id": "dat-ve-tet-2028",
+      "name": "Đặt vé Tết sớm 2028",
+      "enabled": true,
+      "from": "2027-11-15",
+      "to": "2028-01-13",
+      "theme": {
+        "hue": 15,
+        "accentHue": 42
+      },
+      "hero": {
+        "subtitle": {
+          "vi": "Tết Mậu Thân 2028",
+          "en": "Lunar New Year 2028",
+          "ko": "2028 설날",
+          "zh": "2028 春节",
+          "ja": "2028 年テト（旧正月）"
+        },
+        "title": {
+          "vi": "Tết Này\nĐi Đâu? *Đặt Vé Sớm\nGiá Tốt*",
+          "en": "Where To\nThis Tet? *Book Early\nFor Better Fares*",
+          "ko": "이번 설날\n어디로? *일찍 예약하고\n알뜰하게*",
+          "zh": "今年春节\n去哪儿？*提早订票\n更划算*",
+          "ja": "今年のテトは\nどこへ？ *早めの予約で\nお得に*"
+        },
+        "image": [
+          "Lanterns in Hoi An 4.jpg",
+          "2024 Hội An - Japanese Covered Bridge (Chùa Cầu) after renovation - img 11.jpg"
+        ],
+        "alt": {
+          "vi": "Đèn lồng phố cổ Hội An",
+          "en": "Lanterns in Hoi An Ancient Town",
+          "ko": "호이안 구시가지의 등불",
+          "zh": "会安古城的灯笼",
+          "ja": "ホイアン旧市街のランタン"
+        }
+      },
+      "banner": {
+        "text": {
+          "vi": "Tết Mậu Thân 26/1/2028 – đặt vé sớm, xem nên đi đâu",
+          "en": "Tet falls on 26 Jan 2028 – book early, see where to go",
+          "ko": "2028년 설날은 1월 26일 – 일찍 예약하고 여행지 보기",
+          "zh": "2028 年春节为 1 月 26 日 – 提早订票，看看去哪儿",
+          "ja": "2028 年のテトは 1 月 26 日 – 早めの予約と行き先チェックを"
+        },
+        "link": "thang/1/index.html",
+        "countdown": {
+          "date": "2028-01-26",
+          "label": {
+            "vi": "Tết Mậu Thân",
+            "en": "Lunar New Year",
+            "ko": "설날",
+            "zh": "春节",
+            "ja": "テト"
+          }
+        }
+      },
+      "featured": [
+        "phu-quoc",
+        "hoi-an",
+        "hue",
+        "da-lat",
+        "moc-chau",
+        "mui-ne",
+        "sai-gon"
+      ],
+      "featuredTitle": {
+        "vi": "Đẹp nhất\ndịp Tết",
+        "en": "Best places\nfor Tet",
+        "ko": "설날에\n가장 좋은 곳",
+        "zh": "春节\n最佳去处",
+        "ja": "テトに\nベストな旅先"
+      }
+    },
+    {
+      "id": "tet-2028",
+      "name": "Tết Mậu Thân 2028",
+      "enabled": true,
+      "from": "2028-01-14",
+      "to": "2028-02-03",
+      "theme": {
+        "hue": 355,
+        "accentHue": 40
+      },
+      "hero": {
+        "subtitle": {
+          "vi": "Xuân Mậu Thân 2028",
+          "en": "Lunar New Year 2028",
+          "ko": "2028 설날",
+          "zh": "2028 春节",
+          "ja": "2028 年テト（旧正月）"
+        },
+        "title": {
+          "vi": "Du Xuân\nĐón Tết *Khắp Ba Miền\nViệt Nam*",
+          "en": "Celebrate Tet\nAcross *All Three\nRegions*",
+          "ko": "설날 여행\n베트남 *세 지역의\n봄맞이*",
+          "zh": "春节出游\n走遍 *越南\n三大区域*",
+          "ja": "テトの旅\nベトナム *北・中・南の\n新春*"
+        },
+        "image": [
+          "Lanterns in Hoi An 4.jpg",
+          "Hội An, Ancient Town, 2020-01 CN-06.jpg"
+        ],
+        "alt": {
+          "vi": "Đèn lồng phố cổ Hội An",
+          "en": "Lanterns in Hoi An Ancient Town",
+          "ko": "호이안 구시가지의 등불",
+          "zh": "会安古城的灯笼",
+          "ja": "ホイアン旧市街のランタン"
+        }
+      },
+      "banner": {
+        "text": {
+          "vi": "Tết Mậu Thân 26/1/2028 – xem lễ hội và lên kế hoạch du xuân sớm",
+          "en": "Tet falls on 26 Jan 2028 – see festivals and plan your spring trip early",
+          "ko": "2028년 설날은 1월 26일 – 축제를 보고 일찍 계획하세요",
+          "zh": "2028 年春节为 1 月 26 日 – 查看节庆，提早规划春游",
+          "ja": "2028 年のテトは 1 月 26 日 – 祭りをチェックして早めに計画を"
+        },
+        "link": "thang/1/index.html",
+        "countdown": {
+          "date": "2028-01-26",
+          "label": {
+            "vi": "Tết Mậu Thân",
+            "en": "Lunar New Year",
+            "ko": "설날",
+            "zh": "春节",
+            "ja": "テト"
+          }
+        }
+      },
+      "featured": [
+        "ha-noi",
+        "hoi-an",
+        "hue",
+        "ninh-binh",
+        "da-lat",
+        "sai-gon",
+        "can-tho"
+      ],
+      "featuredTitle": {
+        "vi": "Du xuân\nđón Tết",
+        "en": "Where to go\nfor Tet",
+        "ko": "설날에\n가기 좋은 곳",
+        "zh": "春节\n好去处",
+        "ja": "テトに\nおすすめの旅先"
+      },
+      "decor": "hoa-dao"
+    },
+    {
       "id": "lua-chin",
       "name": "Mùa lúa chín Tây Bắc",
       "enabled": true,
