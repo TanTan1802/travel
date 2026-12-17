@@ -1247,9 +1247,13 @@ function handlePlannerClick(e) {
     switch (btn.dataset.action) {
         case 'favorites':
             return commit(addStops(plan, Favorites.all()))
-        case 'optimize':
-            showToast(t('Đã sắp xếp lại tuyến đường'))
-            return commit({ ...plan, stops: optimizeStops(plan.stops) })
+        case 'optimize': {
+            /* Báo số km tiết kiệm được (tính cả chặng đi / về điểm xuất phát) – hoặc nói rõ tuyến đã ngắn nhất */
+            const next = { ...plan, stops: optimizeStops(plan.stops) }
+            const saved = Math.round(planTotals(plan).km - planTotals(next).km)
+            showToast(saved > 0 ? t('Đã sắp xếp lại tuyến – ngắn hơn ~{km} km', { km: saved.toLocaleString(LANG === 'vi' ? 'vi-VN' : 'en-US') }) : t('Tuyến hiện tại đã là ngắn nhất'))
+            return saved > 0 ? commit(next) : undefined
+        }
         case 'clear':
             if (window.confirm(t('Xóa toàn bộ kế hoạch?'))) commit({ ...plan, stops: [] })
             return

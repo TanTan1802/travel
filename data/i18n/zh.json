@@ -883,7 +883,9 @@
     "Thêm vào kế hoạch: {name}": "加入行程: {name}",
     "Trong kế hoạch: {name} – Xem kế hoạch": "已在行程中: {name} – 查看计划",
     "In / PDF: {tour}": "打印 / PDF: {tour}",
-    "Thêm vào lịch: {tour} (.ics)": "添加到日历: {tour} (.ics)"
+    "Thêm vào lịch: {tour} (.ics)": "添加到日历: {tour} (.ics)",
+    "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "已重新排列路线 – 缩短约 {km} 公里",
+    "Tuyến hiện tại đã là ngắn nhất": "当前路线已经是最短的"
   },
   "html": {
     "Vùng miền": "地区",
@@ -1020,7 +1022,15 @@
     "Lọc theo chỗ ở xanh": "按绿色住宿筛选",
     "Tháng đi, ngân sách": "出行月份、预算",
     "Của bạn": "我的",
-    "Bộ lọc đang bật": "已启用的筛选"
+    "Bộ lọc đang bật": "已启用的筛选",
+    "Lên lịch trình": "规划行程",
+    "Bắt đầu từ đâu?": "从哪里开始？",
+    "Tôi biết muốn đi đâu": "我知道想去哪儿",
+    "Tìm điểm đến, món ăn, tỉnh thành": "搜索目的地、美食、省份",
+    "Gợi ý cho tôi": "给我推荐",
+    "Trắc nghiệm 6 câu": "6 道题小测验",
+    "Có sẵn lịch trình": "现成行程",
+    "Lịch mẫu theo số ngày": "按天数的示例行程"
   },
   "regions": {
     "bac": "越南北部",

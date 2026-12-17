@@ -883,7 +883,9 @@
     "Thêm vào kế hoạch: {name}": "계획에 추가: {name}",
     "Trong kế hoạch: {name} – Xem kế hoạch": "계획에 있음: {name} – 계획 보기",
     "In / PDF: {tour}": "인쇄 / PDF: {tour}",
-    "Thêm vào lịch: {tour} (.ics)": "캘린더에 추가: {tour} (.ics)"
+    "Thêm vào lịch: {tour} (.ics)": "캘린더에 추가: {tour} (.ics)",
+    "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "경로 재정렬 – 약 {km} km 단축",
+    "Tuyến hiện tại đã là ngắn nhất": "현재 경로가 이미 가장 짧아요"
   },
   "html": {
     "Vùng miền": "지역",
@@ -1020,7 +1022,15 @@
     "Lọc theo chỗ ở xanh": "친환경 숙소로 필터",
     "Tháng đi, ngân sách": "여행 월, 예산",
     "Của bạn": "내 목록",
-    "Bộ lọc đang bật": "적용된 필터"
+    "Bộ lọc đang bật": "적용된 필터",
+    "Lên lịch trình": "여행 계획하기",
+    "Bắt đầu từ đâu?": "어디서 시작할까요?",
+    "Tôi biết muốn đi đâu": "가고 싶은 곳이 있어요",
+    "Tìm điểm đến, món ăn, tỉnh thành": "여행지, 음식, 지역 검색",
+    "Gợi ý cho tôi": "추천해 주세요",
+    "Trắc nghiệm 6 câu": "6문항 퀴즈",
+    "Có sẵn lịch trình": "준비된 일정",
+    "Lịch mẫu theo số ngày": "일수별 샘플 일정"
   },
   "regions": {
     "bac": "북부 베트남",

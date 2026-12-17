@@ -113,8 +113,8 @@
                         <span class="home__data-subtitle">Việt Nam – Vẻ đẹp bất tận</span>
                         <h1 class="home__data-title">Khám Phá <br> Danh Thắng <b>Tuyệt Đẹp <br> Của Việt Nam</b></h1>
                         <div class="home__actions">
-                            <a href="#place" class="button">Khám phá ngay</a>
-                            <button type="button" class="button button--light button--flex" data-quiz-open><i class="ri-questionnaire-line"></i> Đi đâu hợp với bạn?</button>
+                            <a href="ke-hoach/index.html" class="button button--flex"><i class="ri-route-line" aria-hidden="true"></i> Lên lịch trình</a>
+                            <a href="#place" class="button button--light">Khám phá ngay</a>
                         </div>
                     </div>
                     <!-- build:season --><!-- /build:season -->
@@ -133,6 +133,22 @@
                     </div>
                 </div>
             </section>
+
+            <!-- 3 lối vào ngang hàng ngay dưới ảnh bìa (kế hoạch UI/UX 2027, mục 4.1) -->
+            <nav class="home-entries container" aria-label="Bắt đầu từ đâu?">
+                <button type="button" class="home-entry" data-search-open>
+                    <i class="ri-search-line home-entry__icon" aria-hidden="true"></i>
+                    <span class="home-entry__text"><b>Tôi biết muốn đi đâu</b> <small>Tìm điểm đến, món ăn, tỉnh thành</small></span>
+                </button>
+                <button type="button" class="home-entry" data-quiz-open>
+                    <i class="ri-questionnaire-line home-entry__icon" aria-hidden="true"></i>
+                    <span class="home-entry__text"><b>Gợi ý cho tôi</b> <small>Trắc nghiệm 6 câu</small></span>
+                </button>
+                <a href="ke-hoach/index.html" class="home-entry">
+                    <i class="ri-route-line home-entry__icon" aria-hidden="true"></i>
+                    <span class="home-entry__text"><b>Có sẵn lịch trình</b> <small>Lịch mẫu theo số ngày</small></span>
+                </a>
+            </nav>
 
             <!-- Đi xanh cùng Việt Travel: sinh khi build (homeEcoSection – assets/js/legal-render.js) -->
             <!-- build:eco --><!-- /build:eco -->

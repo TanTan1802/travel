@@ -410,7 +410,7 @@ test('hồ sơ chuyến đi và trắc nghiệm "Đi đâu hợp với bạn?"',
 
     /* Trắc nghiệm trên trang chủ → mở gợi ý trong trình lập kế hoạch */
     await page.goto(page.url().replace(/ke-hoach\/index\.html.*/, 'index.html'))
-    await page.click('.home [data-quiz-open]')
+    await page.click('.home-entries [data-quiz-open]')
     assert.ok(await page.isVisible('#quiz'))
     await page.click('[data-quiz-option="bien"]')
     await page.click('[data-quiz-nav="next"]')
@@ -1876,4 +1876,38 @@ test('bố cục: 5 ngôn ngữ không tràn ngang và không cắt chữ ở 36
         await close()
     }
     assert.deepEqual(problems, [])
+})
+
+/* Kế hoạch UI/UX mục 4.1 / 4.2 / 4.4: 3 lối vào dưới ảnh bìa, trang chủ điện thoại gọn hơn, bộ lọc đang bật dính, sắp xếp tuyến báo km */
+test('trang chủ: 3 lối vào, trang điện thoại gọn, bộ lọc đang bật dính khi cuộn; planner báo km tiết kiệm', async () => {
+    const { page, errors, close } = await openPage('index.html', { viewport: { width: 390, height: 844 } })
+    assert.equal(await page.$$eval('.home-entries .home-entry', a => a.length), 3)
+    const height = await page.evaluate(() => document.documentElement.scrollHeight)
+    assert.ok(height < 7800, `trang chủ trên điện thoại dài ${height}px`)
+    assert.equal(await page.$$eval('#dest-grid .dest-card', a => a.length), 6, 'điện thoại hiện 6 thẻ mỗi lần')
+
+    /* "Tôi biết muốn đi đâu" mở ô tìm kiếm; Esc đóng và trả focus về đúng nút */
+    await page.click('.home-entries [data-search-open]')
+    await page.waitForSelector('.search__input:focus')
+    await page.keyboard.press('Escape')
+    assert.ok(await page.evaluate(() => document.activeElement.matches('.home-entries [data-search-open]')))
+
+    /* Bật một bộ lọc nhanh rồi cuộn xuống: hàng "Bộ lọc đang bật" nằm ngay dưới thanh menu */
+    await page.click('#quick-filters [data-quick="rail"]')
+    await page.waitForSelector('#active-filters:not([hidden])')
+    await page.evaluate(() => window.scrollTo(0, document.getElementById('dest-grid').getBoundingClientRect().top + scrollY + 300))
+    await page.waitForTimeout(100)
+    const top = await page.evaluate(() => Math.round(document.getElementById('active-filters').getBoundingClientRect().top))
+    const header = await page.evaluate(() => Math.round(document.querySelector('.header').getBoundingClientRect().bottom))
+    assert.ok(Math.abs(top - header) <= 2, `bộ lọc đang bật ở ${top}px, thanh menu kết thúc ở ${header}px`)
+    assert.deepEqual(errors, [])
+    await close()
+
+    /* Planner: sắp xếp tuyến ngắn nhất báo số km bớt được; bấm lại thì báo đã ngắn nhất */
+    const p = await openPage('ke-hoach/index.html?p=sa-pa.2,hoi-an.2,ha-noi.2,hue.2')
+    await p.page.click('[data-action="optimize"]')
+    await p.page.waitForFunction(() => /ngắn hơn ~[\d.]+ km/.test(document.getElementById('toast')?.textContent || ''))
+    await p.page.click('[data-action="optimize"]')
+    await p.page.waitForFunction(() => /đã là ngắn nhất/.test(document.getElementById('toast')?.textContent || ''))
+    await p.close()
 })

@@ -883,7 +883,9 @@
     "Thêm vào kế hoạch: {name}": "Add to plan: {name}",
     "Trong kế hoạch: {name} – Xem kế hoạch": "In your plan: {name} – View plan",
     "In / PDF: {tour}": "Print / PDF: {tour}",
-    "Thêm vào lịch: {tour} (.ics)": "Add to calendar: {tour} (.ics)"
+    "Thêm vào lịch: {tour} (.ics)": "Add to calendar: {tour} (.ics)",
+    "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "Route reordered – about {km} km shorter",
+    "Tuyến hiện tại đã là ngắn nhất": "Your route is already the shortest"
   },
   "html": {
     "Vùng miền": "Region",
@@ -1020,7 +1022,15 @@
     "Lọc theo chỗ ở xanh": "Filter by green stays",
     "Tháng đi, ngân sách": "Month, budget",
     "Của bạn": "Yours",
-    "Bộ lọc đang bật": "Active filters"
+    "Bộ lọc đang bật": "Active filters",
+    "Lên lịch trình": "Plan a trip",
+    "Bắt đầu từ đâu?": "Where to start?",
+    "Tôi biết muốn đi đâu": "I know where I want to go",
+    "Tìm điểm đến, món ăn, tỉnh thành": "Search destinations, food, provinces",
+    "Gợi ý cho tôi": "Suggest something",
+    "Trắc nghiệm 6 câu": "6-question quiz",
+    "Có sẵn lịch trình": "Ready-made itineraries",
+    "Lịch mẫu theo số ngày": "Sample plans by trip length"
   },
   "regions": {
     "bac": "Northern Vietnam",
