@@ -266,6 +266,8 @@ test('lập kế hoạch: hành trình gợi ý, số ngày, tuyến ngắn nh�
     assert.equal(await page.$$eval('.plan-day', a => a.length), 9)
 
     await page.click('.stop[data-index="3"] [data-action="remove"]')
+    /* Xóa có hiệu ứng thu lại (~180 ms) rồi mới vẽ lại */
+    await page.waitForFunction(() => document.querySelectorAll('.stop').length === 3)
     assert.equal((await stops()).length, 3)
 
     /* Tuyến lộn xộn → sắp xếp lại theo địa lý */
@@ -1767,6 +1769,63 @@ test('mất mạng: thanh "Bạn đang ngoại tuyến" hiện, có mạng lại
     await page.context().setOffline(false)
     await page.waitForSelector('.offline-bar[hidden]', { state: 'attached' })
     await page.locator('.toast', { hasText: 'Đã có mạng lại' }).waitFor()
+    assert.deepEqual(errors, [])
+    await close()
+})
+
+test('thư viện lịch trình mẫu: lọc theo miền / đi tàu, mỗi miền ≥ 2 lịch, mở ra là planner đã điền sẵn', async () => {
+    const { page, errors, close } = await openPage('ke-hoach/index.html')
+    await page.waitForSelector('.planner__route[data-action="route"]')
+    const counts = await page.evaluate(() => itineraryLibrary_().reduce((c, r) => ({ ...c, [r.region]: (c[r.region] || 0) + 1 }), {}))
+    for (const region of ['bac', 'trung', 'nam']) assert.ok(counts[region] >= 2, `miền ${region} chỉ có ${counts[region] || 0} lịch mẫu`)
+    const all = await page.locator('.planner__route[data-action="route"]').count()
+    assert.ok(all >= 12, `thư viện có ${all} lịch (6 hành trình gợi ý + tour nhiều điểm)`)
+
+    await page.click('[data-action="want-region"][data-region="nam"]')
+    const metas = await page.$$eval('.planner__route-meta', a => a.map(x => x.textContent))
+    assert.ok(metas.length >= 2 && metas.every(m => m.includes('Miền Nam')), 'lọc Miền Nam chỉ còn lịch miền Nam')
+    await page.click('[data-action="want-train"]')
+    assert.ok(await page.locator('.planner__route[data-action="route"]').count() <= metas.length)
+    await page.click('[data-action="want-train"]')
+    await page.locator('.planner__route', { hasText: 'Hà Tiên' }).click()
+    await page.waitForFunction(() => document.querySelectorAll('.stop__name').length === 2)
+    assert.deepEqual(await page.$$eval('.stop__name', a => a.map(x => x.textContent.trim())), ['Hà Tiên', 'Phú Quốc'])
+    assert.deepEqual(errors, [])
+    await close()
+})
+
+test('planner: thanh CO₂ từng chặng, kéo để đổi thứ tự, hiệu ứng thêm / xóa điểm', async () => {
+    const { page, errors, close } = await openPage('ke-hoach/index.html?p=hue.2,da-nang.2,hoi-an.2&o=ha-noi')
+    await page.waitForSelector('.planner--ready')
+    /* Chặng Hà Nội → Huế có máy bay, tàu, xe: mỗi cách một thanh, cách ít CO₂ nhất tô xanh */
+    const outbound = page.locator('.leg', { hasText: 'Đi từ Hà Nội' })
+    assert.ok(await outbound.locator('.leg__co2-bar').count() >= 2, 'chặng đi có thanh so sánh CO₂')
+    assert.equal(await outbound.locator('.leg__co2-bar--best').count(), 1)
+    const widths = await outbound.locator('.leg__co2-bar > span').evaluateAll(a => a.map(x => parseFloat(x.style.getPropertyValue('--w'))))
+    assert.ok(widths.includes(100) && Math.min(...widths) < 100, 'thanh dài nhất 100%, các cách khác ngắn hơn')
+
+    const names = () => page.$$eval('.stop__name', a => a.map(x => x.textContent.trim()))
+    assert.deepEqual(await names(), ['Cố đô Huế', 'Đà Nẵng', 'Phố cổ Hội An'])
+    /* Kéo Huế xuống dưới Hội An */
+    const handle = page.locator('.stop').first().locator('[data-drag]')
+    const last = await page.locator('.stop').last().boundingBox()
+    const box = await handle.boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width / 2, last.y + last.height - 4, { steps: 8 })
+    await page.mouse.up()
+    await page.waitForFunction(() => document.querySelector('.stop__name')?.textContent.trim() !== 'Cố đô Huế')
+    assert.deepEqual(await names(), ['Đà Nẵng', 'Phố cổ Hội An', 'Cố đô Huế'])
+    assert.match(page.url(), /p=da-nang\.2,hoi-an\.2,hue\.2/, 'thứ tự mới lưu vào URL chia sẻ')
+    assert.ok(await page.$('.stop--enter'), 'điểm vừa kéo được làm nổi lên')
+
+    /* Xóa: thu lại rồi mới mất; thêm: điểm mới hiện dần */
+    await page.locator('.stop').last().locator('[data-action="remove"]').click()
+    await page.waitForFunction(() => document.querySelectorAll('.stop').length === 2)
+    await page.selectOption('#planner-select', 'quy-nhon')
+    await page.click('#planner-add [type="submit"]')
+    await page.waitForFunction(() => document.querySelectorAll('.stop').length === 3)
+    assert.equal(await page.locator('.stop--enter .stop__name').textContent(), 'Quy Nhơn')
     assert.deepEqual(errors, [])
     await close()
 })

@@ -312,6 +312,47 @@ body.dark-theme .stop__warn {
   justify-content: flex-end;
 }
 
+/* Nắm để kéo đổi thứ tự (Pointer Events trong planner.js) */
+.stop__drag {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .5rem;
+  color: var(--text-color-light);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.stop__drag:hover { color: var(--title-color); background-color: var(--input-color); }
+
+.stop--dragging {
+  position: relative;
+  z-index: 5;
+  box-shadow: var(--shadow-raised, 0 12px 28px hsla(0, 0%, 0%, .18));
+  cursor: grabbing;
+  transition: none;
+}
+
+.stop--dragging .stop__drag { cursor: grabbing; }
+.stop--drop-before { box-shadow: 0 -3px 0 var(--first-color), var(--shadow); }
+.stop--drop-after { box-shadow: 0 3px 0 var(--first-color), var(--shadow); }
+
+/* Thêm / xóa / đổi chỗ: hiện dần, thu lại – tắt khi người dùng chọn giảm chuyển động */
+.stop--enter { animation: stop-in .45s var(--ease-out, ease-out); }
+.stop--leave { opacity: 0; transform: translateX(16px); transition: opacity .18s, transform .18s; }
+
+@keyframes stop-in {
+  0% { opacity: 0; transform: translateY(-6px); box-shadow: 0 0 0 3px var(--first-color); }
+  60% { opacity: 1; transform: none; box-shadow: 0 0 0 3px var(--first-color); }
+  100% { box-shadow: var(--shadow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop--enter { animation: none; }
+}
+
 .stop__days span {
   min-width: 4.5rem;
   text-align: center;
@@ -428,8 +469,8 @@ body.dark-theme .stop__warn {
 
 .planner__route {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: "icon title days" "icon route route";
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "icon title" "icon route" "icon days";
   align-items: center;
   gap: .15rem .85rem;
   padding: 1rem 1.25rem;
@@ -447,7 +488,7 @@ body.dark-theme .stop__warn {
   transform: translateY(-2px);
 }
 
-.planner__route i {
+.planner__route > i {
   grid-area: icon;
   font-size: 1.6rem;
   color: var(--first-color-text);
@@ -463,8 +504,9 @@ body.dark-theme .stop__warn {
   color: var(--text-color);
 }
 
-.planner__route span {
+.planner__route > span {
   grid-area: days;
+  white-space: nowrap;
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
   color: var(--text-color-light);
@@ -1328,6 +1370,30 @@ body.dark-theme .offline-status {
   color: inherit;
 }
 
+/* Thanh CO₂ trong nút phương tiện: so với cách đi phát thải nhiều nhất của cùng chặng */
+.leg__co2-bar {
+  flex-basis: calc(100% - 1.35rem);
+  margin-left: 1.35rem;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--input-color);
+  overflow: hidden;
+}
+
+.leg__co2-bar > span {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--text-color-light);
+  transition: width var(--motion-base, .25s) var(--ease-out, ease-out);
+}
+
+.leg__co2-bar--best > span { background-color: var(--eco-color); }
+.leg__co2-bar--partial > span { background-image: repeating-linear-gradient(90deg, transparent 0 4px, hsla(0, 0%, 100%, .5) 4px 6px); }
+.leg__mode--active .leg__co2-bar { background-color: hsla(0, 0%, 100%, .3); }
+.leg__mode--active .leg__co2-bar > span { background-color: currentColor; }
+
 .leg__best {
   flex-basis: 100%;
   padding-left: 1.35rem;
@@ -1592,6 +1658,14 @@ body.dark-theme .offline-status {
   flex-wrap: wrap;
   justify-content: center;
   overflow: visible;
+}
+
+.planner__lib-filters .chip {
+  min-height: 2.5rem;
+}
+
+.planner__lib-filters {
+  margin-top: .25rem;
 }
 
 .planner__ask .chip {
