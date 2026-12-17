@@ -88,6 +88,25 @@ function initStickyCta() {
 }
 initStickyCta()
 
+/*
+ * Mất mạng: thanh "Bạn đang ngoại tuyến" dưới menu (trang đã mở và bản tải về vẫn xem được);
+ * có mạng lại thì ẩn thanh và báo một dòng. Chỉ đọc navigator.onLine – không gửi gì đi.
+ */
+function initOfflineBar() {
+    const bar = document.createElement('div')
+    bar.className = 'offline-bar'
+    bar.setAttribute('role', 'status')
+    bar.hidden = navigator.onLine !== false
+    bar.innerHTML = `<i class="ri-wifi-off-line" aria-hidden="true"></i> <span>${t('Bạn đang ngoại tuyến – trang đã mở và chuyến đi đã tải về vẫn xem được.')}</span>`
+    document.body.append(bar)
+    window.addEventListener('offline', () => { bar.hidden = false })
+    window.addEventListener('online', () => {
+        bar.hidden = true
+        if (typeof showToast === 'function') showToast(t('Đã có mạng lại'))
+    })
+}
+initOfflineBar()
+
 /*==================== THANH CUỘN NGANG (thay Swiper) ====================*/
 /* Vuốt bằng CSS scroll-snap; nút mũi tên cho chuột, tự ẩn khi đã tới đầu/cuối */
 document.querySelectorAll('.hscroll-wrap').forEach(wrap => {

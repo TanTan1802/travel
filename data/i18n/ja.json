@@ -866,7 +866,15 @@
     "Chưa có nơi nào khớp cả {n} điều kiện. Bỏ bớt một điều kiện:": "{n} 個の条件すべてに合う場所はありません。1 つ外してください：",
     "Chưa có nơi nào khớp điều kiện này.": "この条件に合う場所はまだありません。",
     "Thử lại": "再試行",
-    "Xem khí hậu theo tháng": "月別の気候を見る"
+    "Xem khí hậu theo tháng": "月別の気候を見る",
+    "{cat} tháng {m}": "{m}の{cat}",
+    "Không thấy? Thử:": "見つかりませんか？こちらをお試しください：",
+    "Có phải bạn muốn tìm:": "もしかして：",
+    "Bạn đang ngoại tuyến": "オフラインです",
+    "Phần này cần mạng. Khi có mạng lại, bấm Thử lại.": "この部分は接続が必要です。オンラインに戻ったら「再試行」を押してください。",
+    "Đang tải…": "読み込み中…",
+    "Bạn đang ngoại tuyến – trang đã mở và chuyến đi đã tải về vẫn xem được.": "オフラインです – 開いたページとダウンロード済みの旅程は引き続き見られます。",
+    "Đã có mạng lại": "オンラインに戻りました"
   },
   "html": {
     "Vùng miền": "地域",

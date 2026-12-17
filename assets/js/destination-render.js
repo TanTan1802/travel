@@ -147,7 +147,7 @@ function climateSection(d) {
 
             <div class="climate__container container">
                 <div class="climate__card weather weather--loading" id="weather" aria-live="polite">
-                    <p class="weather__loading"><i class="ri-loader-4-line"></i> ${t('Đang tải thời tiết...')}</p>
+                    ${stateBlock('loading', { title: t('Đang tải thời tiết...'), lines: 4 })}
                 </div>
 
                 <div class="climate__card season">

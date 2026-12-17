@@ -688,6 +688,10 @@ const ecoChip = (attrs, icon, label) => `
         <span>${label}</span> <small class="chip__count"></small>
     </button>`
 const thisMonth = () => new Date().getMonth() + 1
+/* Chip gợi ý theo mùa ("Biển đảo tháng 6", "Núi rừng tháng 10"): loại hình có nhiều điểm đẹp nhất tháng này, đếm từ dữ liệu */
+const seasonalCategory = () => ['bien', 'nui']
+    .map(cat => [cat, DESTINATIONS.filter(d => d.categories.includes(cat) && d.bestMonths.includes(thisMonth())).length])
+    .sort((a, b) => b[1] - a[1])[0][0]
 
 function initEcoFilters() {
     const box = document.getElementById('eco-filters')
@@ -718,7 +722,8 @@ function initEcoFilters() {
         quick.innerHTML = `
             ${ecoChip('data-quick="rail"', 'ri-train-line', t('Đi tàu được'))}
             ${ecoChip('data-quick="co2"', 'ri-leaf-line', t('Ít CO₂ từ {city}', { city: hubName(CO2_DEFAULT_HUB) }))}
-            <button type="button" class="chip" data-quick="month" aria-pressed="false"><i class="ri-sun-line"></i> <span>${t('Đẹp tháng này')}</span> <small class="chip__count"></small></button>`
+            <button type="button" class="chip" data-quick="month" aria-pressed="false"><i class="ri-sun-line"></i> <span>${t('Đẹp tháng này')}</span> <small class="chip__count"></small></button>
+            <button type="button" class="chip" data-quick="season" aria-pressed="false"><i class="${seasonalCategory() === 'bien' ? 'ri-sailboat-line' : 'ri-landscape-line'}"></i> <span>${t('{cat} tháng {m}', { cat: CATEGORIES[seasonalCategory()], m: monthLabel(thisMonth()) })}</span> <small class="chip__count"></small></button>`
         quick.hidden = false
     }
 
@@ -727,6 +732,12 @@ function initEcoFilters() {
         else if (action === 'co2') exploreState.co2 = exploreState.co2 ? '' : CO2_DEFAULT_HUB
         else if (action === 'quick-co2') exploreState.co2 = exploreState.co2 === CO2_DEFAULT_HUB ? '' : CO2_DEFAULT_HUB
         else if (action === 'month') exploreState.month = exploreState.month === thisMonth() ? 0 : thisMonth()
+        else if (action === 'season') {
+            const on = exploreState.category === seasonalCategory() && exploreState.month === thisMonth()
+            exploreState.category = on ? 'all' : seasonalCategory()
+            exploreState.beach = 'all'
+            exploreState.month = on ? 0 : thisMonth()
+        }
         syncFilterControls()
         renderGrid()
     }
@@ -776,6 +787,10 @@ function updateEcoFilters() {
     document.querySelectorAll('[data-eco="co2"]').forEach(c => set(c, Boolean(exploreState.co2), countWith('co2', d => lowCo2(d.id, hub))))
     document.querySelectorAll('[data-quick="co2"]').forEach(c => set(c, exploreState.co2 === CO2_DEFAULT_HUB, countWith('co2', d => lowCo2(d.id, CO2_DEFAULT_HUB))))
     document.querySelectorAll('[data-quick="month"]').forEach(c => set(c, exploreState.month === thisMonth(), countWith('month', d => d.bestMonths.includes(thisMonth()))))
+    document.querySelectorAll('[data-quick="season"]').forEach(c => {
+        const cat = seasonalCategory()
+        set(c, exploreState.category === cat && exploreState.month === thisMonth(), countWith(['category', 'beach', 'month'], d => d.categories.includes(cat) && d.bestMonths.includes(thisMonth())))
+    })
     document.querySelectorAll('[data-hub]').forEach(c => set(c, exploreState.co2 === c.dataset.hub, countWith('co2', d => lowCo2(d.id, c.dataset.hub))))
     document.querySelectorAll('[data-eco="green"]').forEach(c => {
         const key = c.dataset.key
@@ -804,6 +819,9 @@ function relaxOptions() {
     ].filter(Boolean)
 }
 
+let nameIndex = null
+const destinationNameIndex = () => (nameIndex ||= SearchCore.prepare(DESTINATIONS.map(d => ({ n: d.name, k: SearchCore.plain(`${d.name} ${d.province || ''}`), t: 'dest' }))))
+
 function renderRelax(count) {
     const empty = document.getElementById('explore-empty')
     if (!empty) return
@@ -814,6 +832,13 @@ function renderRelax(count) {
         box.className = 'explore__relax'
         empty.appendChild(box)
         box.addEventListener('click', e => {
+            const tryName = e.target.closest('[data-try]')
+            const input = document.getElementById('explore-search')
+            if (tryName && input) {
+                input.value = tryName.dataset.try
+                input.dispatchEvent(new Event('input', { bubbles: true }))
+                return
+            }
             const btn = e.target.closest('[data-relax]')
             const option = btn && relaxOptions().find(o => o[0] === btn.dataset.relax)
             if (!option) return
@@ -821,6 +846,13 @@ function renderRelax(count) {
             syncFilterControls()
             renderGrid()
         })
+    }
+    /* Gõ sai tên ("hoi na", "phu qoc"): "Không thấy? Thử…" + tối đa 3 điểm đến tên gần đúng (SearchCore trong search.js) */
+    if (!count && exploreState.query.trim() && typeof SearchCore !== 'undefined') {
+        const near = SearchCore.nearest(destinationNameIndex(), exploreState.query)
+        box.hidden = !near.length
+        box.innerHTML = near.length ? `<span class="explore__relax-label">${t('Không thấy? Thử:')}</span> ${near.map(x => `<button type="button" class="chip" data-try="${x.n.replace(/"/g, '&quot;')}">${x.n}</button>`).join('')}` : ''
+        return
     }
     const options = count || exploreState.favoritesOnly || exploreState.query.trim() ? [] : relaxOptions()
     /* Số điểm khi bỏ từng điều kiện: tạm bỏ, lọc lại, rồi trả trạng thái cũ (bỏ loại hình thì bỏ luôn kiểu biển) */

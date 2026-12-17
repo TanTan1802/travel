@@ -33,6 +33,48 @@ function favoriteButton(id, { withLabel = false } = {}) {
     `
 }
 
+
+/*==================== BỘ TRẠNG THÁI CHUẨN (đang tải · trống · lỗi · ngoại tuyến) ====================*/
+/*
+ * Mọi khối cần mạng (thời tiết, bản đồ, dự báo…) dùng chung 4 mẫu này để không bao giờ còn khối trống:
+ *   loading  – khung xương (skeleton) giữ chỗ, không nhảy bố cục
+ *   empty    – không có dữ liệu: nói rõ và chỉ việc làm tiếp
+ *   error    – tải lỗi: nói chuyện gì xảy ra + nút Thử lại (data-state-retry) / liên kết thay thế
+ *   offline  – máy đang không có mạng (navigator.onLine = false): nội dung đã lưu vẫn dùng được
+ * kind 'error' tự đổi sang 'offline' khi trình duyệt báo mất mạng.
+ */
+const STATE_ICONS = { empty: 'ri-inbox-line', error: 'ri-error-warning-line', offline: 'ri-wifi-off-line' }
+
+function stateBlock(kind, { title = '', text = '', retry = false, link = null, icon = '', lines = 3, compact = false } = {}) {
+    if (kind === 'error' && typeof navigator !== 'undefined' && navigator.onLine === false) {
+        kind = 'offline'
+        title = t('Bạn đang ngoại tuyến')
+        text = t('Phần này cần mạng. Khi có mạng lại, bấm Thử lại.')
+    }
+    const cls = `state state--${kind}${compact ? ' state--compact' : ''}`
+    if (kind === 'loading') {
+        return `<div class="${cls}" aria-busy="true">
+            ${Array.from({ length: lines }, (_, i) => `<span class="state__bone" style="--w:${[92, 74, 58, 80][i % 4]}%"></span>`).join('')}
+            <span class="visually-hidden">${title || t('Đang tải…')}</span>
+        </div>`
+    }
+    const actions = [
+        retry ? `<button type="button" class="chip" data-state-retry><i class="ri-refresh-line" aria-hidden="true"></i> ${t('Thử lại')}</button>` : '',
+        link ? `<a href="${link.href}">${link.label} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>` : '',
+    ].filter(Boolean).join('')
+    return `<div class="${cls}" role="${kind === 'empty' ? 'note' : 'status'}">
+        <i class="${icon || STATE_ICONS[kind]} state__icon" aria-hidden="true"></i>
+        ${title ? `<strong class="state__title">${title}</strong>` : ''}
+        ${text ? `<p class="state__text">${text}</p>` : ''}
+        ${actions ? `<p class="state__actions">${actions}</p>` : ''}
+    </div>`
+}
+
+/* Gắn nút Thử lại của stateBlock vào hàm tải lại (một lần – khối được vẽ lại sau mỗi lần thử) */
+function onStateRetry(el, reload) {
+    el.querySelector('[data-state-retry]')?.addEventListener('click', reload, { once: true })
+}
+
 /* Nút "Thêm vào kế hoạch" ở chân thẻ (ngoài liên kết của thẻ): thêm ngay, không phải mở trang chi tiết; đã thêm → mở kế hoạch */
 function cardPlanButton(id, name) {
     return `

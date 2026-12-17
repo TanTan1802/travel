@@ -866,7 +866,15 @@
     "Chưa có nơi nào khớp cả {n} điều kiện. Bỏ bớt một điều kiện:": "没有地点同时符合全部 {n} 个条件。去掉一个：",
     "Chưa có nơi nào khớp điều kiện này.": "暂无符合此条件的地点。",
     "Thử lại": "重试",
-    "Xem khí hậu theo tháng": "查看每月气候"
+    "Xem khí hậu theo tháng": "查看每月气候",
+    "{cat} tháng {m}": "{m}{cat}",
+    "Không thấy? Thử:": "没找到？试试：",
+    "Có phải bạn muốn tìm:": "您是不是要找：",
+    "Bạn đang ngoại tuyến": "您已离线",
+    "Phần này cần mạng. Khi có mạng lại, bấm Thử lại.": "此部分需要网络。恢复联网后，请点击重试。",
+    "Đang tải…": "加载中…",
+    "Bạn đang ngoại tuyến – trang đã mở và chuyến đi đã tải về vẫn xem được.": "您已离线——已打开的页面和已下载的行程仍可查看。",
+    "Đã có mạng lại": "已恢复联网"
   },
   "html": {
     "Vùng miền": "地区",

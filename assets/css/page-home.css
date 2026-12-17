@@ -1702,6 +1702,13 @@ body.dark-theme .month-filter--eco.month-filter--active select {
   margin-top: .75rem;
 }
 
+.explore__relax-label {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+
 .explore__relax[hidden] {
   display: none;
 }

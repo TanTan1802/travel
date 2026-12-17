@@ -1676,3 +1676,97 @@ test('trang quản trị – đối tác xanh: mẫu CSV, phiếu thông tin, nh
     assert.deepEqual(errors, [])
     await close()
 })
+
+test('lướt → thêm → kế hoạch: nút trên thẻ, toast có liên kết, số trên menu, mở planner đã có điểm', async () => {
+    const { page, errors, close } = await openPage('index.html')
+    const card = page.locator('#dest-grid .card-plan[data-plan-add]').first()
+    const id = await card.getAttribute('data-plan-add')
+    const name = await card.getAttribute('data-plan-name')
+    await card.click()
+    await page.waitForSelector('.toast--action .toast__action')
+    assert.equal((await page.textContent('.nav__link[href$="ke-hoach/index.html"] .nav__count')).trim(), '1', 'menu hiện số điểm trong kế hoạch')
+    assert.ok(await card.evaluate(b => b.classList.contains('card-plan--added')), 'thẻ đổi sang "Trong kế hoạch"')
+    /* Bấm lần 1 trên thẻ, lần 2 là liên kết trong toast → 2 lần bấm từ danh sách tới kế hoạch */
+    await Promise.all([page.waitForURL(/ke-hoach/), page.click('.toast__action')])
+    await page.waitForSelector('#planner-page:not([aria-busy])')
+    assert.ok((await page.textContent('#planner-page')).includes(name), `planner có ${name} (${id})`)
+
+    /* Gõ sai tên ở ô Khám phá: gợi ý tên gần đúng, bấm là tìm luôn */
+    await page.goto(page.url().replace(/ke-hoach\/index\.html.*$/, 'index.html'))
+    await page.fill('#explore-search', 'phu qoc')
+    await page.waitForSelector('#explore-relax [data-try]')
+    await page.click('#explore-relax [data-try="Phú Quốc"]')
+    assert.equal(await page.inputValue('#explore-search'), 'Phú Quốc')
+    await page.waitForSelector('#dest-grid .dest-card')
+    assert.deepEqual(errors, [])
+    await close()
+})
+
+test('chặn mạng (ảnh, thời tiết, bản đồ): mọi khối có trạng thái lỗi rõ ràng, không còn khối trống', async () => {
+    const block = async page => {
+        await page.context().route('https://api.open-meteo.com/**', r => r.abort())
+        await page.context().route('https://cdnjs.cloudflare.com/ajax/libs/leaflet/**', r => r.abort())
+        await page.context().route(/\.(jpe?g|png|webp|avif)(\?.*)?$/i, r => r.abort())
+    }
+    /* Ảnh lỗi: hoặc đã chuyển ảnh dự phòng, hoặc ẩn đi và hiện khung thay thế – không có ảnh vỡ đang hiện */
+    const brokenImages = page => page.$$eval('img', imgs => imgs.filter(img => img.complete && img.naturalWidth === 0 && img.getAttribute('src')
+        && !img.classList.contains('img--hidden') && img.getBoundingClientRect().width > 0 && getComputedStyle(img).visibility !== 'hidden').map(img => img.src.slice(-60)))
+    const scrollAll = async page => {
+        for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 700) {
+            await page.evaluate(top => window.scrollTo(0, top), y)
+            await page.waitForTimeout(60)
+        }
+    }
+
+    /* Trang điểm đến: thời tiết → lỗi + Thử lại + khí hậu theo tháng; bản đồ → thông báo */
+    let { page, errors, close } = await openPage('offline.html')
+    await block(page)
+    await page.goto(page.url().replace('offline.html', 'diem-den/hoi-an/index.html'))
+    await scrollAll(page)
+    await page.waitForSelector('#weather .state--error [data-state-retry]')
+    assert.ok(await page.$('#weather .state a[href="#climate"]'), 'chỉ sang khí hậu theo tháng')
+    await page.waitForSelector('#dest-map .state')
+    assert.match(await page.textContent('#dest-map'), /bản đồ/i)
+    assert.deepEqual(await brokenImages(page), [], 'không còn ảnh vỡ trên trang điểm đến')
+    /* Thử lại khi vẫn lỗi: hiện khung xương rồi lại báo lỗi, không trống */
+    await page.click('#weather [data-state-retry]')
+    await page.waitForSelector('#weather .state--error [data-state-retry]')
+    await close()
+
+    /* Trang chủ: ảnh thẻ, bản đồ Khám phá */
+    ;({ page, errors, close } = await openPage('offline.html'))
+    await block(page)
+    await page.goto(page.url().replace('offline.html', 'index.html'))
+    await scrollAll(page)
+    assert.deepEqual(await brokenImages(page), [], 'không còn ảnh vỡ trên trang chủ')
+    await page.click('[data-view="map"]')
+    await page.waitForSelector('#explore-map .state')
+    await close()
+
+    /* Kế hoạch + tour */
+    ;({ page, errors, close } = await openPage('offline.html'))
+    await block(page)
+    await page.goto(page.url().replace('offline.html', 'ke-hoach/index.html?p=hue.2,da-nang.2'))
+    await page.waitForSelector('#planner-page:not([aria-busy])')
+    await page.waitForSelector('#planner-map .state')
+    await scrollAll(page)
+    assert.deepEqual(await brokenImages(page), [], 'không còn ảnh vỡ trên trang kế hoạch')
+    await page.goto(page.url().replace(/ke-hoach\/.*$/, 'tour/da-lat-3-ngay/index.html'))
+    await scrollAll(page)
+    assert.deepEqual(await brokenImages(page), [], 'không còn ảnh vỡ trên trang tour')
+    assert.deepEqual(errors.filter(e => e.startsWith('JS')), [])
+    await close()
+})
+
+test('mất mạng: thanh "Bạn đang ngoại tuyến" hiện, có mạng lại thì ẩn và báo', async () => {
+    const { page, errors, close } = await openPage('index.html')
+    assert.ok(await page.isHidden('.offline-bar'))
+    await page.context().setOffline(true)
+    await page.waitForSelector('.offline-bar:not([hidden])')
+    assert.match(await page.textContent('.offline-bar'), /ngoại tuyến/)
+    await page.context().setOffline(false)
+    await page.waitForSelector('.offline-bar[hidden]', { state: 'attached' })
+    await page.locator('.toast', { hasText: 'Đã có mạng lại' }).waitFor()
+    assert.deepEqual(errors, [])
+    await close()
+})
