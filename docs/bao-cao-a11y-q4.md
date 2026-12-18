@@ -81,8 +81,8 @@ Sau khi sửa, Lighthouse không còn báo lỗi 2.5.3 (label-content-name-misma
 
 ## Còn lại / ghi chú
 
-- **Trang chủ và Lễ hội:** Lighthouse báo tương phản của logo trên ảnh bìa. Lỗi này chỉ xuất hiện khi ảnh bìa không tải được, vì trong máy đo ảnh Wikimedia bị chặn và nền tính ra là màu xám nhạt của khung chờ. Khi có ảnh, logo nằm trên lớp phủ tối của ảnh bìa. Chưa sửa.
-- **Kế hoạch:** tiêu đề chân trang (`h3`) xuất hiện trước mọi `h2` vì trang chưa có nội dung lúc mới mở. Đây là luật *best practice* (moderate), không phải tiêu chí WCAG. Chưa sửa.
+- **Trang chủ và Lễ hội – đã sửa (18/12/2026):** Lighthouse báo logo thiếu tương phản (1,1:1). Nguyên nhân: header dùng `position: fixed`, nên axe chỉ xét nền của header và `body` (màu trắng), không thấy ảnh bìa hay nền tối bên dưới. Đã thêm lớp phủ tối nhẹ dạng gradient cho header khi còn trong suốt (`vietnam.css`). Logo dễ đọc hơn trên ảnh sáng, và axe chuyển sang "cần xem lại" thay vì báo sai. Lighthouse trợ năng: trang chủ, Lễ hội, Kế hoạch, Hội An đều 100.
+- **Kế hoạch – đã sửa (18/12/2026):** trước đây tiêu đề chân trang (`h3`) đứng ngay sau `h1` khi trang chưa có nội dung. Đã thêm tiêu đề `h2` ẩn ("Công cụ lập hành trình", lớp `visually-hidden`) đầu vùng công cụ.
 - **Trình đọc màn hình:** chưa kiểm thử với người dùng thật (NVDA / VoiceOver). Các kiểm tra tự động ở trên không thay được bước này.
 
 ## Giữ cho không tái phát
