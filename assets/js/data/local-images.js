@@ -12,7 +12,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/2024-hoi-an-japanese-covered-bridge-chua-cau-after-renovation-img-11-fc4021-960.webp",
         "lg": "assets/img/wiki/2024-hoi-an-japanese-covered-bridge-chua-cau-after-renovation-img-11-fc4021-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/2024-hoi-an-japanese-covered-bridge-chua-cau-after-renovation-img-11-fc4021-1280.webp",
+        "xl": "assets/img/wiki/2024-hoi-an-japanese-covered-bridge-chua-cau-after-renovation-img-11-fc4021-1600.webp"
     },
     "A Thai stilt house (4115406064).jpg": {
         "xs": "assets/img/wiki/a-thai-stilt-house-4115406064-875a43-480.webp",
@@ -26,7 +28,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/a-wooden-fence-in-mudflats-in-dat-mui-9ea9aa-960.webp",
         "lg": "assets/img/wiki/a-wooden-fence-in-mudflats-in-dat-mui-9ea9aa-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/a-wooden-fence-in-mudflats-in-dat-mui-9ea9aa-1280.webp",
+        "xl": "assets/img/wiki/a-wooden-fence-in-mudflats-in-dat-mui-9ea9aa-1600.webp"
     },
     "Alone front of Co To beach, Viet Nam (160620021).jpg": {
         "xs": "assets/img/wiki/alone-front-of-co-to-beach-viet-nam-160620021-8091d4-480.webp",
@@ -68,7 +72,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/babenp-2007-01-3-b1f6d5-960.webp",
         "lg": "assets/img/wiki/babenp-2007-01-3-b1f6d5-1920.webp",
         "w": 1728,
-        "h": 1152
+        "h": 1152,
+        "md": "assets/img/wiki/babenp-2007-01-3-b1f6d5-1280.webp",
+        "xl": "assets/img/wiki/babenp-2007-01-3-b1f6d5-1600.webp"
     },
     "Bach Ma National Park - May 09th 2025.jpg": {
         "xs": "assets/img/wiki/bach-ma-national-park-may-09th-2025-1f1c8e-480.webp",
@@ -89,14 +95,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/bai-cay-men-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-2-cb49a0-960.webp",
         "lg": "assets/img/wiki/bai-cay-men-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-2-cb49a0-1920.webp",
         "w": 1920,
-        "h": 1080
+        "h": 1080,
+        "md": "assets/img/wiki/bai-cay-men-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-2-cb49a0-1280.webp",
+        "xl": "assets/img/wiki/bai-cay-men-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-2-cb49a0-1600.webp"
     },
     "Bai-sao-phu-quoc-tuonglamphotos.jpg": {
         "xs": "assets/img/wiki/bai-sao-phu-quoc-tuonglamphotos-6ea68b-480.webp",
         "sm": "assets/img/wiki/bai-sao-phu-quoc-tuonglamphotos-6ea68b-960.webp",
         "lg": "assets/img/wiki/bai-sao-phu-quoc-tuonglamphotos-6ea68b-1920.webp",
         "w": 1920,
-        "h": 1080
+        "h": 1080,
+        "md": "assets/img/wiki/bai-sao-phu-quoc-tuonglamphotos-6ea68b-1280.webp",
+        "xl": "assets/img/wiki/bai-sao-phu-quoc-tuonglamphotos-6ea68b-1600.webp"
     },
     "Ban Gioc - Detian Falls2.jpg": {
         "xs": "assets/img/wiki/ban-gioc-detian-falls2-743404-480.webp",
@@ -110,7 +120,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/ban-gioc-waterfall-trung-kanh-district-cao-bang-province-vietnam-01-48119813303-e01273-960.webp",
         "lg": "assets/img/wiki/ban-gioc-waterfall-trung-kanh-district-cao-bang-province-vietnam-01-48119813303-e01273-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/ban-gioc-waterfall-trung-kanh-district-cao-bang-province-vietnam-01-48119813303-e01273-1280.webp",
+        "xl": "assets/img/wiki/ban-gioc-waterfall-trung-kanh-district-cao-bang-province-vietnam-01-48119813303-e01273-1600.webp"
     },
     "Ban Gioc Waterfall - Trung Kanh District - Cao Bang Province - Vietnam - 16 (48119888466).jpg": {
         "xs": "assets/img/wiki/ban-gioc-waterfall-trung-kanh-district-cao-bang-province-vietnam-16-48119888466-ece0d2-480.webp",
@@ -201,7 +213,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/binhlieu-by-phone-3566d5-960.webp",
         "lg": "assets/img/wiki/binhlieu-by-phone-3566d5-1920.webp",
         "w": 1920,
-        "h": 1080
+        "h": 1080,
+        "md": "assets/img/wiki/binhlieu-by-phone-3566d5-1280.webp",
+        "xl": "assets/img/wiki/binhlieu-by-phone-3566d5-1600.webp"
     },
     "Buah durian.jpg": {
         "xs": "assets/img/wiki/buah-durian-4717c6-480.webp",
@@ -236,7 +250,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-960.webp",
         "lg": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-1920.webp",
         "w": 1920,
-        "h": 274
+        "h": 274,
+        "md": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-1280.webp",
+        "xl": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-1600.webp"
     },
     "Buôn Ma Thuột city square.jpg": {
         "xs": "assets/img/wiki/buon-ma-thuot-city-square-87a0df-480.webp",
@@ -362,7 +378,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/can-tho-vietnam-floating-market-3b9640-960.webp",
         "lg": "assets/img/wiki/can-tho-vietnam-floating-market-3b9640-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/can-tho-vietnam-floating-market-3b9640-1280.webp",
+        "xl": "assets/img/wiki/can-tho-vietnam-floating-market-3b9640-1600.webp"
     },
     "CanThoFloatingMarket.jpg": {
         "xs": "assets/img/wiki/canthofloatingmarket-3b7ec5-480.webp",
@@ -425,7 +443,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/chualinhsonphuquy-6a48f6-960.webp",
         "lg": "assets/img/wiki/chualinhsonphuquy-6a48f6-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/chualinhsonphuquy-6a48f6-1280.webp",
+        "xl": "assets/img/wiki/chualinhsonphuquy-6a48f6-1600.webp"
     },
     "Chùa Tam Bửu ở Ba Chúc.jpg": {
         "xs": "assets/img/wiki/chua-tam-buu-o-ba-chuc-92e167-480.webp",
@@ -481,7 +501,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/co-to-island-quang-ninh-viet-nam-160672609-27d966-960.webp",
         "lg": "assets/img/wiki/co-to-island-quang-ninh-viet-nam-160672609-27d966-1920.webp",
         "w": 1920,
-        "h": 1278
+        "h": 1278,
+        "md": "assets/img/wiki/co-to-island-quang-ninh-viet-nam-160672609-27d966-1280.webp",
+        "xl": "assets/img/wiki/co-to-island-quang-ninh-viet-nam-160672609-27d966-1600.webp"
     },
     "Coastal view from Nui Chua National Park.jpg": {
         "xs": "assets/img/wiki/coastal-view-from-nui-chua-national-park-a074c7-480.webp",
@@ -523,7 +545,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/cueva-paraiso-phong-nha-vietnam-36277324796-5af582-960.webp",
         "lg": "assets/img/wiki/cueva-paraiso-phong-nha-vietnam-36277324796-5af582-1920.webp",
         "w": 1920,
-        "h": 1080
+        "h": 1080,
+        "md": "assets/img/wiki/cueva-paraiso-phong-nha-vietnam-36277324796-5af582-1280.webp",
+        "xl": "assets/img/wiki/cueva-paraiso-phong-nha-vietnam-36277324796-5af582-1600.webp"
     },
     "Cueva Phong Nha, Vietnam (38652790530).jpg": {
         "xs": "assets/img/wiki/cueva-phong-nha-vietnam-38652790530-ec4123-480.webp",
@@ -600,7 +624,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/da-lat-viet-nam-7afd6a-960.webp",
         "lg": "assets/img/wiki/da-lat-viet-nam-7afd6a-1920.webp",
         "w": 1920,
-        "h": 1080
+        "h": 1080,
+        "md": "assets/img/wiki/da-lat-viet-nam-7afd6a-1280.webp",
+        "xl": "assets/img/wiki/da-lat-viet-nam-7afd6a-1600.webp"
     },
     "Dau Dank Waterfall 2014.jpg": {
         "xs": "assets/img/wiki/dau-dank-waterfall-2014-067eaa-480.webp",
@@ -698,7 +724,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/ganh-da-dia-phu-yen-ab88b4-960.webp",
         "lg": "assets/img/wiki/ganh-da-dia-phu-yen-ab88b4-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/ganh-da-dia-phu-yen-ab88b4-1280.webp",
+        "xl": "assets/img/wiki/ganh-da-dia-phu-yen-ab88b4-1600.webp"
     },
     "Gành Đá Đĩa.jpg": {
         "xs": "assets/img/wiki/ganh-da-dia-d1b516-480.webp",
@@ -754,14 +782,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/ha-long-bay-vietnam-islands-21b44c-960.webp",
         "lg": "assets/img/wiki/ha-long-bay-vietnam-islands-21b44c-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/ha-long-bay-vietnam-islands-21b44c-1280.webp",
+        "xl": "assets/img/wiki/ha-long-bay-vietnam-islands-21b44c-1600.webp"
     },
     "Ha Long Bay, sunset.jpg": {
         "xs": "assets/img/wiki/ha-long-bay-sunset-96f0bf-480.webp",
         "sm": "assets/img/wiki/ha-long-bay-sunset-96f0bf-960.webp",
         "lg": "assets/img/wiki/ha-long-bay-sunset-96f0bf-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/ha-long-bay-sunset-96f0bf-1280.webp",
+        "xl": "assets/img/wiki/ha-long-bay-sunset-96f0bf-1600.webp"
     },
     "Ha Tien Banner.jpg": {
         "xs": "assets/img/wiki/ha-tien-banner-accb4b-480.webp",
@@ -782,7 +814,8 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/halong-bay-in-vietnam-363c5b-960.webp",
         "lg": "assets/img/wiki/halong-bay-in-vietnam-363c5b-1920.webp",
         "w": 1600,
-        "h": 1200
+        "h": 1200,
+        "md": "assets/img/wiki/halong-bay-in-vietnam-363c5b-1280.webp"
     },
     "Ham Ninh market, Phu Quoc- Kien Giang, Vietnam - panoramio.jpg": {
         "xs": "assets/img/wiki/ham-ninh-market-phu-quoc-kien-giang-vietnam-panoramio-bbb204-480.webp",
@@ -824,7 +857,8 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/ho-chi-minh-city-skyline-at-night-5b9de5-960.webp",
         "lg": "assets/img/wiki/ho-chi-minh-city-skyline-at-night-5b9de5-1920.webp",
         "w": 1366,
-        "h": 720
+        "h": 720,
+        "md": "assets/img/wiki/ho-chi-minh-city-skyline-at-night-5b9de5-1280.webp"
     },
     "HoXuanHuong.JPG": {
         "xs": "assets/img/wiki/hoxuanhuong-e30145-480.webp",
@@ -936,7 +970,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/hoi-an-ancient-town-2020-01-cn-06-c0dd05-960.webp",
         "lg": "assets/img/wiki/hoi-an-ancient-town-2020-01-cn-06-c0dd05-1920.webp",
         "w": 1920,
-        "h": 1235
+        "h": 1235,
+        "md": "assets/img/wiki/hoi-an-ancient-town-2020-01-cn-06-c0dd05-1280.webp",
+        "xl": "assets/img/wiki/hoi-an-ancient-town-2020-01-cn-06-c0dd05-1600.webp"
     },
     "Hội An, Ancient Town, 2020-01 CN-11.jpg": {
         "xs": "assets/img/wiki/hoi-an-ancient-town-2020-01-cn-11-597179-480.webp",
@@ -985,14 +1021,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/kenh-dao-rach-gia-ha-tien-47f288-960.webp",
         "lg": "assets/img/wiki/kenh-dao-rach-gia-ha-tien-47f288-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/kenh-dao-rach-gia-ha-tien-47f288-1280.webp",
+        "xl": "assets/img/wiki/kenh-dao-rach-gia-ha-tien-47f288-1600.webp"
     },
     "Lan Ha Bay 40.jpg": {
         "xs": "assets/img/wiki/lan-ha-bay-40-62643a-480.webp",
         "sm": "assets/img/wiki/lan-ha-bay-40-62643a-960.webp",
         "lg": "assets/img/wiki/lan-ha-bay-40-62643a-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/lan-ha-bay-40-62643a-1280.webp",
+        "xl": "assets/img/wiki/lan-ha-bay-40-62643a-1600.webp"
     },
     "Lan Ha Bay.JPG": {
         "xs": "assets/img/wiki/lan-ha-bay-dcd260-480.webp",
@@ -1013,7 +1053,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/lanterns-in-hoi-an-4-6750c0-960.webp",
         "lg": "assets/img/wiki/lanterns-in-hoi-an-4-6750c0-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/lanterns-in-hoi-an-4-6750c0-1280.webp",
+        "xl": "assets/img/wiki/lanterns-in-hoi-an-4-6750c0-1600.webp"
     },
     "Le col de Ma Pi Leng (Dong Van-Meo Vac).jpg": {
         "xs": "assets/img/wiki/le-col-de-ma-pi-leng-dong-van-meo-vac-9cf8bb-480.webp",
@@ -1034,7 +1076,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/ly-son-island-26-panoramio-d063c8-960.webp",
         "lg": "assets/img/wiki/ly-son-island-26-panoramio-d063c8-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/ly-son-island-26-panoramio-d063c8-1280.webp",
+        "xl": "assets/img/wiki/ly-son-island-26-panoramio-d063c8-1600.webp"
     },
     "Lâu đài Tam Đảo - NKS.jpg": {
         "xs": "assets/img/wiki/lau-dai-tam-dao-nks-b3e9dd-480.webp",
@@ -1083,14 +1127,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/mapileng-hagiang-vietnam-2c6f64-960.webp",
         "lg": "assets/img/wiki/mapileng-hagiang-vietnam-2c6f64-1920.webp",
         "w": 1080,
-        "h": 1920
+        "h": 1920,
+        "md": "assets/img/wiki/mapileng-hagiang-vietnam-2c6f64-1280.webp",
+        "xl": "assets/img/wiki/mapileng-hagiang-vietnam-2c6f64-1600.webp"
     },
     "Mai Chau 2008.jpg": {
         "xs": "assets/img/wiki/mai-chau-2008-5f034c-480.webp",
         "sm": "assets/img/wiki/mai-chau-2008-5f034c-960.webp",
         "lg": "assets/img/wiki/mai-chau-2008-5f034c-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/mai-chau-2008-5f034c-1280.webp",
+        "xl": "assets/img/wiki/mai-chau-2008-5f034c-1600.webp"
     },
     "Mai Chau rice field.jpg": {
         "xs": "assets/img/wiki/mai-chau-rice-field-86b0e8-480.webp",
@@ -1139,7 +1187,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/mu-cang-chai-02-8d192f-960.webp",
         "lg": "assets/img/wiki/mu-cang-chai-02-8d192f-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/mu-cang-chai-02-8d192f-1280.webp",
+        "xl": "assets/img/wiki/mu-cang-chai-02-8d192f-1600.webp"
     },
     "Mu Cang Chai Town - Yen Bai - Vietnam.jpg": {
         "xs": "assets/img/wiki/mu-cang-chai-town-yen-bai-vietnam-13b8f7-480.webp",
@@ -1153,14 +1203,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/mu-cang-chai-66e931-960.webp",
         "lg": "assets/img/wiki/mu-cang-chai-66e931-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/mu-cang-chai-66e931-1280.webp",
+        "xl": "assets/img/wiki/mu-cang-chai-66e931-1600.webp"
     },
     "Mua ho dao o mang den tinh kon tum 005.jpg": {
         "xs": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-480.webp",
         "sm": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-960.webp",
         "lg": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-1280.webp",
+        "xl": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-1600.webp"
     },
     "Mui Ca Mau 005.JPG": {
         "xs": "assets/img/wiki/mui-ca-mau-005-ade6f8-480.webp",
@@ -1237,7 +1291,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-960.webp",
         "lg": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-1920.webp",
         "w": 1920,
-        "h": 1278
+        "h": 1278,
+        "md": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-1280.webp",
+        "xl": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-1600.webp"
     },
     "Ngã 6 và toàn cảnh Ban Mê Thuột -2015.jpg": {
         "xs": "assets/img/wiki/nga-6-va-toan-canh-ban-me-thuot-2015-88f4a9-480.webp",
@@ -1258,7 +1314,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/nha-trang-beach-vietnam-4a1265-960.webp",
         "lg": "assets/img/wiki/nha-trang-beach-vietnam-4a1265-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/nha-trang-beach-vietnam-4a1265-1280.webp",
+        "xl": "assets/img/wiki/nha-trang-beach-vietnam-4a1265-1600.webp"
     },
     "Nha Trang, Po Nagar Cham, North Tower (6223880651).jpg": {
         "xs": "assets/img/wiki/nha-trang-po-nagar-cham-north-tower-6223880651-2e1c08-480.webp",
@@ -1272,7 +1330,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/nha-san-moc-chau-12cabe-960.webp",
         "lg": "assets/img/wiki/nha-san-moc-chau-12cabe-1920.webp",
         "w": 1920,
-        "h": 1356
+        "h": 1356,
+        "md": "assets/img/wiki/nha-san-moc-chau-12cabe-1280.webp",
+        "xl": "assets/img/wiki/nha-san-moc-chau-12cabe-1600.webp"
     },
     "Nhatrang Beach at night.jpg": {
         "xs": "assets/img/wiki/nhatrang-beach-at-night-550ff9-480.webp",
@@ -1370,7 +1430,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/pu-luong-01-b3e5d5-960.webp",
         "lg": "assets/img/wiki/pu-luong-01-b3e5d5-1920.webp",
         "w": 1920,
-        "h": 1275
+        "h": 1275,
+        "md": "assets/img/wiki/pu-luong-01-b3e5d5-1280.webp",
+        "xl": "assets/img/wiki/pu-luong-01-b3e5d5-1600.webp"
     },
     "Pu Luong National Reserve (15179778663).jpg": {
         "xs": "assets/img/wiki/pu-luong-national-reserve-15179778663-d2bebc-480.webp",
@@ -1384,7 +1446,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/pulo-condore-island-beach-ca7da5-960.webp",
         "lg": "assets/img/wiki/pulo-condore-island-beach-ca7da5-1920.webp",
         "w": 1920,
-        "h": 1080
+        "h": 1080,
+        "md": "assets/img/wiki/pulo-condore-island-beach-ca7da5-1280.webp",
+        "xl": "assets/img/wiki/pulo-condore-island-beach-ca7da5-1600.webp"
     },
     "Puong Cave, Ba Be.jpg": {
         "xs": "assets/img/wiki/puong-cave-ba-be-96109e-480.webp",
@@ -1405,7 +1469,8 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/quy-nhon-morning-city-view-1300px-c8d001-960.webp",
         "lg": "assets/img/wiki/quy-nhon-morning-city-view-1300px-c8d001-1920.webp",
         "w": 1300,
-        "h": 800
+        "h": 800,
+        "md": "assets/img/wiki/quy-nhon-morning-city-view-1300px-c8d001-1280.webp"
     },
     "Quyết Tiến market, Hà Giang, Vietnam - 2.jpg": {
         "xs": "assets/img/wiki/quyet-tien-market-ha-giang-vietnam-2-a02ca2-480.webp",
@@ -1440,7 +1505,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/rice-terraces-in-sa-pa-02-147601-960.webp",
         "lg": "assets/img/wiki/rice-terraces-in-sa-pa-02-147601-1920.webp",
         "w": 1920,
-        "h": 1191
+        "h": 1191,
+        "md": "assets/img/wiki/rice-terraces-in-sa-pa-02-147601-1280.webp",
+        "xl": "assets/img/wiki/rice-terraces-in-sa-pa-02-147601-1600.webp"
     },
     "Rice terraces in Sa Pa 03.jpg": {
         "xs": "assets/img/wiki/rice-terraces-in-sa-pa-03-ccd092-480.webp",
@@ -1587,7 +1654,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/tay-bo-da-son-bodhisattva-statue-above-sea-of-clouds-ba-den-mountain-tay-ninh-vi-ab0886-960.webp",
         "lg": "assets/img/wiki/tay-bo-da-son-bodhisattva-statue-above-sea-of-clouds-ba-den-mountain-tay-ninh-vi-ab0886-1920.webp",
         "w": 1920,
-        "h": 1279
+        "h": 1279,
+        "md": "assets/img/wiki/tay-bo-da-son-bodhisattva-statue-above-sea-of-clouds-ba-den-mountain-tay-ninh-vi-ab0886-1280.webp",
+        "xl": "assets/img/wiki/tay-bo-da-son-bodhisattva-statue-above-sea-of-clouds-ba-den-mountain-tay-ninh-vi-ab0886-1600.webp"
     },
     "Temple of Literature, Hanoi by Xiquinho Silva 04.jpg": {
         "xs": "assets/img/wiki/temple-of-literature-hanoi-by-xiquinho-silva-04-5c4573-480.webp",
@@ -1629,7 +1698,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/the-golden-bridge-ba-na-hills-vietnam-ddfb9d-960.webp",
         "lg": "assets/img/wiki/the-golden-bridge-ba-na-hills-vietnam-ddfb9d-1920.webp",
         "w": 1920,
-        "h": 1367
+        "h": 1367,
+        "md": "assets/img/wiki/the-golden-bridge-ba-na-hills-vietnam-ddfb9d-1280.webp",
+        "xl": "assets/img/wiki/the-golden-bridge-ba-na-hills-vietnam-ddfb9d-1600.webp"
     },
     "Thác Bản Giốc.jpg": {
         "xs": "assets/img/wiki/thac-ban-gioc-64b7c6-480.webp",
@@ -1671,7 +1742,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/thi-tran-tam-dao-nks-c6a539-960.webp",
         "lg": "assets/img/wiki/thi-tran-tam-dao-nks-c6a539-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/thi-tran-tam-dao-nks-c6a539-1280.webp",
+        "xl": "assets/img/wiki/thi-tran-tam-dao-nks-c6a539-1600.webp"
     },
     "Thịt trâu gác bếp Tả Phìn Hồ.jpg": {
         "xs": "assets/img/wiki/thit-trau-gac-bep-ta-phin-ho-d6b8a3-480.webp",
@@ -1692,7 +1765,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/trang-an-landscape-complex-ninh-binh-province-vietnam-20240202-1456-5313-b025c5-960.webp",
         "lg": "assets/img/wiki/trang-an-landscape-complex-ninh-binh-province-vietnam-20240202-1456-5313-b025c5-1920.webp",
         "w": 1920,
-        "h": 1282
+        "h": 1282,
+        "md": "assets/img/wiki/trang-an-landscape-complex-ninh-binh-province-vietnam-20240202-1456-5313-b025c5-1280.webp",
+        "xl": "assets/img/wiki/trang-an-landscape-complex-ninh-binh-province-vietnam-20240202-1456-5313-b025c5-1600.webp"
     },
     "Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1456 5316.jpg": {
         "xs": "assets/img/wiki/trang-an-landscape-complex-ninh-binh-province-vietnam-20240202-1456-5316-cbd672-480.webp",
@@ -1706,7 +1781,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/turtle-tower-hoan-kiem-lake-hanoi-4g4a7301-643815-960.webp",
         "lg": "assets/img/wiki/turtle-tower-hoan-kiem-lake-hanoi-4g4a7301-643815-1920.webp",
         "w": 1920,
-        "h": 823
+        "h": 823,
+        "md": "assets/img/wiki/turtle-tower-hoan-kiem-lake-hanoi-4g4a7301-643815-1280.webp",
+        "xl": "assets/img/wiki/turtle-tower-hoan-kiem-lake-hanoi-4g4a7301-643815-1600.webp"
     },
     "Two mini banh mi Vietnamese sandwiches.jpg": {
         "xs": "assets/img/wiki/two-mini-banh-mi-vietnamese-sandwiches-661ce8-480.webp",
@@ -1790,14 +1867,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/vietnam-hue-imperial-city-of-hue-3b9695-960.webp",
         "lg": "assets/img/wiki/vietnam-hue-imperial-city-of-hue-3b9695-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/vietnam-hue-imperial-city-of-hue-3b9695-1280.webp",
+        "xl": "assets/img/wiki/vietnam-hue-imperial-city-of-hue-3b9695-1600.webp"
     },
     "Vietnam, Mui Ne sand dunes.jpg": {
         "xs": "assets/img/wiki/vietnam-mui-ne-sand-dunes-1daff4-480.webp",
         "sm": "assets/img/wiki/vietnam-mui-ne-sand-dunes-1daff4-960.webp",
         "lg": "assets/img/wiki/vietnam-mui-ne-sand-dunes-1daff4-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/vietnam-mui-ne-sand-dunes-1daff4-1280.webp",
+        "xl": "assets/img/wiki/vietnam-mui-ne-sand-dunes-1daff4-1600.webp"
     },
     "Vietnam, Ninh Binh, Trang An Limestone Peaks.jpg": {
         "xs": "assets/img/wiki/vietnam-ninh-binh-trang-an-limestone-peaks-a418f7-480.webp",
@@ -1811,14 +1892,18 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/vietnam-temple-in-chau-doc-2-8e1a3d-960.webp",
         "lg": "assets/img/wiki/vietnam-temple-in-chau-doc-2-8e1a3d-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1280,
+        "md": "assets/img/wiki/vietnam-temple-in-chau-doc-2-8e1a3d-1280.webp",
+        "xl": "assets/img/wiki/vietnam-temple-in-chau-doc-2-8e1a3d-1600.webp"
     },
     "Vinh hy bay.jpg": {
         "xs": "assets/img/wiki/vinh-hy-bay-951dc1-480.webp",
         "sm": "assets/img/wiki/vinh-hy-bay-951dc1-960.webp",
         "lg": "assets/img/wiki/vinh-hy-bay-951dc1-1920.webp",
         "w": 1920,
-        "h": 1440
+        "h": 1440,
+        "md": "assets/img/wiki/vinh-hy-bay-951dc1-1280.webp",
+        "xl": "assets/img/wiki/vinh-hy-bay-951dc1-1600.webp"
     },
     "Vung Tau Hon Ba.JPG": {
         "xs": "assets/img/wiki/vung-tau-hon-ba-de86c7-480.webp",

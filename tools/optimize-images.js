@@ -6,7 +6,7 @@
  */
 const fs = require('fs')
 const path = require('path')
-const { ROOT, loadBrowserScripts, loadDestinations } = require('./lib')
+const { ROOT, loadBrowserScripts, loadDestinations, collectWikiFiles } = require('./lib')
 
 const OUT_DIR = 'assets/img/wiki'
 const MANIFEST = 'assets/js/data/local-images.js'
@@ -16,6 +16,12 @@ const QUALITY = 78
 const MAX_BYTES = { lg: 450 * 1024, sm: 200 * 1024 }
 const MIN_QUALITY = 55
 const OG_DIR = 'assets/img/og'
+/*
+ * Ảnh bìa toàn màn hình có thêm 2 cỡ trung gian 1280 / 1600px (md / xl): màn hình máy tính rộng 1280 – 1600px
+ * không phải tải bản 1920 (ảnh phố cổ Hội An: ~90 KB thay ~280 KB). Chỉ tạo cho ảnh bìa, không tạo cho ảnh thẻ / gallery.
+ */
+const HERO_SIZES = { md: 1280, xl: 1600 }
+const isHeroUse = where => /\(ảnh bìa\)|^trang chủ \(mùa /.test(where)
 
 let sharp
 try {
@@ -113,6 +119,24 @@ async function main() {
             failed.push(`${file}: ${err.message}`)
         }
     }
+
+    /* Cỡ trung gian cho ảnh bìa: tạo từ bản 1920 (ảnh gốc đã xóa sau lần tối ưu đầu), chỉ khi cạnh dài lớn hơn cỡ đó */
+    let heroSized = 0
+    for (const [file, uses] of collectWikiFiles()) {
+        const entry = manifest[file]
+        if (!entry || !entry.lg || ![...uses].some(isHeroUse)) continue
+        const long = Math.max(entry.w || 0, entry.h || 0)
+        for (const [key, box] of Object.entries(HERO_SIZES)) {
+            if (long <= box) continue
+            const rel = `${baseOf(entry.lg)}-${box}.webp`
+            if (!fs.existsSync(abs(rel))) {
+                await writeWebp(fs.readFileSync(abs(entry.lg)), box, rel)
+                heroSized++
+            }
+            entry[key] = rel
+        }
+    }
+    if (heroSized) console.log(`🖼️  Tạo ${heroSized} ảnh bìa cỡ trung gian (1280 / 1600px)`)
 
     fs.writeFileSync(abs(MANIFEST),
         '/* File này được sinh tự động bởi `npm run images` (tools/download-images.js + optimize-images.js). Không sửa tay. */\n' +
