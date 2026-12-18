@@ -142,7 +142,7 @@ Bỏ hẳn Raleway 500 và 700 (còn 7 file font) làm LCP trang chủ trên Lig
 
 - **Lighthouse ở máy local:** kết quả chia thành hai mức, khoảng 2,7s và khoảng 3,6s, gần một nửa số lần đo mỗi mức. Vì vậy trung vị không ổn định. Ở mức nhanh, trang chủ đạt 2,68s, trước đây khoảng 3,0s.
 - **Chrome thật, giả lập 4G chậm + CPU chậm 4 lần, chặn mạng ngoài (7 lần mỗi trang):** LCP bản cũ và bản mới gần như bằng nhau (chênh khoảng 25ms). Ở phép đo này phần tử LCP là chữ hiển thị bằng font dự phòng (`font-display: swap`), nên font web không chặn LCP.
-- **Kết luận:** con số "bỏ font → LCP 2,06s" ở đợt 2 là từ mô phỏng của Lighthouse, vốn tính cả dung lượng font. Lợi ích chắc chắn của đợt này là ít byte và ít file hơn, nhất là trên mạng di động. Muốn LCP thực tế ≤ 2,5s, việc tiếp theo nên nhắm vào ảnh bìa (tải từ Wikimedia).
+- **Kết luận:** con số "bỏ font → LCP 2,06s" ở đợt 2 là từ mô phỏng của Lighthouse, vốn tính cả dung lượng font. Lợi ích chắc chắn của đợt này là ít byte và ít file hơn, nhất là trên mạng di động. Muốn LCP thực tế ≤ 2,5s, việc tiếp theo nên nhắm vào ảnh bìa (xem đợt 4; ảnh bìa nằm sẵn trên site, không tải từ Wikimedia).
 
 ## Đợt 4: ảnh bìa cho màn hình máy tính
 

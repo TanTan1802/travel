@@ -3511,6 +3511,13 @@ body.dark-theme .assistant__msg--assistant a {
   color: hsl(var(--accent-hue), 92%, 62%);
 }
 
+/* Đầu trang trong suốt nằm trên ảnh bìa: lớp phủ tối nhẹ phía trên để logo/menu đọc được cả khi ảnh sáng
+   hoặc chưa tải. Header là position: fixed nên công cụ đo tương phản (axe/Lighthouse) chỉ xét nền của header và
+   body – không có lớp này thì đo nhầm chữ sáng trên nền trắng của body. */
+.header:not(.scroll-header):not(.header--solid) {
+  background-image: linear-gradient(180deg, hsla(var(--hue-color), 60%, 10%, .3), hsla(var(--hue-color), 60%, 10%, 0));
+}
+
 /* Đầu trang nền sáng (đã cuộn / trang không có ảnh bìa): màu đậm cho đủ tương phản */
 .scroll-header .nav__logo-text,
 .header--solid .nav__logo-text {
