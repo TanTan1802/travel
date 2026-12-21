@@ -172,3 +172,24 @@ Bỏ hẳn Raleway 500 và 700 (còn 7 file font) làm LCP trang chủ trên Lig
 | Hội An | 1,31s | 1,19s |
 
 **Bản điện thoại** không đổi: vẫn dùng tối đa bản 960 (61–129 KB). Muốn giảm thêm cho điện thoại thì phải hạ chất lượng nén ảnh bìa hoặc dùng AVIF. Cả hai đều ảnh hưởng chất lượng ảnh hoặc độ phức tạp, nên cần chủ site quyết định.
+
+## Đợt 5: ảnh bìa trên điện thoại
+
+**So sánh hai cách** (bản 960 của 5 ảnh bìa đang dùng):
+
+| Cách | Dung lượng so với hiện tại | Ghi chú |
+|---|---|---|
+| WebP chất lượng 65 | −20 đến −30% | So 1:1 gần như không khác |
+| WebP chất lượng 55 | −30 đến −40% | Bắt đầu thấy mờ ở chi tiết nhỏ |
+| AVIF chất lượng 55 | −0 đến −20% | Ảnh gốc JPG đã xóa, phải chuyển từ WebP nên AVIF không nhẹ hơn bao nhiêu |
+| AVIF chất lượng 45 | −30 đến −50% | Nhẹ nhất, nhưng phải thêm `<source type="image/avif">` và sửa script đổi ảnh theo mùa |
+
+**Đã chọn WebP chất lượng 65.** `tools/optimize-images.js` nén lại bản 960 của 44 ảnh bìa từ bản 1920. Đây là bản điện thoại tải, và cũng là ảnh thẻ điểm đến.
+- Kết quả nén từ cùng bản 1920 luôn giống nhau, và tool chỉ ghi khi file mới nhẹ hơn ít nhất 10%. Vì vậy chạy lại `npm run images` không nén chồng: đã kiểm tra, lần chạy thứ hai không đổi file nào.
+- Tổng 44 file: 3.906 KB → 3.050 KB (−22%).
+- Ví dụ: trang chủ (Hội An đèn lồng) 61 → 47 KB; trang Hội An 129 → 102 KB.
+
+**LCP điện thoại:**
+- **Lighthouse ở máy local** (7 lần): kết quả vẫn chia hai mức. Ở mức nhanh, trang chủ 2,67 → 2,38–2,68s; Hội An 3,16 → 2,56–3,16s.
+- **Chrome thật, giả lập 4G chậm + CPU chậm 4 lần:** cả bản cũ và bản mới đều có LCP bằng FCP, khoảng 1,9–2,1s, tức đã dưới 2,5s. Ảnh bìa hiện cùng lúc với lần vẽ đầu tiên, nên ảnh nhẹ hơn không đổi số này.
+- **Lợi ích chắc chắn:** mỗi lần mở trang trên điện thoại tải ít hơn 14–28 KB ảnh bìa.

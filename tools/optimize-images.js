@@ -21,6 +21,7 @@ const OG_DIR = 'assets/img/og'
  * không phải tải bản 1920 (ảnh phố cổ Hội An: ~90 KB thay ~280 KB). Chỉ tạo cho ảnh bìa, không tạo cho ảnh thẻ / gallery.
  */
 const HERO_SIZES = { md: 1280, xl: 1600 }
+const HERO_SM_QUALITY = 65
 const isHeroUse = where => /\(ảnh bìa\)|^trang chủ \(mùa /.test(where)
 
 let sharp
@@ -137,6 +138,24 @@ async function main() {
         }
     }
     if (heroSized) console.log(`🖼️  Tạo ${heroSized} ảnh bìa cỡ trung gian (1280 / 1600px)`)
+
+    /*
+     * Bản 960 của ảnh bìa là ảnh điện thoại tải (<source media="(max-width: 768px)">) và ảnh thẻ điểm đến: nén lại
+     * từ bản 1920 ở chất lượng HERO_SM_QUALITY (nhẹ hơn ~20 – 30%, so 1:1 gần như không khác). Chỉ ghi khi nhẹ hơn
+     * rõ rệt – kết quả nén từ cùng bản 1920 luôn giống nhau nên chạy lại không nén chồng.
+     */
+    let heroLighter = 0
+    for (const [file, uses] of collectWikiFiles()) {
+        const entry = manifest[file]
+        if (!entry || !entry.lg || !entry.sm || ![...uses].some(isHeroUse)) continue
+        const current = fs.statSync(abs(entry.sm)).size
+        const buf = await sharp(abs(entry.lg)).resize({ width: SIZES.sm, height: SIZES.sm, fit: 'inside', withoutEnlargement: true })
+            .webp({ quality: HERO_SM_QUALITY, effort: 5 }).toBuffer()
+        if (buf.length > current * 0.9) continue
+        fs.writeFileSync(abs(entry.sm), buf)
+        heroLighter++
+    }
+    if (heroLighter) console.log(`📱 Nén lại ${heroLighter} ảnh bìa bản 960 (điện thoại) ở chất lượng ${HERO_SM_QUALITY}`)
 
     fs.writeFileSync(abs(MANIFEST),
         '/* File này được sinh tự động bởi `npm run images` (tools/download-images.js + optimize-images.js). Không sửa tay. */\n' +

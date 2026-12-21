@@ -292,7 +292,8 @@ Sau khi xác minh: *Sơ đồ trang web* → gửi `sitemap.xml`.
   Service worker tải sẵn bundle trang chủ (khối `build:core-scripts` trong `sw.js` do build ghi).
 - Ảnh WebP 480/960/1920 tính theo **cạnh dài** (ảnh dọc không cao quá 1920px); `srcset` ghi chiều rộng thật của từng file.
 - Ảnh bìa (ảnh bìa điểm đến, trang chủ, theo mùa) có thêm cỡ 1280/1600: máy tính rộng 1280 – 1600px không phải tải bản 1920
-  (trang chủ ở 1280px: 90 KB thay 281 KB). Điện thoại vẫn tối đa bản 960 (`<source media="(max-width: 768px)">`).
+  (trang chủ ở 1280px: 90 KB thay 281 KB). Điện thoại vẫn tối đa bản 960 (`<source media="(max-width: 768px)">`);
+  bản 960 của ảnh bìa nén ở chất lượng 65 (ảnh khác 78) – nhẹ hơn ~22%, so 1:1 gần như không khác.
 - Lịch trình tour 3/4/5 ngày render **một lần** (tour ngắn = các ngày đầu của tour dài): ngày ngoài tour ẩn bằng
   `itinerary__panel--off`, mục cuối ngày có hai dạng "Về nghỉ"/"Kết thúc tour" (`data-end`) – xem `tourDaysHtml()` và `setTourLength()`.
 - Hiệu ứng hiện dần khi cuộn dùng `IntersectionObserver` + CSS (`.reveal` trong `main.js`, không cần thư viện), chỉ áp dụng cho
