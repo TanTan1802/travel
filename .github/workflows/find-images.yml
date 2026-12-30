@@ -35,8 +35,10 @@ jobs:
           PREVIEW_DIR: ${{ inputs.preview && 'image-previews' || '' }}
         run: node tools/find-images.js
       - name: Đẩy ảnh xem trước lên nhánh image-previews
-        if: inputs.preview
+        # Vẫn đẩy khi một vài từ khóa lỗi (Commons quá tải), để giữ ảnh xem trước của các từ khóa còn lại
+        if: ${{ !cancelled() && inputs.preview }}
         run: |
+          [ -d image-previews ] || exit 0
           cd image-previews
           git init -q -b image-previews
           git config user.name "github-actions[bot]"
