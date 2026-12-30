@@ -159,5 +159,7 @@
     "Giới hạn: đây là hệ số trung bình của Anh, đội máy bay, tàu và xe ở Việt Nam có thể phát thải khác. Con số dùng để so sánh các cách đi với nhau, không phải số đo chính xác cho chuyến đi của bạn. Chưa tính đi lại tại chỗ, lưu trú và ăn uống.": "限界：これは英国の平均値で、ベトナムの航空機・鉄道・車両の排出量は異なる場合があります。数値は移動手段同士を比較するためのもので、あなたの旅行の正確な測定値ではありません。現地での移動、宿泊、食事は含まれていません。",
     "Chưa tính": "含まれていないもの",
     "Vé tới điểm xuất phát đầu tiên (trừ khi bạn chọn nơi xuất phát trong trang kế hoạch), mua sắm, quà, bảo hiểm du lịch, tiền tip và các chi phí phát sinh.": "最初の目的地までの移動（旅行プランで出発地を設定した場合を除く）、買い物、お土産、旅行保険、チップ、その他の追加費用。",
-    "Thấy giá đã thay đổi? Báo cho Việt Travel tại {issues}.": "価格が変わっていましたか？{issues} で Việt Travel にお知らせください。"
+    "Thấy giá đã thay đổi? Báo cho Việt Travel tại {issues}.": "価格が変わっていましたか？{issues} で Việt Travel にお知らせください。",
+    "Form \"Báo sai thông tin\" gửi nội dung bạn nhập qua Formspree tới người quản lý site; chỉ dùng để sửa dữ liệu.": "「情報の誤りを報告」フォームは、入力された内容を Formspree 経由でサイト管理者に送信します。データの修正にのみ使用します。",
+    "Email đăng ký nhận tin được lưu qua Formspree, chỉ dùng để gửi thư của Việt Travel; mỗi thư có cách hủy đăng ký.": "ニュースレター登録のメールアドレスは Formspree に保存され、Việt Travel からのお知らせ送信にのみ使用します。どのメールからも配信を停止できます。"
 }

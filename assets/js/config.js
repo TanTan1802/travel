@@ -5,13 +5,13 @@ const SITE_CONFIG = {
      * Tạo form miễn phí tại https://formspree.io → dán URL dạng "https://formspree.io/f/xxxxxxx" vào đây.
      * Để trống: mục "Đăng ký nhận tin" ở trang chủ được ẩn đi.
      */
-    newsletterEndpoint: '',
+    newsletterEndpoint: 'https://formspree.io/f/mgaydgob',
 
     /*
      * Nơi nhận báo cáo "Báo sai thông tin" (form trên trang). Có thể dùng một form Formspree khác.
      * Để trống: form mở GitHub Issue đã điền sẵn nội dung người dùng nhập (cần tài khoản GitHub).
      */
-    reportEndpoint: '',
+    reportEndpoint: 'https://formspree.io/f/mgaydgob',
 
     /*
      * Trợ lý hỏi đáp (Claude) – URL Cloudflare Worker trong thư mục worker/ (xem worker/README.md).
