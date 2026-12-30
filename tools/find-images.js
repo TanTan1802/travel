@@ -84,7 +84,15 @@ async function main() {
     if (!queries.length) throw new Error('Cần ít nhất một từ khóa')
     const out = ['## Ảnh Wikimedia Commons (≥ 1200px, giấy phép tự do)', '']
     for (const q of queries) {
-        const results = await search(q)
+        let results
+        try {
+            results = await search(q)
+        } catch (err) { // một từ khóa lỗi không làm mất kết quả của các từ khóa khác
+            console.error(`❌ ${err.message}`)
+            out.push(`### ${q} (lỗi: ${err.message})`, '')
+            process.exitCode = 1
+            continue
+        }
         const top = results.slice(0, /^Category:/i.test(q) ? 24 : 12)
         out.push(`### ${q} (${results.length})`, '', '| # | Tên file | Kích thước | Giấy phép | Mô tả |', '|---|---|---|---|---|')
         top.forEach((r, i) => out.push(`| ${i + 1} | \`${r.file}\` | ${r.width}×${r.height} | ${r.license} | ${r.description.replace(/\|/g, '/')} |`))
