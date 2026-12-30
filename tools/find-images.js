@@ -21,9 +21,18 @@ async function search(query, limit = 20) {
         gsrnamespace: '6', gsrlimit: String(limit), prop: 'imageinfo',
         iiprop: 'size|url|extmetadata', iiurlwidth: '400', iiextmetadatafilter: 'LicenseShortName|ImageDescription|Artist',
     })
-    const res = await fetch(`${API}?${params}`, { headers: { 'user-agent': 'VietTravel/1.0 (https://viet-travel.congtan5918.workers.dev/)' } })
-    if (!res.ok) throw new Error(`Commons HTTP ${res.status}`)
-    const data = await res.json()
+    // Commons giới hạn lượt gọi: lỗi (HTTP 429, trang "too many requests" hoặc JSON error) → chờ rồi thử lại
+    let data
+    for (let attempt = 1; ; attempt++) {
+        const res = await fetch(`${API}?${params}`, { headers: { 'user-agent': 'VietTravel/1.0 (https://viet-travel.congtan5918.workers.dev/)' } })
+        const body = await res.text()
+        try { data = JSON.parse(body) } catch { data = null }
+        if (res.ok && data && !data.error) break
+        const why = data?.error?.code || `HTTP ${res.status}`
+        if (attempt >= 6) throw new Error(`Commons từ chối "${query}": ${why}`)
+        console.warn(`  Commons bận (${why}) – thử lại "${query}" sau ${attempt * 10}s`)
+        await new Promise(resolve => setTimeout(resolve, attempt * 10000))
+    }
     return Object.values(data.query?.pages || {})
         .sort((a, b) => a.index - b.index)
         .map(p => {
@@ -81,7 +90,7 @@ async function main() {
             await contactSheet(top, require('path').join(process.env.PREVIEW_DIR, name))
             out.push(`Ảnh xem trước: \`${name}\` (nhánh image-previews)`, '')
         }
-        await new Promise(resolve => setTimeout(resolve, 500)) // lịch sự với API Commons
+        await new Promise(resolve => setTimeout(resolve, 3000)) // lịch sự với API Commons (tránh bị giới hạn lượt gọi)
     }
     const text = out.join('\n')
     console.log(text)
