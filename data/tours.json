@@ -1522,6 +1522,1428 @@
         ]
       ],
       "updated": "2026-11"
+    },
+    {
+      "id": "cao-bang-ban-gioc-3-ngay",
+      "name": [
+        "Cao Bằng 3 ngày: Pác Bó và thác Bản Giốc",
+        "Cao Bang in 3 days: Pac Bo and Ban Gioc Falls"
+      ],
+      "dest": "ban-gioc",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "hotel",
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Suối Lê-nin ở Pác Bó, đi bè tre sát chân thác Bản Giốc, động Ngườm Ngao và hồ Thang Hen trên cung đèo Khau Cốc Chà.",
+        "Lenin Stream at Pac Bo, a bamboo raft to the foot of Ban Gioc Falls, Nguom Ngao cave and Thang Hen lake on the Khau Coc Cha pass."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Thành phố Cao Bằng – Pác Bó",
+            "Cao Bang city – Pac Bo"
+          ],
+          "text": [
+            "Tới Cao Bằng ăn sáng bánh cuốn canh, lên khu di tích Pác Bó với suối Lê-nin và hang Cốc Bó; tối ăn vịt quay 7 vị, nghỉ ở thành phố.",
+            "Arrive in Cao Bang for a breakfast of rice rolls in broth, then the Pac Bo relic site with Lenin Stream and Coc Bo cave; seven-spice roast duck for dinner and a night in the city."
+          ],
+          "sights": [
+            "Khu di tích Pác Bó – hang Cốc Bó"
+          ]
+        },
+        {
+          "title": [
+            "Thác Bản Giốc – động Ngườm Ngao",
+            "Ban Gioc Falls – Nguom Ngao cave"
+          ],
+          "text": [
+            "Qua đèo Mã Phục tới thác Bản Giốc, đi bè tre sát chân thác; chiều lên chùa Phật tích Trúc Lâm và vào động Ngườm Ngao, tối nghỉ homestay Trùng Khánh.",
+            "Over the Ma Phuc pass to Ban Gioc Falls and a bamboo raft right up to the falls; in the afternoon, Truc Lam Pagoda and Nguom Ngao cave, then a homestay in Trung Khanh."
+          ],
+          "sights": [
+            "Thác Bản Giốc",
+            "Chùa Phật tích Trúc Lâm Bản Giốc",
+            "Động Ngườm Ngao"
+          ]
+        },
+        {
+          "title": [
+            "Hồ Thang Hen – núi Mắt Thần",
+            "Thang Hen lake – Mat Than mountain"
+          ],
+          "text": [
+            "Ngắm hồ Thang Hen và đèo Khau Cốc Chà 14 tầng, ghé núi Mắt Thần ở Quảng Uyên rồi về thành phố Cao Bằng.",
+            "See Thang Hen lake and the 14-bend Khau Coc Cha pass, stop at the hollow Mat Than mountain in Quang Uyen, then back to Cao Bang city."
+          ],
+          "sights": [
+            "Hồ Thang Hen – đèo Khau Cốc Chà",
+            "Núi Mắt Thần"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Khu vực biên giới: mang CCCD hoặc hộ chiếu. Thác nhiều nước nhất tháng 8 – 10, mùa khô (tháng 12 – 3) thác nhỏ hơn.",
+          "Border area: carry ID or your passport. The falls are fullest in Aug – Oct and much thinner in the dry season (Dec – Mar)."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "cat-ba-lan-ha-3-ngay",
+      "name": [
+        "Cát Bà 3 ngày: vịnh Lan Hạ và rừng quốc gia",
+        "Cat Ba in 3 days: Lan Ha Bay and the national park"
+      ],
+      "dest": "cat-ba",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "hotel",
+        "resort"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Tắm biển Cát Cò, một ngày thuyền và kayak trên vịnh Lan Hạ, rồi đi bộ lên đỉnh Ngự Lâm trong vườn quốc gia Cát Bà.",
+        "Swim at the Cat Co beaches, spend a day by boat and kayak on Lan Ha Bay, then hike to Ngu Lam peak in Cat Ba National Park."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Ra đảo – bãi Cát Cò",
+            "To the island – Cat Co beaches"
+          ],
+          "text": [
+            "Xe và tàu cao tốc từ Hà Nội ra đảo, chiều tắm biển Cát Cò 1, 2, 3 và đi bộ đường ven vách đá, hoàng hôn ở pháo đài Thần Công.",
+            "Bus and fast boat from Hanoi to the island; in the afternoon, the Cat Co 1, 2 and 3 beaches and the cliffside path, with sunset at Than Cong fort."
+          ],
+          "sights": [
+            "Bãi Cát Cò 1, 2, 3 – đường ven vách đá",
+            "Pháo đài Thần Công"
+          ]
+        },
+        {
+          "title": [
+            "Vịnh Lan Hạ",
+            "Lan Ha Bay"
+          ],
+          "text": [
+            "Đi thuyền ra vịnh Lan Hạ, chèo kayak qua hang Sáng – Tối, tắm biển bãi Ba Trái Đào, ghé làng chài Cái Bèo trên đường về.",
+            "Take a boat out on Lan Ha Bay, kayak through the Sang – Toi caves, swim at Ba Trai Dao beach and stop at Cai Beo fishing village on the way back."
+          ],
+          "sights": [
+            "Tour vịnh Lan Hạ – kayak hang Sáng Tối",
+            "Làng chài Cái Bèo"
+          ]
+        },
+        {
+          "title": [
+            "Đỉnh Ngự Lâm – hang Quân Y",
+            "Ngu Lam peak – Hospital Cave"
+          ],
+          "text": [
+            "Sáng đi bộ lên đỉnh Ngự Lâm trong vườn quốc gia, ghé hang Quân Y, chiều tàu về đất liền.",
+            "Hike to Ngu Lam peak in the national park in the morning, visit Hospital Cave, then take the afternoon boat back to the mainland."
+          ],
+          "sights": [
+            "Vườn quốc gia Cát Bà – đỉnh Ngự Lâm",
+            "Hang Quân Y"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Cuối tuần mùa hè rất đông – đặt phòng và vé tàu sớm. Lịch không có đảo Khỉ vì khỉ ở đó quen được khách cho ăn.",
+          "Summer weekends are packed – book rooms and boats early. Monkey Island is left out because the monkeys there are used to being fed."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "mu-cang-chai-3-ngay",
+      "name": [
+        "Mù Cang Chải 3 ngày: đèo Khau Phạ và ruộng bậc thang",
+        "Mu Cang Chai in 3 days: Khau Pha pass and rice terraces"
+      ],
+      "dest": "mu-cang-chai",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Suối khoáng Tú Lệ, vượt đèo Khau Phạ ngắm đồi Mâm Xôi, săn mây trên ruộng bậc thang Chế Cu Nha và bản Dế Xu Phình.",
+        "Tu Le hot springs, the Khau Pha pass and Mam Xoi hill, then clouds over the Che Cu Nha terraces and De Xu Phinh village."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Tú Lệ – suối khoáng",
+            "Tu Le – hot springs"
+          ],
+          "text": [
+            "Xe đêm từ Hà Nội tới Tú Lệ, ăn xôi Tú Lệ, chiều tắm suối khoáng nóng giữa cánh đồng lúa, tối nghỉ homestay người Thái.",
+            "Overnight bus from Hanoi to Tu Le for sticky rice breakfast, an afternoon in the hot springs among the rice fields, then a Thai homestay."
+          ],
+          "sights": [
+            "Suối khoáng nóng Tú Lệ"
+          ]
+        },
+        {
+          "title": [
+            "Đèo Khau Phạ – đồi Mâm Xôi",
+            "Khau Pha pass – Mam Xoi hill"
+          ],
+          "text": [
+            "Vượt đèo Khau Phạ (mùa lúa chín có bay dù lượn), chiều lên đồi Mâm Xôi và ruộng La Pán Tẩn, tối ngủ homestay người H'Mông.",
+            "Cross the Khau Pha pass (paragliding in harvest season), then Mam Xoi hill and the La Pan Tan terraces, and a night in a Hmong homestay."
+          ],
+          "sights": [
+            "Đèo Khau Phạ",
+            "Đồi Mâm Xôi – La Pán Tẩn"
+          ]
+        },
+        {
+          "title": [
+            "Chế Cu Nha – Dế Xu Phình",
+            "Che Cu Nha – De Xu Phinh"
+          ],
+          "text": [
+            "Dậy sớm săn mây trên ruộng Chế Cu Nha, ghé bản Dế Xu Phình với thửa ruộng hình móng ngựa rồi về Hà Nội.",
+            "Rise early for clouds over the Che Cu Nha terraces, see the horseshoe fields of De Xu Phinh, then head back to Hanoi."
+          ],
+          "sights": [
+            "Ruộng bậc thang Chế Cu Nha",
+            "Bản Dế Xu Phình"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Lúa chín tháng 9 – 10, mùa nước đổ tháng 5 – 6. Đèo nhiều sương mù – đi xe khách hoặc thuê tài xế quen đường.",
+          "Rice ripens in Sep – Oct and the terraces fill with water in May – Jun. The passes are often foggy – take the bus or a driver who knows the road."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "phong-nha-3-ngay",
+      "name": [
+        "Phong Nha 3 ngày: động Phong Nha, Thiên Đường và hang Tối",
+        "Phong Nha in 3 days: Phong Nha, Paradise and Dark caves"
+      ],
+      "dest": "phong-nha",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Thuyền sông Son vào động Phong Nha, đi sâu trong động Thiên Đường, zipline và tắm bùn ở hang Tối, rồi tắm suối Nước Moọc.",
+        "A Son River boat into Phong Nha cave, deep into Paradise Cave, zipline and mud bath at Dark Cave, then a swim at Nuoc Mooc spring."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Động Phong Nha – Tiên Sơn",
+            "Phong Nha – Tien Son caves"
+          ],
+          "text": [
+            "Đi thuyền sông Son vào động Phong Nha, leo lên động Tiên Sơn; chiều đạp xe thung lũng Bồng Lai, tối nghỉ homestay bên sông.",
+            "Boat up the Son River into Phong Nha cave and climb to Tien Son cave; cycle the Bong Lai valley in the afternoon and stay by the river."
+          ],
+          "sights": [
+            "Động Phong Nha",
+            "Động Tiên Sơn",
+            "Thung lũng Bồng Lai"
+          ]
+        },
+        {
+          "title": [
+            "Thiên Đường – hang Tối",
+            "Paradise Cave – Dark Cave"
+          ],
+          "text": [
+            "Sáng vào động Thiên Đường với nhũ đá lớn, chiều đi zipline, tắm bùn trong hang Tối và bơi sông Chày.",
+            "Paradise Cave and its huge formations in the morning; in the afternoon, zipline, a mud bath in Dark Cave and a swim in the Chay River."
+          ],
+          "sights": [
+            "Động Thiên Đường",
+            "Sông Chày – hang Tối (zipline, tắm bùn)"
+          ]
+        },
+        {
+          "title": [
+            "Suối Nước Moọc – hang Tám Cô",
+            "Nuoc Mooc spring – Eight Ladies Cave"
+          ],
+          "text": [
+            "Tắm suối Nước Moọc giữa rừng, viếng hang Tám Cô trên đường Trường Sơn rồi về Đồng Hới.",
+            "Swim at Nuoc Mooc spring in the forest, visit Eight Ladies Cave on the Ho Chi Minh Trail, then go to Dong Hoi."
+          ],
+          "sights": [
+            "Suối Nước Moọc",
+            "Hang Tám Cô – đường Trường Sơn"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Đi tháng 3 – 8; mùa lũ (tháng 9 – 11) nhiều hang đóng cửa. Không chạm vào nhũ đá.",
+          "Go in Mar – Aug; many caves close in the flood season (Sep – Nov). Don't touch the formations."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "phu-quy-3-ngay",
+      "name": [
+        "Đảo Phú Quý 3 ngày: lặn Hòn Tranh và vòng đảo",
+        "Phu Quy Island in 3 days: Hon Tranh snorkelling and a loop of the island"
+      ],
+      "dest": "phu-quy",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Tàu cao tốc từ Phan Thiết, một buổi lặn ngắm san hô Hòn Tranh, xe máy vòng đảo qua lăng Vạn An Thạnh, cánh đồng điện gió và chùa Linh Sơn.",
+        "Fast boat from Phan Thiet, a morning snorkelling at Hon Tranh, and a motorbike loop past the Van An Thanh whale temple, the wind farm and Linh Son pagoda."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Phan Thiết – ra đảo",
+            "Phan Thiet – out to the island"
+          ],
+          "text": [
+            "Tàu cao tốc từ cảng Phan Thiết khoảng 2,5 – 3 giờ, nhận phòng, thuê xe máy, chiều tắm biển bãi Nhỏ.",
+            "About 2.5 – 3 hours by fast boat from Phan Thiet, check in, rent a motorbike and swim at Bai Nho in the afternoon."
+          ],
+          "sights": [
+            "Tàu cao tốc Phan Thiết – Phú Quý",
+            "Bãi Nhỏ"
+          ]
+        },
+        {
+          "title": [
+            "Hòn Tranh – vòng đảo",
+            "Hon Tranh – round the island"
+          ],
+          "text": [
+            "Sáng đi thuyền ra Hòn Tranh lặn ngắm san hô, chiều chạy xe vòng đảo qua lăng Vạn An Thạnh và cánh đồng điện gió.",
+            "Boat out to Hon Tranh for snorkelling, then ride round the island past the Van An Thanh temple and the wind farm."
+          ],
+          "sights": [
+            "Đi thuyền lặn ngắm san hô Hòn Tranh",
+            "Lăng Vạn An Thạnh",
+            "Cánh đồng điện gió Phú Quý"
+          ]
+        },
+        {
+          "title": [
+            "Chùa Linh Sơn – về đất liền",
+            "Linh Son pagoda – back to the mainland"
+          ],
+          "text": [
+            "Lên chùa Linh Sơn trên núi Cấm ngắm toàn cảnh đảo, dạo ghềnh đá Gành Hang rồi tàu về Phan Thiết.",
+            "Climb to Linh Son pagoda on Cam mountain for a view over the island, walk the Ganh Hang rocks, then take the boat back to Phan Thiet."
+          ],
+          "sights": [
+            "Chùa Linh Sơn",
+            "Gành Hang"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Tàu thường nghỉ khi biển động (tháng 10 – 2) – đi tháng 3 – 7, dự phòng thêm 1 ngày và mang đủ tiền mặt.",
+          "Boats often stop in rough seas (Oct – Feb) – go Mar – Jul, keep a spare day and bring enough cash."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "vung-tau-2-ngay",
+      "name": [
+        "Vũng Tàu 2 ngày: tượng Chúa, hải đăng và Bạch Dinh",
+        "Vung Tau in 2 days: Christ statue, lighthouse and White Palace"
+      ],
+      "dest": "vung-tau",
+      "style": "family",
+      "days": 2,
+      "stay": [
+        "hotel",
+        "resort"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Chuyến cuối tuần từ TP.HCM: leo tượng Chúa Kitô Vua, tắm Bãi Sau, lên hải đăng, thăm Bạch Dinh và ăn hải sản Xóm Lưới.",
+        "A weekend from Ho Chi Minh City: climb to the Christ the King statue, swim at Back Beach, see the lighthouse and White Palace, and eat seafood at Xom Luoi."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Núi Nhỏ – Bãi Sau",
+            "Small Mountain – Back Beach"
+          ],
+          "text": [
+            "Đi từ TP.HCM, leo tượng Chúa Kitô Vua trên núi Nhỏ, chiều tắm Bãi Sau, ra miếu Hòn Bà khi triều rút; tối ăn bánh khọt ở Bãi Trước.",
+            "Leave Ho Chi Minh City, climb to the Christ the King statue on Small Mountain, swim at Back Beach and walk to Hon Ba temple at low tide; banh khot for dinner at Front Beach."
+          ],
+          "sights": [
+            "Tượng Chúa Kitô Vua",
+            "Bãi Sau",
+            "Miếu Hòn Bà",
+            "Bãi Trước"
+          ]
+        },
+        {
+          "title": [
+            "Hải đăng – Bạch Dinh",
+            "Lighthouse – White Palace"
+          ],
+          "text": [
+            "Sáng sớm lên hải đăng Vũng Tàu ngắm hai bãi biển, thăm Bạch Dinh, trưa ăn hải sản chợ Xóm Lưới rồi về TP.HCM.",
+            "Early up the Vung Tau lighthouse for a view of both beaches, visit the White Palace, seafood lunch at Xom Luoi market, then back to Ho Chi Minh City."
+          ],
+          "sights": [
+            "Hải đăng Vũng Tàu",
+            "Bạch Dinh",
+            "Chợ hải sản Xóm Lưới"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Tránh dịp lễ vì đường từ TP.HCM rất đông; xem lịch thủy triều trước khi đi bộ ra Hòn Bà.",
+          "Avoid public holidays when the road from Ho Chi Minh City is jammed; check the tide table before walking out to Hon Ba."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "con-dao-3-ngay",
+      "name": [
+        "Côn Đảo 3 ngày: di tích, san hô và rừng nguyên sinh",
+        "Con Dao in 3 days: history, coral and old-growth forest"
+      ],
+      "dest": "con-dao",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "hotel",
+        "resort"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Di tích nhà tù và nghĩa trang Hàng Dương, tắm biển Đầm Trầu, lặn ngắm san hô Hòn Bảy Cạnh và đi bộ đường mòn Ông Đụng.",
+        "The prison relics and Hang Duong cemetery, a swim at Dam Trau, snorkelling off Hon Bay Canh and a walk on the Ong Dung trail."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Di tích lịch sử",
+            "Historic sites"
+          ],
+          "text": [
+            "Thăm nhà tù Côn Đảo (trại Phú Hải, chuồng cọp), bảo tàng và cầu tàu 914; tối viếng nghĩa trang Hàng Dương.",
+            "Visit Con Dao prison (Phu Hai camp and the tiger cages), the museum and Pier 914; in the evening, Hang Duong cemetery."
+          ],
+          "sights": [
+            "Di tích nhà tù Côn Đảo (trại Phú Hải, chuồng cọp)",
+            "Bảo tàng Côn Đảo",
+            "Cầu tàu 914",
+            "Nghĩa trang Hàng Dương"
+          ]
+        },
+        {
+          "title": [
+            "Đầm Trầu – san hô",
+            "Dam Trau – coral"
+          ],
+          "text": [
+            "Sáng tắm biển Đầm Trầu, ngắm máy bay hạ cánh sát đầu; chiều đi tour lặn ngắm san hô Hòn Bảy Cạnh hoặc Hòn Cau, tối ăn ở chợ đêm.",
+            "Swim at Dam Trau as planes land overhead, snorkel off Hon Bay Canh or Hon Cau in the afternoon, then the night market."
+          ],
+          "sights": [
+            "Bãi Đầm Trầu",
+            "Tour lặn san hô Hòn Bảy Cạnh / Hòn Cau",
+            "Chợ đêm Côn Đảo"
+          ]
+        },
+        {
+          "title": [
+            "Đường mòn Ông Đụng",
+            "Ong Dung trail"
+          ],
+          "text": [
+            "Đi bộ đường mòn Ông Đụng xuyên rừng ra bãi biển hoang, ghé miếu Bà Phi Yến rồi ra sân bay.",
+            "Walk the Ong Dung trail through the forest to a wild beach, stop at Lady Phi Yen temple, then fly out."
+          ],
+          "sights": [
+            "Đường mòn Ông Đụng",
+            "Miếu Bà Phi Yến – chùa Vân Sơn"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Chuyến bay ít, đặt vé sớm; ăn mặc kín đáo và giữ trật tự ở khu di tích. Muốn xem rùa đẻ trứng (tháng 4 – 10) phải đăng ký với vườn quốc gia.",
+          "Flights are few, so book early; dress modestly and keep quiet at the memorial sites. Turtle nesting visits (Apr – Oct) must be booked with the national park."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "moc-chau-3-ngay",
+      "name": [
+        "Mộc Châu 3 ngày: đồi chè, rừng thông và bản H'Mông",
+        "Moc Chau in 3 days: tea hills, pine forest and a Hmong village"
+      ],
+      "dest": "moc-chau",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Đồi chè trái tim, thác Dải Yếm, bình minh ở rừng thông bản Áng, cầu kính Bạch Long, thung lũng mận Nà Ka và bản Hua Tạt.",
+        "The heart-shaped tea hill, Dai Yem falls, sunrise in the Ang pine forest, the Bach Long glass bridge, the Na Ka plum valley and Hua Tat village."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Đèo Thung Khe – đồi chè",
+            "Thung Khe pass – tea hills"
+          ],
+          "text": [
+            "Từ Hà Nội theo QL6 khoảng 4 giờ, dừng đèo Thung Khe, chiều dạo đồi chè trái tim và thác Dải Yếm.",
+            "About 4 hours from Hanoi on Highway 6, stopping at the Thung Khe pass, then the heart-shaped tea hill and Dai Yem falls."
+          ],
+          "sights": [
+            "Đèo Thung Khe",
+            "Đồi chè trái tim",
+            "Thác Dải Yếm"
+          ]
+        },
+        {
+          "title": [
+            "Rừng thông – cầu kính – Nà Ka",
+            "Pine forest – glass bridge – Na Ka"
+          ],
+          "text": [
+            "Săn bình minh ở rừng thông bản Áng, đi cầu kính Bạch Long, chiều qua thung lũng mận Nà Ka (hoa tháng 1 – 2, quả tháng 5 – 6).",
+            "Sunrise in the Ang pine forest, the Bach Long glass bridge, then the Na Ka plum valley (blossom in Jan – Feb, fruit in May – Jun)."
+          ],
+          "sights": [
+            "Rừng thông bản Áng",
+            "Cầu kính Bạch Long",
+            "Thung lũng mận Nà Ka"
+          ]
+        },
+        {
+          "title": [
+            "Bản Hua Tạt – thác Chiềng Khoa",
+            "Hua Tat village – Chieng Khoa falls"
+          ],
+          "text": [
+            "Đi bộ vào bản Hua Tạt của người H'Mông, ghé thác Chiềng Khoa rồi về Hà Nội.",
+            "Walk into the Hmong village of Hua Tat, stop at Chieng Khoa falls, then drive back to Hanoi."
+          ],
+          "sights": [
+            "Bản Hua Tạt",
+            "Thác Chiềng Khoa – hang Dơi"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Cuối tuần và lễ Tết rất đông – đặt phòng trước; đêm mùa đông có thể dưới 10°C.",
+          "Weekends and Tet are crowded – book ahead; winter nights can fall below 10°C."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "pu-luong-3-ngay",
+      "name": [
+        "Pù Luông 3 ngày: ruộng bậc thang và guồng nước",
+        "Pu Luong in 3 days: rice terraces and water wheels"
+      ],
+      "dest": "pu-luong",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Ngủ nhà sàn giữa ruộng bậc thang bản Đôn, đi bộ qua rừng tre tới bản Kho Mường, tắm hang Bàng và thác Hiêu.",
+        "Stay in a stilt house among the Don terraces, walk through bamboo forest to Kho Muong, and swim at Bang cave and Hieu falls."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Vào bản Đôn",
+            "Into Don village"
+          ],
+          "text": [
+            "Từ Hà Nội khoảng 4 giờ qua Mai Châu, nhận phòng homestay, chiều dạo ruộng bậc thang bản Đôn và xem guồng nước.",
+            "About 4 hours from Hanoi via Mai Chau, check into a homestay and walk the Don terraces past the water wheels."
+          ],
+          "sights": [
+            "Ruộng bậc thang bản Đôn – guồng nước"
+          ]
+        },
+        {
+          "title": [
+            "Đi bộ Kho Mường – hang Bàng",
+            "Kho Muong walk – Bang cave"
+          ],
+          "text": [
+            "Đi bộ qua rừng tre tới bản Kho Mường của người Thái, chiều vào hang Bàng và tắm suối.",
+            "Walk through bamboo forest to the Thai village of Kho Muong, then Bang cave and a swim in the stream."
+          ],
+          "sights": [
+            "Bản Kho Mường",
+            "Hang Bàng – suối"
+          ]
+        },
+        {
+          "title": [
+            "Thác Hiêu",
+            "Hieu falls"
+          ],
+          "text": [
+            "Đạp xe tới thác Hiêu nhiều tầng, tắm thác, thăm bản Hiêu rồi về Hà Nội.",
+            "Cycle to the tiered Hieu falls for a swim, visit Hieu village, then head back to Hanoi."
+          ],
+          "sights": [
+            "Thác Hiêu"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Lúa đẹp nhất cuối tháng 5 – đầu tháng 6 và tháng 9 – 10; đường vào bản hẹp, dốc – nhờ homestay đón.",
+          "The rice is best in late May – early Jun and Sep – Oct; roads into the villages are narrow and steep – ask the homestay to pick you up."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "ly-son-3-ngay",
+      "name": [
+        "Lý Sơn 3 ngày: đỉnh Thới Lới và Đảo Bé",
+        "Ly Son in 3 days: Thoi Loi peak and Be Island"
+      ],
+      "dest": "ly-son",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Chùa Hang và cổng Tò Vò lúc hoàng hôn, bình minh trên miệng núi lửa Thới Lới, nhà trưng bày Hải đội Hoàng Sa và một buổi lặn ở Đảo Bé.",
+        "Hang pagoda and To Vo arch at sunset, sunrise over the Thoi Loi crater, the Hoang Sa flotilla exhibit and a morning snorkelling at Be Island."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Ra đảo – chùa Hang",
+            "To the island – Hang pagoda"
+          ],
+          "text": [
+            "Tàu cao tốc từ cảng Sa Kỳ, nhận phòng, thuê xe máy; chiều thăm chùa Hang và chờ hoàng hôn ở cổng Tò Vò.",
+            "Fast boat from Sa Ky port, check in and rent a motorbike; Hang pagoda in the afternoon and sunset at To Vo arch."
+          ],
+          "sights": [
+            "Chùa Hang",
+            "Cổng Tò Vò"
+          ]
+        },
+        {
+          "title": [
+            "Thới Lới – Hoàng Sa",
+            "Thoi Loi – Hoang Sa"
+          ],
+          "text": [
+            "Leo đỉnh Thới Lới đón bình minh, chiều viếng Âm Linh Tự và nhà trưng bày Hải đội Hoàng Sa kiêm quản Bắc Hải.",
+            "Climb Thoi Loi for sunrise, then Am Linh temple and the Hoang Sa flotilla exhibition hall."
+          ],
+          "sights": [
+            "Đỉnh Thới Lới",
+            "Âm Linh Tự",
+            "Nhà trưng bày Hải đội Hoàng Sa"
+          ]
+        },
+        {
+          "title": [
+            "Đảo Bé – về đất liền",
+            "Be Island – back to the mainland"
+          ],
+          "text": [
+            "Cano ra Đảo Bé tắm biển bãi Hang, lặn ngắm san hô rồi về đảo lớn đi tàu vào Sa Kỳ.",
+            "Speedboat to Be Island for a swim at Bai Hang and snorkelling, then back to the main island for the boat to Sa Ky."
+          ],
+          "sights": [
+            "Cano Đảo Bé – bãi Hang",
+            "Lặn ngắm san hô Đảo Bé"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Tàu có thể ngừng khi biển động – đi tháng 3 – 8, theo dõi thời tiết và dự phòng thêm 1 ngày.",
+          "Boats can stop in rough seas – go in Mar – Aug, watch the forecast and keep a spare day."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "buon-ma-thuot-3-ngay",
+      "name": [
+        "Buôn Ma Thuột 3 ngày: cà phê, thác Dray Nur và hồ Lắk",
+        "Buon Ma Thuot in 3 days: coffee, Dray Nur Falls and Lak Lake"
+      ],
+      "dest": "buon-ma-thuot",
+      "style": "culture",
+      "days": 3,
+      "stay": [
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Bảo tàng Thế giới Cà phê, thác Dray Nur – Dray Sáp, cồng chiêng ở buôn Kô Siêr và thuyền độc mộc trên hồ Lắk, không có hoạt động với voi.",
+        "The World Coffee Museum, Dray Nur and Dray Sap falls, gongs in Ko Sier village and a dugout canoe on Lak Lake, with no elephant activities."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Thủ phủ cà phê",
+            "Coffee capital"
+          ],
+          "text": [
+            "Ăn sáng bún đỏ, thăm Bảo tàng Thế giới Cà phê và làng cà phê Trung Nguyên, tối dạo quảng trường 10/3.",
+            "Red noodle soup for breakfast, the World Coffee Museum and Trung Nguyen coffee village, then an evening at 10/3 Square."
+          ],
+          "sights": [
+            "Bảo tàng Thế giới Cà phê",
+            "Làng cà phê Trung Nguyên",
+            "Quảng trường 10/3"
+          ]
+        },
+        {
+          "title": [
+            "Thác Dray Nur – buôn Kô Siêr",
+            "Dray Nur Falls – Ko Sier village"
+          ],
+          "text": [
+            "Đi xe khoảng 30 phút tới thác Dray Nur và Dray Sáp, chiều xem vườn cà phê và xưởng rang, tối nghe cồng chiêng ở buôn Kô Siêr.",
+            "About 30 minutes by car to Dray Nur and Dray Sap falls, a coffee farm and roastery in the afternoon, then gongs and rice wine in Ko Sier village."
+          ],
+          "sights": [
+            "Thác Dray Nur",
+            "Thác Dray Sáp",
+            "Vườn cà phê – xưởng rang xay",
+            "Buôn Kô Siêr – cồng chiêng, rượu cần"
+          ]
+        },
+        {
+          "title": [
+            "Hồ Lắk",
+            "Lak Lake"
+          ],
+          "text": [
+            "Tới hồ Lắk khoảng 1 giờ, chèo thuyền độc mộc, thăm buôn Jun của người M'Nông và biệt điện Bảo Đại rồi về thành phố.",
+            "About an hour to Lak Lake for a dugout canoe, Jun village of the M'Nong people and Bao Dai's lodge, then back to the city."
+          ],
+          "sights": [
+            "Hồ Lắk – thuyền độc mộc",
+            "Buôn Jun – biệt điện Bảo Đại"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Lễ hội Cà phê thường vào tháng 3, lúc cà phê nở hoa. Ở buôn Jun có dịch vụ cưỡi voi – đừng tham gia.",
+          "The Coffee Festival is usually in March, when the coffee flowers. Jun village offers elephant rides – please skip them."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "tay-ninh-2-ngay",
+      "name": [
+        "Tây Ninh 2 ngày: Tòa Thánh Cao Đài và núi Bà Đen",
+        "Tay Ninh in 2 days: Cao Dai Holy See and Ba Den Mountain"
+      ],
+      "dest": "tay-ninh",
+      "style": "culture",
+      "days": 2,
+      "stay": [
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Dự buổi lễ trưa ở Tòa Thánh Cao Đài, cáp treo lên đỉnh núi Bà Đen, viếng chùa Bà và ghé làng bánh tráng phơi sương Trảng Bàng.",
+        "The noon service at the Cao Dai Holy See, the cable car to the top of Ba Den Mountain, the Ba pagoda and the dew-dried rice paper village of Trang Bang."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Tòa Thánh – đỉnh núi Bà Đen",
+            "Holy See – Ba Den summit"
+          ],
+          "text": [
+            "Đi sớm từ TP.HCM khoảng 2,5 giờ, dự lễ trưa ở Tòa Thánh Cao Đài, chiều đi cáp treo lên đỉnh núi Bà Đen ngắm biển mây.",
+            "Leave Ho Chi Minh City early (about 2.5 hours) for the noon service at the Cao Dai Holy See, then the cable car to the summit of Ba Den Mountain."
+          ],
+          "sights": [
+            "Tòa Thánh Cao Đài",
+            "Cáp treo lên đỉnh núi Bà Đen"
+          ]
+        },
+        {
+          "title": [
+            "Chùa Bà – Trảng Bàng",
+            "Ba pagoda – Trang Bang"
+          ],
+          "text": [
+            "Sáng viếng chùa Bà ở lưng chừng núi, trên đường về ghé làng bánh tráng phơi sương Trảng Bàng ăn trưa.",
+            "Visit the Ba pagoda halfway up the mountain, then stop for lunch at the Trang Bang rice paper village on the way back."
+          ],
+          "sights": [
+            "Chùa Bà (Linh Sơn Tiên Thạch Tự)",
+            "Làng bánh tráng phơi sương Trảng Bàng"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Ở Tòa Thánh ăn mặc kín đáo, giữ im lặng. Dịp Tết và rằm tháng Giêng núi Bà rất đông – mua vé cáp treo trước.",
+          "Dress modestly and keep quiet at the Holy See. Tet and the first full moon bring huge crowds to the mountain – buy cable car tickets ahead."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "ninh-thuan-vinh-hy-3-ngay",
+      "name": [
+        "Ninh Thuận 3 ngày: tháp Chăm, vịnh Vĩnh Hy và hang Rái",
+        "Ninh Thuan in 3 days: Cham towers, Vinh Hy Bay and Rai Cave"
+      ],
+      "dest": "ninh-thuan",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "hotel",
+        "resort"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Tháp Pô Klong Garai và làng gốm Bàu Trúc, tàu đáy kính và lặn ngắm san hô ở vịnh Vĩnh Hy, hang Rái lúc sáng sớm và vườn nho Thái An.",
+        "Po Klong Garai towers and Bau Truc pottery village, a glass-bottom boat and snorkelling at Vinh Hy Bay, Rai Cave at dawn and the Thai An vineyard."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Phan Rang – tháp Chăm",
+            "Phan Rang – Cham towers"
+          ],
+          "text": [
+            "Tới Phan Rang ăn bánh căn, xem nặn gốm tay ở làng Bàu Trúc, chiều lên tháp Pô Klong Garai ngắm hoàng hôn, tối ra biển Ninh Chữ.",
+            "Arrive in Phan Rang for banh can, watch hand-built pottery in Bau Truc, then sunset at the Po Klong Garai towers and an evening on Ninh Chu beach."
+          ],
+          "sights": [
+            "Làng gốm Bàu Trúc",
+            "Tháp Pô Klong Garai",
+            "Biển Ninh Chữ"
+          ]
+        },
+        {
+          "title": [
+            "Vịnh Vĩnh Hy",
+            "Vinh Hy Bay"
+          ],
+          "text": [
+            "Theo đường ven biển qua Núi Chúa tới vịnh Vĩnh Hy, đi tàu đáy kính, tắm biển và lặn ngắm san hô.",
+            "Follow the coast road through Nui Chua to Vinh Hy Bay for a glass-bottom boat, swimming and snorkelling."
+          ],
+          "sights": [
+            "Vịnh Vĩnh Hy – tàu đáy kính",
+            "Lặn ngắm san hô Vĩnh Hy"
+          ]
+        },
+        {
+          "title": [
+            "Hang Rái – vườn nho",
+            "Rai Cave – vineyard"
+          ],
+          "text": [
+            "Sáng sớm ra hang Rái khi rêu lộ ra, ghé vườn nho Thái An cắt nho, thử mật nho rồi về.",
+            "Rai Cave at dawn when the moss shows, then the Thai An vineyard to pick grapes and taste grape syrup before heading home."
+          ],
+          "sights": [
+            "Hang Rái",
+            "Vườn nho Thái An"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Nắng gió rất gắt – mang kem chống nắng, mũ rộng vành; xem lịch thủy triều, hang Rái đẹp nhất khi triều thấp.",
+          "The sun and wind are fierce – bring sunscreen and a wide hat; check the tides, as Rai Cave is best at low tide."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "co-to-3-ngay",
+      "name": [
+        "Cô Tô 3 ngày: Hồng Vàn, hải đăng và Vàn Chảy",
+        "Co To in 3 days: Hong Van, the lighthouse and Van Chay"
+      ],
+      "dest": "co-to",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Tàu cao tốc từ Cái Rồng, bình minh ở bãi đá Cầu Mỵ, đạp xe ven biển qua rừng phi lao, hoàng hôn trên hải đăng và tắm biển Vàn Chảy.",
+        "A fast boat from Cai Rong, sunrise at the Cau My rocks, a coastal bike ride through casuarina woods, sunset at the lighthouse and a swim at Van Chay."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Ra đảo",
+            "Out to the island"
+          ],
+          "text": [
+            "Limousine từ Hà Nội khoảng 3,5 giờ tới cảng Cái Rồng, tàu cao tốc khoảng 1,5 giờ ra Cô Tô, thuê xe đạp và dạo thị trấn.",
+            "About 3.5 hours by limousine from Hanoi to Cai Rong port, then 1.5 hours by fast boat to Co To; rent a bike and explore the town."
+          ],
+          "sights": [
+            "Tàu cao tốc Cái Rồng – Cô Tô",
+            "Tượng đài Bác Hồ trên đảo Cô Tô"
+          ]
+        },
+        {
+          "title": [
+            "Cầu Mỵ – Hồng Vàn – hải đăng",
+            "Cau My – Hong Van – lighthouse"
+          ],
+          "text": [
+            "Đón bình minh ở bãi đá Cầu Mỵ, tắm biển Hồng Vàn, đạp xe đường ven biển và lên hải đăng ngắm hoàng hôn.",
+            "Sunrise at the Cau My rocks, a swim at Hong Van, the coastal road by bike and sunset from the lighthouse."
+          ],
+          "sights": [
+            "Bãi đá Cầu Mỵ",
+            "Bãi biển Hồng Vàn",
+            "Hải đăng Cô Tô"
+          ]
+        },
+        {
+          "title": [
+            "Vàn Chảy – về đất liền",
+            "Van Chay – back to the mainland"
+          ],
+          "text": [
+            "Sáng tắm biển Vàn Chảy cát trắng, trưa tàu về Cái Rồng rồi xe về Hà Nội.",
+            "A morning swim on the white sand of Van Chay, then the midday boat to Cai Rong and the drive back to Hanoi."
+          ],
+          "sights": [
+            "Bãi biển Vàn Chảy"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Mùa hè cuối tuần rất đông – đặt vé tàu và phòng trước; tàu ngừng khi có bão. Đảo ít ATM, mang đủ tiền mặt.",
+          "Summer weekends are packed – book boats and rooms ahead; boats stop during storms. There are few ATMs, so bring cash."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "mang-den-3-ngay",
+      "name": [
+        "Măng Đen 3 ngày: rừng thông, hồ Đak Ke và làng Kon Pring",
+        "Mang Den in 3 days: pine forest, Dak Ke lake and Kon Pring village"
+      ],
+      "dest": "mang-den",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel",
+        "resort"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Nhà thờ gỗ Kon Tum, lên cao nguyên Măng Đen giữa rừng thông, chèo SUP hồ Đak Ke, thác Pa Sỹ và làng văn hóa Kon Pring.",
+        "Kon Tum wooden church, up to the Mang Den plateau and its pine forest, SUP on Dak Ke lake, Pa Sy falls and Kon Pring culture village."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Kon Tum – lên Măng Đen",
+            "Kon Tum – up to Mang Den"
+          ],
+          "text": [
+            "Bay tới Pleiku, xe về Kon Tum thăm nhà thờ gỗ và nhà rông Kon Klor, chiều vượt đèo lên Măng Đen khoảng 1,5 giờ.",
+            "Fly to Pleiku and drive to Kon Tum for the wooden church and Kon Klor communal house, then about 1.5 hours over the pass to Mang Den."
+          ],
+          "sights": [
+            "Nhà thờ gỗ Kon Tum",
+            "Nhà rông Kon Klor"
+          ]
+        },
+        {
+          "title": [
+            "Hồ Đak Ke – thác Pa Sỹ",
+            "Dak Ke lake – Pa Sy falls"
+          ],
+          "text": [
+            "Săn sương sớm và chèo SUP trên hồ Đak Ke, chiều đi bộ đường mòn ven suối tới thác Pa Sỹ.",
+            "Morning mist and SUP on Dak Ke lake, then the streamside trail to Pa Sy falls."
+          ],
+          "sights": [
+            "Hồ Đak Ke",
+            "Thác Pa Sỹ"
+          ]
+        },
+        {
+          "title": [
+            "Kon Pring – Đức Mẹ Măng Đen",
+            "Kon Pring – Our Lady of Mang Den"
+          ],
+          "text": [
+            "Viếng tượng Đức Mẹ Măng Đen trên đồi thông, thăm làng Kon Pring của người Mơ Nâm rồi về Pleiku.",
+            "Visit the Our Lady statue on a pine hill and the Mo Nam village of Kon Pring, then drive back to Pleiku."
+          ],
+          "sights": [
+            "Tượng Đức Mẹ Măng Đen",
+            "Làng văn hóa Kon Pring"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Đêm có thể xuống 10 – 15°C – mang áo ấm; mùa mưa (tháng 5 – 10) đèo trơn, nhiều sương, lái xe chậm.",
+          "Nights can drop to 10 – 15°C – bring warm clothes; in the rainy season (May – Oct) the pass is slippery and foggy, so drive slowly."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "mai-chau-2-ngay",
+      "name": [
+        "Mai Châu 2 ngày: nhà sàn bản Lác và đạp xe đồng lúa",
+        "Mai Chau in 2 days: Lac village stilt houses and cycling the rice fields"
+      ],
+      "dest": "mai-chau",
+      "style": "culture",
+      "days": 2,
+      "stay": [
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Ngủ nhà sàn người Thái ở bản Lác, xem múa xòe bên lửa trại, đạp xe qua đồng lúa tới bản Pom Coọng và leo hang Chiều.",
+        "A night in a Thai stilt house in Lac village, xoe dancing by the fire, a bike ride through the rice to Pom Coong and the climb to Chieu cave."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Về bản Lác",
+            "To Lac village"
+          ],
+          "text": [
+            "Từ Hà Nội khoảng 3,5 giờ, dừng đèo Thung Khe, nhận phòng nhà sàn bản Lác, dạo đồng lúa; tối xem múa xòe bên lửa trại.",
+            "About 3.5 hours from Hanoi with a stop on the Thung Khe pass, check into a stilt house in Lac, walk the fields, then xoe dancing by the fire."
+          ],
+          "sights": [
+            "Đèo Thung Khe",
+            "Bản Lác",
+            "Biểu diễn múa xòe"
+          ]
+        },
+        {
+          "title": [
+            "Pom Coọng – hang Chiều",
+            "Pom Coong – Chieu cave"
+          ],
+          "text": [
+            "Đạp xe qua đồng lúa tới bản Pom Coọng, leo bậc đá lên hang Chiều ngắm thung lũng rồi về Hà Nội.",
+            "Cycle through the rice to Pom Coong, climb the stone steps to Chieu cave for the valley view, then head back to Hanoi."
+          ],
+          "sights": [
+            "Bản Pom Coọng",
+            "Hang Chiều"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Mua thổ cẩm tại nhà dân trong bản thường rẻ và đẹp hơn quầy lưu niệm; lúa đẹp tháng 3 – 5 và 9 – 10.",
+          "Buying brocade from families in the village is usually cheaper and nicer than the souvenir stalls; the rice is best in Mar – May and Sep – Oct."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "ca-mau-dat-mui-3-ngay",
+      "name": [
+        "Cà Mau 3 ngày: Mũi Cà Mau và rừng đước",
+        "Ca Mau in 3 days: Cape Ca Mau and the mangroves"
+      ],
+      "dest": "ca-mau",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "hotel",
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Chợ nổi Cà Mau, cột mốc tọa độ GPS 0001 ở Đất Mũi, hoàng hôn trên biển và đi xuồng xuyên rừng đước.",
+        "Ca Mau floating market, the GPS 0001 marker at the southern tip, sunset over the sea and a boat through the mangroves."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Thành phố Cà Mau",
+            "Ca Mau city"
+          ],
+          "text": [
+            "Bay tới Cà Mau hoặc đi xe từ Cần Thơ, thăm chợ nổi, công viên Hùng Vương và quảng trường Bông Súng; tối ăn lẩu mắm U Minh.",
+            "Fly to Ca Mau or drive from Can Tho for the floating market, Hung Vuong park and Water Lily Square; U Minh fermented-fish hotpot for dinner."
+          ],
+          "sights": [
+            "Chợ nổi Cà Mau",
+            "Công viên Hùng Vương",
+            "Quảng trường Bông Súng"
+          ]
+        },
+        {
+          "title": [
+            "Về Đất Mũi",
+            "To the southern tip"
+          ],
+          "text": [
+            "Đi ô tô hoặc cano qua Năm Căn ra Đất Mũi, thăm cột mốc GPS 0001 và tháp vọng hải đài, ngắm hoàng hôn, ngủ homestay Đất Mũi.",
+            "By car or speedboat via Nam Can to Dat Mui for the GPS 0001 marker and the lookout tower, sunset over the sea and a homestay night."
+          ],
+          "sights": [
+            "Khu du lịch Mũi Cà Mau – cột mốc GPS 0001",
+            "Tháp vọng hải đài"
+          ]
+        },
+        {
+          "title": [
+            "Rừng đước",
+            "Mangrove forest"
+          ],
+          "text": [
+            "Đi xuồng xuyên rừng đước Đất Mũi, ngắm nhà ven kênh của người làm rừng, ghé cồn Ông Trang rồi về thành phố.",
+            "Take a small boat through the Dat Mui mangroves past the forest-keepers' canal-side homes, stop at Ong Trang islet, then return to the city."
+          ],
+          "sights": [
+            "Đi xuồng rừng đước Đất Mũi",
+            "Cồn Ông Trang"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Hỏi trước lịch cano và tình trạng đường ra Đất Mũi; mang thuốc chống muỗi và áo dài tay khi vào rừng.",
+          "Check speedboat times and road conditions to Dat Mui before you go; bring repellent and long sleeves for the forest."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "tam-dao-2-ngay",
+      "name": [
+        "Tam Đảo 2 ngày: thị trấn trong sương và Tây Thiên",
+        "Tam Dao in 2 days: the misty hill town and Tay Thien"
+      ],
+      "dest": "tam-dao",
+      "style": "nature",
+      "days": 2,
+      "stay": [
+        "hotel",
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Chuyến ngắn từ Hà Nội: nhà thờ đá và chợ đêm trong sương, đi bộ xuống Thác Bạc, xuống núi viếng Thiền viện Trúc Lâm Tây Thiên.",
+        "A short trip from Hanoi: the stone church and night market in the mist, the walk down to Silver Falls, then Truc Lam Tay Thien monastery on the way down."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Lên thị trấn Tam Đảo",
+            "Up to Tam Dao town"
+          ],
+          "text": [
+            "Từ Hà Nội khoảng 2 giờ, vượt đèo lên thị trấn, dạo nhà thờ đá và các biệt thự cổ, tối ăn su su, gà đồi ở chợ đêm.",
+            "About 2 hours from Hanoi and up the pass to town for the stone church and old French villas; chayote and free-range chicken at the night market."
+          ],
+          "sights": [
+            "Nhà thờ đá Tam Đảo",
+            "Quảng trường – chợ đêm Tam Đảo"
+          ]
+        },
+        {
+          "title": [
+            "Thác Bạc – Tây Thiên",
+            "Silver Falls – Tay Thien"
+          ],
+          "text": [
+            "Sáng đi bộ xuống Thác Bạc theo bậc đá, chiều xuống chân núi viếng Thiền viện Trúc Lâm Tây Thiên rồi về Hà Nội.",
+            "Walk down the stone steps to Silver Falls, then go down the mountain to Truc Lam Tay Thien monastery and back to Hanoi."
+          ],
+          "sights": [
+            "Thác Bạc",
+            "Thiền viện Trúc Lâm Tây Thiên"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Cuối tuần mùa hè rất đông – đặt phòng trước; đường đèo cua gắt, sương dày về chiều.",
+          "Summer weekends are busy – book ahead; the pass has sharp bends and thick fog in the afternoon."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "binh-lieu-3-ngay",
+      "name": [
+        "Bình Liêu 3 ngày: sống lưng khủng long và cột mốc 1300",
+        "Binh Lieu in 3 days: the dragon's-back ridge and border marker 1300"
+      ],
+      "dest": "binh-lieu",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay",
+        "hotel"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Đi bộ cung đường tuần tra qua các đồi cỏ uốn lượn, leo lên cột mốc 1300, tắm thác Khe Vằn và thăm bản người Dao Thanh Phán.",
+        "Walk the border patrol path over rolling grass ridges, climb to marker 1300, swim at Khe Van falls and visit a Dao Thanh Phan village."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Lên Bình Liêu",
+            "Up to Binh Lieu"
+          ],
+          "text": [
+            "Từ Hà Nội hoặc Hạ Long khoảng 4 – 5 giờ qua Tiên Yên, nhận phòng, dạo chợ trung tâm; tối ăn miến dong xào.",
+            "About 4 – 5 hours from Hanoi or Ha Long via Tien Yen, check in and stroll the central market; dong noodles for dinner."
+          ],
+          "sights": [
+            "Chợ trung tâm Bình Liêu"
+          ]
+        },
+        {
+          "title": [
+            "Sống lưng khủng long – cột mốc 1300",
+            "Dragon's back – marker 1300"
+          ],
+          "text": [
+            "Đi bộ cung đường tuần tra qua các đồi cỏ, leo bậc đá lên cột mốc 1300 ngắm toàn cảnh biên giới.",
+            "Walk the patrol path across the grassy ridges and climb the stone steps to marker 1300 for the border view."
+          ],
+          "sights": [
+            "Sống lưng khủng long",
+            "Cột mốc 1300"
+          ]
+        },
+        {
+          "title": [
+            "Thác Khe Vằn – bản Dao",
+            "Khe Van falls – Dao village"
+          ],
+          "text": [
+            "Tắm thác Khe Vằn nhiều tầng, thăm bản người Dao Thanh Phán xem thêu trang phục rồi về.",
+            "Swim at the tiered Khe Van falls and see costume embroidery in a Dao Thanh Phan village before heading home."
+          ],
+          "sights": [
+            "Thác Khe Vằn",
+            "Bản người Dao Thanh Phán"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Khu vực biên giới: mang CCCD/hộ chiếu, không bay flycam, không vượt qua cột mốc. Hoa lau tháng 10 – 11 nắng gắt – mang mũ và nước.",
+          "Border area: carry ID or your passport, no drones, and don't cross the markers. In the reed season (Oct – Nov) the hills are hot – bring a hat and water."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "nam-du-3-ngay",
+      "name": [
+        "Nam Du 3 ngày: đảo hoang và thuyền quanh quần đảo",
+        "Nam Du in 3 days: quiet islands and a boat round the archipelago"
+      ],
+      "dest": "nam-du",
+      "style": "island",
+      "days": 3,
+      "stay": [
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Tàu cao tốc từ Rạch Giá, tắm biển bãi Cây Mến, một ngày thuyền ra Hòn Mấu – Hòn Dầu lặn ngắm san hô, ngắm toàn quần đảo từ hải đăng.",
+        "A fast boat from Rach Gia, a swim at Cay Men beach, a day by boat to Hon Mau and Hon Dau for snorkelling, and the view over the islands from the lighthouse."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Rạch Giá – ra đảo",
+            "Rach Gia – out to the islands"
+          ],
+          "text": [
+            "Tàu cao tốc từ cảng Rạch Giá khoảng 2,5 giờ ra Hòn Lớn, thuê xe máy, chiều tắm biển bãi Cây Mến.",
+            "About 2.5 hours by fast boat from Rach Gia to Hon Lon, rent a motorbike and swim at Cay Men beach."
+          ],
+          "sights": [
+            "Tàu cao tốc Rạch Giá – Nam Du",
+            "Bãi Cây Mến"
+          ]
+        },
+        {
+          "title": [
+            "Thuyền quanh đảo",
+            "Island-hopping by boat"
+          ],
+          "text": [
+            "Thuê thuyền ra Hòn Mấu, Hòn Dầu, tắm biển, lặn ngắm san hô và ăn trưa hải sản trên bè.",
+            "Hire a boat to Hon Mau and Hon Dau for swimming, snorkelling and a seafood lunch on a floating raft."
+          ],
+          "sights": [
+            "Đi thuyền Hòn Mấu – Hòn Dầu"
+          ]
+        },
+        {
+          "title": [
+            "Hải đăng – về đất liền",
+            "Lighthouse – back to the mainland"
+          ],
+          "text": [
+            "Sáng lên khu vực hải đăng Nam Du ngắm toàn quần đảo, tắm bãi Ngự rồi đi tàu về Rạch Giá.",
+            "Up to the Nam Du lighthouse for the view over the archipelago, a swim at Bai Ngu, then the boat back to Rach Gia."
+          ],
+          "sights": [
+            "Hải đăng Nam Du",
+            "Bãi Ngự"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Tàu nghỉ khi biển động (tháng 6 – 9) – đi tháng 11 – 4, xem lịch tàu trước. Đảo ít ATM, điện có thể cắt theo giờ.",
+          "Boats stop in rough seas (Jun – Sep) – go Nov – Apr and check the schedule. There are few ATMs and the power can go off at set hours."
+        ]
+      ],
+      "updated": "2026-12"
+    },
+    {
+      "id": "ba-be-3-ngay",
+      "name": [
+        "Hồ Ba Bể 3 ngày: thuyền trên hồ và thác Đầu Đẳng",
+        "Ba Be Lake in 3 days: boating the lake and Dau Dang falls"
+      ],
+      "dest": "ba-be",
+      "style": "nature",
+      "days": 3,
+      "stay": [
+        "homestay"
+      ],
+      "animalFree": true,
+      "summary": [
+        "Ngủ nhà sàn bản Pác Ngòi, một ngày thuyền qua đảo Bà Góa, Ao Tiên, xuyên động Puông tới thác Đầu Đẳng, sáng chèo kayak trong sương.",
+        "Stilt-house nights in Pac Ngoi, a day by boat past Widow Island and Fairy Pond, through Puong cave to Dau Dang falls, and a misty morning kayak."
+      ],
+      "plan": [
+        {
+          "title": [
+            "Hà Nội – lên Ba Bể",
+            "Hanoi – up to Ba Be"
+          ],
+          "text": [
+            "Xe từ Hà Nội khoảng 5 giờ qua Thái Nguyên, nhận phòng nhà sàn bản Pác Ngòi, dạo bản ven hồ; tối nghe hát Then.",
+            "About 5 hours by bus from Hanoi via Thai Nguyen, check into a stilt house in Pac Ngoi and walk the lakeside village; Then singing in the evening."
+          ],
+          "sights": [
+            "Khu du lịch hồ Ba Bể",
+            "Bản Pác Ngòi"
+          ]
+        },
+        {
+          "title": [
+            "Thuyền trên hồ – thác Đầu Đẳng",
+            "Lake boat – Dau Dang falls"
+          ],
+          "text": [
+            "Thuê thuyền ở bến: đảo Bà Góa, Ao Tiên, theo sông Năng xuyên động Puông tới thác Đầu Đẳng, đi bộ khoảng 500 m lên tầng thác đẹp nhất.",
+            "Hire a boat at the pier for Widow Island and Fairy Pond, then up the Nang River through Puong cave to Dau Dang falls and a 500 m walk to the best tier."
+          ],
+          "sights": [
+            "Thuyền tham quan hồ Ba Bể",
+            "Đảo Bà Góa – Ao Tiên",
+            "Động Puông",
+            "Thác Đầu Đẳng"
+          ]
+        },
+        {
+          "title": [
+            "Kayak – về Hà Nội",
+            "Kayak – back to Hanoi"
+          ],
+          "text": [
+            "Chèo kayak trên hồ lúc sương sớm, ghé bản Bó Lù rồi lên xe về Hà Nội.",
+            "Kayak on the lake in the early mist, stop at Bo Lu village, then take the bus back to Hanoi."
+          ],
+          "sights": [
+            "Chèo kayak trên hồ Ba Bể",
+            "Bản Bó Lù – Cốc Tộc"
+          ]
+        }
+      ],
+      "tips": [
+        [
+          "Thuê chung một thuyền (tối đa khoảng 12 khách) để chia tiền; mùa mưa (tháng 7 – 8) nước sông Năng lớn, hỏi chủ thuyền trước khi đi thác.",
+          "Share one boat (up to about 12 people) to split the cost; in the rainy season (Jul – Aug) the Nang River runs high, so ask the boatman before heading to the falls."
+        ]
+      ],
+      "updated": "2026-12"
     }
   ]
 }
