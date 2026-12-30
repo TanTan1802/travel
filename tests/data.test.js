@@ -14,8 +14,12 @@ const site = loadBrowserScripts(
     ['LOCAL_IMAGES', 'TRANSLATION_EN', 'DESTINATIONS', 'ITINERARIES', 'REGIONS', 'CATEGORIES', 'TOUR_LENGTHS', 'PLACES', 'STAY_TYPES', 'SIGHTS'],
 )
 const { DESTINATIONS, ITINERARIES, TRANSLATION_EN: EN, REGIONS, CATEGORIES } = site
-/* Bản ko / zh / ja của tour, trekking, lễ hội, cẩm nang… chưa dịch: có trang nhưng noindex, không nằm trong sitemap */
-const assertSitemap = (sitemap, p, url, rel) => (['', 'en/'].includes(p)
+/*
+ * Bản vi / en luôn có trong sitemap. Bản ko / zh / ja của tour, trekking, lễ hội, cẩm nang…: dịch đủ (data/i18n/<lang>/*.json)
+ * thì index và có trong sitemap; còn chuỗi chưa dịch thì noindex và không nằm trong sitemap (tools/build.js probeTranslations)
+ */
+const isNoindex = rel => /<meta name="robots" content="noindex, follow">/.test(fs.readFileSync(path.join(ROOT, rel.endsWith('/') ? `${rel}index.html` : rel), 'utf8'))
+const assertSitemap = (sitemap, p, url, rel) => (['', 'en/'].includes(p) || !isNoindex(rel)
     ? assert.ok(sitemap.includes(url), `sitemap thiếu ${rel}`)
     : assert.ok(!sitemap.includes(url), `${rel} chưa dịch, không được có trong sitemap`))
 /* Tên một quán có thật trong dữ liệu – dùng để kiểm tra gói JS trang kế hoạch không nạp sẵn mọi quán */
@@ -1138,7 +1142,7 @@ test('khối "Đi xanh ở …": đến bằng gì (CO₂ từ Hà Nội / TP.HC
     assert.equal(status.hidden.length, 1)
 })
 
-test('trang tin cậy & bản ko/zh/ja chưa dịch: noindex, bỏ khỏi sitemap và hreflang', () => {
+test('trang tin cậy & bản ko/zh/ja: dịch đủ thì index, còn thiếu thì noindex, bỏ khỏi sitemap và hreflang', () => {
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8')
     for (const slug of ['ve-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi']) {
         for (const prefix of ['', 'en/']) {
@@ -1149,13 +1153,29 @@ test('trang tin cậy & bản ko/zh/ja chưa dịch: noindex, bỏ khỏi sitema
     }
     /* Trang cách tính chi phí lấy hằng số thật từ code */
     assert.match(fs.readFileSync(path.join(ROOT, 'cach-tinh-chi-phi/index.html'), 'utf8'), /60\.000đ\/ngày/)
-    for (const rel of ['ko/cam-nang/index.html', 'zh/tour/index.html', 'ja/le-hoi/index.html', 'ko/cam-ket/index.html', 'ja/thang/1/index.html']) {
-        assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf8'), /<meta name="robots" content="noindex, follow">/, `${rel}: thiếu noindex`)
-        assert.ok(!sitemap.includes(`/${rel.replace('index.html', '')}</loc>`), `${rel}: không được có trong sitemap`)
+    /* ko / zh / ja: noindex ⇔ không có trong sitemap ⇔ bản tiếng Việt không trỏ hreflang tới */
+    const hreflang = { ko: 'ko', zh: 'zh-Hans', ja: 'ja' }
+    const dirs = ['cam-nang', 'le-hoi', 'thang', 'tour', 'trekking', 'chinh-sach-bao-mat', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'ben-vung', 'minh-bach']
+    const walk = dir => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
+        .flatMap(e => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name === 'index.html' ? [`${dir}/index.html`] : []))
+    let checked = 0
+    for (const lang of Object.keys(hreflang)) {
+        for (const rel of dirs.flatMap(d => walk(`${lang}/${d}`))) {
+            const noindex = isNoindex(rel)
+            const loc = `/${rel.replace('index.html', '')}</loc>`
+            assert.equal(sitemap.includes(loc), !noindex, `${rel}: ${noindex ? 'noindex nhưng có' : 'được index nhưng thiếu'} trong sitemap`)
+            const vi = fs.readFileSync(path.join(ROOT, rel.slice(lang.length + 1)), 'utf8')
+            assert.equal(vi.includes(`hreflang="${hreflang[lang]}"`), !noindex, `${rel}: hreflang trên bản tiếng Việt không khớp noindex`)
+            checked++
+        }
     }
-    /* Bản tiếng Việt / Anh không trỏ hreflang tới bản chưa dịch; trang đã dịch (điểm đến) vẫn đủ 5 ngôn ngữ */
-    const guide = fs.readFileSync(path.join(ROOT, 'cam-nang/index.html'), 'utf8')
-    assert.doesNotMatch(guide, /<link rel="alternate" hreflang="(ko|ja|zh-Hans)"/)
+    assert.ok(checked >= 64 * 3, `quá ít trang ko/zh/ja được kiểm tra: ${checked}`)
+    /* Bản dịch nội dung đã được dùng: trang theo tháng, cẩm nang, lễ hội tiếng Nhật được index và hiện chữ tiếng Nhật */
+    for (const rel of ['ja/thang/1/index.html', 'ja/cam-nang/index.html', 'ja/le-hoi/index.html', 'ko/cam-ket/index.html']) {
+        assert.ok(!isNoindex(rel), `${rel}: đã dịch đủ, phải được index`)
+    }
+    assert.match(fs.readFileSync(path.join(ROOT, 'ja/thang/1/index.html'), 'utf8'), /北部は寒く乾燥し/)
+    /* Trang đã dịch (điểm đến) vẫn đủ 5 ngôn ngữ */
     const dest = fs.readFileSync(path.join(ROOT, 'ko/diem-den/hoi-an/index.html'), 'utf8')
     assert.doesNotMatch(dest, /name="robots"/)
     assert.equal((dest.match(/<link rel="alternate" hreflang=/g) || []).length, 6)
