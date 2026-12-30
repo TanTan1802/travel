@@ -159,5 +159,7 @@
     "Giới hạn: đây là hệ số trung bình của Anh, đội máy bay, tàu và xe ở Việt Nam có thể phát thải khác. Con số dùng để so sánh các cách đi với nhau, không phải số đo chính xác cho chuyến đi của bạn. Chưa tính đi lại tại chỗ, lưu trú và ăn uống.": "局限：这些是英国的平均值，越南的飞机、火车和车辆排放可能不同。数据用于比较不同出行方式，并不是您旅程的精确测量值。未计入当地交通、住宿和餐饮。",
     "Chưa tính": "未计入",
     "Vé tới điểm xuất phát đầu tiên (trừ khi bạn chọn nơi xuất phát trong trang kế hoạch), mua sắm, quà, bảo hiểm du lịch, tiền tip và các chi phí phát sinh.": "前往第一站的交通（除非您在行程规划中设置了出发地）、购物、礼品、旅游保险、小费及其他额外支出。",
-    "Thấy giá đã thay đổi? Báo cho Việt Travel tại {issues}.": "发现价格有变？请在 {issues} 告诉 Việt Travel。"
+    "Thấy giá đã thay đổi? Báo cho Việt Travel tại {issues}.": "发现价格有变？请在 {issues} 告诉 Việt Travel。",
+    "Form \"Báo sai thông tin\" gửi nội dung bạn nhập qua Formspree tới người quản lý site; chỉ dùng để sửa dữ liệu.": "“报告错误信息”表单会通过 Formspree 将您填写的内容发送给网站管理员，仅用于更正数据。",
+    "Email đăng ký nhận tin được lưu qua Formspree, chỉ dùng để gửi thư của Việt Travel; mỗi thư có cách hủy đăng ký.": "订阅邮件地址通过 Formspree 保存，仅用于发送 Việt Travel 的邮件；每封邮件都可以退订。"
 }
