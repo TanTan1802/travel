@@ -264,8 +264,20 @@ function destinationCard(d, hint = '', hintIcon = 'ri-search-line') {
 }
 
 /*==================== QUÁN ĂN, LƯU TRÚ & ĐẶT CHỖ ====================*/
-/* Chọn chuỗi theo ngôn ngữ từ cặp [vi, en] (chuỗi thường giữ nguyên) – trang ko/zh/ja dùng tiếng Anh */
-const pickLang = pair => (Array.isArray(pair) ? pair[LANG === 'vi' ? 0 : 1] || pair[0] : pair)
+/*
+ * Chọn chuỗi theo ngôn ngữ từ cặp [vi, en] (chuỗi thường giữ nguyên). Trang ko/zh/ja: bản dịch trong CONTENT_LOCAL
+ * (data/i18n/<lang>/*.json, khóa là chuỗi tiếng Việt – tools/build.js nạp khi build) nếu có, không thì tiếng Anh.
+ * Khi build, cặp phải dùng tiếng Anh thay cho bản dịch được ghi vào CONTENT_MISSING (Map vi → en) để trang đó bị gắn noindex
+ * (cặp hai bản giống nhau – tên riêng – không tính).
+ */
+const pickLang = pair => {
+    if (!Array.isArray(pair)) return pair
+    if (LANG === 'vi') return pair[0]
+    const local = typeof CONTENT_LOCAL !== 'undefined' && CONTENT_LOCAL[pair[0]]
+    if (local) return local
+    if (typeof CONTENT_MISSING !== 'undefined' && pair[1] && pair[1] !== pair[0]) CONTENT_MISSING.set(pair[0], pair[1])
+    return pair[1] || pair[0]
+}
 
 const placesOf = id => (typeof PLACES !== 'undefined' && PLACES[id]) || null
 

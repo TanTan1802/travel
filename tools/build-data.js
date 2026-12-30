@@ -399,6 +399,29 @@ function checkEnglish(en, data) {
     return [...errors, ...checkTranslation('en', content, data, en)]
 }
 
+/*
+ * data/i18n/<lang>/*.json (ko, zh, ja): bản dịch chữ trong các cặp [vi, en] của dữ liệu và mã render (tour, trekking,
+ * cẩm nang, lễ hội, trang giới thiệu…) – { "chuỗi tiếng Việt gốc": "bản dịch" }. tools/build.js nạp vào CONTENT_LOCAL
+ * khi dựng trang; trang nào còn chuỗi chưa dịch bị noindex (xem node tools/build.js --missing).
+ */
+const contentPlaceholders = text => [...String(text).matchAll(/\{[^{}]+\}/g)].map(m => m[0]).sort().join(',')
+function checkContentTranslations() {
+    const errors = []
+    if (!fs.existsSync(I18N_DIR)) return errors
+    for (const lang of fs.readdirSync(I18N_DIR).filter(f => fs.statSync(path.join(I18N_DIR, f)).isDirectory()).sort()) {
+        for (const file of fs.readdirSync(path.join(I18N_DIR, lang)).filter(f => f.endsWith('.json')).sort()) {
+            const where = `i18n/${lang}/${file}`
+            const json = readJson(path.join(I18N_DIR, lang, file))
+            if (!json || typeof json !== 'object' || Array.isArray(json)) { errors.push(`${where}: phải là object { "chuỗi tiếng Việt": "bản dịch" }`); continue }
+            Object.entries(json).forEach(([key, value]) => {
+                if (typeof value !== 'string' || !value.trim()) errors.push(`${where}: "${key.slice(0, 50)}" để trống`)
+                else if (contentPlaceholders(key) !== contentPlaceholders(value)) errors.push(`${where}: "${key.slice(0, 50)}" sai biến {…}`)
+            })
+        }
+    }
+    return errors
+}
+
 function loadTranslations(data) {
     if (!fs.existsSync(I18N_DIR)) return { translations: {}, errors: [] }
     const en = readJson(path.join(I18N_DIR, 'en.json'))
@@ -409,6 +432,7 @@ function loadTranslations(data) {
         translations[lang] = readJson(path.join(I18N_DIR, file))
         errors.push(...checkTranslation(lang, translations[lang], data, en))
     }
+    errors.push(...checkContentTranslations())
     return { en, translations, errors }
 }
 
