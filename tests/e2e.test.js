@@ -1890,7 +1890,12 @@ test('trang chủ: 3 lối vào, trang điện thoại gọn, bộ lọc đang b
     const { page, errors, close } = await openPage('index.html', { viewport: { width: 390, height: 844 } })
     assert.equal(await page.$$eval('.home-entries .home-entry', a => a.length), 3)
     const height = await page.evaluate(() => document.documentElement.scrollHeight)
-    assert.ok(height < 7800, `trang chủ trên điện thoại dài ${height}px`)
+    assert.ok(height < 6300, `trang chủ trên điện thoại dài ${height}px`)
+    const shown = sel => page.$$eval(sel, a => a.filter(e => e.getClientRects().length).length)
+    for (const sel of ['.numbers', '.eco-home__tile', '.subscribe', '.season__actions [data-quiz-open]']) assert.equal(await shown(sel), 0, `${sel} phải ẩn trên điện thoại`)
+    assert.equal(await shown('.eco-home__more a'), 3)
+    /* Ảnh dọc không kéo cao thẻ điểm đến: ảnh phủ đúng khung, không quyết định chiều cao */
+    assert.ok(await page.$$eval('#dest-grid .dest-card', a => a.every(c => c.offsetHeight < 180)), 'thẻ điểm đến cao bất thường')
     assert.equal(await page.$$eval('#dest-grid .dest-card', a => a.length), 6, 'điện thoại hiện 6 thẻ mỗi lần')
 
     /* "Tôi biết muốn đi đâu" mở ô tìm kiếm; Esc đóng và trả focus về đúng nút */

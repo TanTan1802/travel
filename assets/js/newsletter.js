@@ -1,6 +1,9 @@
 /*==================== ĐĂNG KÝ NHẬN TIN ====================*/
 function initNewsletter(form) {
-    if (!form) return
+    const endpoint = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.newsletterEndpoint
+    /* Chưa cấu hình nơi nhận: cả mục giữ hidden (home.html) thay vì mời điền email rồi báo "sắp ra mắt" */
+    if (!form || !endpoint) return
+    form.closest('.subscribe').hidden = false
     const input = form.querySelector('input[type="email"]')
     const button = form.querySelector('button')
     const message = document.getElementById('subscribe-message')
@@ -17,12 +20,6 @@ function initNewsletter(form) {
         if (!input.checkValidity() || !email) {
             show(t('Vui lòng nhập địa chỉ email hợp lệ.'), 'error')
             input.focus()
-            return
-        }
-
-        const endpoint = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.newsletterEndpoint
-        if (!endpoint) {
-            show(t('Tính năng nhận tin sắp ra mắt. Cảm ơn bạn đã quan tâm!'), 'info')
             return
         }
 
