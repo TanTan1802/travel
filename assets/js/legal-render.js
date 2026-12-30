@@ -2,7 +2,7 @@
 /*
  * Chỉ dùng khi build (tools/build.js). Nội dung sinh theo cấu hình THẬT của site lúc build: tính năng nào chưa bật
  * (form nhận tin, trợ lý hỏi đáp, bình luận, đo lượt xem) thì không có đoạn tương ứng – trang luôn đúng với site.
- * Chuỗi hai ngôn ngữ [tiếng Việt, English]; ko / zh / ja hiện tiếng Anh.
+ * Chuỗi hai ngôn ngữ [tiếng Việt, English] (+ biến {tên} nếu có số / link); ko / zh / ja dịch trong data/i18n/<lang>/*.json.
  */
 const PRIVACY_DIR = 'chinh-sach-bao-mat'
 const PRIVACY_UPDATED = '2026-11'
@@ -16,7 +16,7 @@ function privacyTitle() {
 function privacySections({ analytics }) {
     const cfg = typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG : {}
     const issues = `https://github.com/${(cfg.giscus && cfg.giscus.repo) || 'TanTan1802/travel'}/issues`
-    const P = (vi, en) => [vi, en]
+    const P = (vi, en, vars) => (vars ? [vi, en, vars] : [vi, en])
     const sections = [
         [P('Tóm tắt', 'Summary'), [
             P('Việt Travel không có tài khoản người dùng, không dùng cookie quảng cáo, không bán hay chia sẻ dữ liệu của bạn.', 'Viet Travel has no user accounts, uses no advertising cookies and never sells or shares your data.'),
@@ -55,7 +55,7 @@ function privacySections({ analytics }) {
             ...(typeof giscusEnabled === 'function' && giscusEnabled() ? [P('Bình luận dùng Giscus và được lưu công khai trong GitHub Discussions dưới tài khoản GitHub của bạn.', 'Comments use Giscus and are stored publicly in GitHub Discussions under your GitHub account.')] : []),
         ]],
         [P('Liên hệ, yêu cầu xóa', 'Contact and deletion requests'), [
-            P(`Muốn hỏi hoặc yêu cầu xóa nội dung bạn đã gửi, mở một Issue tại ${issues}.`, `For questions or to have something you sent removed, open an Issue at ${issues}.`),
+            P('Muốn hỏi hoặc yêu cầu xóa nội dung bạn đã gửi, mở một Issue tại {issues}.', 'For questions or to have something you sent removed, open an Issue at {issues}.', { issues }),
         ]],
     ]
     return sections
@@ -157,7 +157,7 @@ const CERT_INFO = {
 }
 
 function badgeCriteriaHtml() {
-    const P = (vi, en) => pickLang([vi, en])
+    const P = (vi, en, vars) => pickLang([vi, en, vars])
     const row = (badge, text) => `<li class="badge-criteria__item"><span>${badge}</span><p>${text}</p></li>`
     const third = Object.entries(CERT_SCHEMES).filter(([, s]) => s.third)
     const self = Object.entries(CERT_SCHEMES).filter(([, s]) => !s.third)
@@ -185,12 +185,12 @@ function badgeCriteriaHtml() {
                 ${row(ecoBadge({ icon: 'ri-leaf-line', label: t('Có lựa chọn Eco'), tier: 'self' }), P('Điểm đến: có ít nhất một chỗ ở mang đánh giá "Eco" còn hiệu lực. Tự ẩn khi đánh giá quá 12 tháng.', 'Destinations: at least one stay with a valid "Eco" assessment. Hidden once the assessment is over 12 months old.'))}
                 ${row(ecoBadge({ icon: 'ri-shield-check-line', label: t('Chỗ ở có chứng nhận'), tier: 'self' }), P('Điểm đến: có ít nhất một chỗ ở mang chứng nhận của tổ chức độc lập (bảng trên) còn hiệu lực. Nền nhạt chứ không đậm vì đây là badge tổng hợp – bấm vào chỗ ở để xem chứng nhận gốc.', 'Destinations: at least one stay holds a valid certificate from an independent body (table above). Light rather than solid because it is a summary badge – open the stay to see the original certificate.'))}
                 ${row(ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), tier: 'data' }), P('Tour: Việt Travel đã rà từng ngày trong lịch trình – không vườn thú, không cưỡi voi, ngựa hay xem biểu diễn động vật. Lịch trình có điểm như vậy thì ghi rõ "chưa đạt"; tour chưa rà xong thì không ghi gì.', 'Tours: Viet Travel has checked every day of the itinerary – no zoos, no elephant or horse rides, no animal shows. Itineraries that include one are marked "not met"; tours not yet checked show nothing.'))}
-                ${row(ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), tier: 'data' }), P(`Tour: đơn vị tổ chức xác nhận tối đa ${SMALL_GROUP_MAX} khách mỗi đoàn. Tour tự túc trên Việt Travel không có badge này.`, `Tours: the operator confirms a maximum of ${SMALL_GROUP_MAX} guests per group. Self-guided itineraries on Viet Travel do not carry this badge.`))}
+                ${row(ecoBadge({ icon: 'ri-group-line', label: t('Nhóm nhỏ'), tier: 'data' }), P('Tour: đơn vị tổ chức xác nhận tối đa {n} khách mỗi đoàn. Tour tự túc trên Việt Travel không có badge này.', 'Tours: the operator confirms a maximum of {n} guests per group. Self-guided itineraries on Viet Travel do not carry this badge.', { n: SMALL_GROUP_MAX }))}
             </ul>
         </section>
         <section class="guide-section" id="tu-danh-gia">
             <h2 class="guide-section__title">${P('Tiêu chí Việt Travel tự đánh giá', 'Criteria Viet Travel assesses')}</h2>
-            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES.eco.icon, label: pickLang(CERT_SCHEMES.eco.name), tier: 'self' })} ${P(`Đạt ít nhất ${ECO_MIN}/${TRUST_SELF_CRITERIA.eco.length} tiêu chí`, `Meets at least ${ECO_MIN} of ${TRUST_SELF_CRITERIA.eco.length} criteria`)}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES.eco.icon, label: pickLang(CERT_SCHEMES.eco.name), tier: 'self' })} ${P('Đạt ít nhất {min}/{total} tiêu chí', 'Meets at least {min} of {total} criteria', { min: ECO_MIN, total: TRUST_SELF_CRITERIA.eco.length })}</h3>
             <ol class="guide-section__list">${TRUST_SELF_CRITERIA.eco.map(x => `<li>${trustText(x)}</li>`).join('')}</ol>
             <h3 class="eco-hub__region">${ecoBadge({ icon: CERT_SCHEMES['cong-dong'].icon, label: pickLang(CERT_SCHEMES['cong-dong'].name), tier: 'self' })} ${P('Cần đạt tất cả', 'Must meet all')}</h3>
             <ul class="guide-section__list">${TRUST_SELF_CRITERIA.community.map(x => `<li>${trustText(x)}</li>`).join('')}</ul>
@@ -205,7 +205,7 @@ function badgeCriteriaHtml() {
 }
 
 function costMethodSections() {
-    const P = (vi, en) => [vi, en]
+    const P = (vi, en, vars) => (vars ? [vi, en, vars] : [vi, en])
     const s = COST_TIERS.saving
     const c = COST_TIERS.comfort
     const rail = transportData().rail.fare
@@ -218,29 +218,29 @@ function costMethodSections() {
             P('Tất cả dựa trên giá tham khảo trong dữ liệu của từng điểm đến (chỗ ở, quán ăn, vé tham quan). Lễ Tết, cuối tuần và mùa cao điểm thường đắt hơn.', 'Everything is based on the indicative prices stored for each destination (accommodation, eateries, tickets). Holidays, Tet, weekends and peak season usually cost more.'),
         ]],
         [P('Chi phí tại một điểm đến (mỗi ngày)', 'Costs at a destination (per day)'), [
-            P(`Lưu trú: tiết kiệm = giá thấp nhất trong các khu lưu trú gợi ý, phòng đôi chia 2 người; thoải mái ≈ ${numText(c.stay)} lần mức đó (tương đương khách sạn 3–4 sao).`, `Accommodation: budget = the lowest price among the suggested areas, double room shared by 2; comfort ≈ ${c.stay}× that (roughly a 3–4 star hotel).`),
-            P(`Ăn uống: ăn sáng bình dân + 2 bữa theo giá trung bình của các quán trong danh sách, giới hạn ${vndText(150000)}–${vndText(300000)}/ngày; thoải mái ≈ ${numText(c.food)} lần (nhà hàng tầm trung, đặc sản).`, `Food: a simple breakfast + 2 meals at the average price of the listed eateries, capped at ${vndText(150000)}–${vndText(300000)} a day; comfort ≈ ${c.food}× (mid-range restaurants, specialities).`),
-            P(`Đi lại tại chỗ: ${vndText(s.transport)}/ngày khi tiết kiệm (thuê xe máy hoặc xe buýt, chia 2 người); ${vndText(c.transport)}/ngày khi thoải mái (Grab, taxi).`, `Local transport: ${vndText(s.transport)} a day on a budget (motorbike rental or bus, shared by 2); ${vndText(c.transport)} a day for comfort (Grab, taxi).`),
+            P('Lưu trú: tiết kiệm = giá thấp nhất trong các khu lưu trú gợi ý, phòng đôi chia 2 người; thoải mái ≈ {x} lần mức đó (tương đương khách sạn 3–4 sao).', 'Accommodation: budget = the lowest price among the suggested areas, double room shared by 2; comfort ≈ {x}× that (roughly a 3–4 star hotel).', { x: [numText(c.stay), c.stay] }),
+            P('Ăn uống: ăn sáng bình dân + 2 bữa theo giá trung bình của các quán trong danh sách, giới hạn {min}–{max}/ngày; thoải mái ≈ {x} lần (nhà hàng tầm trung, đặc sản).', 'Food: a simple breakfast + 2 meals at the average price of the listed eateries, capped at {min}–{max} a day; comfort ≈ {x}× (mid-range restaurants, specialities).', { min: vndText(150000), max: vndText(300000), x: [numText(c.food), c.food] }),
+            P('Đi lại tại chỗ: {saving}/ngày khi tiết kiệm (thuê xe máy hoặc xe buýt, chia 2 người); {comfort}/ngày khi thoải mái (Grab, taxi).', 'Local transport: {saving} a day on a budget (motorbike rental or bus, shared by 2); {comfort} a day for comfort (Grab, taxi).', { saving: vndText(s.transport), comfort: vndText(c.transport) }),
             P('Vé tham quan & trải nghiệm: mức trung bình mỗi ngày theo lịch trình gợi ý của điểm đến; mức thoải mái gồm thêm tour, show có hướng dẫn.', 'Tickets and activities: the average daily amount for the destination’s suggested itinerary; comfort adds guided tours and shows.'),
         ]],
         [P('Đi lại giữa các điểm đến', 'Travel between destinations'), [
-            P(`Đường bộ: quãng đường và thời gian lái xe thật (OSRM, dữ liệu OpenStreetMap); xe khách tính chậm hơn ô tô riêng 25% vì dừng đón trả. Khi chưa có số liệu đo: đường chim bay × 1,3, tốc độ 45 km/h. Giá ${km(road.saving)} (tiết kiệm) hoặc ${km(road.comfort)} (thoải mái), tối thiểu ${vndText(road.min)}.`, `Road: real driving distance and time (OSRM, OpenStreetMap data); coaches are counted 25% slower than a private car because of stops. Where no measurement exists: straight-line distance × 1.3 at 45 km/h. Price ${km(road.saving)} (budget) or ${km(road.comfort)} (comfort), minimum ${vndText(road.min)}.`),
-            P(`Tàu hỏa: theo km lý trình giữa hai ga và tốc độ trung bình đã gồm thời gian dừng đỗ; giá ${km(rail.saving)} (ghế mềm điều hòa) hoặc ${km(rail.comfort)} (giường nằm khoang 4), tối thiểu ${vndText(rail.min)}.`, `Train: by the official distance between stations and an average speed that includes stops; ${km(rail.saving)} (soft seat, air-con) or ${km(rail.comfort)} (4-berth sleeper), minimum ${vndText(rail.min)}.`),
-            P(`Máy bay: gợi ý khi đường bộ từ ${FLIGHT_FROM_KM} km trở lên và hai nơi dùng sân bay khác nhau; vé một chiều phổ thông ước ${vndText(flight.saving)} (tiết kiệm) hoặc ${vndText(flight.comfort)} (thoải mái). Thời gian bay chưa gồm thời gian ra sân bay.`, `Flights: suggested when the road distance is ${FLIGHT_FROM_KM} km or more and the two places use different airports; a one-way economy ticket is estimated at ${vndText(flight.saving)} (budget) or ${vndText(flight.comfort)} (comfort). Flight time excludes getting to the airport.`),
+            P('Đường bộ: quãng đường và thời gian lái xe thật (OSRM, dữ liệu OpenStreetMap); xe khách tính chậm hơn ô tô riêng 25% vì dừng đón trả. Khi chưa có số liệu đo: đường chim bay × 1,3, tốc độ 45 km/h. Giá {saving} (tiết kiệm) hoặc {comfort} (thoải mái), tối thiểu {min}.', 'Road: real driving distance and time (OSRM, OpenStreetMap data); coaches are counted 25% slower than a private car because of stops. Where no measurement exists: straight-line distance × 1.3 at 45 km/h. Price {saving} (budget) or {comfort} (comfort), minimum {min}.', { saving: km(road.saving), comfort: km(road.comfort), min: vndText(road.min) }),
+            P('Tàu hỏa: theo km lý trình giữa hai ga và tốc độ trung bình đã gồm thời gian dừng đỗ; giá {saving} (ghế mềm điều hòa) hoặc {comfort} (giường nằm khoang 4), tối thiểu {min}.', 'Train: by the official distance between stations and an average speed that includes stops; {saving} (soft seat, air-con) or {comfort} (4-berth sleeper), minimum {min}.', { saving: km(rail.saving), comfort: km(rail.comfort), min: vndText(rail.min) }),
+            P('Máy bay: gợi ý khi đường bộ từ {km} km trở lên và hai nơi dùng sân bay khác nhau; vé một chiều phổ thông ước {saving} (tiết kiệm) hoặc {comfort} (thoải mái). Thời gian bay chưa gồm thời gian ra sân bay.', 'Flights: suggested when the road distance is {km} km or more and the two places use different airports; a one-way economy ticket is estimated at {saving} (budget) or {comfort} (comfort). Flight time excludes getting to the airport.', { km: FLIGHT_FROM_KM, saving: vndText(flight.saving), comfort: vndText(flight.comfort) }),
             P('Ra đảo: đường bộ tới cảng gần nhất rồi tàu cao tốc theo giá vé của từng cảng. Đi xa tới đảo không có sân bay (Cát Bà, Cô Tô, Lý Sơn, Nam Du, Phú Quý): bay tới sân bay gần đảo, đi xe ra cảng rồi lên tàu. Giữa hai đảo: tàu – xe – tàu.', 'Islands: road to the nearest port, then a speedboat at that port’s fare. For long trips to islands without an airport (Cat Ba, Co To, Ly Son, Nam Du, Phu Quy): fly to the nearest airport, drive to the port and take the boat. Between two islands: boat – road – boat.'),
         ]],
         [P('Phát thải CO₂ ước tính', 'Estimated CO₂ emissions'), [
-            P(`Trang kế hoạch và trang đường đi ghi lượng khí nhà kính ước tính <strong>cho mỗi người</strong> khi di chuyển giữa các điểm đến, tính bằng kg CO₂e (CO₂ tương đương), theo công thức: quãng đường × hệ số của phương tiện.`, `The planner and route pages show the estimated greenhouse gas emissions <strong>per person</strong> for travel between destinations, in kg CO₂e (CO₂ equivalent): distance × the factor for that mode.`),
-            P(`Nguồn hệ số: bộ hệ số phát thải năm 2026 của Chính phủ Anh (Bộ An ninh Năng lượng & Net Zero – DESNZ), ${extLink(CO2_SOURCE_URL, 'Greenhouse gas reporting: conversion factors 2026')}, bản cập nhật 10/7/2026. Việt Nam chưa công bố bộ hệ số tương tự cho từng phương tiện chở khách, nên Việt Travel dùng bộ hệ số công khai, cập nhật hằng năm này.`, `Factor source: the UK Government's 2026 emission factors (Department for Energy Security and Net Zero – DESNZ), ${extLink(CO2_SOURCE_URL, 'Greenhouse gas reporting: conversion factors 2026')}, updated 10 July 2026. Vietnam has not published an equivalent per-mode set for passenger transport, so Viet Travel uses this public, annually updated set.`),
-            P(`Máy bay: ${numText(CO2_FACTORS.flight)} kg CO₂e/người/km (chuyến bay nội địa, hành khách trung bình, có tính hiệu ứng phi CO₂ ở độ cao – "with RF"), nhân với khoảng cách đường chim bay giữa hai nơi. Hệ số này đã gồm 8% quãng đường bay vòng, chờ hạ cánh.`, `Flights: ${CO2_FACTORS.flight} kg CO₂e per passenger-km (domestic flight, average passenger, including non-CO₂ effects at altitude – "with RF"), multiplied by the straight-line distance. The factor already includes an 8% uplift for indirect routing and holding.`),
-            P(`Tàu hỏa: ${numText(CO2_FACTORS.train)} kg CO₂e/người/km (tàu quốc gia), nhân với km lý trình giữa hai ga.`, `Train: ${CO2_FACTORS.train} kg CO₂e per passenger-km (national rail), multiplied by the official distance between stations.`),
-            P(`Đường bộ: ${numText(CO2_FACTORS.road)} kg CO₂e/người/km (xe khách), nhân với quãng đường lái xe. Đi ô tô riêng phát thải cao hơn nhiều: hệ số ô tô trung bình là 0,16591 kg CO₂e cho mỗi km xe chạy, chia cho số người đi cùng xe.`, `Road: ${CO2_FACTORS.road} kg CO₂e per passenger-km (coach), multiplied by the driving distance. A private car emits far more: the average-car factor is 0.16591 kg CO₂e per vehicle-km, divided by the number of people in the car.`),
+            P('Trang kế hoạch và trang đường đi ghi lượng khí nhà kính ước tính <strong>cho mỗi người</strong> khi di chuyển giữa các điểm đến, tính bằng kg CO₂e (CO₂ tương đương), theo công thức: quãng đường × hệ số của phương tiện.', 'The planner and route pages show the estimated greenhouse gas emissions <strong>per person</strong> for travel between destinations, in kg CO₂e (CO₂ equivalent): distance × the factor for that mode.'),
+            P('Nguồn hệ số: bộ hệ số phát thải năm 2026 của Chính phủ Anh (Bộ An ninh Năng lượng & Net Zero – DESNZ), {source}, bản cập nhật 10/7/2026. Việt Nam chưa công bố bộ hệ số tương tự cho từng phương tiện chở khách, nên Việt Travel dùng bộ hệ số công khai, cập nhật hằng năm này.', 'Factor source: the UK Government\'s 2026 emission factors (Department for Energy Security and Net Zero – DESNZ), {source}, updated 10 July 2026. Vietnam has not published an equivalent per-mode set for passenger transport, so Viet Travel uses this public, annually updated set.', { source: extLink(CO2_SOURCE_URL, 'Greenhouse gas reporting: conversion factors 2026') }),
+            P('Máy bay: {f} kg CO₂e/người/km (chuyến bay nội địa, hành khách trung bình, có tính hiệu ứng phi CO₂ ở độ cao – "with RF"), nhân với khoảng cách đường chim bay giữa hai nơi. Hệ số này đã gồm 8% quãng đường bay vòng, chờ hạ cánh.', 'Flights: {f} kg CO₂e per passenger-km (domestic flight, average passenger, including non-CO₂ effects at altitude – "with RF"), multiplied by the straight-line distance. The factor already includes an 8% uplift for indirect routing and holding.', { f: [numText(CO2_FACTORS.flight), CO2_FACTORS.flight] }),
+            P('Tàu hỏa: {f} kg CO₂e/người/km (tàu quốc gia), nhân với km lý trình giữa hai ga.', 'Train: {f} kg CO₂e per passenger-km (national rail), multiplied by the official distance between stations.', { f: [numText(CO2_FACTORS.train), CO2_FACTORS.train] }),
+            P('Đường bộ: {f} kg CO₂e/người/km (xe khách), nhân với quãng đường lái xe. Đi ô tô riêng phát thải cao hơn nhiều: hệ số ô tô trung bình là 0,16591 kg CO₂e cho mỗi km xe chạy, chia cho số người đi cùng xe.', 'Road: {f} kg CO₂e per passenger-km (coach), multiplied by the driving distance. A private car emits far more: the average-car factor is 0.16591 kg CO₂e per vehicle-km, divided by the number of people in the car.', { f: [numText(CO2_FACTORS.road), CO2_FACTORS.road] }),
             P('Tàu cao tốc ra đảo: bộ hệ số chỉ có số cho phà lớn chở khách và ô tô ở Anh, không phù hợp với tàu cao tốc nhỏ ở Việt Nam. Vì vậy Việt Travel chưa tính đoạn đường biển và ghi rõ "+ đoạn tàu biển" ở những chặng này.', 'Speedboats to islands: the factor set only covers large UK car-and-passenger ferries, which do not match the small fast boats used in Vietnam. Viet Travel therefore leaves the sea crossing out and marks these legs "+ boat section".'),
             P('Giới hạn: đây là hệ số trung bình của Anh, đội máy bay, tàu và xe ở Việt Nam có thể phát thải khác. Con số dùng để so sánh các cách đi với nhau, không phải số đo chính xác cho chuyến đi của bạn. Chưa tính đi lại tại chỗ, lưu trú và ăn uống.', 'Limitations: these are UK averages, and aircraft, trains and vehicles in Vietnam may emit differently. Use the figures to compare ways of travelling, not as a precise measurement of your trip. Local transport, accommodation and food are not included.'),
         ], 'co2'],
         [P('Chưa tính', 'Not included'), [
             P('Vé tới điểm xuất phát đầu tiên (trừ khi bạn chọn nơi xuất phát trong trang kế hoạch), mua sắm, quà, bảo hiểm du lịch, tiền tip và các chi phí phát sinh.', 'Getting to your first stop (unless you set a starting point in the planner), shopping, souvenirs, travel insurance, tips and other extras.'),
-            P(`Thấy giá đã thay đổi? Báo cho Việt Travel tại ${extLink(issuesUrl())}.`, `Seen a price change? Tell Viet Travel at ${extLink(issuesUrl())}.`),
+            P('Thấy giá đã thay đổi? Báo cho Việt Travel tại {issues}.', 'Seen a price change? Tell Viet Travel at {issues}.', { issues: extLink(issuesUrl()) }),
         ]],
     ]
 }
@@ -285,7 +285,7 @@ function trustPage(slug) {
 const ECO_HUBS = ['ha-noi', 'sai-gon']
 const ECO_LOW_PER_HUB = 6
 function sustainabilityHubHtml() {
-    const P = (vi, en) => pickLang([vi, en])
+    const P = (vi, en, vars) => pickLang([vi, en, vars])
     const destLink = d => `<a href="${destinationUrl(d.id)}">${d.name}</a>`
     const rail = DESTINATIONS.filter(d => railStationOf(d.id))
     const railGroups = Object.keys(REGIONS).map(r => [r, rail.filter(d => d.region === r)]).filter(([, list]) => list.length)
@@ -306,8 +306,8 @@ function sustainabilityHubHtml() {
             </ul>
         </section>
         <section class="guide-section" id="di-tau">
-            <h2 class="guide-section__title">${P(`${rail.length} điểm đến đi tàu tới được`, `${rail.length} destinations reachable by train`)}</h2>
-            <p>${P(`Mỗi km đi tàu thải khoảng ${numText(CO2_FACTORS.train)} kg CO₂e/người, máy bay khoảng ${numText(CO2_FACTORS.flight)} kg – gấp khoảng ${Math.round(CO2_FACTORS.flight / CO2_FACTORS.train)} lần.`, `Each km by train emits about ${CO2_FACTORS.train} kg CO₂e per person, a flight about ${CO2_FACTORS.flight} kg – roughly ${Math.round(CO2_FACTORS.flight / CO2_FACTORS.train)} times more.`)}</p>
+            <h2 class="guide-section__title">${P('{n} điểm đến đi tàu tới được', '{n} destinations reachable by train', { n: rail.length })}</h2>
+            <p>${P('Mỗi km đi tàu thải khoảng {train} kg CO₂e/người, máy bay khoảng {flight} kg – gấp khoảng {x} lần.', 'Each km by train emits about {train} kg CO₂e per person, a flight about {flight} kg – roughly {x} times more.', { train: [numText(CO2_FACTORS.train), CO2_FACTORS.train], flight: [numText(CO2_FACTORS.flight), CO2_FACTORS.flight], x: Math.round(CO2_FACTORS.flight / CO2_FACTORS.train) })}</p>
             ${railGroups.map(([r, list]) => `
                 <h3 class="eco-hub__region">${REGIONS[r]}</h3>
                 <ul class="eco-hub__rail">${list.map(d => `<li>${destLink(d)} <small>${t('ga {station}', { station: railStationOf(d.id) })}</small></li>`).join('')}</ul>`).join('')}
@@ -326,9 +326,9 @@ function sustainabilityHubHtml() {
         </section>
         <section class="guide-section" id="tour-xanh">
             <h2 class="guide-section__title">${P('Tour', 'Tours')}</h2>
-            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), tier: 'data' })} ${P(`${railTours.length}/${tours.length} tour bắt đầu ở nơi có ga tàu`, `${railTours.length}/${tours.length} tours start where there is a station`)}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-train-line', label: t('Đi tàu được'), tier: 'data' })} ${P('{n}/{total} tour bắt đầu ở nơi có ga tàu', '{n}/{total} tours start where there is a station', { n: railTours.length, total: tours.length })}</h3>
             ${tourLinks(railTours)}
-            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), tier: 'data' })} ${P(`${animalTours.length}/${tours.length} tour đã rà lịch trình`, `${animalTours.length}/${tours.length} tours with a checked itinerary`)}</h3>
+            <h3 class="eco-hub__region">${ecoBadge({ icon: 'ri-bear-smile-line', label: t('Không khai thác động vật'), tier: 'data' })} ${P('{n}/{total} tour đã rà lịch trình', '{n}/{total} tours with a checked itinerary', { n: animalTours.length, total: tours.length })}</h3>
             ${tourLinks(animalTours)}
             <p>${P('Mỗi trang tour có mục "Tour này bền vững ở đâu?" ghi từng tiêu chí đạt và chưa đạt.', 'Each tour page has a "How sustainable is this tour?" section listing what is and is not met.')}</p>
         </section>
@@ -364,7 +364,7 @@ function sustainabilityHubHtml() {
  */
 const SOON_MONTHS = 2
 function transparencyHtml(today = new Date()) {
-    const P = (vi, en) => pickLang([vi, en])
+    const P = (vi, en, vars) => pickLang([vi, en, vars])
     const now = today.getFullYear() * 12 + today.getMonth()
     const ym = n => `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, '0')}`
     /* Mọi chứng nhận của chỗ ở có tên (đối tác) */
@@ -387,13 +387,13 @@ function transparencyHtml(today = new Date()) {
             <h2 class="guide-section__title">${P('Đối tác & badge', 'Partners & badges')}</h2>
             <ul class="transparency__stats">
                 ${stat(partners.size, P('đối tác có chứng nhận hoặc đánh giá còn hiệu lực', 'partners with a valid certificate or assessment'))}
-                ${stat(soon.length, P(`chứng nhận hết hiệu lực trong ${SOON_MONTHS} tháng tới`, `certificates expiring in the next ${SOON_MONTHS} months`))}
+                ${stat(soon.length, P('chứng nhận hết hiệu lực trong {n} tháng tới', 'certificates expiring in the next {n} months', { n: SOON_MONTHS }))}
                 ${stat(hidden.length, P('badge đã tự ẩn vì quá 12 tháng chưa xác minh lại hoặc chứng nhận hết hạn', 'badges hidden automatically: not re-checked for 12 months or certificate expired'))}
             </ul>
             ${active.length ? `<ul class="guide-section__list">${active.map(certRow).join('')}</ul>`
                 : `<p>${P('Chưa có đối tác nào được xác minh. Việt Travel chỉ gắn badge khi có bằng chứng, nên các con số trên đang là 0.', 'No partner has been verified yet. Viet Travel only adds badges with evidence, so the figures above are 0.')}</p>`}
             <p>${partners.size || hidden.length
-                ? P(`Mọi lần thêm, gia hạn hay gỡ chứng nhận đều nằm trong ${extLink(historyUrl('data/places.json'), 'lịch sử thay đổi dữ liệu chỗ ở')} – kể cả badge bị thu hồi khi có phản ánh có cơ sở.`, `Every certificate added, renewed or removed is in the ${extLink(historyUrl('data/places.json'), 'accommodation data history')} – including badges withdrawn after a substantiated report.`)
+                ? P('Mọi lần thêm, gia hạn hay gỡ chứng nhận đều nằm trong {history} – kể cả badge bị thu hồi khi có phản ánh có cơ sở.', 'Every certificate added, renewed or removed is in the {history} – including badges withdrawn after a substantiated report.', { history: extLink(historyUrl('data/places.json'), P('lịch sử thay đổi dữ liệu chỗ ở', 'accommodation data history')) })
                 : P('Chưa có badge nào nên chưa có trường hợp thu hồi.', 'There are no badges yet, so none has been withdrawn.')}</p>
         </section>
         <section class="guide-section">
@@ -420,9 +420,9 @@ function transparencyHtml(today = new Date()) {
         <section class="guide-section">
             <h2 class="guide-section__title">${P('Cách lập báo cáo', 'How this report is made')}</h2>
             <ul class="guide-section__list">
-                <li>${P(`Số liệu tính lại mỗi lần site được cập nhật, theo ${pageLink('tieu-chi-badge')}.`, `Figures are recalculated on every site update, following the ${pageLink('tieu-chi-badge')}.`)}</li>
-                <li>${P(`Dữ liệu gốc công khai: ${extLink(historyUrl('data/places.json'), 'chỗ ở & chứng nhận')}, ${extLink(historyUrl('data/tours.json'), 'tour')}.`, `Source data is public: ${extLink(historyUrl('data/places.json'), 'accommodation & certificates')}, ${extLink(historyUrl('data/tours.json'), 'tours')}.`)}</li>
-                <li>${P(`Thấy số liệu chưa đúng: mở một Issue tại ${extLink(issuesUrl())}.`, `Spotted a wrong figure? Open an Issue at ${extLink(issuesUrl())}.`)}</li>
+                <li>${P('Số liệu tính lại mỗi lần site được cập nhật, theo {criteria}.', 'Figures are recalculated on every site update, following the {criteria}.', { criteria: pageLink('tieu-chi-badge') })}</li>
+                <li>${P('Dữ liệu gốc công khai: {places}, {tours}.', 'Source data is public: {places}, {tours}.', { places: extLink(historyUrl('data/places.json'), P('chỗ ở & chứng nhận', 'accommodation & certificates')), tours: extLink(historyUrl('data/tours.json'), P('tour', 'tours')) })}</li>
+                <li>${P('Thấy số liệu chưa đúng: mở một Issue tại {issues}.', 'Spotted a wrong figure? Open an Issue at {issues}.', { issues: extLink(issuesUrl()) })}</li>
             </ul>
         </section>
     `

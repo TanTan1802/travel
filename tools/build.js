@@ -39,14 +39,28 @@ const LANGS = {
     ja: { prefix: 'ja/', html: 'ja', locale: 'ja_JP', label: '日本語' },
 }
 /*
- * Bản ko / zh / ja của các mục này phần lớn nội dung vẫn là tiếng Anh (chưa dịch): gắn noindex, bỏ khỏi sitemap
- * và hreflang để công cụ tìm kiếm không coi là trang trùng lặp mỏng. Dịch xong mục nào thì bỏ khỏi danh sách.
+ * Các mục này lấy chữ từ cặp [vi, en] trong dữ liệu (tour, trekking, cẩm nang, lễ hội, trang giới thiệu…). Bản ko / zh / ja
+ * dịch qua data/i18n/<lang>/*.json (CONTENT_LOCAL, khóa là chuỗi tiếng Việt). Trước khi ghi trang, build dựng thử từng trang
+ * của các mục này (probeTranslations): trang nào còn chuỗi phải hiện tiếng Anh thì gắn noindex, bỏ khỏi sitemap và hreflang
+ * để công cụ tìm kiếm không coi là trang trùng lặp mỏng. Thêm tour / bài mới mà chưa dịch thì chỉ trang đó bị ẩn.
+ * Xem chuỗi còn thiếu: node tools/build.js --missing
  */
 const PARTIAL_LANGS = ['ko', 'zh', 'ja']
 const UNTRANSLATED_DIRS = ['cam-nang', 'le-hoi', 'thang', 'tour', 'trekking', 'chinh-sach-bao-mat', 've-chung-toi', 'cam-ket', 'tieu-chi-badge', 'cach-tinh-chi-phi', 'ben-vung', 'minh-bach']
+const CONTENT_DIR = 'data/i18n'
+/* Bản dịch nội dung của một ngôn ngữ: gộp mọi file data/i18n/<lang>/*.json thành { 'chuỗi tiếng Việt': 'bản dịch' } */
+function loadContentTranslations(lang) {
+    const dir = path.join(ROOT, CONTENT_DIR, lang)
+    if (!fs.existsSync(dir)) return {}
+    return Object.assign({}, ...fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()
+        .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))))
+}
+/* null = chưa dựng thử (coi mọi trang của các mục trên là chưa dịch); sau probeTranslations: tập trang còn thiếu bản dịch */
+let untranslatedPages = null
 const isUntranslated = rel => {
     const [lang, dir] = rel.split('/')
-    return PARTIAL_LANGS.includes(lang) && UNTRANSLATED_DIRS.includes(dir)
+    if (!PARTIAL_LANGS.includes(lang) || !UNTRANSLATED_DIRS.includes(dir)) return false
+    return untranslatedPages ? untranslatedPages.has(rel) : true
 }
 const robotsMeta = rel => (isUntranslated(rel) ? `
         <meta name="robots" content="noindex, follow">` : '')
@@ -264,11 +278,17 @@ function truncate(text, max = 160) {
 /* Nạp dữ liệu + hàm render cho một ngôn ngữ, với đường dẫn gốc tương ứng độ sâu của trang */
 const siteCache = new Map()
 const siteLangs = new WeakMap()
+const contentCache = new Map()
+const contentFor = lang => {
+    if (!contentCache.has(lang)) contentCache.set(lang, loadContentTranslations(lang))
+    return contentCache.get(lang)
+}
 function loadSite(lang, siteRoot) {
     const key = `${lang}:${siteRoot}`
     if (!siteCache.has(key)) {
         const scripts = [...translationScripts(lang), ...SCRIPTS]
-        siteCache.set(key, loadBrowserScripts(scripts, EXPORTS, { SITE_ROOT: siteRoot, SITE_LANG: lang }))
+        const content = PARTIAL_LANGS.includes(lang) ? { CONTENT_LOCAL: contentFor(lang), CONTENT_MISSING: new Map() } : {}
+        siteCache.set(key, loadBrowserScripts(scripts, EXPORTS, { SITE_ROOT: siteRoot, SITE_LANG: lang, ...content }))
         siteLangs.set(siteCache.get(key), lang)
     }
     return siteCache.get(key)
@@ -1256,6 +1276,51 @@ function buildSearchIndex(lang) {
     return items
 }
 
+/*
+ * Dựng thử (không ghi file) mọi trang ko / zh / ja thuộc UNTRANSLATED_DIRS, ghi lại chuỗi pickLang phải dùng tiếng Anh.
+ * Trả về { <lang>: { pages: { <rel>: [chuỗi tiếng Việt…] }, strings: { <chuỗi tiếng Việt>: <bản tiếng Anh> } } }
+ * và đặt untranslatedPages cho isUntranslated().
+ */
+function probeTranslations(guideTemplate) {
+    const result = {}
+    const pages = new Set()
+    /* Tên, mô tả điểm tham quan / quán / chỗ ở (sights.json, places.json) dùng chung với trang điểm đến và giá vé – các trang
+       đó vẫn index khi phần này hiện tiếng Anh, nên không tính là thiếu (vẫn dịch được qua CONTENT_LOCAL) */
+    const shared = new Set(['sights', 'places'].flatMap(f => [...pairsOf(JSON.parse(read(`data/${f}.json`))).keys()]))
+    for (const lang of PARTIAL_LANGS) {
+        const out = result[lang] = { pages: {}, strings: {} }
+        const guideSite = loadSite(lang, '')
+        const builders = [
+            [guidePath(lang), () => buildGuidePage(guideTemplate, lang, '', loadSite(lang, rootFor(guidePath(lang)))), loadSite(lang, rootFor(guidePath(lang)))],
+            ...guideSite.GUIDES.map(g => {
+                const site = loadSite(lang, rootFor(guidePath(lang, g.slug)))
+                return [guidePath(lang, g.slug), () => buildGuidePage(guideTemplate, lang, g.slug, site), site]
+            }),
+            ...explorePages(guideTemplate, lang),
+        ].filter(([rel]) => UNTRANSLATED_DIRS.includes(rel.split('/')[1]))
+        for (const [rel, build, site] of builders) {
+            site.CONTENT_MISSING.clear()
+            build()
+            const miss = [...site.CONTENT_MISSING].filter(([vi]) => !shared.has(vi))
+            if (!miss.length) continue
+            pages.add(rel)
+            out.pages[rel] = miss.map(([vi]) => vi)
+            miss.forEach(([vi, en]) => { out.strings[vi] = en })
+        }
+    }
+    untranslatedPages = pages
+    return result
+}
+
+/* Mọi cặp [vi, en] trong một giá trị → Map vi → en */
+function pairsOf(value, pairs = new Map()) {
+    if (Array.isArray(value)) {
+        if (value.length === 2 && value.every(x => typeof x === 'string')) pairs.set(value[0], value[1])
+        else value.forEach(v => pairsOf(v, pairs))
+    } else if (value && typeof value === 'object') Object.values(value).forEach(v => pairsOf(v, pairs))
+    return pairs
+}
+
 function main() {
     const destTemplate = read('destination.html')
     const homeTemplate = read('home.html')
@@ -1264,6 +1329,16 @@ function main() {
     for (const marker of ['<!-- build:grid -->', '<!-- build:alternate -->', '<details class="nav__lang"']) {
         if (!homeTemplate.includes(marker)) throw new Error(`home.html thiếu ${marker}`)
     }
+
+    const missing = probeTranslations(guideTemplate)
+    if (process.argv.includes('--missing')) {
+        console.log(JSON.stringify(missing, null, 2))
+        return
+    }
+    PARTIAL_LANGS.forEach(lang => {
+        const pages = Object.keys(missing[lang].pages).length
+        if (pages) console.log(`ℹ️  ${lang}: ${pages} trang còn chuỗi chưa dịch (noindex) – xem: node tools/build.js --missing`)
+    })
 
     // Xóa trang cũ (điểm đến đã bị đổi tên/xóa)
     fs.rmSync(path.join(ROOT, PAGE_DIR), { recursive: true, force: true })
