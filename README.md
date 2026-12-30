@@ -134,7 +134,7 @@ Tạo form miễn phí tại [Formspree](https://formspree.io), rồi dán URL v
 newsletterEndpoint: 'https://formspree.io/f/xxxxxxx',
 ```
 
-Khi để trống, form hiển thị thông báo "sắp ra mắt" thay vì gửi đi.
+Khi để trống, mục "Đăng ký nhận tin" ở trang chủ được ẩn; điền URL thì mục tự hiện lại.
 
 ## Bình luận (Giscus)
 Mỗi trang điểm đến có thể có mục bình luận lưu trong GitHub Discussions (trang tiếng Việt và tiếng Anh

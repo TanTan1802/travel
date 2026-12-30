@@ -2128,47 +2128,19 @@ body.dark-theme .month-filter--eco.month-filter--active select {
     display: none;
   }
 
-  /* Con số: dải gọn 2×2 */
+  /* Con số: chỉ để xem, không dẫn đi đâu */
   .numbers {
-    padding: 2.5rem 0;
-    margin-block: 1rem;
-  }
-
-  .numbers__container {
-    gap: 1.25rem;
-  }
-
-  .numbers__title {
-    font-size: var(--h2-font-size);
-  }
-
-  .numbers__title br {
     display: none;
   }
 
-  .numbers__list {
-    gap: .6rem;
+  /* Đi xanh: bỏ ô "đi tàu được" (mục Khám phá đã có link lọc này), giữ tiêu đề và các link */
+  .eco-home__tile {
+    display: none;
   }
 
-  .numbers__item {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: .6rem;
-    row-gap: .1rem;
-    padding: .75rem;
-  }
-
-  .numbers__icon {
-    grid-row: span 2;
-    font-size: 1.3rem;
-  }
-
-  .numbers__value {
-    font-size: 1.6rem;
-  }
-
-  .numbers__label {
-    font-size: var(--smaller-font-size);
+  /* Lễ hội tháng này: 3 mục đầu (con thứ nhất là tiêu đề) + link lịch cả năm */
+  .season__events .event-tag:nth-child(n+5) {
+    display: none;
   }
 
   /* Cẩm nang: thẻ một dòng, bỏ đoạn tóm tắt */
@@ -2184,7 +2156,12 @@ body.dark-theme .month-filter--eco.month-filter--active select {
     display: none;
   }
 
-  /* Đi đâu tháng này: nút phụ thành hàng chip */
+  /* Đi đâu tháng này: bỏ 2 nút trùng với 3 lối vào đầu trang, nút còn lại thành chip */
+  .season__actions [data-quiz-open],
+  .season__actions [href*="ke-hoach/"] {
+    display: none;
+  }
+
   .season__actions {
     gap: var(--sp-2);
   }

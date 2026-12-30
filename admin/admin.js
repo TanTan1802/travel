@@ -2413,7 +2413,7 @@ function trustTabs() {
 const CFG_KEYS = [
     { id: 'newsletterEndpoint', re: /(\bnewsletterEndpoint:\s*)'((?:[^'\\]|\\.)*)'/, group: 'forms', kind: 'url',
         label: 'Đăng ký nhận tin – URL form', placeholder: 'https://formspree.io/f/xxxxxxx',
-        help: 'Tạo form miễn phí ở formspree.io rồi dán URL form. Để trống: ô đăng ký hiện "sắp ra mắt".' },
+        help: 'Tạo form miễn phí ở formspree.io rồi dán URL form. Để trống: mục đăng ký ở trang chủ được ẩn.' },
     { id: 'reportEndpoint', re: /(\breportEndpoint:\s*)'((?:[^'\\]|\\.)*)'/, group: 'forms', kind: 'url',
         label: 'Báo sai thông tin – URL form', placeholder: 'https://formspree.io/f/yyyyyyy',
         help: 'Có thể là một form Formspree khác. Để trống: nút mở GitHub Issue điền sẵn (người báo cần tài khoản GitHub).' },
@@ -2460,7 +2460,7 @@ function configFeatures(v) {
     const on = id => Boolean(String(v[id] || '').trim())
     const aff = CFG_KEYS.filter(k => k.group === 'aff' && on(k.id)).map(k => k.id.split(':')[1])
     return [
-        { name: 'Đăng ký nhận tin', on: on('newsletterEndpoint'), off: 'ô đăng ký hiện "sắp ra mắt"', tab: 'forms' },
+        { name: 'Đăng ký nhận tin', on: on('newsletterEndpoint'), off: 'mục đăng ký ở trang chủ được ẩn', tab: 'forms' },
         { name: 'Báo sai thông tin qua form', on: on('reportEndpoint'), off: 'mở GitHub Issue điền sẵn', tab: 'forms' },
         { name: 'Trợ lý hỏi đáp', on: on('assistantEndpoint'), off: 'không hiện nút hỏi đáp', tab: 'worker' },
         { name: 'Đếm tính năng xanh', on: on('metricsEndpoint'), off: 'không gửi gì', tab: 'worker' },
