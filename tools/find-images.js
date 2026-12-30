@@ -5,6 +5,7 @@
  *
  *   node tools/find-images.js "Mai Chau" "Ban Lac Mai Chau" "Com lam"
  *   QUERIES="Mai Chau|Com lam" node tools/find-images.js
+ *   node tools/find-images.js "Category:Mai Châu"        – ảnh trong một thể loại Commons (khi tìm kiếm bị quá tải)
  *   PREVIEW_DIR=preview node tools/find-images.js "Com lam"   – thêm ảnh xem trước: mỗi từ khóa một tấm ghép
  *                                                               các ảnh ứng viên có đánh số (khớp cột # trong bảng)
  */
@@ -16,9 +17,13 @@ const FREE = /^(CC BY(-SA)?( \d\.\d)?|CC0|Public domain|PD.*)$/i
 const strip = html => String(html || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
 async function search(query, limit = 20) {
+    // "Category:Tên thể loại" → liệt kê ảnh trong thể loại Commons (không qua máy tìm kiếm, dùng được khi search quá tải)
+    const category = /^Category:/i.test(query)
+    const source = category
+        ? { generator: 'categorymembers', gcmtitle: query, gcmtype: 'file', gcmlimit: String(Math.max(limit, 50)) }
+        : { generator: 'search', gsrsearch: `${query} filetype:bitmap`, gsrnamespace: '6', gsrlimit: String(limit) }
     const params = new URLSearchParams({
-        action: 'query', format: 'json', generator: 'search', gsrsearch: `${query} filetype:bitmap`,
-        gsrnamespace: '6', gsrlimit: String(limit), prop: 'imageinfo',
+        action: 'query', format: 'json', ...source, prop: 'imageinfo',
         iiprop: 'size|url|extmetadata', iiurlwidth: '400', iiextmetadatafilter: 'LicenseShortName|ImageDescription|Artist',
     })
     // Commons giới hạn lượt gọi: lỗi (HTTP 429, trang "too many requests" hoặc JSON error) → chờ rồi thử lại
@@ -34,7 +39,7 @@ async function search(query, limit = 20) {
         await new Promise(resolve => setTimeout(resolve, attempt * 10000))
     }
     return Object.values(data.query?.pages || {})
-        .sort((a, b) => a.index - b.index)
+        .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
         .map(p => {
             const info = p.imageinfo?.[0] || {}
             const meta = info.extmetadata || {}
@@ -80,7 +85,7 @@ async function main() {
     const out = ['## Ảnh Wikimedia Commons (≥ 1200px, giấy phép tự do)', '']
     for (const q of queries) {
         const results = await search(q)
-        const top = results.slice(0, 12)
+        const top = results.slice(0, /^Category:/i.test(q) ? 24 : 12)
         out.push(`### ${q} (${results.length})`, '', '| # | Tên file | Kích thước | Giấy phép | Mô tả |', '|---|---|---|---|---|')
         top.forEach((r, i) => out.push(`| ${i + 1} | \`${r.file}\` | ${r.width}×${r.height} | ${r.license} | ${r.description.replace(/\|/g, '/')} |`))
         out.push('')
