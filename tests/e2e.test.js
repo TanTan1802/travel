@@ -7,6 +7,13 @@ const assert = require('node:assert/strict')
 const { chromium } = require('playwright')
 const { startServer, setupRoutes, builtPages } = require('./helpers')
 
+/* SITE_CONFIG trong assets/js/config.js – test theo tính năng đang bật thật */
+function siteConfig() {
+    const vm = require('vm')
+    const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'assets/js/config.js'), 'utf8')
+    return vm.runInNewContext(`${src};SITE_CONFIG`)
+}
+
 let server, browser
 
 test.before(async () => {
@@ -691,11 +698,27 @@ test('dữ liệu luôn mới: tháng cập nhật và form báo sai ngay trên 
     assert.match(await page.textContent('#report-dialog .report-form__status'), /thông tin đúng/)
     await page.fill('#report-correction', 'Giá vé mới 220.000đ')
     await page.fill('#report-source', 'https://hueworldheritage.org.vn')
+    /* Có reportEndpoint (Formspree) → gửi thẳng nội dung vừa nhập, ở lại trang; chưa có → mở GitHub Issue điền sẵn */
+    const endpoint = await page.evaluate(() => SITE_CONFIG.reportEndpoint)
+    let posted
+    if (endpoint) {
+        await page.route(endpoint, route => {
+            posted = route.request().postDataJSON()
+            route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' })
+        })
+    }
     await page.click('#report-dialog button[type="submit"]')
-    /* Chưa cấu hình reportEndpoint → mở GitHub Issue chứa nội dung vừa nhập */
-    const opened = new URL(await page.evaluate(() => window.__opened))
-    assert.equal(opened.hostname, 'github.com')
-    assert.match(opened.searchParams.get('body'), /Giá vé mới 220\.000đ[\s\S]*hueworldheritage/)
+    if (endpoint) {
+        await page.waitForSelector('#report-dialog', { state: 'hidden' })
+        assert.match(posted._subject, /Sửa thông tin/)
+        assert.equal(posted.correction, 'Giá vé mới 220.000đ')
+        assert.equal(posted.source, 'https://hueworldheritage.org.vn')
+        assert.equal(await page.evaluate(() => window.__opened), undefined, 'đã có Formspree thì không mở GitHub')
+    } else {
+        const opened = new URL(await page.evaluate(() => window.__opened))
+        assert.equal(opened.hostname, 'github.com')
+        assert.match(opened.searchParams.get('body'), /Giá vé mới 220\.000đ[\s\S]*hueworldheritage/)
+    }
     assert.ok(await page.isHidden('#report-dialog'))
 
     assert.deepEqual(errors, [])
@@ -1357,7 +1380,12 @@ test('trang quản trị – dấu rà soát tour, lễ hội chưa có ngày, C
     await page.fill('#login-form input', 'github_pat_test')
     await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
     await page.waitForSelector('.stats')
-    assert.match(await page.textContent('[data-config-card]'), /0 \/ 6 tính năng/)
+    /* Số tính năng đang bật đếm theo assets/js/config.js thật (khóa nào có giá trị) */
+    const siteCfg = siteConfig()
+    const enabled = [siteCfg.newsletterEndpoint, siteCfg.reportEndpoint, siteCfg.assistantEndpoint, siteCfg.metricsEndpoint,
+        [...Object.values(siteCfg.affiliate.params), ...Object.values(siteCfg.affiliate.wrap)].some(Boolean),
+        siteCfg.giscus.repoId && siteCfg.giscus.category && siteCfg.giscus.categoryId].filter(Boolean).length
+    assert.match(await page.textContent('[data-config-card]'), new RegExp(`${enabled} \\/ 6 tính năng`))
 
     /* Mục 5: tab tour mang dấu ✓ / ⚠ / ? theo animalFree; lễ hội chưa có ngày được đánh dấu */
     const { tours } = JSON.parse(fs.readFileSync(path.join(root, 'data/tours.json'), 'utf8'))
@@ -1892,7 +1920,9 @@ test('trang chủ: 3 lối vào, trang điện thoại gọn, bộ lọc đang b
     const height = await page.evaluate(() => document.documentElement.scrollHeight)
     assert.ok(height < 6300, `trang chủ trên điện thoại dài ${height}px`)
     const shown = sel => page.$$eval(sel, a => a.filter(e => e.getClientRects().length).length)
-    for (const sel of ['.numbers', '.eco-home__tile', '.subscribe', '.season__actions [data-quiz-open]']) assert.equal(await shown(sel), 0, `${sel} phải ẩn trên điện thoại`)
+    for (const sel of ['.numbers', '.eco-home__tile', '.season__actions [data-quiz-open]']) assert.equal(await shown(sel), 0, `${sel} phải ẩn trên điện thoại`)
+    /* Mục đăng ký nhận tin: ẩn tới khi có newsletterEndpoint, có thì hiện cả trên điện thoại */
+    assert.equal(await shown('.subscribe'), siteConfig().newsletterEndpoint ? 1 : 0, '.subscribe hiện đúng theo newsletterEndpoint')
     assert.equal(await shown('.eco-home__more a'), 3)
     /* Ảnh dọc không kéo cao thẻ điểm đến: ảnh phủ đúng khung, không quyết định chiều cao */
     assert.ok(await page.$$eval('#dest-grid .dest-card', a => a.every(c => c.offsetHeight < 180)), 'thẻ điểm đến cao bất thường')
