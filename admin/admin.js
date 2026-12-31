@@ -2919,6 +2919,7 @@ function verifyAllHtml(kind) {
 const NAV = [
     ['/', 'Tổng quan', 'ri-dashboard-line'],
     ['/dest', 'Điểm đến', 'ri-map-pin-line'],
+    ['/prices', 'Giá & ngày kiểm tra', 'ri-price-tag-3-line'],
     ['/site', 'Giao diện & mùa', 'ri-palette-line'],
     ['/events', 'Lễ hội & sự kiện', 'ri-calendar-event-line'],
     ['/tours', 'Tour & combo', 'ri-route-line'],
@@ -3724,7 +3725,7 @@ function renderEditor() {
             <button type="button" class="btn btn--sm" data-draft="restore">Khôi phục nháp</button>
             <button type="button" class="btn btn--ghost btn--sm" data-draft="discard">Bỏ nháp</button></div>` : ''
     const view = mode ? mode.view : `${state.isNew ? '' : `<a class="btn btn--ghost btn--sm" href="../diem-den/${esc(b.dest.id)}/index.html" target="_blank" rel="noopener">Trang hiện tại ↗</a>`}<button type="button" class="btn btn--sm" data-preview>👁 Xem trước</button>`
-    const history = HISTORY[state.mode] && !state.isNew ? '<button type="button" class="btn btn--ghost btn--sm" data-history title="Các lần sửa trước & khôi phục"><i class="ri-history-line" aria-hidden="true"></i> Lịch sử</button>' : ''
+    const history = HISTORY[state.mode] && !state.isNew ? '<button type="button" class="btn btn--ghost btn--sm" data-history title="Các lần sửa trước & khôi phục"><i class="ri-history-line" aria-hidden="true"></i><span class="btn__label"> Lịch sử</span></button>' : ''
     renderShell(mode ? [['Tổng quan', '#/'], [mode.label]] : [['Tổng quan', '#/'], ['Điểm đến', '#/dest'], [state.isNew ? 'Thêm mới' : b.dest.name]], history + view)
     $('#app').innerHTML = `
         <div class="page-head page-head--editor">
@@ -3899,6 +3900,133 @@ const KEY_LABELS = {
     food: 'Ẩm thực', foods: 'Món ăn', stays: 'Lưu trú', restaurants: 'Quán ăn', address: 'Địa chỉ', area: 'Khu vực', note: 'Ghi chú', link: 'Liên kết', url: 'Liên kết',
     hours: 'Giờ mở cửa', ticket: 'Vé', partners: 'Đối tác', certifications: 'Chứng nhận', body: 'Nội dung', sections: 'Các mục', ui: 'Chữ giao diện',
 }
+/*==================== GIÁ & NGÀY KIỂM TRA (data/sights.json, data/places.json) ====================*/
+/*
+ * Bảng sửa nhanh cho đợt rà giá định kỳ: mọi điểm tham quan / quán ăn / quán nước của mọi điểm đến trên một trang –
+ * giá, giờ mở cửa, tháng kiểm tra; lọc theo điểm đến, tên, độ cũ; đánh dấu "đã kiểm tra tháng này" từng dòng hoặc
+ * cả loạt đang hiện. Nội dung khác (giới thiệu, hướng dẫn, ảnh…) vẫn sửa trong trang điểm đến.
+ */
+const PRICE_LIMIT = 150
+const PRICE_KINDS = {
+    sights: { label: 'Điểm tham quan & vé', what: 'Điểm tham quan' },
+    eats: { label: 'Quán ăn', what: 'Quán ăn' },
+    cafes: { label: 'Quán nước', what: 'Quán nước' },
+}
+const destNames = () => Object.fromEntries(state.data.destinations.destinations.map(d => [d.id, d.name]))
+
+/* Mọi dòng của một loại: { path, dest, name, day, x } – path trỏ vào state.bundle */
+function priceRows(b, kind) {
+    const order = state.data.destinations.destinations.map(d => d.id)
+    if (kind === 'sights') {
+        return order.flatMap(dest => (b.sights[dest] || []).flatMap((day, i) => day.map((x, j) => ({ path: ['sights', dest, i, j], dest, day: i + 1, name: x.name[0], x }))))
+    }
+    return order.flatMap(dest => ((b.places[dest] || {})[kind] || []).map((x, j) => ({ path: ['places', dest, kind, j], dest, name: x.name, x })))
+}
+
+function priceFilter() {
+    return state.priceF ||= { dest: '', q: '', age: '' }
+}
+
+function priceShown(kind) {
+    const f = priceFilter()
+    const q = f.q.trim().toLowerCase()
+    return priceRows(state.bundle, kind).filter(r => (!f.dest || r.dest === f.dest)
+        && (!q || r.name.toLowerCase().includes(q))
+        && (!f.age || monthsAgo(r.x.updated) >= Number(f.age) || !YM_RE.test(r.x.updated || '')))
+}
+
+function priceFields(kind) {
+    const f = priceFilter()
+    const names = destNames()
+    const all = priceRows(state.bundle, kind)
+    const shown = priceShown(kind)
+    const ages = all.map(r => monthsAgo(r.x.updated))
+    const month = MONTH()
+    const fmtAge = r => {
+        const n = monthsAgo(r.x.updated)
+        return n >= 12 ? `<span class="chip chip--warn">${n} tháng</span>` : n >= 6 ? `<span class="chip chip--muted">${n} tháng</span>` : ''
+    }
+    const bar = `<div class="toolbar price-bar">
+            <select data-price-f="dest" aria-label="Điểm đến"><option value="">Mọi điểm đến (${all.length} dòng)</option>${state.data.destinations.destinations.map(d => `<option value="${esc(d.id)}"${f.dest === d.id ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}</select>
+            <input type="search" data-price-f="q" value="${esc(f.q)}" placeholder="Tìm theo tên… (Enter)" aria-label="Tìm theo tên">
+            <select data-price-f="age" aria-label="Độ cũ"><option value="">Mọi tháng kiểm tra</option>${[3, 6, 12].map(n => `<option value="${n}"${f.age === String(n) ? ' selected' : ''}>Từ ${n} tháng chưa kiểm tra (${ages.filter(a => a >= n).length})</option>`).join('')}</select>
+        </div>
+        <div class="price-bulk"><span class="muted small">Đang hiện ${Math.min(shown.length, PRICE_LIMIT)}${shown.length > PRICE_LIMIT ? ` / ${shown.length} dòng – chọn điểm đến hoặc tìm để thu hẹp` : ' dòng'}. Giá tính bằng đồng (0 = miễn phí); giá cao để trống nếu chỉ một giá.</span>
+            ${shown.length && (f.dest || f.q.trim()) ? `<button type="button" class="btn btn--ghost btn--sm" data-price-bulk="${kind}">✓ Đánh dấu ${shown.length} dòng đang lọc là đã kiểm tra ${month.split('-').reverse().join('/')}</button>` : ''}</div>`
+    if (!shown.length) return [{ type: 'html', html: `${bar}<p class="empty">Không có dòng nào khớp bộ lọc.</p>` }]
+    const rows = shown.slice(0, PRICE_LIMIT).map(r => {
+        const [lo, hi] = Array.isArray(r.x.price) ? r.x.price : [r.x.price, '']
+        const p = [...r.path, 'price']
+        return `<tr>
+            <td class="price-t__dest">${esc(names[r.dest] || r.dest)}${r.day ? `<span class="muted small"> · ngày ${r.day}</span>` : ''}</td>
+            <td class="price-t__name"><a href="#/edit/${esc(r.dest)}?tab=${kind === 'sights' ? 'sights' : 'places'}" title="Mở trang sửa điểm đến">${esc(r.name)}</a></td>
+            <td><input type="number" ${attrs(p, 'price-lo')} value="${esc(lo)}" step="1000" min="0" aria-label="Giá ${esc(r.name)}"></td>
+            <td><input type="number" ${attrs(p, 'price-hi')} value="${esc(hi)}" step="1000" min="0" aria-label="Giá cao ${esc(r.name)}"></td>
+            ${kind === 'sights' ? `<td class="price-t__hours">${Array.isArray(r.x.hours)
+                ? `<input type="text" ${attrs([...r.path, 'hours', 0], 'text')} value="${esc(r.x.hours[0])}" aria-label="Giờ mở cửa ${esc(r.name)}"><input type="text" ${attrs([...r.path, 'hours', 1], 'text')} value="${esc(r.x.hours[1])}" aria-label="Giờ mở cửa (tiếng Anh) ${esc(r.name)}" lang="en">`
+                : `<input type="text" ${attrs([...r.path, 'hours'], 'text')} value="${esc(r.x.hours)}" aria-label="Giờ mở cửa ${esc(r.name)}">`}</td>` : ''}
+            <td class="price-t__month"><input type="text" ${attrs([...r.path, 'updated'], 'text')} value="${esc(r.x.updated)}" placeholder="YYYY-MM" inputmode="numeric" aria-label="Tháng kiểm tra ${esc(r.name)}">${fmtAge(r)}</td>
+            <td>${r.x.updated === month ? '<span class="chip chip--ok" title="Đã kiểm tra tháng này">✓</span>' : `<button type="button" class="btn btn--ghost btn--sm" data-price-check="${esc(JSON.stringify(r.path))}" title="Đặt tháng kiểm tra = tháng này">✓ Tháng này</button>`}</td>
+        </tr>`
+    }).join('')
+    return [{ type: 'html', html: `${bar}<div class="table-wrap"><table class="price-t">
+        <thead><tr><th>Điểm đến</th><th>Tên</th><th>Giá (thấp)</th><th>Giá cao</th>${kind === 'sights' ? '<th>Giờ mở cửa</th>' : ''}<th>Tháng kiểm tra</th><th></th></tr></thead>
+        <tbody>${rows}</tbody></table></div>` }]
+}
+
+function validatePrices(w) {
+    const e = []
+    const names = destNames()
+    Object.keys(PRICE_KINDS).forEach(kind => priceRows(w, kind).forEach(r => {
+        const where = `${PRICE_KINDS[kind].what} – ${names[r.dest] || r.dest}: "${r.name}"`
+        const pr = r.x.price
+        if (kind === 'sights') {
+            if (Array.isArray(pr) ? !(pr.every(n => Number.isInteger(n) && n >= 0) && pr[0] < pr[1]) : !(Number.isInteger(pr) && pr >= 0)) e.push(`${where}: giá là số đồng ≥ 0, hoặc giá thấp < giá cao`)
+            const h = r.x.hours
+            if (Array.isArray(h) ? !h.every(x => String(x || '').trim()) : !String(h || '').trim()) e.push(`${where}: thiếu giờ mở cửa${Array.isArray(h) ? ' (2 thứ tiếng)' : ''}`)
+        } else if (!(Array.isArray(pr) && pr[0] > 0 && pr[0] < pr[1])) e.push(`${where}: cần giá thấp > 0 và giá cao lớn hơn`)
+        if (!YM_RE.test(r.x.updated || '')) e.push(`${where}: tháng kiểm tra dạng YYYY-MM`)
+    }))
+    return e
+}
+
+function buildPricesFiles(w) {
+    const out = {}
+    const sights = `${JSON.stringify({ ...state.data.sights, sights: w.sights }, null, 2)}\n`
+    const places = `${JSON.stringify({ ...state.data.places, places: w.places }, null, 2)}\n`
+    if (sights !== state.texts.sights) out[FILES.sights] = sights
+    if (places !== state.texts.places) out[FILES.places] = places
+    return out
+}
+
+MODES.prices = {
+    route: '/prices', label: 'Giá & ngày kiểm tra', firstTab: 'sights',
+    desc: 'Rà giá vé, giá quán và giờ mở cửa của mọi điểm đến trên một bảng; đánh dấu tháng đã kiểm tra. Giới thiệu, hướng dẫn, ảnh… sửa trong trang điểm đến.',
+    open: () => ({ sights: clone(state.data.sights.sights), places: clone(state.data.places.places) }),
+    working: b => ({ sights: b.sights, places: b.places }),
+    validate: validatePrices, files: buildPricesFiles,
+    tabs: () => Object.fromEntries(Object.entries(PRICE_KINDS).map(([k, v]) => [k, { label: v.label, fields: () => priceFields(k) }])),
+    errorTab: msg => (Object.entries(PRICE_KINDS).find(([, v]) => msg.startsWith(`${v.what} –`)) || ['sights'])[0],
+    extraTab: '', datalist: () => '', view: '',
+    pr: w => {
+        const changes = Object.keys(PRICE_KINDS).map(kind => {
+            const before = priceRows({ sights: state.data.sights.sights, places: state.data.places.places }, kind)
+            const now = priceRows(w, kind)
+            let price = 0
+            let checked = 0
+            now.forEach((r, i) => {
+                const o = before[i] && before[i].x
+                if (!o) return
+                if (JSON.stringify(o.price) !== JSON.stringify(r.x.price) || JSON.stringify(o.hours) !== JSON.stringify(r.x.hours)) price++
+                if (o.updated !== r.x.updated) checked++
+            })
+            return price || checked ? `${PRICE_KINDS[kind].what.toLowerCase()}: ${[price && `${price} đổi giá / giờ`, checked && `${checked} cập nhật tháng kiểm tra`].filter(Boolean).join(', ')}` : ''
+        }).filter(Boolean)
+        const what = changes.join('; ') || 'không đổi'
+        return { title: `Giá & ngày kiểm tra: ${what}`.slice(0, 120), slug: 'gia-kiem-tra', summary: `Rà giá từ trang quản trị (\`data/sights.json\`, \`data/places.json\`): ${what}.` }
+    },
+}
+
 /*==================== LỊCH SỬ THAY ĐỔI & KHÔI PHỤC ====================*/
 /*
  * Nút "Lịch sử" trong trình sửa: các commit gần nhất trên main đã đổi file dữ liệu của mục đang sửa (GitHub API
@@ -3916,6 +4044,7 @@ const HISTORY = {
     trust: { key: 'trust', restore: 'whole' },
     site: { key: 'site', restore: 'whole' },
     dest: { key: 'destinations' },
+    prices: { key: 'sights' },
 }
 const historyCache = new Map() // `${path}@${sha}` → JSON đã parse
 
@@ -4784,6 +4913,7 @@ document.addEventListener('input', e => {
 })
 document.addEventListener('change', async e => {
     if (e.target.matches('input[type="checkbox"][data-path]')) e.target.dispatchEvent(new Event('input', { bubbles: true }))
+    if (e.target.matches('[data-price-f]') && state.mode === 'prices') { priceFilter()[e.target.dataset.priceF] = e.target.value; rerenderTab(); return }
     if (e.target.matches('[data-ctr-group]')) { state.ctrGroup = e.target.value; rerenderTab(); return }
     if (e.target.matches('[data-ctr-todo]')) { state.ctrTodo = e.target.checked; rerenderTab(); return }
     if (e.target.id === 'partner-csv-file' && state.bundle && state.bundle.partners) {
@@ -4818,6 +4948,22 @@ document.addEventListener('click', async e => {
     const t = e.target
     if (t.closest('[data-modal-close]') || t.id === 'modal') { closeModal(); return }
     if (t.closest('#confirm-save')) { confirmSave(t.closest('#confirm-save')); return }
+    const priceCheck = t.closest('[data-price-check]')
+    if (priceCheck && state.mode === 'prices') {
+        set(state.bundle, [...JSON.parse(priceCheck.dataset.priceCheck), 'updated'], MONTH())
+        markDirty()
+        rerenderTab()
+        return
+    }
+    const priceBulk = t.closest('[data-price-bulk]')
+    if (priceBulk && state.mode === 'prices') {
+        const rows = priceShown(priceBulk.dataset.priceBulk)
+        if (!confirm(`Đặt tháng kiểm tra = ${MONTH()} cho ${rows.length} dòng đang lọc? Chỉ làm khi bạn đã kiểm tra giá, giờ của tất cả các dòng này.`)) return
+        rows.forEach(r => { r.x.updated = MONTH() })
+        markDirty()
+        rerenderTab()
+        return
+    }
     if (t.closest('[data-history]')) { openHistory(); return }
     const histView = t.closest('[data-history-view]')
     if (histView) { viewHistory(histView); return }
