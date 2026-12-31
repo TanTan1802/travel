@@ -2917,19 +2917,19 @@ function verifyAllHtml(kind) {
 
 /*==================== KHUNG TRANG ====================*/
 const NAV = [
-    ['/', 'Tổng quan', '▦'],
-    ['/dest', 'Điểm đến', '◉'],
-    ['/site', 'Giao diện & mùa', '◐'],
-    ['/events', 'Lễ hội & sự kiện', '✦'],
-    ['/tours', 'Tour & combo', '✈'],
-    ['/treks', 'Trekking', '▲'],
-    ['/guides', 'Cẩm nang', '❖'],
-    ['/partners', 'Đối tác xanh', '❀'],
-    ['/trust', 'Trang tin cậy', '❦'],
-    ['/config', 'Cấu hình tính năng', '⚙'],
-    ['/transport', 'Cảng tàu & đường sắt', '⚓'],
-    ['/photos', 'Ảnh người đọc', '▣'],
-    ['/prs', 'Pull Request', '⇄'],
+    ['/', 'Tổng quan', 'ri-dashboard-line'],
+    ['/dest', 'Điểm đến', 'ri-map-pin-line'],
+    ['/site', 'Giao diện & mùa', 'ri-palette-line'],
+    ['/events', 'Lễ hội & sự kiện', 'ri-calendar-event-line'],
+    ['/tours', 'Tour & combo', 'ri-route-line'],
+    ['/treks', 'Trekking', 'ri-footprint-line'],
+    ['/guides', 'Cẩm nang', 'ri-book-open-line'],
+    ['/partners', 'Đối tác xanh', 'ri-leaf-line'],
+    ['/trust', 'Trang tin cậy', 'ri-shield-check-line'],
+    ['/config', 'Cấu hình tính năng', 'ri-settings-3-line'],
+    ['/transport', 'Cảng tàu & đường sắt', 'ri-ship-line'],
+    ['/photos', 'Ảnh người đọc', 'ri-image-line'],
+    ['/prs', 'Pull Request', 'ri-git-pull-request-line'],
 ]
 const route = () => location.hash.replace(/^#/, '') || '/'
 const navOf = r => (r.startsWith('/edit/') || r === '/new' ? '/dest' : r)
@@ -2938,9 +2938,9 @@ function renderShell(crumbs = [], actions = '') {
     $('#side').hidden = false
     $('#topbar').hidden = false
     const active = navOf(route().split('?')[0])
-    $('#side-nav').innerHTML = (state.baseSha ? '<button type="button" class="side__jump" data-open-jump><span aria-hidden="true">⌕</span> Tìm nhanh<kbd>Ctrl K</kbd></button>' : '') + NAV.map(([href, label, icon]) => `<a href="#${href}" class="side__link${active === href ? ' is-active' : ''}"${active === href ? ' aria-current="page"' : ''}>
-            <span class="side__icon" aria-hidden="true">${icon}</span>${label}${navCount(href)}</a>`).join('') +
-        '<a href="#/new" class="side__link side__link--add"><span class="side__icon" aria-hidden="true">＋</span>Thêm điểm đến</a>'
+    $('#side-nav').innerHTML = (state.baseSha ? '<button type="button" class="side__jump" data-open-jump><i class="ri-search-line" aria-hidden="true"></i> Tìm nhanh<kbd>Ctrl K</kbd></button>' : '') + NAV.map(([href, label, icon]) => `<a href="#${href}" class="side__link${active === href ? ' is-active' : ''}"${active === href ? ' aria-current="page"' : ''}>
+            <i class="side__icon ${icon}" aria-hidden="true"></i>${label}${navCount(href)}</a>`).join('') +
+        '<a href="#/new" class="side__link side__link--add"><i class="side__icon ri-add-line" aria-hidden="true"></i>Thêm điểm đến</a>'
     const left = tokenDaysLeft()
     $('#side-user').innerHTML = (state.user ? `@${esc(state.user)}` : '') +
         (left !== null && left <= 14 ? `<span class="side__token">${left < 0 ? 'Token đã hết hạn' : `Token còn ${left} ngày`}</span>` : '')
@@ -3047,7 +3047,10 @@ function monthsAgo(ym) {
     return (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m)
 }
 
-/* Tình trạng một điểm đến: thiếu bản dịch, món dùng ảnh minh họa, mục quá 12 tháng chưa kiểm tra */
+/* Trang điểm đến mời bạn đọc gửi ảnh khi ảnh bìa + bộ sưu tập dưới 6 ảnh (gallerySection trong assets/js/destination-render.js) */
+const GALLERY_MIN = 6
+
+/* Tình trạng một điểm đến: thiếu bản dịch, món dùng ảnh minh họa, mục quá 12 tháng chưa kiểm tra, ít ảnh */
 function destHealth(x) {
     const d = state.data
     const missing = ['ko', 'zh', 'ja'].filter(l => !(d[l].destinations || {})[x.id])
@@ -3055,7 +3058,9 @@ function destHealth(x) {
     const p = d.places.places[x.id] || {}
     const entries = [...(p.eats || []), ...(p.cafes || []), ...(d.sights.sights[x.id] || []).flat()]
     const stale = entries.filter(e => monthsAgo(e.updated) > 12).length
-    return { missing, illus, stale, eats: (p.eats || []).length, sights: (d.sights.sights[x.id] || []).flat().length, score: missing.length * 2 + illus + stale }
+    const gallery = (x.hero ? 1 : 0) + (x.gallery || []).length
+    const fewPhotos = gallery < GALLERY_MIN
+    return { missing, illus, stale, gallery, fewPhotos, eats: (p.eats || []).length, sights: (d.sights.sights[x.id] || []).flat().length, score: missing.length * 2 + illus + stale + (fewPhotos ? 1 : 0) }
 }
 
 function healthChips(h, { ok = true } = {}) {
@@ -3063,6 +3068,7 @@ function healthChips(h, { ok = true } = {}) {
         h.missing.length ? `<span class="chip chip--warn" title="Chưa có bản dịch">Thiếu ${h.missing.join(', ')}</span>` : ok ? '<span class="chip chip--ok">Đủ 5 thứ tiếng</span>' : '',
         h.illus ? `<span class="chip chip--muted" title="Món đang dùng ảnh minh họa">${h.illus} ảnh minh họa</span>` : '',
         h.stale ? `<span class="chip chip--warn" title="Quán / điểm tham quan quá 12 tháng chưa kiểm tra">${h.stale} mục cũ</span>` : '',
+        h.fewPhotos ? `<span class="chip chip--muted" title="Ảnh bìa + bộ sưu tập dưới ${GALLERY_MIN} ảnh – trang đang mời bạn đọc gửi ảnh">${h.gallery} ảnh</span>` : '',
     ].join('')
 }
 
@@ -3438,7 +3444,7 @@ function renderDashboard() {
     const d = state.data
     const dests = d.destinations.destinations
     const health = dests.map(x => ({ x, h: destHealth(x) }))
-    const sum = key => health.reduce((n, { h }) => n + (Array.isArray(h[key]) ? (h[key].length ? 1 : 0) : h[key]), 0)
+    const sum = key => health.reduce((n, { h }) => n + (Array.isArray(h[key]) ? (h[key].length ? 1 : 0) : Number(h[key]) || 0), 0)
     const season = activeSeason()
     const next = nextSeason()
     const staleTreks = d.treks.treks.filter(t => monthsAgo(t.updated) > 12)
@@ -3480,6 +3486,8 @@ function renderDashboard() {
                 <a href="#/dest?f=illus"><strong>${sum('illus')}</strong> món đang dùng ảnh minh họa</a>
                 <a href="#/dest?f=stale"><strong>${sum('stale')}</strong> quán / điểm quá 12 tháng chưa kiểm tra</a>
                 <a href="#/dest?f=lang"><strong>${sum('missing')}</strong> điểm đến thiếu bản dịch</a>
+                <a href="#/dest?f=photos"><strong>${health.filter(({ h }) => h.fewPhotos).length}</strong> điểm đến dưới ${GALLERY_MIN} ảnh</a>
+                ${ctrDashboardLinks()}
             </div>
             ${attention.length ? `<ul class="attention">${attention.map(({ x, h }) => `<li><a href="#/edit/${x.id}"><img src="${esc(thumbUrl(x.hero))}" alt="" loading="lazy"><span><strong>${esc(x.name)}</strong><span class="chips">${healthChips(h, { ok: false })}</span></span></a></li>`).join('')}</ul>` : '<p class="empty">Mọi điểm đến đều đủ bản dịch và dữ liệu mới.</p>'}
         </section>
@@ -3535,6 +3543,7 @@ const DEST_FILTERS = {
     lang: ['Thiếu bản dịch', h => h.missing.length > 0],
     illus: ['Có ảnh minh họa', h => h.illus > 0],
     stale: ['Dữ liệu cũ', h => h.stale > 0],
+    photos: [`Dưới ${GALLERY_MIN} ảnh`, h => h.fewPhotos],
 }
 const DEST_SORTS = { order: 'Thứ tự trên site', name: 'Tên A → Z', attention: 'Cần chú ý nhất' }
 
@@ -3542,8 +3551,11 @@ function renderList() {
     const d = state.data
     const params = new URLSearchParams(route().split('?')[1] || '')
     const view = (() => { try { return localStorage.getItem('vt-admin-view') || 'grid' } catch { return 'grid' } })()
-    const f = state.listFilter || { q: '', region: '', filter: params.get('f') || 'all', sort: 'order', view }
+    const f = state.listFilter || { q: '', region: '', filter: DEST_FILTERS[params.get('f')] ? params.get('f') : 'all', sort: 'order', view }
     if (params.get('f')) f.filter = params.get('f')
+    /* Liên kết có ?f= (từ Tổng quan) luôn áp bộ lọc đó, kể cả khi đã mở danh sách trước */
+    if (state.listRoute !== route() && DEST_FILTERS[params.get('f')]) f.filter = params.get('f')
+    state.listRoute = route()
     state.listFilter = f
     renderShell([['Tổng quan', '#/'], ['Điểm đến']], '<a class="btn btn--sm" href="#/new">＋ Thêm điểm đến</a>')
     $('#app').innerHTML = `
@@ -4048,6 +4060,20 @@ function ctrPrNote(mode, w) {
     return parts.length ? `**Bản dịch Hàn / Trung / Nhật** – ${parts.join(' · ')}.` : ''
 }
 
+/* Tổng quan: số câu chưa có bản dịch ko / zh / ja (ngôn ngữ thiếu nhiều nhất) ở từng loại dữ liệu */
+function ctrMissingCount(mode) {
+    const file = CTR_MODES[mode]
+    const seen = new Set()
+    const rows = pathPairs(state.data[file]).filter(p => p.vi.trim() && ctrTextPair(p) && !seen.has(p.vi) && seen.add(p.vi))
+    return Math.max(...CTR_LANGS.map(l => rows.filter(r => !String((state.data[ctrKey(l, file)] || {})[r.vi] || '').trim()).length))
+}
+
+function ctrDashboardLinks() {
+    const miss = Object.keys(CTR_MODES).map(m => [m, ctrMissingCount(m)]).filter(([, n]) => n)
+    if (!miss.length) return '<a href="#/guides?tab=ctr" title="Cẩm nang, tour, trekking, lễ hội, trang tin cậy"><strong>✓</strong> Bản dịch Hàn · Trung · Nhật đủ</a>'
+    return miss.map(([m, n]) => `<a href="#${MODES[m].route}?tab=ctr"><strong>${n}</strong> câu ${esc(MODES[m].label.toLowerCase())} chưa dịch Hàn / Trung / Nhật</a>`).join('')
+}
+
 /* Ghi chú trong hộp "Xem lại thay đổi": câu vừa sửa chưa dịch lại */
 function ctrReviewNote() {
     if (!CTR_MODES[state.mode] || !state.bundle) return ''
@@ -4450,11 +4476,14 @@ function render() {
     const path = r.split('?')[0]
     const edit = path.match(/^\/edit\/([a-z0-9-]+)$/)
     const modeKey = Object.keys(MODES).find(k => MODES[k].route === path)
+    /* #/guides?tab=ctr, #/edit/hoi-an?tab=sights: mở thẳng một tab (liên kết từ Tổng quan) */
+    const tabParam = new URLSearchParams(r.split('?')[1] || '').get('tab')
     if (modeKey) {
         if (state.mode !== modeKey || !state.bundle) openEditor(modeKey, null, false)
         const jump = state.jump
         state.jump = null
         if (jump && jump.tab) state.tab = jump.tab
+        else if (tabParam && currentTabs()[tabParam]) state.tab = tabParam
         renderEditor()
         if (jump && jump.q) {
             const tools = document.querySelector('.list-tools')
@@ -4471,6 +4500,7 @@ function render() {
             $('#app').innerHTML = `<div class="errors">Không có điểm đến "${esc(id)}".</div><p><a href="#/dest">← Danh sách</a></p>`
             return
         }
+        if (tabParam && TABS[tabParam]) state.tab = tabParam
         return renderEditor()
     }
     Object.assign(state, { bundle: null, mode: null, id: null })

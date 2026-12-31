@@ -151,7 +151,7 @@ code { font-size: .88em; background: var(--raised); border: 1px solid var(--line
 .side__link:hover { background: hsla(0, 0%, 100%, .06); color: #fff; }
 .side__link.is-active { background: var(--side-active); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
 .side__link--add { margin-top: .5rem; border: 1px dashed hsla(0, 0%, 100%, .25); }
-.side__icon { width: 1.2rem; text-align: center; opacity: .9; }
+.side__icon { width: 1.2rem; text-align: center; opacity: .9; font-size: 1.05rem; line-height: 1; flex: none; }
 .side__count { margin-left: auto; min-width: 1.4rem; padding: 0 .4rem; border-radius: 999px; background: var(--accent); color: hsl(30, 80%, 15%); font-size: .75rem; font-weight: 700; text-align: center; }
 .side__foot { margin-top: auto; display: grid; gap: .6rem; padding: .8rem .5rem 0; border-top: 1px solid hsla(0, 0%, 100%, .1); font-size: .85rem; }
 .side__site { color: var(--side-text); }

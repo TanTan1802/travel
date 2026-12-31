@@ -15,7 +15,7 @@ const REMIX_DIR = path.join(ROOT, 'node_modules/remixicon/fonts')
 const FONT_OUT = 'assets/fonts/remixicon.woff2'
 const CSS_OUT = 'assets/css/icons.css'
 /* Nơi có thể chứa tên icon (không quét trang đã build – chúng sinh ra từ chính các nguồn này) */
-const SOURCES = ['index.html', 'destination.html', 'planner.html', 'guide.html', 'offline.html', 'assets/js', 'data']
+const SOURCES = ['index.html', 'destination.html', 'planner.html', 'guide.html', 'offline.html', 'assets/js', 'data', 'admin']
 /* Class tiện ích của Remix Icon, không phải tên icon */
 const UTILITY = new Set(['ri-lg', 'ri-xl', 'ri-xxs', 'ri-xs', 'ri-sm', 'ri-fw', ...Array.from({ length: 10 }, (_, i) => `ri-${i + 1}x`)])
 
