@@ -863,6 +863,7 @@ function field(spec) {
     switch (spec.type) {
         case 'text':
             input = `<input type="text" ${attrs(spec.path, 'text')} value="${esc(v)}"${spec.placeholder ? ` placeholder="${esc(spec.placeholder)}"` : ''}${spec.list ? ` list="${spec.list}"` : ''}>`
+            if (spec.list === 'icon-list') input = `<div class="icon-field">${iconPreview(v)}${input}</div>`
             break
         case 'textarea':
             input = `<textarea ${attrs(spec.path, 'text')} rows="${spec.rows || 3}">${esc(v)}</textarea>`
@@ -3627,8 +3628,27 @@ function renderPrsPage() {
     refreshPrs('all-prs')
 }
 
+/* Icon có sẵn trong bộ icon rút gọn của site (assets/css/icons.css – admin cũng nạp file này) */
+function siteIcons() {
+    if (siteIcons.cache) return siteIcons.cache
+    const names = new Set()
+    for (const sheet of document.styleSheets) {
+        if (!/icons\.css/.test(sheet.href || '')) continue
+        try { for (const r of sheet.cssRules) { const m = /^\.(ri-[a-z0-9-]+)::?before$/.exec(r.selectorText || ''); if (m) names.add(m[1]) } } catch { /* không đọc được stylesheet */ }
+    }
+    if (names.size) siteIcons.cache = names
+    return names
+}
+
+function iconPreview(name) {
+    const v = String(name || '').trim()
+    const known = siteIcons().has(v)
+    const title = !v ? 'Chưa chọn biểu tượng' : known ? v : /^ri-[a-z0-9]+(-[a-z0-9]+)*$/.test(v) ? 'Chưa có trong bộ icon của site – được thêm khi build nếu đúng tên Remix Icon' : 'Tên không đúng dạng ri-…'
+    return `<span class="icon-field__preview${known ? '' : ' is-unknown'}" data-icon-preview title="${esc(title)}" aria-hidden="true">${known ? `<i class="${esc(v)}"></i>` : '?'}</span>`
+}
+
 function iconDatalist() {
-    const icons = new Set()
+    const icons = new Set(siteIcons())
     state.data.destinations.destinations.forEach(d => d.activities.forEach(a => icons.add(a.icon)))
     return `<datalist id="icon-list">${[...icons].sort().map(i => `<option value="${esc(i)}">`).join('')}</datalist>`
 }
@@ -5027,6 +5047,7 @@ document.addEventListener('input', e => {
     const b = state.bundle
     if (kind === 'text') {
         set(b, path, el.value)
+        if (el.getAttribute('list') === 'icon-list') el.parentElement.querySelector('[data-icon-preview]').outerHTML = iconPreview(el.value)
         /* Ô chọn làm đổi các ô khác (vd. điểm đến của tour → danh sách điểm tham quan): vẽ lại tab */
         if (el.dataset.rerender !== undefined) { markDirty(); rerenderTab(); return }
     }
