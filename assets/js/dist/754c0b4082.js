@@ -83,8 +83,11 @@ const PACKING_GROUPS={docs:{icon:"ri-passport-line",label:["Giấy tờ & tiền
         <a href="${mapsSearchUrl(i)}" target="_blank" rel="noopener" class="day-tl__place">${e.specialty?`${t("Món đặc sản")}: `:""}${e.name}</a>
         <span class="day-tl__what">${n}</span>
         <small class="day-tl__meta"><i class="ri-map-pin-2-line"></i> ${e.address}${a?` · ${a}`:""}</small>
-    `}function activityTextHtml(e){const n=e.kind==="visit"&&!e.sights?.length?e.text.split(/,\s+/).map(i=>i.trim()).filter(Boolean):[];if(n.length<2)return`<p class="day-tl__text">${e.text}</p>`;const a=i=>i.charAt(0).toLocaleUpperCase(LANG)+i.slice(1);return`<ul class="day-tl__list">${n.map(i=>`<li>${a(i.replace(/\.$/,""))}</li>`).join("")}</ul>`}function sightHtml(e,{id:n=""}={}){const a=pickLang(e.name),i=Array.isArray(e.price)?!e.price[1]:e.price===0;return`
-        <li class="sight"${n?` id="${n}"`:""}>
+    `}function activityTextHtml(e){const n=e.kind==="visit"&&!e.sights?.length?e.text.split(/,\s+/).map(i=>i.trim()).filter(Boolean):[];if(n.length<2)return`<p class="day-tl__text">${e.text}</p>`;const a=i=>i.charAt(0).toLocaleUpperCase(LANG)+i.slice(1);return`<ul class="day-tl__list">${n.map(i=>`<li>${a(i.replace(/\.$/,""))}</li>`).join("")}</ul>`}function sightHtml(e,{id:n=""}={}){const a=pickLang(e.name),i=Array.isArray(e.price)?!e.price[1]:e.price===0,s=e.image&&localImage(e.image)?e.image:"";return`
+        <li class="sight${s?" sight--photo":""}"${n?` id="${n}"`:""}>
+            ${s?`<a class="sight__photo" href="${wikiPage(s)}" target="_blank" rel="noopener" title="${t("Ảnh: Wikimedia Commons")}">
+                <img data-wiki="${wikiAttr(s)}" data-width="480" data-sizes="112px" alt="${a.replace(/"/g,"&quot;")}" class="sight__img" loading="lazy" decoding="async" width="112" height="84">
+            </a>`:""}
             <div class="sight__head">
                 <a href="${mapsSearchUrl(`${e.name[0]}, ${e.address}`)}" target="_blank" rel="noopener" class="sight__name">${a}</a>
                 <span class="sight__price${i?" sight__price--free":""}"><i class="ri-ticket-2-line"></i> ${sightPriceText(e.price)}</span>
@@ -303,7 +306,7 @@ ${timelineEntryText(s)}`.trim(),location:timelineEntryLocation(s,a)}})}const ics
                 <div class="overview__data">
                     <span class="section__subtitle">${t("Tổng quan")}</span>
                     <h2 class="section__title overview__title">${t("Vì sao nên đến {name}?",{name:e.name})}</h2>
-                    <p class="overview__description">${e.description}</p>
+                    ${e.description.split(/\n\s*\n/).map(i=>`<p class="overview__description">${i.trim()}</p>`).join("")}
 
                     <h3 class="overview__highlights-title">${t("Điểm nhấn không thể bỏ lỡ")}</h3>
                     <ul class="overview__highlights">

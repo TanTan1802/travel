@@ -1557,3 +1557,19 @@ test('ảnh điểm tham quan: chỉ hiện khi đã có bản tải về, có a
     }
     assert.ok(withImage >= 90, `mới có ${withImage} điểm có ảnh`)
 })
+
+test('mô tả điểm đến nhiều đoạn: mỗi đoạn là một <p>, mô tả chia sẻ (og) chỉ lấy đoạn đầu, không xuống dòng', () => {
+    const dests = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/destinations.json'), 'utf8')).destinations
+    for (const d of dests) {
+        const paras = d.description.split(/\n\s*\n/)
+        assert.ok(d.description.length >= 500, `${d.id}: mô tả mới ${d.description.length} ký tự`)
+        for (const lang of ['', 'en/', 'ja/']) {
+            const page = path.join(ROOT, `${lang}diem-den/${d.id}/index.html`)
+            if (!fs.existsSync(page)) continue
+            const html = fs.readFileSync(page, 'utf8')
+            assert.equal((html.match(/class="overview__description"/g) || []).length, paras.length, `${lang}${d.id}: số đoạn mô tả`)
+            const og = (html.match(/<meta property="og:description" content="([^"]*)">/) || [])[1]
+            assert.ok(og && !/\n/.test(og) && og.length <= 161, `${lang}${d.id}: og:description phải là một dòng ≤ 160 ký tự`)
+        }
+    }
+})
