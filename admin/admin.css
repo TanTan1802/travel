@@ -713,6 +713,8 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
   .crumbs:has(> a) > :last-child { display: none; }
   .topbar { flex-wrap: wrap; }
   .topbar__actions .btn { padding: .3rem .5rem; font-size: .75rem; }
+  .topbar__actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .savebar { flex-wrap: nowrap; gap: .6rem; padding: .55rem 1rem; }
   .savebar__status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
   .savebar .btn { padding: .5rem .8rem; font-size: .85rem; }
@@ -821,3 +823,19 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .history__main strong { font-weight: 600; overflow-wrap: anywhere; }
 .history__diff { flex: 1 1 100%; }
 .history__diff .changes { margin: .3rem 0 .6rem; }
+
+/*---------- Giá & ngày kiểm tra ----------*/
+.price-bar select, .price-bar input[type="search"] { flex: 1 1 200px; min-width: 0; max-width: 100%; }
+.price-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .8rem; }
+.price-bulk .btn { margin-left: auto; }
+.price-t { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.price-t th { text-align: left; font-size: .78rem; color: var(--muted); font-weight: 600; padding: .4rem .4rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.price-t td { padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.price-t input { padding: .35rem .5rem; font-size: .88rem; min-width: 6.5rem; }
+.price-t__dest { white-space: nowrap; }
+.price-t__name { min-width: 12rem; }
+.price-t__name a { color: var(--text); }
+.price-t__month { white-space: nowrap; }
+.price-t__month input { width: 6.5rem; min-width: 6.5rem; margin-right: .3rem; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.price-t__hours input + input { margin-top: .25rem; }
