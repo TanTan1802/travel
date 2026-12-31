@@ -259,15 +259,6 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1280
     },
-    "Buôn Ma Thuột banner Đray Nur waterfall.jpg": {
-        "xs": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-480.webp",
-        "sm": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-960.webp",
-        "lg": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-1920.webp",
-        "w": 1920,
-        "h": 274,
-        "md": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-1280.webp",
-        "xl": "assets/img/wiki/buon-ma-thuot-banner-dray-nur-waterfall-3c96c7-1600.webp"
-    },
     "Buôn Ma Thuột city square.jpg": {
         "xs": "assets/img/wiki/buon-ma-thuot-city-square-87a0df-480.webp",
         "sm": "assets/img/wiki/buon-ma-thuot-city-square-87a0df-960.webp",
@@ -2085,7 +2076,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/thac-dray-sap-dak-nong-panoramio-d97193-960.webp",
         "lg": "assets/img/wiki/thac-dray-sap-dak-nong-panoramio-d97193-1920.webp",
         "w": 1920,
-        "h": 960
+        "h": 960,
+        "md": "assets/img/wiki/thac-dray-sap-dak-nong-panoramio-d97193-1280.webp",
+        "xl": "assets/img/wiki/thac-dray-sap-dak-nong-panoramio-d97193-1600.webp"
     },
     "Tháp Nhạn, Tuy Hòa, Phú Yên.JPG": {
         "xs": "assets/img/wiki/thap-nhan-tuy-hoa-phu-yen-ecea4d-480.webp",
@@ -2449,7 +2442,9 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-960.webp",
         "lg": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-1920.webp",
         "w": 1920,
-        "h": 1283
+        "h": 1283,
+        "md": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-1280.webp",
+        "xl": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-1600.webp"
     },
     "Đường đi trên đảo Cô Tô.jpg": {
         "xs": "assets/img/wiki/duong-di-tren-dao-co-to-05a8f1-480.webp",
