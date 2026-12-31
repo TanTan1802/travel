@@ -261,6 +261,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1273
     },
+    "BÚN ĐỎ ĐẮK LẮK.jpg": {
+        "xs": "assets/img/wiki/bun-do-dak-lak-572dcb-480.webp",
+        "sm": "assets/img/wiki/bun-do-dak-lak-572dcb-960.webp",
+        "lg": "assets/img/wiki/bun-do-dak-lak-572dcb-1920.webp",
+        "w": 1000,
+        "h": 1000
+    },
     "Bánh Canh Nam Phổ, Da Nang, Vietnam.jpg": {
         "xs": "assets/img/wiki/banh-canh-nam-pho-da-nang-vietnam-b823c3-480.webp",
         "sm": "assets/img/wiki/banh-canh-nam-pho-da-nang-vietnam-b823c3-960.webp",
@@ -275,11 +282,46 @@ const LOCAL_IMAGES = {
         "w": 1280,
         "h": 960
     },
+    "Bánh bông lan trứng muối tại nhà Mheo ngày 19 tháng 01 năm 2020 (1).jpg": {
+        "xs": "assets/img/wiki/banh-bong-lan-trung-muoi-tai-nha-mheo-ngay-19-thang-01-nam-2020-1-cbca2e-480.webp",
+        "sm": "assets/img/wiki/banh-bong-lan-trung-muoi-tai-nha-mheo-ngay-19-thang-01-nam-2020-1-cbca2e-960.webp",
+        "lg": "assets/img/wiki/banh-bong-lan-trung-muoi-tai-nha-mheo-ngay-19-thang-01-nam-2020-1-cbca2e-1920.webp",
+        "w": 960,
+        "h": 1492
+    },
     "Bánh canh cua (Vietnamese thick noodle with crab soup).jpg": {
         "xs": "assets/img/wiki/banh-canh-cua-vietnamese-thick-noodle-with-crab-soup-143a00-480.webp",
         "sm": "assets/img/wiki/banh-canh-cua-vietnamese-thick-noodle-with-crab-soup-143a00-960.webp",
         "lg": "assets/img/wiki/banh-canh-cua-vietnamese-thick-noodle-with-crab-soup-143a00-1920.webp",
         "w": 1080,
+        "h": 1920
+    },
+    "Bánh canh giò heo.jpg": {
+        "xs": "assets/img/wiki/banh-canh-gio-heo-216397-480.webp",
+        "sm": "assets/img/wiki/banh-canh-gio-heo-216397-960.webp",
+        "lg": "assets/img/wiki/banh-canh-gio-heo-216397-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Bánh cuốn chả lụa.jpg": {
+        "xs": "assets/img/wiki/banh-cuon-cha-lua-de7ac1-480.webp",
+        "sm": "assets/img/wiki/banh-cuon-cha-lua-de7ac1-960.webp",
+        "lg": "assets/img/wiki/banh-cuon-cha-lua-de7ac1-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Bánh cuốn nhân thịt.JPG": {
+        "xs": "assets/img/wiki/banh-cuon-nhan-thit-5f4de2-480.webp",
+        "sm": "assets/img/wiki/banh-cuon-nhan-thit-5f4de2-960.webp",
+        "lg": "assets/img/wiki/banh-cuon-nhan-thit-5f4de2-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Bánh cuốn trứng ở BL ng30th10n2020 (3).jpg": {
+        "xs": "assets/img/wiki/banh-cuon-trung-o-bl-ng30th10n2020-3-f6eef4-480.webp",
+        "sm": "assets/img/wiki/banh-cuon-trung-o-bl-ng30th10n2020-3-f6eef4-960.webp",
+        "lg": "assets/img/wiki/banh-cuon-trung-o-bl-ng30th10n2020-3-f6eef4-1920.webp",
+        "w": 1440,
         "h": 1920
     },
     "Bánh căn in phan rang, vietnam.jpg": {
@@ -302,13 +344,6 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/banh-hoi-thit-quay-6ed02b-1920.webp",
         "w": 945,
         "h": 713
-    },
-    "Bánh nướng thập cẩm trứng muối.JPG": {
-        "xs": "assets/img/wiki/banh-nuong-thap-cam-trung-muoi-7062d0-480.webp",
-        "sm": "assets/img/wiki/banh-nuong-thap-cam-trung-muoi-7062d0-960.webp",
-        "lg": "assets/img/wiki/banh-nuong-thap-cam-trung-muoi-7062d0-1920.webp",
-        "w": 1920,
-        "h": 1280
     },
     "Bánh tráng cuốn thịt heo.jpg": {
         "xs": "assets/img/wiki/banh-trang-cuon-thit-heo-908ce3-480.webp",
@@ -338,6 +373,13 @@ const LOCAL_IMAGES = {
         "w": 1676,
         "h": 1920
     },
+    "Bò tơ Nhân Phát LVQ ng25th4n2021 (món bò tơ hấp) (1).jpg": {
+        "xs": "assets/img/wiki/bo-to-nhan-phat-lvq-ng25th4n2021-mon-bo-to-hap-1-d925af-480.webp",
+        "sm": "assets/img/wiki/bo-to-nhan-phat-lvq-ng25th4n2021-mon-bo-to-hap-1-d925af-960.webp",
+        "lg": "assets/img/wiki/bo-to-nhan-phat-lvq-ng25th4n2021-mon-bo-to-hap-1-d925af-1920.webp",
+        "w": 1649,
+        "h": 1920
+    },
     "Bún chả cá, tháng 8 năm 2018.JPG": {
         "xs": "assets/img/wiki/bun-cha-ca-thang-8-nam-2018-2f1849-480.webp",
         "sm": "assets/img/wiki/bun-cha-ca-thang-8-nam-2018-2f1849-960.webp",
@@ -345,12 +387,12 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1361
     },
-    "Bún riêu cua nước.jpg": {
-        "xs": "assets/img/wiki/bun-rieu-cua-nuoc-956649-480.webp",
-        "sm": "assets/img/wiki/bun-rieu-cua-nuoc-956649-960.webp",
-        "lg": "assets/img/wiki/bun-rieu-cua-nuoc-956649-1920.webp",
-        "w": 1920,
-        "h": 1285
+    "Bún cá Kiên Giang, quán Cô Ba, 20201123.jpg": {
+        "xs": "assets/img/wiki/bun-ca-kien-giang-quan-co-ba-20201123-77e534-480.webp",
+        "sm": "assets/img/wiki/bun-ca-kien-giang-quan-co-ba-20201123-77e534-960.webp",
+        "lg": "assets/img/wiki/bun-ca-kien-giang-quan-co-ba-20201123-77e534-1920.webp",
+        "w": 1440,
+        "h": 1920
     },
     "Bún thịt nướng cảng Cát Lái, ng10th5n2022 (thịt nướng than khói) (1).jpg": {
         "xs": "assets/img/wiki/bun-thit-nuong-cang-cat-lai-ng10th5n2022-thit-nuong-than-khoi-1-e94b19-480.webp",
@@ -423,13 +465,6 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/cay-co-thu-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-20-07ca76-1920.webp",
         "w": 1920,
         "h": 1080
-    },
-    "Cha gio.jpg": {
-        "xs": "assets/img/wiki/cha-gio-af7dc6-480.webp",
-        "sm": "assets/img/wiki/cha-gio-af7dc6-960.webp",
-        "lg": "assets/img/wiki/cha-gio-af7dc6-1920.webp",
-        "w": 533,
-        "h": 800
     },
     "Cho noi (Cai Rang, Can Tho).JPG": {
         "xs": "assets/img/wiki/cho-noi-cai-rang-can-tho-444ef3-480.webp",
@@ -519,13 +554,6 @@ const LOCAL_IMAGES = {
         "w": 1178,
         "h": 1374
     },
-    "Cooked snails.JPG": {
-        "xs": "assets/img/wiki/cooked-snails-50cd3c-480.webp",
-        "sm": "assets/img/wiki/cooked-snails-50cd3c-960.webp",
-        "lg": "assets/img/wiki/cooked-snails-50cd3c-1920.webp",
-        "w": 1920,
-        "h": 1440
-    },
     "Costume, Dao Thanh Phan, Quang Ninh, 2004, industrial cotton and dyes - Vietnamese Women's Museum - Hanoi, Vietnam - DSC03714.JPG": {
         "xs": "assets/img/wiki/costume-dao-thanh-phan-quang-ninh-2004-industrial-cotton-and-dyes-vietnamese-wom-fbc626-480.webp",
         "sm": "assets/img/wiki/costume-dao-thanh-phan-quang-ninh-2004-industrial-cotton-and-dyes-vietnamese-wom-fbc626-960.webp",
@@ -570,17 +598,24 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1281
     },
-    "Cá kho tộ, cá hú.jpg": {
-        "xs": "assets/img/wiki/ca-kho-to-ca-hu-198fcb-480.webp",
-        "sm": "assets/img/wiki/ca-kho-to-ca-hu-198fcb-960.webp",
-        "lg": "assets/img/wiki/ca-kho-to-ca-hu-198fcb-1920.webp",
-        "w": 1024,
-        "h": 768
+    "Cá nướng thái xuyên 4.jpg": {
+        "xs": "assets/img/wiki/ca-nuong-thai-xuyen-4-fd930f-480.webp",
+        "sm": "assets/img/wiki/ca-nuong-thai-xuyen-4-fd930f-960.webp",
+        "lg": "assets/img/wiki/ca-nuong-thai-xuyen-4-fd930f-1920.webp",
+        "w": 1600,
+        "h": 1200
     },
-    "Cá lóc nướng trui.JPG": {
-        "xs": "assets/img/wiki/ca-loc-nuong-trui-1d0190-480.webp",
-        "sm": "assets/img/wiki/ca-loc-nuong-trui-1d0190-960.webp",
-        "lg": "assets/img/wiki/ca-loc-nuong-trui-1d0190-1920.webp",
+    "Cá nướng thái xuyên 6.jpg": {
+        "xs": "assets/img/wiki/ca-nuong-thai-xuyen-6-8a6e12-480.webp",
+        "sm": "assets/img/wiki/ca-nuong-thai-xuyen-6-8a6e12-960.webp",
+        "lg": "assets/img/wiki/ca-nuong-thai-xuyen-6-8a6e12-1920.webp",
+        "w": 1600,
+        "h": 1200
+    },
+    "Cá tầm sống Đà Lạt ở Siêu thị AEON ng16th11n2022.jpg": {
+        "xs": "assets/img/wiki/ca-tam-song-da-lat-o-sieu-thi-aeon-ng16th11n2022-91eb34-480.webp",
+        "sm": "assets/img/wiki/ca-tam-song-da-lat-o-sieu-thi-aeon-ng16th11n2022-91eb34-960.webp",
+        "lg": "assets/img/wiki/ca-tam-song-da-lat-o-sieu-thi-aeon-ng16th11n2022-91eb34-1920.webp",
         "w": 1920,
         "h": 1440
     },
@@ -604,6 +639,34 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/com-chay-kho-quet-0b73bd-1920.webp",
         "w": 1920,
         "h": 1440
+    },
+    "Cơm gà sườn nướng, ng23th8n2022 (Đùi gà nướng) (1).jpg": {
+        "xs": "assets/img/wiki/com-ga-suon-nuong-ng23th8n2022-dui-ga-nuong-1-256624-480.webp",
+        "sm": "assets/img/wiki/com-ga-suon-nuong-ng23th8n2022-dui-ga-nuong-1-256624-960.webp",
+        "lg": "assets/img/wiki/com-ga-suon-nuong-ng23th8n2022-dui-ga-nuong-1-256624-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
+    "Cơm lam 5.jpg": {
+        "xs": "assets/img/wiki/com-lam-5-8dfc18-480.webp",
+        "sm": "assets/img/wiki/com-lam-5-8dfc18-960.webp",
+        "lg": "assets/img/wiki/com-lam-5-8dfc18-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
+    "Cơm lam Tây Nguyên.jpg": {
+        "xs": "assets/img/wiki/com-lam-tay-nguyen-8fa9a1-480.webp",
+        "sm": "assets/img/wiki/com-lam-tay-nguyen-8fa9a1-960.webp",
+        "lg": "assets/img/wiki/com-lam-tay-nguyen-8fa9a1-1920.webp",
+        "w": 1024,
+        "h": 768
+    },
+    "Cầu gai Nha Trang.jpg": {
+        "xs": "assets/img/wiki/cau-gai-nha-trang-336d40-480.webp",
+        "sm": "assets/img/wiki/cau-gai-nha-trang-336d40-960.webp",
+        "lg": "assets/img/wiki/cau-gai-nha-trang-336d40-1920.webp",
+        "w": 1920,
+        "h": 1766
     },
     "Cổng chào trên Huyện Đảo Lý Sơn - Quảng Ngãi.jpg": {
         "xs": "assets/img/wiki/cong-chao-tren-huyen-dao-ly-son-quang-ngai-221281-480.webp",
@@ -705,6 +768,13 @@ const LOCAL_IMAGES = {
         "w": 1565,
         "h": 1060
     },
+    "Ghẹ hoa tại quán Rạn Biển năm 2016.jpg": {
+        "xs": "assets/img/wiki/ghe-hoa-tai-quan-ran-bien-nam-2016-b45e25-480.webp",
+        "sm": "assets/img/wiki/ghe-hoa-tai-quan-ran-bien-nam-2016-b45e25-960.webp",
+        "lg": "assets/img/wiki/ghe-hoa-tai-quan-ran-bien-nam-2016-b45e25-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Golden Bridge at Ba Na Hills 20250718.jpg": {
         "xs": "assets/img/wiki/golden-bridge-at-ba-na-hills-20250718-dd01e1-480.webp",
         "sm": "assets/img/wiki/golden-bridge-at-ba-na-hills-20250718-dd01e1-960.webp",
@@ -718,6 +788,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/grilled-squid-001-af89d8-1920.webp",
         "w": 1920,
         "h": 1440
+    },
+    "Gà đồi Thung Nham.jpg": {
+        "xs": "assets/img/wiki/ga-doi-thung-nham-a0e937-480.webp",
+        "sm": "assets/img/wiki/ga-doi-thung-nham-a0e937-960.webp",
+        "lg": "assets/img/wiki/ga-doi-thung-nham-a0e937-1920.webp",
+        "w": 1280,
+        "h": 1920
     },
     "Gành Đá Đĩa - Phú Yên.jpg": {
         "xs": "assets/img/wiki/ganh-da-dia-phu-yen-ab88b4-480.webp",
@@ -1002,6 +1079,27 @@ const LOCAL_IMAGES = {
         "w": 924,
         "h": 1149
     },
+    "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng Tây Bắc Pa tỉnh tộp) (3).jpg": {
+        "xs": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-tay-bac-pa-tinh-top-3-a69724-480.webp",
+        "sm": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-tay-bac-pa-tinh-top-3-a69724-960.webp",
+        "lg": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-tay-bac-pa-tinh-top-3-a69724-1920.webp",
+        "w": 1367,
+        "h": 1920
+    },
+    "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng khói) (1).jpg": {
+        "xs": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-khoi-1-f16feb-480.webp",
+        "sm": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-khoi-1-f16feb-960.webp",
+        "lg": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-khoi-1-f16feb-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
+    "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng muối ớt) (1).jpg": {
+        "xs": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-muoi-ot-1-0d8ca5-480.webp",
+        "sm": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-muoi-ot-1-0d8ca5-960.webp",
+        "lg": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-muoi-ot-1-0d8ca5-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
     "Kon Tum wooden catholic church.JPG": {
         "xs": "assets/img/wiki/kon-tum-wooden-catholic-church-1af148-480.webp",
         "sm": "assets/img/wiki/kon-tum-wooden-catholic-church-1af148-960.webp",
@@ -1100,6 +1198,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/lao-than-summit-8917b7-1920.webp",
         "w": 1920,
         "h": 1280
+    },
+    "Lẩu cá dày đường Nguyễn Sơn, Tân Phú (2).jpg": {
+        "xs": "assets/img/wiki/lau-ca-day-duong-nguyen-son-tan-phu-2-73041b-480.webp",
+        "sm": "assets/img/wiki/lau-ca-day-duong-nguyen-son-tan-phu-2-73041b-960.webp",
+        "lg": "assets/img/wiki/lau-ca-day-duong-nguyen-son-tan-phu-2-73041b-1920.webp",
+        "w": 1633,
+        "h": 1920
     },
     "Lễ hội ẩm thực Cửa Việt th4n2023 đặc sản gà nướng sa lửa (15).jpg": {
         "xs": "assets/img/wiki/le-hoi-am-thuc-cua-viet-th4n2023-dac-san-ga-nuong-sa-lua-15-94bef7-480.webp",
@@ -1216,6 +1321,13 @@ const LOCAL_IMAGES = {
         "md": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-1280.webp",
         "xl": "assets/img/wiki/mua-ho-dao-o-mang-den-tinh-kon-tum-005-8035d9-1600.webp"
     },
+    "Mucmotnang.jpg": {
+        "xs": "assets/img/wiki/mucmotnang-90addd-480.webp",
+        "sm": "assets/img/wiki/mucmotnang-90addd-960.webp",
+        "lg": "assets/img/wiki/mucmotnang-90addd-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Mui Ca Mau 005.JPG": {
         "xs": "assets/img/wiki/mui-ca-mau-005-ade6f8-480.webp",
         "sm": "assets/img/wiki/mui-ca-mau-005-ade6f8-960.webp",
@@ -1235,6 +1347,13 @@ const LOCAL_IMAGES = {
         "sm": "assets/img/wiki/mon-cua-ca-mau-o-nha-ng30th7n2023-2-19a964-960.webp",
         "lg": "assets/img/wiki/mon-cua-ca-mau-o-nha-ng30th7n2023-2-19a964-1920.webp",
         "w": 1440,
+        "h": 1920
+    },
+    "Mút hạt bàng ở Côn Đảo (hàng xách tay) (1).jpg": {
+        "xs": "assets/img/wiki/mut-hat-bang-o-con-dao-hang-xach-tay-1-8c330a-480.webp",
+        "sm": "assets/img/wiki/mut-hat-bang-o-con-dao-hang-xach-tay-1-8c330a-960.webp",
+        "lg": "assets/img/wiki/mut-hat-bang-o-con-dao-hang-xach-tay-1-8c330a-1920.webp",
+        "w": 1123,
         "h": 1920
     },
     "Măng chua ngâm quả móc mật.jpg": {
@@ -1294,6 +1413,20 @@ const LOCAL_IMAGES = {
         "h": 1278,
         "md": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-1280.webp",
         "xl": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-1600.webp"
+    },
+    "Nem cua bể Hà Nội tại Nguyễn Sơn, Tân Phú, tháng 9 năm 2018 (2).jpg": {
+        "xs": "assets/img/wiki/nem-cua-be-ha-noi-tai-nguyen-son-tan-phu-thang-9-nam-2018-2-f25a8a-480.webp",
+        "sm": "assets/img/wiki/nem-cua-be-ha-noi-tai-nguyen-son-tan-phu-thang-9-nam-2018-2-f25a8a-960.webp",
+        "lg": "assets/img/wiki/nem-cua-be-ha-noi-tai-nguyen-son-tan-phu-thang-9-nam-2018-2-f25a8a-1920.webp",
+        "w": 1825,
+        "h": 1920
+    },
+    "Newone - lẩu gà, sườn và rượu đinh lăng.jpg": {
+        "xs": "assets/img/wiki/newone-lau-ga-suon-va-ruou-dinh-lang-1f2ed7-480.webp",
+        "sm": "assets/img/wiki/newone-lau-ga-suon-va-ruou-dinh-lang-1f2ed7-960.webp",
+        "lg": "assets/img/wiki/newone-lau-ga-suon-va-ruou-dinh-lang-1f2ed7-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Ngã 6 và toàn cảnh Ban Mê Thuột -2015.jpg": {
         "xs": "assets/img/wiki/nga-6-va-toan-canh-ban-me-thuot-2015-88f4a9-480.webp",
@@ -1382,6 +1515,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/pac-ngoi-rice-field-5e7683-1920.webp",
         "w": 1920,
         "h": 1280
+    },
+    "Phan Thiết ng25th7n2023 (mực một nắng Phan Thiết) (1).jpg": {
+        "xs": "assets/img/wiki/phan-thiet-ng25th7n2023-muc-mot-nang-phan-thiet-1-0f3aa5-480.webp",
+        "sm": "assets/img/wiki/phan-thiet-ng25th7n2023-muc-mot-nang-phan-thiet-1-0f3aa5-960.webp",
+        "lg": "assets/img/wiki/phan-thiet-ng25th7n2023-muc-mot-nang-phan-thiet-1-0f3aa5-1920.webp",
+        "w": 1440,
+        "h": 1920
     },
     "Phong Nha-Ke Bang cave3.jpg": {
         "xs": "assets/img/wiki/phong-nha-ke-bang-cave3-171876-480.webp",
@@ -1523,6 +1663,20 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Rổ tỏi Lý Sơn ng5th2n2023.jpg": {
+        "xs": "assets/img/wiki/ro-toi-ly-son-ng5th2n2023-2922cc-480.webp",
+        "sm": "assets/img/wiki/ro-toi-ly-son-ng5th2n2023-2922cc-960.webp",
+        "lg": "assets/img/wiki/ro-toi-ly-son-ng5th2n2023-2922cc-1920.webp",
+        "w": 1482,
+        "h": 1920
+    },
+    "SG th1n2023 (chân gà và cánh gà nướng) (3).jpg": {
+        "xs": "assets/img/wiki/sg-th1n2023-chan-ga-va-canh-ga-nuong-3-d01e72-480.webp",
+        "sm": "assets/img/wiki/sg-th1n2023-chan-ga-va-canh-ga-nuong-3-d01e72-960.webp",
+        "lg": "assets/img/wiki/sg-th1n2023-chan-ga-va-canh-ga-nuong-3-d01e72-1920.webp",
+        "w": 1485,
+        "h": 1920
+    },
     "SaPhin HaGiang Vietnam.JPG": {
         "xs": "assets/img/wiki/saphin-hagiang-vietnam-46a9f4-480.webp",
         "sm": "assets/img/wiki/saphin-hagiang-vietnam-46a9f4-960.webp",
@@ -1537,12 +1691,12 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1283
     },
-    "Sea urchin 01.jpg": {
-        "xs": "assets/img/wiki/sea-urchin-01-20c8a2-480.webp",
-        "sm": "assets/img/wiki/sea-urchin-01-20c8a2-960.webp",
-        "lg": "assets/img/wiki/sea-urchin-01-20c8a2-1920.webp",
-        "w": 1640,
-        "h": 877
+    "Sea urchin Vietnam.jpg": {
+        "xs": "assets/img/wiki/sea-urchin-vietnam-9712db-480.webp",
+        "sm": "assets/img/wiki/sea-urchin-vietnam-9712db-960.webp",
+        "lg": "assets/img/wiki/sea-urchin-vietnam-9712db-1920.webp",
+        "w": 1280,
+        "h": 765
     },
     "Seaweed M0010165.jpg": {
         "xs": "assets/img/wiki/seaweed-m0010165-e5c371-480.webp",
@@ -1550,13 +1704,6 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/seaweed-m0010165-e5c371-1920.webp",
         "w": 1920,
         "h": 1280
-    },
-    "Single clove garlic.jpg": {
-        "xs": "assets/img/wiki/single-clove-garlic-87acfa-480.webp",
-        "sm": "assets/img/wiki/single-clove-garlic-87acfa-960.webp",
-        "lg": "assets/img/wiki/single-clove-garlic-87acfa-1920.webp",
-        "w": 500,
-        "h": 333
     },
     "Skyline of Quy Nhon.jpg": {
         "xs": "assets/img/wiki/skyline-of-quy-nhon-b25e3e-480.webp",
@@ -1614,6 +1761,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Sò huyết.JPG": {
+        "xs": "assets/img/wiki/so-huyet-6fdbb9-480.webp",
+        "sm": "assets/img/wiki/so-huyet-6fdbb9-960.webp",
+        "lg": "assets/img/wiki/so-huyet-6fdbb9-1920.webp",
+        "w": 1920,
+        "h": 1280
+    },
     "Sống lưng khủng long Tà Xùa.jpg": {
         "xs": "assets/img/wiki/song-lung-khung-long-ta-xua-8f9ae0-480.webp",
         "sm": "assets/img/wiki/song-lung-khung-long-ta-xua-8f9ae0-960.webp",
@@ -1664,13 +1818,6 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/temple-of-literature-hanoi-by-xiquinho-silva-04-5c4573-1920.webp",
         "w": 1920,
         "h": 1115
-    },
-    "Terminalia catappa 1.jpg": {
-        "xs": "assets/img/wiki/terminalia-catappa-1-f81f96-480.webp",
-        "sm": "assets/img/wiki/terminalia-catappa-1-f81f96-960.webp",
-        "lg": "assets/img/wiki/terminalia-catappa-1-f81f96-1920.webp",
-        "w": 1400,
-        "h": 950
     },
     "Terraced fields Sa Pa Vietnam.JPG": {
         "xs": "assets/img/wiki/terraced-fields-sa-pa-vietnam-5cdf12-480.webp",
@@ -1746,6 +1893,13 @@ const LOCAL_IMAGES = {
         "md": "assets/img/wiki/thi-tran-tam-dao-nks-c6a539-1280.webp",
         "xl": "assets/img/wiki/thi-tran-tam-dao-nks-c6a539-1600.webp"
     },
+    "Thịt dê Ninh Bình.JPG": {
+        "xs": "assets/img/wiki/thit-de-ninh-binh-dca8e0-480.webp",
+        "sm": "assets/img/wiki/thit-de-ninh-binh-dca8e0-960.webp",
+        "lg": "assets/img/wiki/thit-de-ninh-binh-dca8e0-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
     "Thịt trâu gác bếp Tả Phìn Hồ.jpg": {
         "xs": "assets/img/wiki/thit-trau-gac-bep-ta-phin-ho-d6b8a3-480.webp",
         "sm": "assets/img/wiki/thit-trau-gac-bep-ta-phin-ho-d6b8a3-960.webp",
@@ -1812,6 +1966,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/tay-thien-mo-co-thien-su-panoramio-3816c4-1920.webp",
         "w": 1920,
         "h": 1280
+    },
+    "Tảng heo quay da giòn ở Q1 ng24th4n2023 (1).jpg": {
+        "xs": "assets/img/wiki/tang-heo-quay-da-gion-o-q1-ng24th4n2023-1-ecdf85-480.webp",
+        "sm": "assets/img/wiki/tang-heo-quay-da-gion-o-q1-ng24th4n2023-1-ecdf85-960.webp",
+        "lg": "assets/img/wiki/tang-heo-quay-da-gion-o-q1-ng24th4n2023-1-ecdf85-1920.webp",
+        "w": 1440,
+        "h": 1920
     },
     "Tết 2024 nhà mình (rổ miến dong).jpg": {
         "xs": "assets/img/wiki/tet-2024-nha-minh-ro-mien-dong-6ccc3f-480.webp",
@@ -1926,6 +2087,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Vịt Quay.jpg": {
+        "xs": "assets/img/wiki/vit-quay-89d3d8-480.webp",
+        "sm": "assets/img/wiki/vit-quay-89d3d8-960.webp",
+        "lg": "assets/img/wiki/vit-quay-89d3d8-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
     "Well of Heavenly Clarity - Temple of Literature, Hanoi - DSC04565.JPG": {
         "xs": "assets/img/wiki/well-of-heavenly-clarity-temple-of-literature-hanoi-dsc04565-dda6a4-480.webp",
         "sm": "assets/img/wiki/well-of-heavenly-clarity-temple-of-literature-hanoi-dsc04565-dda6a4-960.webp",
@@ -1982,12 +2150,40 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1447
     },
+    "Zoodoo Đà Lạt năm 2018, nuôi cừu Phan Rang (10).jpg": {
+        "xs": "assets/img/wiki/zoodoo-da-lat-nam-2018-nuoi-cuu-phan-rang-10-216bd2-480.webp",
+        "sm": "assets/img/wiki/zoodoo-da-lat-nam-2018-nuoi-cuu-phan-rang-10-216bd2-960.webp",
+        "lg": "assets/img/wiki/zoodoo-da-lat-nam-2018-nuoi-cuu-phan-rang-10-216bd2-1920.webp",
+        "w": 1678,
+        "h": 1920
+    },
+    "Étale de galettes de riz, spécialités de Trảng Bàng - Tây Ninh.jpg": {
+        "xs": "assets/img/wiki/etale-de-galettes-de-riz-specialites-de-trang-bang-tay-ninh-09ee8c-480.webp",
+        "sm": "assets/img/wiki/etale-de-galettes-de-riz-specialites-de-trang-bang-tay-ninh-09ee8c-960.webp",
+        "lg": "assets/img/wiki/etale-de-galettes-de-riz-specialites-de-trang-bang-tay-ninh-09ee8c-1920.webp",
+        "w": 1846,
+        "h": 1081
+    },
+    "Ăn ốc mừng tìm được nhà mới Mheo 2016 (11).jpg": {
+        "xs": "assets/img/wiki/an-oc-mung-tim-duoc-nha-moi-mheo-2016-11-3df05a-480.webp",
+        "sm": "assets/img/wiki/an-oc-mung-tim-duoc-nha-moi-mheo-2016-11-3df05a-960.webp",
+        "lg": "assets/img/wiki/an-oc-mung-tim-duoc-nha-moi-mheo-2016-11-3df05a-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Đường đi trên đảo Cô Tô.jpg": {
         "xs": "assets/img/wiki/duong-di-tren-dao-co-to-05a8f1-480.webp",
         "sm": "assets/img/wiki/duong-di-tren-dao-co-to-05a8f1-960.webp",
         "lg": "assets/img/wiki/duong-di-tren-dao-co-to-05a8f1-1920.webp",
         "w": 1920,
         "h": 1440
+    },
+    "Đầu cá ngừ BHX 20210210 185007.jpg": {
+        "xs": "assets/img/wiki/dau-ca-ngu-bhx-20210210-185007-df270f-480.webp",
+        "sm": "assets/img/wiki/dau-ca-ngu-bhx-20210210-185007-df270f-960.webp",
+        "lg": "assets/img/wiki/dau-ca-ngu-bhx-20210210-185007-df270f-1920.webp",
+        "w": 1440,
+        "h": 1920
     },
     "Đồi cát Mũi Né.jpg": {
         "xs": "assets/img/wiki/doi-cat-mui-ne-4d2df4-480.webp",
@@ -2003,11 +2199,11 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
-    "Ẩm thực Thanh Hoá.JPG": {
-        "xs": "assets/img/wiki/am-thuc-thanh-hoa-420ae8-480.webp",
-        "sm": "assets/img/wiki/am-thuc-thanh-hoa-420ae8-960.webp",
-        "lg": "assets/img/wiki/am-thuc-thanh-hoa-420ae8-1920.webp",
+    "Ốc đặc sản 2.JPG": {
+        "xs": "assets/img/wiki/oc-dac-san-2-32e6b3-480.webp",
+        "sm": "assets/img/wiki/oc-dac-san-2-32e6b3-960.webp",
+        "lg": "assets/img/wiki/oc-dac-san-2-32e6b3-1920.webp",
         "w": 1920,
-        "h": 1280
+        "h": 1547
     }
 }
