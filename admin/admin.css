@@ -839,3 +839,10 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .price-t__month input { width: 6.5rem; min-width: 6.5rem; margin-right: .3rem; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .price-t__hours input + input { margin-top: .25rem; }
+
+/*---------- Đăng ảnh trực tiếp ----------*/
+.section-title { font-size: 1.05rem; margin: 1.6rem 0 .8rem; }
+.upload__preview { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; margin: .4rem 0 .9rem; }
+.upload__preview img { width: 180px; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.upload__preview .small { flex: 1 1 220px; line-height: 1.55; }
+.upload__foot { margin: .8rem 0 0; }

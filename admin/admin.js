@@ -466,7 +466,13 @@ async function createPullRequest(changed, { title, slug, summary }, note, autoPu
         method: 'POST',
         body: {
             base_tree: baseCommit.tree.sha,
-            tree: paths.map(path => ({ path, mode: '100644', type: 'blob', content: changed[path] })),
+            /* Chuỗi = file văn bản; { base64 } = file nhị phân (ảnh) – tạo blob trước */
+            tree: await Promise.all(paths.map(async path => {
+                const v = changed[path]
+                if (typeof v === 'string') return { path, mode: '100644', type: 'blob', content: v }
+                const blob = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: { content: v.base64, encoding: 'base64' } })
+                return { path, mode: '100644', type: 'blob', sha: blob.sha }
+            })),
         },
     })
     const message = `${title}\n\nTạo từ trang quản trị dữ liệu (/admin) bởi ${state.user}.${note ? `\n\n${note}` : ''}`
@@ -3349,6 +3355,8 @@ function renderPhotosPage() {
     $('#app').innerHTML = `
         <div class="page-head"><div><h1>Ảnh người đọc gửi</h1>
             <p class="muted">Ảnh gửi qua nút “Gửi ảnh của bạn” trên trang điểm đến (Issue có nhãn <code>anh-nguoi-doc</code>). Duyệt → GitHub tự tải ảnh, xóa thông tin vị trí, nén WebP và đăng vào mục Cộng đồng của điểm đến (khoảng 3 – 5 phút).</p></div></div>
+        ${uploadCardHtml()}
+        <h2 class="section-title">Ảnh chờ duyệt</h2>
         <div id="photo-list"><div class="loading"><span class="spin"></span> Đang tải…</div></div>`
     loadPhotos().then(list => {
         const box = $('#photo-list')
@@ -3900,6 +3908,148 @@ const KEY_LABELS = {
     food: 'Ẩm thực', foods: 'Món ăn', stays: 'Lưu trú', restaurants: 'Quán ăn', address: 'Địa chỉ', area: 'Khu vực', note: 'Ghi chú', link: 'Liên kết', url: 'Liên kết',
     hours: 'Giờ mở cửa', ticket: 'Vé', partners: 'Đối tác', certifications: 'Chứng nhận', body: 'Nội dung', sections: 'Các mục', ui: 'Chữ giao diện',
 }
+/*==================== ĐĂNG ẢNH TRỰC TIẾP (không qua Issue) ====================*/
+/*
+ * Cho ảnh chủ site / cộng tác viên tự chụp: trình duyệt xoay đúng chiều, vẽ lại qua canvas (bỏ toàn bộ EXIF / GPS),
+ * tạo WebP 480 / 960 / 1920 theo cạnh dài (không phóng to) – cùng tên file và mục data/community-photos.json như
+ * tools/add-photo.js – rồi tạo Pull Request như mọi thay đổi khác. Ảnh hiện ở mục Cộng đồng của điểm đến.
+ */
+const UPLOAD_SIZES = [480, 960, 1920]
+const UPLOAD_MIN = 1000 // cạnh dài tối thiểu (px)
+const UPLOAD_LICENSES = ['CC BY 4.0', 'CC BY-SA 4.0', 'CC0']
+const COMMUNITY_FILE = 'data/community-photos.json'
+const photoSlug = text => text.toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
+
+function uploadCardHtml() {
+    const u = state.upload || {}
+    const dests = state.data.destinations.destinations
+    return `<section class="card upload" id="upload-card">
+        <div class="card__head"><h2>Đăng ảnh của bạn</h2></div>
+        <p class="muted small">Cho ảnh bạn (hoặc cộng tác viên) <strong>tự chụp</strong>, đồng ý giấy phép mở. Trình duyệt tự xoay đúng chiều, xóa thông tin máy ảnh và vị trí GPS, nén WebP 3 cỡ rồi tạo Pull Request – ảnh hiện ở mục Cộng đồng của điểm đến sau khi đăng. Ảnh tối thiểu ${UPLOAD_MIN}px cạnh dài.</p>
+        <div class="grid grid--2">
+            <div class="field"><label for="up-dest">Điểm đến</label><select id="up-dest" data-up="dest"><option value="">– chọn –</option>${dests.map(d => `<option value="${esc(d.id)}"${u.dest === d.id ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div>
+            <div class="field"><label for="up-author">Tác giả (tên hiện dưới ảnh)</label><input type="text" id="up-author" data-up="author" value="${esc(u.author || '')}"></div>
+            <div class="field"><label for="up-caption">Chú thích (tiếng Việt)</label><input type="text" id="up-caption" data-up="caption" value="${esc(u.caption || '')}" placeholder="vd. Phố cổ lúc lên đèn"></div>
+            <div class="field"><label for="up-caption-en">Chú thích (tiếng Anh)</label><input type="text" id="up-caption-en" data-up="captionEn" value="${esc(u.captionEn || '')}" placeholder="vd. Old town at dusk" lang="en"></div>
+            <div class="field"><label for="up-license">Giấy phép</label><select id="up-license" data-up="license">${UPLOAD_LICENSES.map(l => `<option${(u.license || UPLOAD_LICENSES[0]) === l ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+            <div class="field"><label for="up-file">Ảnh (JPG, PNG, WebP, HEIC nếu trình duyệt đọc được)</label><input type="file" id="up-file" accept="image/*"></div>
+        </div>
+        <div id="up-preview">${u.preview ? uploadPreviewHtml(u) : ''}</div>
+        <label class="checks"><input type="checkbox" id="up-own"${u.own ? ' checked' : ''} data-up-check="own"> Tôi xác nhận ảnh do người ghi ở trên chụp và đồng ý đăng theo giấy phép đã chọn.</label>
+        <div class="toolbar upload__foot"><button type="button" class="btn" data-upload-submit${u.busy ? ' disabled' : ''}>${u.busy ? '<span class="spin"></span> Đang tạo Pull Request…' : 'Tạo Pull Request đăng ảnh'}</button></div>
+    </section>`
+}
+
+function uploadPreviewHtml(u) {
+    const big = u.variants[u.variants.length - 1]
+    const kb = n => `${Math.round(n / 1024)} KB`
+    return `<div class="upload__preview"><img src="${u.preview}" alt="Ảnh xem trước">
+        <div class="muted small">Ảnh gốc ${u.width} × ${u.height}px · ${esc(u.fileName)}<br>
+        Sẽ đăng: ${u.variants.map(v => `${v.w}×${v.h} (${kb(v.blob.size)})`).join(' · ')}${big.w < 1920 && big.h < 1920 ? '<br>Ảnh nhỏ hơn 1920px – cỡ lớn nhất giữ nguyên kích thước gốc.' : ''}</div></div>`
+}
+
+async function imageVariants(file) {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' })
+    try {
+        const variants = []
+        for (const size of UPLOAD_SIZES) {
+            const k = Math.min(1, size / Math.max(bmp.width, bmp.height))
+            const w = Math.max(1, Math.round(bmp.width * k))
+            const h = Math.max(1, Math.round(bmp.height * k))
+            const canvas = document.createElement('canvas')
+            canvas.width = w
+            canvas.height = h
+            const ctx = canvas.getContext('2d')
+            ctx.imageSmoothingQuality = 'high'
+            ctx.drawImage(bmp, 0, 0, w, h)
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.8))
+            if (!blob || blob.type !== 'image/webp') throw new Error('Trình duyệt này không tạo được ảnh WebP – dùng Chrome, Edge hoặc Firefox.')
+            variants.push({ size, w, h, blob })
+        }
+        return { width: bmp.width, height: bmp.height, variants }
+    } finally { bmp.close() }
+}
+
+const blobBase64 = blob => new Promise((resolve, reject) => {
+    const r = new FileReader()
+    r.onload = () => resolve(String(r.result).split(',')[1])
+    r.onerror = () => reject(r.error)
+    r.readAsDataURL(blob)
+})
+
+async function readUploadFile(file) {
+    const u = state.upload ||= {}
+    u.preview = null
+    u.error = null
+    try {
+        const img = await imageVariants(file)
+        if (Math.max(img.width, img.height) < UPLOAD_MIN) throw new Error(`Ảnh quá nhỏ (${img.width} × ${img.height}px) – cần cạnh dài từ ${UPLOAD_MIN}px.`)
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()))
+        Object.assign(u, img, { fileName: file.name, hash: [...digest.slice(0, 3)].map(b => b.toString(16).padStart(2, '0')).join(''), preview: URL.createObjectURL(img.variants[0].blob) })
+    } catch (err) {
+        u.variants = null
+        throw err
+    }
+}
+
+/* Các file sẽ ghi: 3 ảnh WebP (base64) + data/community-photos.json */
+async function uploadFiles(u) {
+    const text = await gh(`/repos/${REPO}/contents/${COMMUNITY_FILE}?ref=${state.baseSha}`, { raw: true })
+    const json = JSON.parse(text)
+    const base = `${u.dest}-${photoSlug(u.caption) || 'anh'}-${u.hash}`
+    if (json.photos.some(p => p.base === base)) throw new Error('Ảnh này (cùng điểm đến, chú thích và nội dung) đã có trên site.')
+    const big = u.variants[u.variants.length - 1]
+    json.photos.push({
+        dest: u.dest, base, w: big.w, h: big.h,
+        caption: [u.caption.trim(), (u.captionEn || '').trim() || u.caption.trim()],
+        author: u.author.trim(), license: u.license || UPLOAD_LICENSES[0], date: MONTH(),
+    })
+    const files = { [COMMUNITY_FILE]: `${JSON.stringify(json, null, 2)}\n` }
+    for (const v of u.variants) files[`assets/img/community/${base}-${v.size}.webp`] = { base64: await blobBase64(v.blob) }
+    return { files, base }
+}
+
+function uploadErrors(u) {
+    const e = []
+    if (!u.dest) e.push('Chọn điểm đến.')
+    if (!String(u.author || '').trim()) e.push('Nhập tên tác giả.')
+    if (!String(u.caption || '').trim()) e.push('Nhập chú thích tiếng Việt.')
+    if (!u.variants) e.push('Chọn ảnh.')
+    if (!u.own) e.push('Đánh dấu xác nhận quyền tác giả & giấy phép.')
+    return e
+}
+
+async function submitUpload() {
+    const u = state.upload ||= {}
+    const errs = uploadErrors(u)
+    if (errs.length) { toast(errs.join(' '), 5000, 'error'); return }
+    const dest = state.data.destinations.destinations.find(d => d.id === u.dest)
+    if (!confirm(`Tạo Pull Request đăng ảnh "${u.caption.trim()}" của ${u.author.trim()} vào mục Cộng đồng của ${dest.name}?`)) return
+    u.busy = true
+    rerenderUpload()
+    try {
+        const { files, base } = await uploadFiles(u)
+        const pr = await createPullRequest(files, {
+            title: `Ảnh cộng đồng: ${dest.name} – ${u.caption.trim()}`.slice(0, 120), slug: 'anh-cong-dong',
+            summary: `Đăng ảnh "${u.caption.trim()}" (${u.author.trim()}, ${u.license || UPLOAD_LICENSES[0]}) vào mục Cộng đồng của **${dest.name}** từ trang quản trị: \`assets/img/community/${base}-{480,960,1920}.webp\` (đã xóa EXIF / GPS) và một mục trong \`${COMMUNITY_FILE}\`.`,
+        }, '', autoPublishPref())
+        state.upload = { dest: u.dest, author: u.author, license: u.license }
+        state.prs = null
+        rerenderUpload()
+        toast(`Đã tạo PR #${pr.number} – ảnh lên site sau khi kiểm tra xong${autoPublishPref() ? ' (tự đăng)' : ' và bạn bấm Đăng'}.`, 6000, 'ok')
+    } catch (err) {
+        u.busy = false
+        rerenderUpload()
+        toast(`Không tạo được PR: ${err.message}`, 6000, 'error')
+    }
+}
+
+function rerenderUpload() {
+    const card = $('#upload-card')
+    if (card) card.outerHTML = uploadCardHtml()
+}
+
 /*==================== GIÁ & NGÀY KIỂM TRA (data/sights.json, data/places.json) ====================*/
 /*
  * Bảng sửa nhanh cho đợt rà giá định kỳ: mọi điểm tham quan / quán ăn / quán nước của mọi điểm đến trên một trang –
@@ -4913,6 +5063,13 @@ document.addEventListener('input', e => {
 })
 document.addEventListener('change', async e => {
     if (e.target.matches('input[type="checkbox"][data-path]')) e.target.dispatchEvent(new Event('input', { bubbles: true }))
+    if (e.target.id === 'up-file' && e.target.files[0]) {
+        const box = $('#up-preview')
+        if (box) box.innerHTML = '<p class="muted small"><span class="spin"></span> Đang xử lý ảnh…</p>'
+        readUploadFile(e.target.files[0]).then(rerenderUpload).catch(err => { rerenderUpload(); toast(err.message, 6000, 'error') })
+        return
+    }
+    if (e.target.matches('[data-up-check]')) { (state.upload ||= {})[e.target.dataset.upCheck] = e.target.checked; return }
     if (e.target.matches('[data-price-f]') && state.mode === 'prices') { priceFilter()[e.target.dataset.priceF] = e.target.value; rerenderTab(); return }
     if (e.target.matches('[data-ctr-group]')) { state.ctrGroup = e.target.value; rerenderTab(); return }
     if (e.target.matches('[data-ctr-todo]')) { state.ctrTodo = e.target.checked; rerenderTab(); return }
@@ -4964,6 +5121,7 @@ document.addEventListener('click', async e => {
         rerenderTab()
         return
     }
+    if (t.closest('[data-upload-submit]')) { submitUpload(); return }
     if (t.closest('[data-history]')) { openHistory(); return }
     const histView = t.closest('[data-history-view]')
     if (histView) { viewHistory(histView); return }
@@ -5266,3 +5424,9 @@ if (state.token) {
 } else {
     render()
 }
+
+/* Ô của form đăng ảnh (không thuộc trình sửa – lưu vào state.upload, không vẽ lại khi gõ) */
+document.addEventListener('input', e => {
+    const key = e.target.dataset && e.target.dataset.up
+    if (key) (state.upload ||= {})[key] = e.target.value
+})
