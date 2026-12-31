@@ -1568,7 +1568,8 @@ test('mô tả điểm đến nhiều đoạn: mỗi đoạn là một <p>, mô 
             if (!fs.existsSync(page)) continue
             const html = fs.readFileSync(page, 'utf8')
             assert.equal((html.match(/class="overview__description"/g) || []).length, paras.length, `${lang}${d.id}: số đoạn mô tả`)
-            const og = (html.match(/<meta property="og:description" content="([^"]*)">/) || [])[1]
+            const og = ((html.match(/<meta property="og:description" content="([^"]*)">/) || [])[1] || '')
+                .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
             assert.ok(og && !/\n/.test(og) && og.length <= 161, `${lang}${d.id}: og:description phải là một dòng ≤ 160 ký tự`)
         }
     }
