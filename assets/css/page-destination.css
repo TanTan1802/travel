@@ -160,6 +160,11 @@
   line-height: 1.7;
 }
 
+/* Mô tả nhiều đoạn: khoảng cách giữa các đoạn nhỏ hơn khoảng cách trước phần "Điểm nhấn" */
+.overview__description:has(+ .overview__description) {
+  margin-bottom: var(--mb-0-75);
+}
+
 .overview__highlights-title {
   font-size: var(--h3-font-size);
   margin-bottom: var(--mb-0-75);

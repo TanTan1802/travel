@@ -2700,7 +2700,7 @@ const TABS = {
             ] },
             { type: 'checks', path: ['dest', 'bestMonths'], label: 'Tháng đẹp nhất', options: MONTHS, numeric: true },
             { type: 'text', path: ['dest', 'tagline'], label: 'Câu giới thiệu ngắn' },
-            { type: 'textarea', path: ['dest', 'description'], label: 'Mô tả', rows: 5 },
+            { type: 'textarea', path: ['dest', 'description'], label: 'Mô tả (các đoạn cách nhau một dòng trống)', rows: 10 },
             { type: 'lines', path: ['dest', 'highlights'], label: 'Điểm nổi bật (mỗi dòng một điểm)' },
             { type: 'group', fields: [
                 { type: 'text', path: ['dest', 'bestTime'], label: 'Thời điểm đẹp (chữ)', placeholder: 'vd. Tháng 4 – 9' },
@@ -2844,7 +2844,7 @@ const TABS = {
                     { type: 'text', path: [...base, 'province'], label: 'Tỉnh', src: v.province },
                 ] },
                 { type: 'text', path: [...base, 'tagline'], label: 'Câu giới thiệu', src: v.tagline },
-                { type: 'textarea', path: [...base, 'description'], label: 'Mô tả', src: v.description, rows: 5 },
+                { type: 'textarea', path: [...base, 'description'], label: 'Mô tả', src: v.description, rows: 10 },
                 { type: 'group', fields: [
                     { type: 'text', path: [...base, 'bestTime'], label: 'Thời điểm đẹp', src: v.bestTime },
                     { type: 'text', path: [...base, 'duration'], label: 'Số ngày nên đi', src: v.duration },

@@ -272,8 +272,15 @@ function homeSeasonScript(lang, site, siteRoot) {
 }
 
 function truncate(text, max = 160) {
-    return text.length <= max ? text : text.slice(0, text.lastIndexOf(' ', max - 1)) + '…'
+    text = String(text).replace(/\s+/g, ' ').trim()
+    if (text.length <= max) return text
+    /* Cắt ở khoảng trắng gần nhất; tiếng Trung / Nhật không có khoảng trắng thì cắt đúng độ dài */
+    const cut = text.lastIndexOf(' ', max - 1)
+    return text.slice(0, cut > max / 2 ? cut : max - 1) + '…'
 }
+
+/* Đoạn đầu của mô tả nhiều đoạn (ngăn bằng dòng trống) – dùng cho og:description */
+const leadParagraph = text => String(text).split(/\n\s*\n/)[0]
 
 /* Nạp dữ liệu + hàm render cho một ngôn ngữ, với đường dẫn gốc tương ứng độ sâu của trang */
 const siteCache = new Map()
@@ -472,7 +479,7 @@ function headTags(site, d, lang) {
     const jsonLd = {
         '@type': 'TouristDestination',
         name: d.name,
-        description: d.description,
+        description: d.description.replace(/\s+/g, ' ').trim(),
         url,
         inLanguage: LANGS[lang].html,
         image: [d.hero, ...d.gallery.map(g => g.file)].slice(0, 4).map(f => absoluteImage(site, f)),
@@ -487,7 +494,7 @@ function headTags(site, d, lang) {
         <meta property="og:site_name" content="Việt Travel">
         <meta property="og:locale" content="${LANGS[lang].locale}">
         <meta property="og:title" content="${escapeHtml(title)}">
-        <meta property="og:description" content="${escapeHtml(truncate(d.description))}">
+        <meta property="og:description" content="${escapeHtml(truncate(leadParagraph(d.description)))}">
         <meta property="og:url" content="${url}">
         <meta property="og:image" content="${escapeHtml(image)}">
         <meta property="og:image:width" content="1200">

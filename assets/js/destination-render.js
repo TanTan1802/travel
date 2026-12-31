@@ -116,7 +116,7 @@ function overviewSection(d) {
                 <div class="overview__data">
                     <span class="section__subtitle">${t('Tổng quan')}</span>
                     <h2 class="section__title overview__title">${t('Vì sao nên đến {name}?', { name: d.name })}</h2>
-                    <p class="overview__description">${d.description}</p>
+                    ${d.description.split(/\n\s*\n/).map(x => `<p class="overview__description">${x.trim()}</p>`).join('')}
 
                     <h3 class="overview__highlights-title">${t('Điểm nhấn không thể bỏ lỡ')}</h3>
                     <ul class="overview__highlights">
