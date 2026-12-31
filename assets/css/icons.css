@@ -1,5 +1,5 @@
 /* Sinh tự động bởi tools/build-icons.js (npm run icons) – không sửa tay.
-   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 172 icon site đang dùng. */
+   Remix Icon v2.5.0 (Apache License 2.0, https://remixicon.com) – chỉ giữ 176 icon site đang dùng. */
 @font-face {
   font-family: "remixicon";
   src: url("../fonts/remixicon.woff2") format("woff2");
@@ -69,6 +69,7 @@
 .ri-compass-3-line:before { content: "\ebbe"; }
 .ri-coupon-3-line:before { content: "\ebe8"; }
 .ri-cup-line:before { content: "\ec06"; }
+.ri-dashboard-line:before { content: "\ec14"; }
 .ri-delete-bin-line:before { content: "\ec2a"; }
 .ri-direction-line:before { content: "\ec34"; }
 .ri-download-2-line:before { content: "\ec54"; }
@@ -96,6 +97,7 @@
 .ri-forbid-line:before { content: "\ed95"; }
 .ri-function-line:before { content: "\ed9e"; }
 .ri-gas-station-line:before { content: "\edad"; }
+.ri-git-pull-request-line:before { content: "\edc3"; }
 .ri-global-line:before { content: "\edcf"; }
 .ri-goblet-line:before { content: "\edd3"; }
 .ri-group-line:before { content: "\ede3"; }
@@ -135,6 +137,7 @@
 .ri-motorbike-line:before { content: "\ef7b"; }
 .ri-music-2-line:before { content: "\ef83"; }
 .ri-music-line:before { content: "\ef85"; }
+.ri-palette-line:before { content: "\efc5"; }
 .ri-parent-line:before { content: "\efca"; }
 .ri-passport-line:before { content: "\efd2"; }
 .ri-plane-line:before { content: "\f005"; }
@@ -155,6 +158,7 @@
 .ri-scales-3-line:before { content: "\f0b7"; }
 .ri-search-line:before { content: "\f0d1"; }
 .ri-send-plane-line:before { content: "\f0da"; }
+.ri-settings-3-line:before { content: "\f0e6"; }
 .ri-share-line:before { content: "\f0fe"; }
 .ri-shield-check-line:before { content: "\f100"; }
 .ri-ship-2-line:before { content: "\f10e"; }

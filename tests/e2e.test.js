@@ -2002,3 +2002,37 @@ test('trang quản trị – bản dịch Hàn / Trung / Nhật của cẩm nang
     assert.deepEqual(errors, [])
     await close()
 })
+
+test('trang quản trị – Tổng quan: liên kết lọc (ít ảnh) luôn áp dụng, ?tab= mở thẳng tab', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    const dests = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/destinations.json'), 'utf8')).destinations
+    const few = dests.filter(d => 1 + d.gallery.length < 6).length
+    assert.match(await page.textContent('.mini-stats a[href="#/dest?f=photos"]'), new RegExp(`^${few} điểm đến dưới 6 ảnh`))
+    /* Mở danh sách trước (bộ lọc "Tất cả" được nhớ) rồi bấm liên kết lọc từ Tổng quan */
+    await page.evaluate(() => { location.hash = '#/dest' })
+    await page.waitForSelector('#app .page-head')
+    await page.evaluate(() => { location.hash = '#/' })
+    await page.click('.mini-stats a[href="#/dest?f=photos"]')
+    await page.waitForFunction(n => document.querySelector('#app .page-head p').textContent.startsWith(`${n} /`), few)
+    await page.evaluate(() => { location.hash = '#/edit/hoi-an?tab=sights' })
+    await page.waitForSelector('[role=tab][data-tab="sights"][aria-selected="true"]')
+    await page.evaluate(() => { location.hash = '#/guides?tab=ctr' })
+    await page.waitForSelector('[role=tab][data-tab="ctr"][aria-selected="true"]')
+    assert.deepEqual(errors, [])
+    await close()
+})
