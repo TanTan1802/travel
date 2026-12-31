@@ -884,7 +884,8 @@
     "In / PDF: {tour}": "印刷 / PDF: {tour}",
     "Thêm vào lịch: {tour} (.ics)": "カレンダーに追加: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "ルートを並べ替えました – 約 {km} km 短縮",
-    "Tuyến hiện tại đã là ngắn nhất": "今のルートがすでに最短です"
+    "Tuyến hiện tại đã là ngắn nhất": "今のルートがすでに最短です",
+    "Ảnh: Wikimedia Commons": "写真：Wikimedia Commons"
   },
   "html": {
     "Vùng miền": "地域",

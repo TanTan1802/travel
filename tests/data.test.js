@@ -1536,3 +1536,24 @@ test('workflow tự commit bản build: danh sách git add có đủ mọi thư 
         for (const d of pageDirs) assert.ok(listed.includes(d), `${wf}: thiếu thư mục ${d}/ trong git add`)
     }
 })
+
+test('ảnh điểm tham quan: chỉ hiện khi đã có bản tải về, có alt, nằm trong danh sách ảnh cần tải', () => {
+    const { collectWikiFiles } = require('../tools/lib')
+    const wanted = collectWikiFiles()
+    const sights = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sights.json'), 'utf8')).sights
+    const { LOCAL_IMAGES } = loadBrowserScripts(['assets/js/data/local-images.js'], ['LOCAL_IMAGES'])
+    let withImage = 0
+    for (const [id, days] of Object.entries(sights)) {
+        const seen = new Map()
+        days.flat().forEach(s => { if (!seen.has(s.name[0])) seen.set(s.name[0], s) })
+        const expected = [...seen.values()].filter(s => s.image && LOCAL_IMAGES[s.image]).length
+        withImage += [...seen.values()].filter(s => s.image).length
+        days.flat().filter(s => s.image).forEach(s => assert.ok(wanted.has(s.image), `${id}: ảnh ${s.image} không có trong collectWikiFiles`))
+        const page = path.join(ROOT, `diem-den/${id}/gia-ve/index.html`)
+        if (!fs.existsSync(page)) continue
+        const html = fs.readFileSync(page, 'utf8')
+        assert.equal((html.match(/class="sight sight--photo"/g) || []).length, expected, `${id}/gia-ve: số thẻ có ảnh phải bằng số điểm có ảnh đã tải về`)
+        assert.doesNotMatch(html, /class="sight__img"[^>]*alt=""/, `${id}/gia-ve: ảnh điểm thiếu alt`)
+    }
+    assert.ok(withImage >= 90, `mới có ${withImage} điểm có ảnh`)
+})

@@ -884,7 +884,8 @@
     "In / PDF: {tour}": "打印 / PDF: {tour}",
     "Thêm vào lịch: {tour} (.ics)": "添加到日历: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "已重新排列路线 – 缩短约 {km} 公里",
-    "Tuyến hiện tại đã là ngắn nhất": "当前路线已经是最短的"
+    "Tuyến hiện tại đã là ngắn nhất": "当前路线已经是最短的",
+    "Ảnh: Wikimedia Commons": "图片：Wikimedia Commons"
   },
   "html": {
     "Vùng miền": "地区",

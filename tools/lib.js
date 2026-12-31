@@ -37,6 +37,12 @@ function collectWikiFiles() {
         d.foods.forEach(f => add(f.file, `${d.id} (món: ${f.name})`))
     }
 
+    /* Ảnh điểm tham quan (data/sights.json – image) */
+    const sightsFile = path.join(ROOT, 'data/sights.json')
+    if (fs.existsSync(sightsFile)) {
+        for (const [id, days] of Object.entries(JSON.parse(fs.readFileSync(sightsFile, 'utf8')).sights)) days.flat().forEach(s => add(s.image, `${id} (điểm: ${s.name[0]})`))
+    }
+
     /* Ảnh các cung trekking (data/treks.json – images) */
     const treksFile = path.join(ROOT, 'data/treks.json')
     if (fs.existsSync(treksFile)) {

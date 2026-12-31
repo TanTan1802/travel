@@ -966,8 +966,13 @@ function activityTextHtml(e) {
 function sightHtml(s, { id = '' } = {}) {
     const name = pickLang(s.name)
     const free = !Array.isArray(s.price) ? s.price === 0 : !s.price[1]
+    /* Ảnh nhỏ chỉ hiện khi đã có bản tải về (assets/img/wiki) – không lấy thẳng từ Wikimedia cho hàng trăm thẻ */
+    const photo = s.image && localImage(s.image) ? s.image : ''
     return `
-        <li class="sight"${id ? ` id="${id}"` : ''}>
+        <li class="sight${photo ? ' sight--photo' : ''}"${id ? ` id="${id}"` : ''}>
+            ${photo ? `<a class="sight__photo" href="${wikiPage(photo)}" target="_blank" rel="noopener" title="${t('Ảnh: Wikimedia Commons')}">
+                <img data-wiki="${wikiAttr(photo)}" data-width="480" data-sizes="112px" alt="${name.replace(/"/g, '&quot;')}" class="sight__img" loading="lazy" decoding="async" width="112" height="84">
+            </a>` : ''}
             <div class="sight__head">
                 <a href="${mapsSearchUrl(`${s.name[0]}, ${s.address}`)}" target="_blank" rel="noopener" class="sight__name">${name}</a>
                 <span class="sight__price${free ? ' sight__price--free' : ''}"><i class="ri-ticket-2-line"></i> ${sightPriceText(s.price)}</span>

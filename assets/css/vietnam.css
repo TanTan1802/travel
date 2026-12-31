@@ -2714,6 +2714,48 @@ body.dark-theme {
   background-color: var(--container-color, transparent);
 }
 
+/* Điểm có ảnh: ảnh nhỏ bên trái, nội dung bên phải; phần hướng dẫn gập trải hết chiều ngang */
+.sight--photo {
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: .75rem;
+}
+
+.sight--photo > * {
+  grid-column: 2;
+}
+
+.sight--photo > .sight__photo {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+.sight--photo > .sight__guide,
+.sight--photo > .report-link {
+  grid-column: 1 / -1;
+}
+
+.sight__photo {
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  border-radius: .45rem;
+  aspect-ratio: 4 / 3;
+  background-color: var(--input-color);
+}
+
+.sight__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 400px) {
+  .sight--photo {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
 .sight__head {
   display: flex;
   flex-wrap: wrap;

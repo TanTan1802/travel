@@ -291,6 +291,7 @@ function cleanBundle(b) {
         if (guide.length) out.guide = guide
         out.hours = trim(s.hours) || 'all'
         out.address = trim(s.address)
+        if (filled(s.image)) out.image = trim(s.image)
         if (s.cafe && filled(s.cafe.name)) out.cafe = { name: trim(s.cafe.name), drink: (s.cafe.drink || ['', '']).map(trim), price: (s.cafe.price || [0, 0]).map(Number) }
         out.updated = s.updated || MONTH()
         return out
@@ -2811,6 +2812,7 @@ const TABS = {
                         { type: 'text', path: ['sights', day, i, 'address'], label: 'Địa chỉ' },
                     ] },
                     { type: 'pair', path: ['sights', day, i, 'name'], label: 'Tên điểm' },
+                    { type: 'image', path: ['sights', day, i, 'image'], label: 'Ảnh (tùy chọn) – tên file trên Wikimedia Commons' },
                     { type: 'price', path: ['sights', day, i, 'price'], label: 'Giá vé (VND, 0 = miễn phí)' },
                     { type: 'pair', path: ['sights', day, i, 'note'], label: 'Ghi chú (tùy chọn)' },
                     { type: 'pair', path: ['sights', day, i, 'about'], label: 'Giới thiệu (tùy chọn) – điểm này có gì, vì sao nên ghé, viết như đang kể cho bạn bè', multiline: true },
