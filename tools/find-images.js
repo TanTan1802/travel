@@ -7,36 +7,48 @@
  *   QUERIES="Mai Chau|Com lam" node tools/find-images.js
  *   PREVIEW_DIR=preview node tools/find-images.js "Com lam"   – thêm ảnh xem trước: mỗi từ khóa một tấm ghép
  *                                                               các ảnh ứng viên có đánh số (khớp cột # trong bảng)
+ *
+ * Ngoài từ khóa tìm kiếm, mỗi mục có thể là:
+ *   "Category:Bánh cuốn"      – liệt kê ảnh trong danh mục Commons (chính xác hơn tìm chữ với tên món Việt)
+ *   "File:Thịt dê Ninh Bình.JPG" – kiểm tra đúng một file (kích thước, giấy phép) khi đã biết tên
+ *   MIN_WIDTH=960 …           – hạ ngưỡng chiều rộng (mặc định 1200), vd. cho ảnh món ăn
  */
 const fs = require('fs')
 
 const API = 'https://commons.wikimedia.org/w/api.php'
-const MIN_WIDTH = 1200
+const MIN_WIDTH = Number(process.env.MIN_WIDTH) || 1200
 const FREE = /^(CC BY(-SA)?( \d\.\d)?|CC0|Public domain|PD.*)$/i
 const strip = html => String(html || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 
-async function search(query, limit = 20) {
+/* Từ khóa → tham số API: tìm chữ, liệt kê danh mục, hoặc đúng một file */
+function sourceParams(query, limit) {
+    if (/^Category:/i.test(query)) return { generator: 'categorymembers', gcmtitle: query, gcmtype: 'file', gcmlimit: String(limit) }
+    if (/^File:/i.test(query)) return { titles: query }
+    return { generator: 'search', gsrsearch: `${query} filetype:bitmap`, gsrnamespace: '6', gsrlimit: String(limit) }
+}
+
+async function search(query, limit = 50) {
     const params = new URLSearchParams({
-        action: 'query', format: 'json', generator: 'search', gsrsearch: `${query} filetype:bitmap`,
-        gsrnamespace: '6', gsrlimit: String(limit), prop: 'imageinfo',
-        iiprop: 'size|url|extmetadata', iiurlwidth: '400', iiextmetadatafilter: 'LicenseShortName|ImageDescription|Artist',
+        action: 'query', format: 'json', ...sourceParams(query, limit), prop: 'imageinfo',
+        iiprop: 'size|url|mime|extmetadata', iiurlwidth: '400', iiextmetadatafilter: 'LicenseShortName|ImageDescription|Artist',
     })
     const res = await fetch(`${API}?${params}`, { headers: { 'user-agent': 'VietTravel/1.0 (https://viet-travel.congtan5918.workers.dev/)' } })
     if (!res.ok) throw new Error(`Commons HTTP ${res.status}`)
     const data = await res.json()
     return Object.values(data.query?.pages || {})
-        .sort((a, b) => a.index - b.index)
+        .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+        .filter(p => p.imageinfo)
         .map(p => {
             const info = p.imageinfo?.[0] || {}
             const meta = info.extmetadata || {}
             return {
-                file: p.title.replace(/^File:/, ''),
+                file: p.title.replace(/^File:/, ''), mime: info.mime,
                 width: info.width, height: info.height, thumb: info.thumburl,
                 license: strip(meta.LicenseShortName?.value),
                 description: strip(meta.ImageDescription?.value).slice(0, 140),
             }
         })
-        .filter(x => x.width >= MIN_WIDTH && FREE.test(x.license))
+        .filter(x => x.width >= MIN_WIDTH && FREE.test(x.license) && /^image\/(jpeg|png|webp)$/.test(x.mime || ''))
 }
 
 const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -71,7 +83,7 @@ async function main() {
     const out = ['## Ảnh Wikimedia Commons (≥ 1200px, giấy phép tự do)', '']
     for (const q of queries) {
         const results = await search(q)
-        const top = results.slice(0, 12)
+        const top = results.slice(0, 16)
         out.push(`### ${q} (${results.length})`, '', '| # | Tên file | Kích thước | Giấy phép | Mô tả |', '|---|---|---|---|---|')
         top.forEach((r, i) => out.push(`| ${i + 1} | \`${r.file}\` | ${r.width}×${r.height} | ${r.license} | ${r.description.replace(/\|/g, '/')} |`))
         out.push('')
