@@ -853,10 +853,24 @@ function attrs(path, kind) {
     return `data-path="${esc(JSON.stringify(path))}" data-kind="${kind}"`
 }
 
+/* Gắn nhãn cho ô nhập (trình đọc màn hình): ô đơn → <label for>; ô nhiều phần (cặp Việt / Anh, khoảng giá, 5 thứ tiếng)
+   → aria-label từng ô. Mã ô chỉ cần không trùng trong một lần vẽ. */
+let fieldSeq = 0
+const FIELD_SINGLE = new Set(['text', 'textarea', 'number', 'select', 'lines', 'image'])
+function labelControls(type, input, id, label) {
+    if (FIELD_SINGLE.has(type)) return input.replace(/<(input|select|textarea)\b/, m => `${m} id="${id}"`)
+    const parts = type === 'pair' ? ['tiếng Việt', 'English'] : type === 'range' ? ['thấp', 'cao'] : type === 'price' ? ['giá thấp', 'giá cao']
+        : type === 'langtext' ? SITE_LANGS.map(l => SITE_LANG_LABELS[l]) : null
+    if (!parts || !label) return input
+    let i = 0
+    return input.replace(/<(input|textarea)\b(?![^>]*aria-label)/g, m => `${m} aria-label="${esc(`${label} – ${parts[i++] || ''}`)}"`)
+}
+
 function field(spec) {
     const b = state.bundle
     const v = spec.path ? get(b, spec.path) : undefined
-    const label = spec.label ? `<label>${esc(spec.label)}</label>` : ''
+    const fieldId = `f${++fieldSeq}`
+    const label = spec.label ? `<label${FIELD_SINGLE.has(spec.type) ? ` for="${fieldId}"` : ` id="${fieldId}-l"`}>${esc(spec.label)}</label>` : ''
     const help = spec.help ? `<div class="field__help">${spec.help}</div>` : ''
     const src = spec.src !== undefined ? `<div class="field__src">🇻🇳 ${esc(spec.src) || '<em>(trống)</em>'}</div>` : ''
     let input = ''
@@ -909,7 +923,7 @@ function field(spec) {
             const first = file.split('|')[0].trim()
             input = `<div class="img-input"><input type="text" ${attrs(spec.path, spec.multi ? 'files' : 'text')} value="${esc(file)}" placeholder="Tên file trên Wikimedia Commons, vd. Hoi An Ancient Town.jpg">
                 <button type="button" class="btn btn--ghost btn--sm" data-img-search="${esc(JSON.stringify(spec.path))}" data-multi="${spec.multi ? '1' : ''}" data-query="${esc(spec.query !== undefined ? spec.query : imageQuery(spec.path))}">🔍 Tìm ảnh</button></div>
-                ${first ? `<a href="${commonsPage(first)}" target="_blank" rel="noopener"><img class="thumb" src="${thumbUrl(first)}" alt="" loading="lazy" onerror="this.classList.add('thumb--missing');this.alt='Không tìm thấy ảnh trên Commons'"></a>` : ''}`
+                ${first ? `<a href="${commonsPage(first)}" target="_blank" rel="noopener" aria-label="Mở ${esc(first)} trên Wikimedia Commons"><img class="thumb" src="${thumbUrl(first)}" alt="" loading="lazy" onerror="this.classList.add('thumb--missing');this.alt='Không tìm thấy ảnh trên Commons'"></a>` : ''}`
             break
         }
         case 'langtext':
@@ -938,7 +952,8 @@ function field(spec) {
         default:
             input = ''
     }
-    return `<div class="field">${label}${src}${input}${help}</div>`
+    if (spec.label) input = labelControls(spec.type, input, fieldId, spec.label)
+    return `<div class="field"${spec.type === 'checks' && spec.label ? ` role="group" aria-labelledby="${fieldId}-l"` : ''}>${label}${src}${input}${help}</div>`
 }
 
 /*---------- Chứng nhận xanh / badge (xem trang Tiêu chí badge) ----------*/
@@ -989,18 +1004,22 @@ function listField(spec, items) {
         if (spec.filter && !spec.filter(item)) return ''
         const key = JSON.stringify([...path, i])
         const open = state.open.has(key) ? state.open.get(key) : (spec.filter ? items.filter(spec.filter).length : items.length) <= 3
+        const label = spec.itemLabel ? spec.itemLabel(item, i) : `#${i + 1}`
+        const short = String(label).length > 60 ? `${String(label).slice(0, 59)}…` : label
+        /* Nút lên / xuống nằm cạnh <details> (không trong <summary> – nút lồng trong nút khó dùng với bàn phím, trình đọc màn hình) */
+        const tools = spec.fixed || spec.filter ? '' : `<span class="list__tools">
+                    <button type="button" class="icon-btn" data-op="up" ${attrs([...path, i], 'op')} title="Lên" aria-label="Đưa ${esc(short)} lên"${i === 0 ? ' disabled' : ''}>↑</button>
+                    <button type="button" class="icon-btn" data-op="down" ${attrs([...path, i], 'op')} title="Xuống" aria-label="Đưa ${esc(short)} xuống"${i === items.length - 1 ? ' disabled' : ''}>↓</button>
+                </span>`
         return `
-        <details class="list__item" data-key="${esc(key)}"${spec.flag && spec.flag(item) ? ' data-flag' : ''}${open ? ' open' : ''}>
+        <div class="list__row${tools ? ' list__row--tools' : ''}"${spec.flag && spec.flag(item) ? ' data-flag' : ''}>
+        <details class="list__item" data-key="${esc(key)}"${open ? ' open' : ''}>
             <summary class="list__head">
-                <span class="list__label"><span class="list__num">${i + 1}</span>${esc(spec.itemLabel ? spec.itemLabel(item, i) : `#${i + 1}`)}</span>
-                ${spec.fixed ? '' : `<span class="list__tools">
-                    ${spec.filter ? '' : `<button type="button" class="icon-btn" data-op="up" ${attrs([...path, i], 'op')} title="Lên"${i === 0 ? ' disabled' : ''}>↑</button>
-                    <button type="button" class="icon-btn" data-op="down" ${attrs([...path, i], 'op')} title="Xuống"${i === items.length - 1 ? ' disabled' : ''}>↓</button>`}
-                </span>`}
+                <span class="list__label"><span class="list__num">${i + 1}</span>${esc(label)}</span>
             </summary>
             <div class="list__body">${spec.fields(i).map(field).join('')}
                 ${spec.fixed ? '' : `<div class="list__foot"><button type="button" class="btn btn--ghost btn--sm btn--danger" data-op="del" ${attrs([...path, i], 'op')}>Xóa mục này</button></div>`}</div>
-        </details>`
+        </details>${tools}</div>`
     }).join('')
     return `<div class="field">
         ${spec.label ? `<h3>${esc(spec.label)}</h3>` : ''}
@@ -3744,7 +3763,9 @@ function renderEditor() {
     const tabs = Object.entries(allTabs).map(([key, t]) => {
         const n = (by[key] || []).length
         return `<button type="button" role="tab" data-tab="${key}" aria-selected="${key === state.tab}">${esc(t.label)}${n ? `<span class="tab__count${state.showErrors ? ' tab__count--bad' : ''}">${n}</span>` : ''}</button>`
-    }).join('') + (mode ? mode.extraTab : '')
+    }).join('')
+    /* Nút "＋ Thêm…" không phải tab – đặt ngoài role=tablist */
+    const addTab = mode && mode.extraTab ? `<div class="tabs-add">${mode.extraTab}</div>` : ''
     const title = mode ? mode.label : state.isNew ? 'Thêm điểm đến mới' : b.dest.name
     const tabErrors = state.showErrors && by[state.tab] ? `<div class="errors"><strong>Cần sửa trong tab này:</strong><ul>${by[state.tab].map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''
     const others = state.showErrors ? Object.keys(by).filter(t => t !== state.tab && allTabs[t]) : []
@@ -3763,7 +3784,7 @@ function renderEditor() {
         </div>
         ${draft}
         ${many ? '<div class="editor-split"><div class="tabs-side">' + `<input type="search" class="tabs-search" placeholder="Tìm trong ${Object.keys(allTabs).length} mục…" aria-label="Tìm mục" value="${esc(state.tabQuery || '')}">` : ''}
-        <div class="tabs${many ? ' tabs--list' : ''}" role="tablist">${tabs}</div>
+        <div class="tabs-row${many ? ' tabs-row--list' : ''}"><div class="tabs${many ? ' tabs--list' : ''}" role="tablist">${tabs}</div>${addTab}</div>
         ${many ? '<p class="tabs-empty muted small" hidden>Không có mục nào khớp.</p></div><div class="editor-main">' : ''}
         ${tabErrors}
         ${others.length ? `<p class="muted small">Còn lỗi ở: ${others.map(t => `<button type="button" class="link" data-tab="${t}">${esc(allTabs[t].label)} (${by[t].length})</button>`).join(', ')}</p>` : ''}
@@ -3799,7 +3820,7 @@ function applyQuickFilters() {
         search.value = f.q || ''
         if (flag) flag.checked = !!f.flag
         const q = fold(f.q).trim()
-        const items = [...tools.nextElementSibling.querySelectorAll(':scope > .list__item')]
+        const items = [...tools.nextElementSibling.querySelectorAll(':scope > .list__row')]
         let shown = 0
         items.forEach(it => {
             const ok = (!q || fold(it.querySelector('.list__label').textContent).includes(q)) && (!f.flag || it.hasAttribute('data-flag'))
@@ -4416,8 +4437,8 @@ function ctrFields(mode) {
         const value = state.bundle.ctr[lang][r.vi] || ''
         const long = r.vi.length > 90
         const input = long
-            ? `<textarea ${attrs(['ctr', lang, r.vi], 'text')} rows="${Math.min(8, Math.ceil(r.vi.length / 90) + 1)}" lang="${lang}">${esc(value)}</textarea>`
-            : `<input type="text" ${attrs(['ctr', lang, r.vi], 'text')} value="${esc(value)}" lang="${lang}">`
+            ? `<textarea ${attrs(['ctr', lang, r.vi], 'text')} aria-label="${esc(`Bản dịch ${CTR_LANG_VI[lang]}: ${cutText(r.vi, 80)}`)}" rows="${Math.min(8, Math.ceil(r.vi.length / 90) + 1)}" lang="${lang}">${esc(value)}</textarea>`
+            : `<input type="text" ${attrs(['ctr', lang, r.vi], 'text')} aria-label="${esc(`Bản dịch ${CTR_LANG_VI[lang]}: ${cutText(r.vi, 80)}`)}" value="${esc(value)}" lang="${lang}">`
         const hint = r.hint[lang]
         return `${head}<div class="field ctr-row ctr-row--${st}">
             <div class="field__src">🇻🇳 ${esc(r.vi)}</div>

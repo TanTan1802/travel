@@ -124,6 +124,7 @@ code { font-size: .88em; background: var(--raised); border: 1px solid var(--line
 }
 .side__brand { display: flex; align-items: center; gap: .7rem; padding: 0 .5rem .4rem; color: #fff; text-decoration: none; }
 .side__brand small, .login__brand small { display: block; font-size: .75rem; opacity: .75; }
+.side__brand small { opacity: 1; color: hsla(0, 0%, 100%, .82); }
 .side__logo {
   display: grid;
   place-items: center;
@@ -519,6 +520,9 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .list__item[open] > .list__head .list__label::before { transform: rotate(90deg); }
 .list__num { display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .3rem; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: .75rem; }
 .list__tools { display: flex; gap: .3rem; flex: none; }
+.list__row { position: relative; }
+.list__row > .list__tools { position: absolute; top: .4rem; right: .8rem; }
+.list__row--tools > .list__item > .list__head { padding-right: 5.5rem; }
 .list__body { padding: .4rem .9rem .2rem; border-top: 1px solid var(--line); }
 
 .thumb { display: block; width: 100%; max-width: 240px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--line); margin: .35rem 0 .5rem; }
@@ -778,7 +782,7 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 /*---------- Tìm nhanh (Ctrl + K) ----------*/
 .side__jump { display: flex; align-items: center; gap: .5rem; width: 100%; margin-bottom: .6rem; padding: .5rem .7rem; border: 1px solid hsla(0, 0%, 100%, .18); border-radius: 8px; background: hsla(0, 0%, 100%, .06); color: var(--side-text); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; }
 .side__jump:hover { background: hsla(0, 0%, 100%, .12); color: #fff; }
-.side__jump kbd { margin-left: auto; padding: 0 .35rem; border: 1px solid hsla(0, 0%, 100%, .25); border-radius: 4px; font: .7rem ui-monospace, monospace; opacity: .8; }
+.side__jump kbd { margin-left: auto; padding: 0 .35rem; border: 1px solid hsla(0, 0%, 100%, .25); border-radius: 4px; font: .7rem ui-monospace, monospace; color: hsla(0, 0%, 100%, .85); background: transparent; }
 .modal__box--jump { width: min(640px, 100%); align-self: start; margin-top: 8vh; padding: 1rem; }
 .jump__field { display: flex; align-items: center; gap: .6rem; padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); font-size: 1.1rem; }
 .jump__field input { flex: 1; min-width: 0; padding: .6rem 0; border: none; outline: none; background: none; color: inherit; font: inherit; font-size: 1rem; }
@@ -852,3 +856,19 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .icon-field input { flex: 1 1 auto; min-width: 0; }
 .icon-field__preview { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--brand); font-size: 1.25rem; }
 .icon-field__preview.is-unknown { color: var(--warn); font-size: 1rem; font-weight: 700; }
+
+/*---------- Hàng tab + nút "＋ Thêm…" (nút nằm ngoài role=tablist) ----------*/
+.tabs-row { position: sticky; top: 56px; z-index: 10; display: flex; align-items: center; gap: .5rem; margin: 0 -.25rem 1rem; padding: 0 .25rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs-row > .tabs { position: static; flex: 1 1 auto; min-width: 0; margin: 0; padding: .4rem 0; border-bottom: 0; }
+.tabs-add { flex: none; }
+.tabs-add .tab--add { font: inherit; font-size: .9rem; padding: .45rem .8rem; border-radius: 8px; background: none; cursor: pointer; color: var(--brand); border: 1px dashed var(--line); white-space: nowrap; }
+.tabs-row--list { position: static; display: block; margin: 0; padding: 0; border: 0; background: none; }
+.tabs-row--list > .tabs { margin: 0 -.25rem 1rem; padding: .4rem .25rem; border-bottom: 1px solid var(--line); }
+.tabs-row--list .tabs-add { margin: .3rem 0 0; }
+.tabs-row--list .tab--add { width: 100%; }
+@media (min-width: 1024px) { .tabs-row--list > .tabs { margin: 0; padding: 0; border: 0; } }
+/* Chữ trên nền nhạt của mục đang chọn: nền tối cần sáng hơn --brand để đủ tương phản 4.5:1 */
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .tabs button[aria-selected="true"] { color: hsl(190, 70%, 68%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .seg button[aria-pressed="true"], :root:not([data-theme="light"]) .tabs button[aria-selected="true"] { color: hsl(190, 70%, 68%); }
+}

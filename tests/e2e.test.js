@@ -2254,3 +2254,40 @@ test('trang quản trị – Tìm nhanh: điểm tham quan mở bảng Giá & ng
     assert.deepEqual(errors, [])
     await close()
 })
+
+test('a11y: trang quản trị không có lỗi axe serious/critical (sáng + tối)', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    await page.addScriptTag({ content: axeSource })
+    const views = [['/', null], ['/dest', null], ['/prices', 'sights'], ['/guides', 'g0'], ['/guides', 'ctr'], ['/tours', 'u0'], ['/edit/hoi-an', 'info'], ['/edit/hoi-an', 'sights'], ['/photos', null]]
+    const found = []
+    for (const theme of ['light', 'dark']) {
+        await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme)
+        for (const [hash, tab] of views) {
+            await page.evaluate(h => { location.hash = `#${h}` }, hash)
+            await page.waitForSelector('#app h1')
+            if (tab) await page.evaluate(x => { state.tab = x; state.ctrTodo = false; renderEditor() }, tab)
+            const v = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations
+                .filter(x => ['serious', 'critical'].includes(x.impact)).map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0].target.join(' ')}`))
+            v.forEach(x => found.push(`${theme} #${hash}${tab ? ` [${tab}]` : ''} – ${x}`))
+        }
+    }
+    assert.deepEqual(found, [])
+    assert.deepEqual(errors, [])
+    await close()
+})
