@@ -171,6 +171,10 @@
         {
           "file": "Stairs to the Fansipan.jpg",
           "caption": "Bậc đá lên đỉnh Fansipan"
+        },
+        {
+          "file": "Water wheel in Cat Cat village, Sa Pa, Vietnam, 20240126 1142 3546.jpg",
+          "caption": "Guồng nước ở bản Cát Cát"
         }
       ],
       "foods": [
@@ -445,7 +449,7 @@
       ],
       "bestTime": "Tháng 10 – 11 (hoa tam giác mạch)",
       "duration": "3 – 4 ngày",
-      "hero": "MaPiLeng,HaGiang,Vietnam.jpg",
+      "hero": "Đèo Mã Pì Lèng (47977574981).jpg",
       "gallery": [
         {
           "file": "Ma Pi Leng pass plateau in 2014.jpg",
@@ -555,6 +559,14 @@
         {
           "file": "Ban Gioc - Detian Falls2.jpg",
           "caption": "Dòng Quây Sơn"
+        },
+        {
+          "file": "Thác Bản Giốc - Đông Bắc 2012 (1).JPG",
+          "caption": "Toàn cảnh các tầng thác"
+        },
+        {
+          "file": "Flickr. Chùa Phật Tích Trúc Lâm, Bản Giốc, 02-04-2015 (1).jpg",
+          "caption": "Chùa Phật Tích Trúc Lâm Bản Giốc"
         }
       ],
       "foods": [
@@ -640,7 +652,7 @@
       "hero": "Lan Ha Bay 40.jpg",
       "gallery": [
         {
-          "file": "Lan Ha Bay.JPG",
+          "file": "Vịnh Lan Hạ - Quần đảo Cát Bà.jpg",
           "caption": "Vịnh Lan Hạ"
         },
         {
@@ -648,8 +660,16 @@
           "caption": "Làng chài trên vịnh"
         },
         {
-          "file": "Beach in Cat Ba.JPG",
-          "caption": "Bãi tắm Cát Bà"
+          "file": "Hòn nến Cát Bà.jpg",
+          "caption": "Hòn Nến giữa vịnh"
+        },
+        {
+          "file": "Cát Bà (49478192882).jpg",
+          "caption": "Hoàng hôn trên vịnh Cát Bà"
+        },
+        {
+          "file": "Trung Trang Cave, Cát Bà Island, Vietnam, 20240130 1150 4297.jpg",
+          "caption": "Hang Trung Trang"
         }
       ],
       "foods": [
@@ -736,6 +756,18 @@
         {
           "file": "Mu Cang Chai Town - Yen Bai - Vietnam.jpg",
           "caption": "Thị trấn Mù Cang Chải"
+        },
+        {
+          "file": "Chế Cu Nha, Mù Cang Chải, Yên Bái, Vietnam - panoramio (1).jpg",
+          "caption": "Ruộng bậc thang Chế Cu Nha"
+        },
+        {
+          "file": "Khao Mang, Mù Cang Chải, Yên Bái, Vietnam - panoramio.jpg",
+          "caption": "Thung lũng Khao Mang"
+        },
+        {
+          "file": "Chế Cu Nha, Mù Cang Chải, Yên Bái, Vietnam - panoramio.jpg",
+          "caption": "Lúa non trên ruộng bậc thang"
         }
       ],
       "foods": [
@@ -1045,8 +1077,8 @@
           "caption": "Ngũ Hành Sơn"
         },
         {
-          "file": "Dragon Marble Mountain Da Nang Vietnam.jpg",
-          "caption": "Chùa trên núi Ngũ Hành Sơn"
+          "file": "Ngọn Thủy Sơn(Ngũ Hành Sơn).jpg",
+          "caption": "Ngọn Thủy Sơn – Ngũ Hành Sơn"
         }
       ],
       "foods": [
@@ -1358,6 +1390,10 @@
         {
           "file": "Xuan Huong Lake (31404267520).jpg",
           "caption": "Hồ Xuân Hương buổi sớm"
+        },
+        {
+          "file": "Đà Lạt năm 2013, những thác nước Đà Lạt (24).jpg",
+          "caption": "Một thác nước ở Đà Lạt"
         }
       ],
       "foods": [
@@ -1456,6 +1492,18 @@
         {
           "file": "Fishing Boats, Mui Ne.jpg",
           "caption": "Làng chài Mũi Né"
+        },
+        {
+          "file": "Mũi Né, Phan Thiet, Binh Thuan, Vietnam - panoramio (1).jpg",
+          "caption": "Thuyền đánh cá neo trong vịnh Mũi Né"
+        },
+        {
+          "file": "Mũi Né th7n2023, Khu ND (biển Phan Thiết Mũi Né, bãi biển bầu trời xanh) (11).jpg",
+          "caption": "Bãi biển Mũi Né ngày nắng"
+        },
+        {
+          "file": "Đồi cát Mũi Né - 1.jpg",
+          "caption": "Chiều trên đồi cát"
         }
       ],
       "foods": [
@@ -1657,6 +1705,10 @@
         {
           "file": "Xuan Dieu Avenue Quy Nhon 2.JPG",
           "caption": "Đường biển Xuân Diệu"
+        },
+        {
+          "file": "Nhơn Lý, Quy Nhơn - 33869263562.jpg",
+          "caption": "Ghềnh đá ven biển Nhơn Lý"
         }
       ],
       "foods": [
@@ -1758,8 +1810,8 @@
           "caption": "Tháp Nhạn"
         },
         {
-          "file": "Cliff of Stone Plates - Ghenh Da Dia in Vietnam.jpg",
-          "caption": "Gành Đá Đĩa nhìn từ trên cao"
+          "file": "Ghềnh Đá Đĩa 2.JPG",
+          "caption": "Ghềnh Đá Đĩa nhìn ra biển"
         }
       ],
       "foods": [
@@ -1948,12 +2000,20 @@
           "caption": "Mua bán trên chợ nổi"
         },
         {
-          "file": "Cho noi (Cai Rang, Can Tho).JPG",
-          "caption": "Chợ nổi Cái Răng"
+          "file": "Chợ nổi Cái Răng, ngày 23 tháng 5 năm 2014 (8).jpg",
+          "caption": "Ghe bán trái cây ở chợ nổi Cái Răng"
         },
         {
           "file": "CanThoFloatingMarket.jpg",
           "caption": "Ghe thuyền tấp nập"
+        },
+        {
+          "file": "Chợ nổi Cái Răng, ngày 23 tháng 5 năm 2014 (5).jpg",
+          "caption": "Sáng sớm trên sông Cái Răng"
+        },
+        {
+          "file": "Ngô Quyền, Lê Bình, Cái Răng, Cần Thơ, Vietnam - panoramio.jpg",
+          "caption": "Ghe thuyền tụ về chợ nổi lúc bình minh"
         }
       ],
       "foods": [
@@ -2056,6 +2116,14 @@
         {
           "file": "Amazing beach on Phu Quoc island Vietnam (38647607275).jpg",
           "caption": "Làn nước trong xanh"
+        },
+        {
+          "file": "Suối Tranh Phú Quốc (37111071813).jpg",
+          "caption": "Suối Tranh giữa rừng"
+        },
+        {
+          "file": "2023-07-30 Grand World Phú Quốc 195851.jpg",
+          "caption": "Kênh đào Grand World về đêm"
         }
       ],
       "foods": [
@@ -2241,12 +2309,20 @@
           "caption": "Miếu Bà Chúa Xứ Núi Sam"
         },
         {
-          "file": "Nơi Bà Chúa Xứ Núi Sam ngự khi xưa.jpg",
-          "caption": "Nơi Bà Chúa Xứ ngự khi xưa"
+          "file": "Sông Châu Đốc, đoạn Cồn Tiên.jpg",
+          "caption": "Làng bè trên sông Châu Đốc"
         },
         {
           "file": "Chùa Tam Bửu ở Ba Chúc.jpg",
           "caption": "Chùa Tam Bửu"
+        },
+        {
+          "file": "Tx châu Đốc,bơ sông Châu đốc, Angiang - panoramio.jpg",
+          "caption": "Ghe xuồng ven sông Châu Đốc"
+        },
+        {
+          "file": "Chùa phước Điền- Chùa hang- Núi Sam , Châu Đốc, An giang, Vietnam - panoramio.jpg",
+          "caption": "Chùa Hang (Phước Điền) trên núi Sam"
         }
       ],
       "foods": [
@@ -2342,8 +2418,20 @@
           "caption": "Vườn quốc gia Côn Đảo"
         },
         {
-          "file": "Con Dao Tiger Käfige.jpg",
-          "caption": "Chuồng cọp Côn Đảo"
+          "file": "Chuồng Cọp Pháp Côn Đảo - panoramio.jpg",
+          "caption": "Di tích Chuồng Cọp thời Pháp"
+        },
+        {
+          "file": "Bãi biển Đất Dốc Côn Đảo - panoramio.jpg",
+          "caption": "Bãi Đất Dốc hoang sơ"
+        },
+        {
+          "file": "Bến Đầm, Côn Đảo, Bà Rịa - Vũng Tàu, Vietnam - panoramio.jpg",
+          "caption": "Vịnh Bến Đầm và các đảo nhỏ"
+        },
+        {
+          "file": "Bãi biển Lò Vôi Côn Đảo - panoramio.jpg",
+          "caption": "Hàng phi lao bên bãi Lò Vôi"
         }
       ],
       "foods": [
@@ -2436,6 +2524,14 @@
         {
           "file": "Quảng trường huyện Mộc Châu.jpg",
           "caption": "Quảng trường Mộc Châu"
+        },
+        {
+          "file": "Mộc Châu District, Vietnam (Unsplash).jpg",
+          "caption": "Đồi núi Mộc Châu trong sương sớm"
+        },
+        {
+          "file": "Đồi Chè Trái Tim - Mộc Châu.png",
+          "caption": "Đồi chè trái tim nhìn từ trên cao"
         }
       ],
       "foods": [
@@ -2528,8 +2624,24 @@
       "hero": "Pu Luong 01.JPG",
       "gallery": [
         {
-          "file": "Pu Luong National Reserve (15179778663).jpg",
-          "caption": "Khu bảo tồn thiên nhiên Pù Luông"
+          "file": "Ruộng bậc thang Pù Luông 1 - NKS.jpg",
+          "caption": "Ruộng bậc thang mùa lúa chín"
+        },
+        {
+          "file": "Pù Luông - 01.jpg",
+          "caption": "Bản làng giữa ruộng bậc thang"
+        },
+        {
+          "file": "Pù Luông - 02.jpg",
+          "caption": "Nhà sàn bên suối"
+        },
+        {
+          "file": "Pù Luông - 07.jpg",
+          "caption": "Chống bè tre trên sông Mã"
+        },
+        {
+          "file": "Pù Luông - 03.jpg",
+          "caption": "Dệt thổ cẩm ở bản Thái"
         }
       ],
       "foods": [
@@ -2636,6 +2748,14 @@
         {
           "file": "Cổng chào trên Huyện Đảo Lý Sơn - Quảng Ngãi.jpg",
           "caption": "Cổng chào huyện đảo Lý Sơn"
+        },
+        {
+          "file": "Bãi tắm đảo bé Lý Sơn.jpg",
+          "caption": "Bãi tắm Đảo Bé với thuyền thúng"
+        },
+        {
+          "file": "Hồ Thới Lới (An Hải-Lý Sơn-Quảng Ngãi) - panoramio.jpg",
+          "caption": "Hồ Thới Lới trên miệng núi lửa"
         }
       ],
       "foods": [
@@ -2724,19 +2844,23 @@
       ],
       "bestTime": "Tháng 11 – 3",
       "duration": "2 – 3 ngày",
-      "hero": "Buôn Ma Thuột banner Đray Nur waterfall.jpg",
+      "hero": "Thác Dray Sap-Dak Nông - panoramio.jpg",
       "gallery": [
         {
           "file": "Buôn Ma Thuột city square.jpg",
           "caption": "Quảng trường trung tâm Buôn Ma Thuột"
         },
         {
-          "file": "Ngã 6 và toàn cảnh Ban Mê Thuột -2015.jpg",
-          "caption": "Toàn cảnh ngã sáu Ban Mê"
+          "file": "Buôn Ma Thuột - buildings at Exile House former prison Apr 2024 02.jpg",
+          "caption": "Di tích Nhà đày Buôn Ma Thuột"
         },
         {
-          "file": "Thác Dray Sap-Dak Nông - panoramio.jpg",
-          "caption": "Thác Dray Sáp (cách thành phố ~25 km)"
+          "file": "Trên cao nguyên Đắk Lắk.JPG",
+          "caption": "Cao nguyên Đắk Lắk xanh ngút ngàn"
+        },
+        {
+          "file": "Buôn Ma Thuột - buildings at Exile House former prison Apr 2024 06.jpg",
+          "caption": "Miếu thờ trong khuôn viên Nhà đày"
         }
       ],
       "foods": [
@@ -2839,6 +2963,18 @@
         {
           "file": "Ha Tien Banner.jpg",
           "caption": "Nét cổ kính trong một ngôi miếu ở Hà Tiên"
+        },
+        {
+          "file": "Khu du lịch MŨI NAI - HÀ TIÊN 02.jpg",
+          "caption": "Thuyền neo ở bãi Mũi Nai"
+        },
+        {
+          "file": "NÚI ĐÈN HÀ TIÊN 01.jpg",
+          "caption": "Bờ đá dưới chân Núi Đèn"
+        },
+        {
+          "file": "Chùa Tam Bảo (Hà Tiên).jpg",
+          "caption": "Chùa Tam Bảo cổ kính"
         }
       ],
       "foods": [
@@ -3147,6 +3283,14 @@
         {
           "file": "Đường đi trên đảo Cô Tô.jpg",
           "caption": "Con đường trên đảo Cô Tô"
+        },
+        {
+          "file": "Đảo Sư Tử Cô Tô.jpg",
+          "caption": "Hòn Sư Tử ngoài khơi Cô Tô"
+        },
+        {
+          "file": "Cột cờ Tổ quốc trên đảo Cô Tô.jpg",
+          "caption": "Cột cờ Tổ quốc trên đảo"
         }
       ],
       "foods": [
@@ -3349,6 +3493,14 @@
         {
           "file": "Mai Chau rice field.jpg",
           "caption": "Đồng lúa Mai Châu"
+        },
+        {
+          "file": "Mai Châu.jpg",
+          "caption": "Thung lũng Mai Châu nhìn từ đèo Thung Khe"
+        },
+        {
+          "file": "Du lịch cộng đồng tại Mai Châu.jpg",
+          "caption": "Nhà sàn homestay của người Thái"
         }
       ],
       "foods": [
@@ -3444,6 +3596,14 @@
         {
           "file": "Mui Ca Mau 005.JPG",
           "caption": "Vùng đất cực Nam"
+        },
+        {
+          "file": "Điện gió Cà Mau (26682515598).jpg",
+          "caption": "Cánh đồng điện gió ven biển Cà Mau"
+        },
+        {
+          "file": "Embankment - bờ kè - Cà Mau (Vietnam).jpg",
+          "caption": "Bờ kè sông Cà Mau về đêm"
         }
       ],
       "foods": [
@@ -3736,6 +3896,10 @@
         {
           "file": "Cau cang Dao cu tron-quan Dao nam du. xa An Sơn, Huyen Kiên Hải, tỉnh Kiên Giang, Việt Nam,02-07-16-Dyt - panoramio.jpg",
           "caption": "Cầu cảng đảo Củ Tron"
+        },
+        {
+          "file": "Cau Cang Dao nam du, xa An Sơn,huyen Kiên Hải, tỉnh Kiên Giang, Việt Nam,01-07-2016-Dyt - panoramio.jpg",
+          "caption": "Cầu cảng đảo Nam Du"
         }
       ],
       "foods": [
