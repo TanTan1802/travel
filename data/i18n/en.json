@@ -884,7 +884,8 @@
     "In / PDF: {tour}": "Print / PDF: {tour}",
     "Thêm vào lịch: {tour} (.ics)": "Add to calendar: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "Route reordered – about {km} km shorter",
-    "Tuyến hiện tại đã là ngắn nhất": "Your route is already the shortest"
+    "Tuyến hiện tại đã là ngắn nhất": "Your route is already the shortest",
+    "Ảnh: Wikimedia Commons": "Photo: Wikimedia Commons"
   },
   "html": {
     "Vùng miền": "Region",
