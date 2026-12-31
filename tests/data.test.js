@@ -1589,3 +1589,20 @@ test('mời gửi ảnh: bài cam-nang/gui-anh liệt kê đủ món còn ảnh 
         assert.match(page, /class="gallery__submit[\s\S]*?template=gui-anh\.yml[\s\S]*?cam-nang\/gui-anh\/index\.html/, `${d.id}: thiếu lời mời gửi ảnh`)
     }
 })
+
+test('trang quản trị khớp schema: widget cẩm nang, loại dữ liệu có tab bản dịch ko / zh / ja', () => {
+    const admin = fs.readFileSync(path.join(ROOT, 'admin/admin.js'), 'utf8')
+    const widgets = admin.match(/^const GUIDE_WIDGETS = (\{.*\})$/m)
+    assert.ok(widgets, 'admin.js có GUIDE_WIDGETS')
+    const keys = Object.keys(Function(`return ${widgets[1]}`)()).filter(Boolean).sort()
+    const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/schema/guides.schema.json'), 'utf8'))
+    const findEnum = v => (v && typeof v === 'object' ? (v.widget && v.widget.enum) || Object.values(v).map(findEnum).find(Boolean) : null)
+    assert.deepEqual(keys, [...findEnum(schema)].sort(), 'mọi widget trong schema đều chọn được trong admin')
+    /* Mọi file bản dịch nội dung (trừ pages.json – chữ của mã render) đều sửa được trong admin */
+    const ctr = admin.match(/^const CTR_MODES = (\{.*\})$/m)
+    const files = Object.values(Function(`return ${ctr[1]}`)()).sort()
+    for (const lang of ['ko', 'zh', 'ja']) {
+        const have = fs.readdirSync(path.join(ROOT, 'data/i18n', lang)).filter(f => f.endsWith('.json') && f !== 'pages.json').map(f => f.replace(/\.json$/, '')).sort()
+        assert.deepEqual(files, have, `data/i18n/${lang}/`)
+    }
+})
