@@ -846,3 +846,9 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .upload__preview img { width: 180px; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .upload__preview .small { flex: 1 1 220px; line-height: 1.55; }
 .upload__foot { margin: .8rem 0 0; }
+
+/*---------- Xem trước biểu tượng ----------*/
+.icon-field { display: flex; align-items: center; gap: .5rem; }
+.icon-field input { flex: 1 1 auto; min-width: 0; }
+.icon-field__preview { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--brand); font-size: 1.25rem; }
+.icon-field__preview.is-unknown { color: var(--warn); font-size: 1rem; font-weight: 700; }
