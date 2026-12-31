@@ -449,8 +449,12 @@
       ],
       "bestTime": "Tháng 10 – 11 (hoa tam giác mạch)",
       "duration": "3 – 4 ngày",
-      "hero": "Đèo Mã Pì Lèng (47977574981).jpg",
+      "hero": "MaPiLeng,HaGiang,Vietnam.jpg",
       "gallery": [
+        {
+          "file": "Đèo Mã Pì Lèng (47977574981).jpg",
+          "caption": "Đèo Mã Pì Lèng và hẻm Tu Sản"
+        },
         {
           "file": "Ma Pi Leng pass plateau in 2014.jpg",
           "caption": "Cao nguyên Mã Pí Lèng"
@@ -2844,8 +2848,12 @@
       ],
       "bestTime": "Tháng 11 – 3",
       "duration": "2 – 3 ngày",
-      "hero": "Thác Dray Sap-Dak Nông - panoramio.jpg",
+      "hero": "Buôn Ma Thuột banner Đray Nur waterfall.jpg",
       "gallery": [
+        {
+          "file": "Thác Dray Sap-Dak Nông - panoramio.jpg",
+          "caption": "Thác Dray Sáp (cách thành phố ~25 km)"
+        },
         {
           "file": "Buôn Ma Thuột city square.jpg",
           "caption": "Quảng trường trung tâm Buôn Ma Thuột"
