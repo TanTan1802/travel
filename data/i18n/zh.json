@@ -1286,8 +1286,7 @@
         },
         {
           "name": "山羊肉",
-          "desc": "山羊肉配青柠生食，或烤或蒸。",
-          "illustrative": "炭烤肉"
+          "desc": "山羊肉配青柠生食，或烤或蒸。"
         },
         {
           "name": "越式面包（Bánh mì）",
@@ -1355,8 +1354,7 @@
         },
         {
           "name": "鸡蛋卷粉",
-          "desc": "热骨汤配鸡蛋卷粉——河江式早餐。",
-          "illustrative": "卷粉"
+          "desc": "热骨汤配鸡蛋卷粉——河江式早餐。"
         },
         {
           "name": "竹筒饭（Cơm lam）",
@@ -1425,7 +1423,7 @@
         {
           "name": "高平卷粉",
           "desc": "薄卷粉配热骨汤而不是鱼露。",
-          "illustrative": "卷粉"
+          "illustrative": "猪肉馅卷粉"
         },
         {
           "name": "酸河粉",
@@ -1494,8 +1492,7 @@
         },
         {
           "name": "海蟹春卷",
-          "desc": "包着海蟹的方形春卷，炸得酥脆。",
-          "illustrative": "炸春卷"
+          "desc": "包着海蟹的方形春卷，炸得酥脆。"
         }
       ],
       "activities": [
@@ -1972,7 +1969,7 @@
         {
           "name": "lá é 鸡肉火锅",
           "desc": "走地鸡配芳香 lá é 叶——凉爽天气的绝配。",
-          "illustrative": "热气腾腾的火锅"
+          "illustrative": "鸡肉火锅"
         },
         {
           "name": "大叻咖啡",
@@ -2099,17 +2096,15 @@
         {
           "name": "帽贝（乳娘螺）",
           "desc": "从岛边礁石上采的帽贝，用香茅煮或葱油烤——富贵岛必吃。",
-          "illustrative": "烤螺"
+          "illustrative": "烤海螺"
         },
         {
           "name": "葱油烤海胆",
-          "desc": "礁石边捕的海胆，用葱油烤，香浓可口。",
-          "illustrative": "烤海鲜"
+          "desc": "礁石边捕的海胆，用葱油烤，香浓可口。"
         },
         {
           "name": "烤一夜干鱿鱼",
-          "desc": "夜钓的鱿鱼晒一天太阳，炭火烤后蘸辣椒酱。",
-          "illustrative": "烤鱿鱼"
+          "desc": "夜钓的鱿鱼晒一天太阳，炭火烤后蘸辣椒酱。"
         }
       ],
       "activities": [
@@ -2231,7 +2226,7 @@
         {
           "name": "金枪鱼眼",
           "desc": "远洋金枪鱼眼加药材炖煮——绥和名菜。",
-          "illustrative": "焖鱼"
+          "illustrative": "金枪鱼头"
         },
         {
           "name": "韭菜粗面（Bánh canh hẹ）",
@@ -2240,8 +2235,7 @@
         },
         {
           "name": "O Loan 血蚶",
-          "desc": "葱油烤血蚶，咸淡水泻湖出产，香甜浓郁。",
-          "illustrative": "烤贝类"
+          "desc": "葱油烤血蚶，咸淡水泻湖出产，香甜浓郁。"
         }
       ],
       "activities": [
@@ -2512,12 +2506,11 @@
         {
           "name": "魔鬼鱼火锅",
           "desc": "脆嫩魔鬼鱼加酸笋的酸甜火锅。",
-          "illustrative": "热气腾腾的火锅"
+          "illustrative": "鱼火锅"
         },
         {
           "name": "咸蛋海绵蛋糕",
-          "desc": "从头顿带回家的著名伴手礼。",
-          "illustrative": "咸蛋烘焙糕点"
+          "desc": "从头顿带回家的著名伴手礼。"
         }
       ],
       "activities": [
@@ -2582,7 +2575,7 @@
         {
           "name": "朱笃鱼汤粉",
           "desc": "姜黄汤底配乌鱼和田菁花。",
-          "illustrative": "湄公河式鱼汤粉"
+          "illustrative": "湄公河三角洲鱼米粉"
         },
         {
           "name": "棕榈糖海绵糕",
@@ -2651,8 +2644,7 @@
         },
         {
           "name": "榄仁果（Hạt bàng）",
-          "desc": "质朴的特产——烘烤或做成糖，香浓可口。",
-          "illustrative": "榄仁树"
+          "desc": "质朴的特产——烘烤或做成糖，香浓可口。"
         },
         {
           "name": "越式煎饼（Bánh xèo）",
@@ -2721,7 +2713,7 @@
         {
           "name": "烤溪鱼",
           "desc": "小鱼夹在竹片中，配 mắc khén 胡椒烤制。",
-          "illustrative": "烤鱼"
+          "illustrative": "竹夹烤鱼"
         },
         {
           "name": "木州牛奶与奶糕",
@@ -2800,7 +2792,7 @@
         {
           "name": "烤溪鱼",
           "desc": "柴火烤得酥脆的小溪鱼。",
-          "illustrative": "烤鱼"
+          "illustrative": "西北风味烤鱼（Pa pỉnh tộp）"
         },
         {
           "name": "炒野竹笋",
@@ -2865,12 +2857,12 @@
         {
           "name": "李山蒜沙拉",
           "desc": "嫩蒜叶拌虾、五花肉和花生——只有这里才有。",
-          "illustrative": "独头蒜"
+          "illustrative": "李山大蒜"
         },
         {
           "name": "礁石螺",
           "desc": "火山礁上的螺，香茅水煮或葱油烤。",
-          "illustrative": "烤螺"
+          "illustrative": "香茅煮螺"
         },
         {
           "name": "李山海藻",
@@ -2880,7 +2872,7 @@
         {
           "name": "海胆粥",
           "desc": "新鲜海胆熬成的浓郁鲜甜粥。",
-          "illustrative": "海胆"
+          "illustrative": "新鲜海胆"
         }
       ],
       "activities": [
@@ -2943,13 +2935,12 @@
         },
         {
           "name": "红米线（Bún đỏ）",
-          "desc": "红米线配鱼饼、鹌鹑蛋和田蟹——早餐常客。",
-          "illustrative": "红汤米线"
+          "desc": "红米线配鱼饼、鹌鹑蛋和田蟹——早餐常客。"
         },
         {
           "name": "竹筒饭配烤鸡",
           "desc": "炭烤走地鸡，配 lá é 盐。",
-          "illustrative": "竹筒饭"
+          "illustrative": "竹筒饭配烤肉"
         },
         {
           "name": "高原牛油果与榴莲",
@@ -3086,18 +3077,16 @@
       "foods": [
         {
           "name": "露晒米纸",
-          "desc": "展鹏米纸经夜露晒软，卷白切猪肉和野菜，蘸鳀鱼酱或虾盐。",
-          "illustrative": "米纸卷猪肉"
+          "desc": "展鹏米纸经夜露晒软，卷白切猪肉和野菜，蘸鳀鱼酱或虾盐。"
         },
         {
           "name": "展鹏粗面（Bánh canh）",
           "desc": "清甜骨汤配弹牙米粗面、白切猪蹄和香草。",
-          "illustrative": "一碗粗面汤"
+          "illustrative": "猪蹄粗米粉汤"
         },
         {
           "name": "西宁小牛肉",
-          "desc": "鲜嫩小牛肉瓦片烤、姜蒸或凉拌。",
-          "illustrative": "炭烤肉"
+          "desc": "鲜嫩小牛肉瓦片烤、姜蒸或凉拌。"
         }
       ],
       "activities": [
@@ -3165,7 +3154,7 @@
         {
           "name": "烤羊肉",
           "desc": "干草原放养的羊，炭烤或做成药膳火锅。",
-          "illustrative": "炭烤肉"
+          "illustrative": "藩朗羊"
         }
       ],
       "activities": [
@@ -3237,7 +3226,7 @@
         {
           "name": "鱿鱼饼卷粉",
           "desc": "配手打鱿鱼饼的卷粉，岛民最爱的早餐。",
-          "illustrative": "卷粉"
+          "illustrative": "配越式扎肉的卷粉"
         }
       ],
       "activities": [
@@ -3307,7 +3296,7 @@
         {
           "name": "鲟鱼火锅",
           "desc": "高原冷水养殖的鲟鱼，肉质紧实鲜甜。",
-          "illustrative": "热气腾腾的火锅"
+          "illustrative": "大叻鲟鱼"
         }
       ],
       "activities": [
@@ -3371,12 +3360,12 @@
         {
           "name": "烤溪鱼",
           "desc": "溪鱼抹上马蛟椒，夹在竹片上炭烤。",
-          "illustrative": "烤鱼"
+          "illustrative": "炭火上的竹夹鱼"
         },
         {
           "name": "烤山鸡",
           "desc": "蜂蜜烤走地鸡——皮脆肉紧。",
-          "illustrative": "整只烤鸡"
+          "illustrative": "烤鸡"
         }
       ],
       "activities": [
@@ -3509,7 +3498,7 @@
         {
           "name": "烤山鸡",
           "desc": "走地鸡炭火烤至金黄，蘸盐、胡椒和青柠。",
-          "illustrative": "整只烤鸡"
+          "illustrative": "烤鸡腿"
         },
         {
           "name": "烤夹腋猪",
@@ -3570,7 +3559,7 @@
         {
           "name": "平辽山鸡",
           "desc": "走地鸡加柠檬叶白煮或蜂蜜烤——肉紧味甜。",
-          "illustrative": "整只烤鸡"
+          "illustrative": "山坡散养鸡"
         },
         {
           "name": "烟熏水牛肉",
@@ -3635,17 +3624,17 @@
         {
           "name": "清蒸梭子蟹",
           "desc": "岛边捕获的梭子蟹加香茅清蒸——比内陆便宜。",
-          "illustrative": "一锅清蒸梭子蟹"
+          "illustrative": "鲜活花蟹"
         },
         {
           "name": "烤一夜干鱿鱼",
           "desc": "夜钓鱿鱼晒一天，炭火烤后蘸辣酱。",
-          "illustrative": "烤鱿鱼"
+          "illustrative": "烤制前的一夜干鱿鱼"
         },
         {
           "name": "烤海鲜",
           "desc": "海胆、扇贝、海螺淋葱油烤，在渔排或海边小摊享用。",
-          "illustrative": "烤海鲜"
+          "illustrative": "辣椒盐烤鱼"
         }
       ],
       "activities": [
@@ -3711,7 +3700,7 @@
         {
           "name": "烤湖鱼",
           "desc": "湖里捕来的鱼，用马蹄椒和木姜子腌制后在炭火上烤。",
-          "illustrative": "炭火烤鱼"
+          "illustrative": "烤鱼"
         },
         {
           "name": "五色糯米饭",
@@ -3720,7 +3709,7 @@
         {
           "name": "木姜叶烤猪",
           "desc": "腹中塞满香叶、外皮酥脆的烤猪，东北山区特产。",
-          "illustrative": "山村猪肉"
+          "illustrative": "脆皮烤猪肉"
         }
       ],
       "activities": [

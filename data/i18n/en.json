@@ -1298,8 +1298,7 @@
         {
           "name": "Mountain goat",
           "desc": "Firm goat meat served rare with lime, grilled or steamed.",
-          "price": "200,000 VND",
-          "illustrative": "Charcoal-grilled meat"
+          "price": "200,000 VND"
         },
         {
           "name": "Bánh mì",
@@ -1370,8 +1369,7 @@
         {
           "name": "Egg rice rolls",
           "desc": "Rice rolls with egg in hot bone broth – breakfast Ha Giang style.",
-          "price": "25,000 VND",
-          "illustrative": "Steamed rice rolls"
+          "price": "25,000 VND"
         },
         {
           "name": "Cơm lam (bamboo rice)",
@@ -1443,7 +1441,7 @@
           "name": "Cao Bang rice rolls",
           "desc": "Thin rolls served with hot bone broth instead of fish sauce.",
           "price": "30,000 VND",
-          "illustrative": "Steamed rice rolls"
+          "illustrative": "Pork-filled rice rolls"
         },
         {
           "name": "Sour phở",
@@ -1516,8 +1514,7 @@
         {
           "name": "Sea crab spring rolls",
           "desc": "Square spring rolls filled with sea crab, fried crispy.",
-          "price": "15,000 VND/roll",
-          "illustrative": "Fried spring rolls"
+          "price": "15,000 VND/roll"
         }
       ],
       "activities": [
@@ -2017,7 +2014,7 @@
           "name": "Chicken hotpot with lá é",
           "desc": "Free-range chicken with fragrant lá é leaves – perfect in the chilly weather.",
           "price": "300,000 VND",
-          "illustrative": "A steaming hotpot"
+          "illustrative": "A chicken hotpot"
         },
         {
           "name": "Da Lat coffee",
@@ -2150,19 +2147,17 @@
           "name": "Limpets (oc vu nang)",
           "desc": "Limpets prised from the rocks around the island, boiled with lemongrass or grilled with spring-onion oil – a Phu Quy must.",
           "price": "150,000 VND a plate",
-          "illustrative": "Grilled snails"
+          "illustrative": "Grilled sea snails"
         },
         {
           "name": "Grilled sea urchin",
           "desc": "Sea urchin from the reefs, grilled with spring-onion oil – rich and fragrant.",
-          "price": "20,000 VND each",
-          "illustrative": "Grilled seafood"
+          "price": "20,000 VND each"
         },
         {
           "name": "Grilled sun-dried squid",
           "desc": "Night-caught squid dried for one day in the sun, grilled over charcoal with chilli sauce.",
-          "price": "450,000 VND/kg",
-          "illustrative": "Grilled squid"
+          "price": "450,000 VND/kg"
         }
       ],
       "activities": [
@@ -2288,7 +2283,7 @@
           "name": "Tuna eyes",
           "desc": "Ocean tuna eyes stewed with herbal medicine – Tuy Hoa's famous delicacy.",
           "price": "60,000 VND",
-          "illustrative": "A braised fish dish"
+          "illustrative": "Ocean tuna head"
         },
         {
           "name": "Chive noodle soup (bánh canh hẹ)",
@@ -2299,8 +2294,7 @@
         {
           "name": "O Loan blood cockles",
           "desc": "Cockles grilled with spring-onion oil, rich and sweet from the brackish lagoon.",
-          "price": "120,000 VND",
-          "illustrative": "Grilled shellfish"
+          "price": "120,000 VND"
         }
       ],
       "activities": [
@@ -2584,13 +2578,12 @@
           "name": "Stingray hotpot",
           "desc": "A sweet-sour hotpot with crunchy stingray and pickled bamboo shoots.",
           "price": "250,000 VND",
-          "illustrative": "A steaming hotpot"
+          "illustrative": "A fish hotpot"
         },
         {
           "name": "Salted egg sponge cake",
           "desc": "A famous cake to bring home from Vung Tau.",
-          "price": "50,000 VND/box",
-          "illustrative": "Salted-egg baked cake"
+          "price": "50,000 VND/box"
         }
       ],
       "activities": [
@@ -2657,7 +2650,7 @@
           "name": "Chau Doc fish noodle soup",
           "desc": "Turmeric broth with snakehead fish and sesbania flowers.",
           "price": "30,000 VND",
-          "illustrative": "Mekong-style fish noodle soup"
+          "illustrative": "Mekong Delta fish noodle soup"
         },
         {
           "name": "Palm sugar sponge cake",
@@ -2729,8 +2722,7 @@
         {
           "name": "Tropical almond nuts (hạt bàng)",
           "desc": "A rustic specialty – roasted or made into candy, rich and nutty.",
-          "price": "400,000 VND/kg",
-          "illustrative": "Tropical almond tree"
+          "price": "400,000 VND/kg"
         },
         {
           "name": "Bánh xèo",
@@ -2802,7 +2794,7 @@
           "name": "Grilled stream fish",
           "desc": "Small fish clamped in bamboo and grilled with mac khen pepper.",
           "price": "150,000 VND",
-          "illustrative": "Grilled fish"
+          "illustrative": "Fish grilled in bamboo clamps"
         },
         {
           "name": "Moc Chau milk & milk cakes",
@@ -2886,7 +2878,7 @@
           "name": "Grilled stream fish",
           "desc": "Small stream fish grilled crisp over a wood fire.",
           "price": "100,000 VND",
-          "illustrative": "Grilled fish"
+          "illustrative": "Pa pinh top – northwest-style grilled fish"
         },
         {
           "name": "Stir-fried wild bamboo shoots",
@@ -2953,13 +2945,13 @@
           "name": "Ly Son garlic salad",
           "desc": "Young garlic leaves tossed with shrimp, pork belly and peanuts – found only here.",
           "price": "80,000 VND",
-          "illustrative": "Single-clove garlic"
+          "illustrative": "Ly Son garlic"
         },
         {
           "name": "Rock snails",
           "desc": "Snails from volcanic reefs, boiled with lemongrass or grilled with scallion oil.",
           "price": "100,000 VND/plate",
-          "illustrative": "Baked snails"
+          "illustrative": "Snails boiled with lemongrass"
         },
         {
           "name": "Ly Son seaweed",
@@ -2971,7 +2963,7 @@
           "name": "Sea urchin porridge",
           "desc": "Fresh sea urchin cooked into a rich, sweet porridge.",
           "price": "50,000 VND",
-          "illustrative": "Sea urchin"
+          "illustrative": "Fresh sea urchins"
         }
       ],
       "activities": [
@@ -3036,14 +3028,13 @@
         {
           "name": "Red noodle soup (bún đỏ)",
           "desc": "Red rice noodles with fish cake, quail eggs and field crab – a breakfast staple.",
-          "price": "30,000 VND",
-          "illustrative": "A red-broth noodle bowl"
+          "price": "30,000 VND"
         },
         {
           "name": "Grilled chicken with bamboo rice",
           "desc": "Free-range chicken grilled over charcoal with e-leaf salt.",
           "price": "250,000 VND",
-          "illustrative": "Bamboo-tube rice"
+          "illustrative": "Bamboo-tube rice with grilled meat"
         },
         {
           "name": "Highland avocado & durian",
@@ -3108,20 +3099,18 @@
         {
           "name": "Dew-dried rice paper",
           "desc": "Trang Bang rice paper dried in the night dew so it stays soft, rolled with boiled pork and wild herbs, dipped in fermented anchovy sauce or shrimp salt.",
-          "price": "100,000 VND",
-          "illustrative": "Rice paper rolls with pork"
+          "price": "100,000 VND"
         },
         {
           "name": "Trang Bang noodle soup",
           "desc": "Chewy rice noodles in a sweet bone broth with boiled pork hock and fresh herbs.",
           "price": "50,000 VND",
-          "illustrative": "A bowl of bánh canh"
+          "illustrative": "Bánh canh with pork hock"
         },
         {
           "name": "Tay Ninh young beef",
           "desc": "Tender young beef grilled on a roof tile, steamed with ginger or served as a salad.",
-          "price": "200,000 VND",
-          "illustrative": "Charcoal-grilled meat"
+          "price": "200,000 VND"
         }
       ],
       "activities": [
@@ -3192,7 +3181,7 @@
           "name": "Grilled lamb",
           "desc": "Free-range lamb from the dry grasslands, grilled over charcoal or cooked in a herbal hotpot.",
           "price": "250,000 VND",
-          "illustrative": "Charcoal-grilled meat"
+          "illustrative": "Phan Rang sheep"
         }
       ],
       "activities": [
@@ -3268,7 +3257,7 @@
           "name": "Rice rolls with squid cake",
           "desc": "The islanders' favourite breakfast with hand-pounded squid cake.",
           "price": "40,000 VND",
-          "illustrative": "Steamed rice rolls"
+          "illustrative": "Rice rolls with pork roll"
         }
       ],
       "activities": [
@@ -3335,13 +3324,13 @@
           "name": "Grilled chicken & bamboo rice",
           "desc": "Free-range chicken grilled over charcoal with rice cooked in bamboo.",
           "price": "250,000 VND/chicken",
-          "illustrative": "Bamboo-tube rice"
+          "illustrative": "Rice cooked in bamboo tubes"
         },
         {
           "name": "Sturgeon hotpot",
           "desc": "Cold-water sturgeon farmed on the plateau – firm and sweet.",
           "price": "400,000 VND/pot",
-          "illustrative": "A steaming hotpot"
+          "illustrative": "Da Lat sturgeon"
         }
       ],
       "activities": [
@@ -3407,13 +3396,13 @@
           "name": "Grilled stream fish",
           "desc": "Stream fish rubbed with mac khen pepper and grilled in bamboo clamps.",
           "price": "120,000 VND",
-          "illustrative": "Grilled fish"
+          "illustrative": "Fish in bamboo clamps over charcoal"
         },
         {
           "name": "Grilled hill chicken",
           "desc": "Free-range chicken grilled with honey – crisp skin, firm meat.",
           "price": "250,000 VND/chicken",
-          "illustrative": "Whole grilled chicken"
+          "illustrative": "Grilled chicken"
         }
       ],
       "activities": [
@@ -3551,7 +3540,7 @@
           "name": "Grilled hill chicken",
           "desc": "Free-range chicken grilled over charcoal until golden, with salt, pepper and lime.",
           "price": "300,000 VND/chicken",
-          "illustrative": "Whole grilled chicken"
+          "illustrative": "Grilled chicken leg"
         },
         {
           "name": "Grilled \"armpit\" pig",
@@ -3615,7 +3604,7 @@
           "name": "Binh Lieu hill chicken",
           "desc": "Free-range chicken boiled with lime leaves or grilled with honey – firm and sweet.",
           "price": "300,000 VND/chicken",
-          "illustrative": "Whole grilled chicken"
+          "illustrative": "Free-range hill chickens"
         },
         {
           "name": "Smoked buffalo",
@@ -3683,19 +3672,19 @@
           "name": "Steamed blue crab",
           "desc": "Crabs caught around the islands, steamed with lemongrass – cheaper than on the mainland.",
           "price": "300,000 VND/kg",
-          "illustrative": "A pot of steamed crabs"
+          "illustrative": "Live blue swimmer crabs"
         },
         {
           "name": "Grilled sun-dried squid",
           "desc": "Night-caught squid dried for a day in the sun, grilled over charcoal with chilli sauce.",
           "price": "450,000 VND/kg",
-          "illustrative": "Grilled squid"
+          "illustrative": "Sun-dried squid before grilling"
         },
         {
           "name": "Grilled seafood",
           "desc": "Sea urchin, scallops and snails grilled with spring-onion oil on a raft or seaside stall.",
           "price": "200,000 VND",
-          "illustrative": "Grilled seafood"
+          "illustrative": "Fish grilled with chilli salt"
         }
       ],
       "activities": [
@@ -3840,7 +3829,7 @@
           "name": "Grilled lake fish",
           "desc": "Fish from the lake, marinated with mac khen pepper and doi seeds and grilled over charcoal.",
           "price": "100,000 VND/plate",
-          "illustrative": "Fish grilled over charcoal"
+          "illustrative": "Grilled fish"
         },
         {
           "name": "Five-colour sticky rice",
@@ -3851,7 +3840,7 @@
           "name": "Roast pork with mac mat leaves",
           "desc": "Crackling-skinned roast pork stuffed with fragrant mac mat leaves, a northeastern mountain speciality.",
           "price": "300,000 VND/kg",
-          "illustrative": "Village pork"
+          "illustrative": "Crispy roast pork"
         }
       ],
       "activities": [

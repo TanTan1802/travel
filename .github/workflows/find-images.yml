@@ -7,12 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       queries:
-        description: 'Từ khóa, ngăn cách bằng | (vd: Mai Chau|Com lam)'
+        description: 'Từ khóa, Category:… hoặc File:…, ngăn cách bằng | (vd: Mai Chau|Category:Cơm lam)'
         required: true
       preview:
         description: 'Ảnh xem trước (đẩy lên nhánh image-previews)'
         type: boolean
         default: false
+      min_width:
+        description: 'Chiều rộng tối thiểu (px), vd. 960 cho ảnh món ăn'
+        required: false
+        default: '1200'
 
 permissions:
   contents: write
@@ -32,6 +36,7 @@ jobs:
       - name: Tìm ảnh
         env:
           QUERIES: ${{ inputs.queries }}
+          MIN_WIDTH: ${{ inputs.min_width }}
           PREVIEW_DIR: ${{ inputs.preview && 'image-previews' || '' }}
         run: node tools/find-images.js
       - name: Đẩy ảnh xem trước lên nhánh image-previews
