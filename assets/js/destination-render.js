@@ -202,6 +202,12 @@ function gallerySection(d) {
                     </button>
                 `).join('')}
             </div>
+            <p class="gallery__submit container">
+                <i class="ri-camera-3-line" aria-hidden="true"></i>
+                ${photos.length < 6 ? t('{name} còn ít ảnh – bạn đã chụp ở đây?', { name: d.name }) : t('Bạn có ảnh đẹp ở {name}?', { name: d.name })}
+                <a href="${photoSubmitUrl(d)}" target="_blank" rel="noopener">${t('Gửi cho Việt Travel')}</a>
+                · <a href="${photoGuideUrl()}">${t('Ảnh đang cần & cách gửi')}</a>
+            </p>
         </section>
     `
 }
@@ -740,13 +746,6 @@ function locationSection(d) {
     `
 }
 
-/* Form gửi ảnh (GitHub Issue form .github/ISSUE_TEMPLATE/gui-anh.yml), điền sẵn điểm đến */
-const photoSubmitUrl = d => `https://github.com/TanTan1802/travel/issues/new?${new URLSearchParams({ template: 'gui-anh.yml', title: `[Ảnh] ${d.name}`, dest: d.name })}`
-/* Món đang dùng ảnh minh họa: mời người đọc gửi ảnh thật, điền sẵn điểm đến + tên món (mã dest/món để duyệt nhanh) */
-const foodPhotoSubmitUrl = (f, d) => `https://github.com/TanTan1802/travel/issues/new?${new URLSearchParams({
-    template: 'gui-anh.yml', title: `[Ảnh món] ${f.name} – ${d.name}`, dest: d.id, caption: f.name,
-})}`
-
 function communityPhotoHtml(p) {
     const src = size => `${SITE_ROOT}assets/img/community/${p.base}-${size}.webp`
     return `
@@ -774,6 +773,7 @@ function commentsSection(d) {
                 <a href="${photoSubmitUrl(d)}" target="_blank" rel="noopener" class="button button--flex community__submit">
                     <i class="ri-image-add-line"></i> ${t('Gửi ảnh của bạn')}
                 </a>
+                <p class="community__how"><a href="${photoGuideUrl()}">${t('Ảnh được duyệt và ghi công thế nào?')}</a></p>
                 ${comments ? `
                     <h3 class="community__title"><i class="ri-chat-smile-2-line"></i> ${t('Cảm nhận & đánh giá')}</h3>
                     <p class="comments__intro">${t('Bạn đã đến {name}? Hãy để lại cảm nhận, mẹo hay câu hỏi – và thả cảm xúc để đánh giá nhé!', { name: d.name })}</p>

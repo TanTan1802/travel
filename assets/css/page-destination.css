@@ -2120,3 +2120,24 @@ body.no-scroll {
   text-underline-offset: 2px;
 }
 
+
+/* Lời mời gửi ảnh dưới thư viện ảnh và dưới nút "Gửi ảnh của bạn" */
+.gallery__submit {
+  margin-top: var(--mb-1, 1rem);
+  font-size: var(--small-font-size);
+  color: var(--text-color-light, var(--text-color));
+  text-align: center;
+}
+
+.gallery__submit a,
+.community__how a {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.community__how {
+  margin-top: .5rem;
+  font-size: var(--small-font-size);
+}

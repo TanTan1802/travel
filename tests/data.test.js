@@ -1574,3 +1574,18 @@ test('mô tả điểm đến nhiều đoạn: mỗi đoạn là một <p>, mô 
         }
     }
 })
+
+test('mời gửi ảnh: bài cam-nang/gui-anh liệt kê đủ món còn ảnh minh họa, trang điểm đến có lời mời dưới thư viện ảnh', () => {
+    const dests = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/destinations.json'), 'utf8')).destinations
+    const html = fs.readFileSync(path.join(ROOT, 'cam-nang/gui-anh/index.html'), 'utf8')
+    const dishes = dests.flatMap(d => d.foods.filter(f => f.illustrative).map(f => [d, f]))
+    assert.ok(html.includes(`Hiện còn ${dishes.length} món`), 'tóm tắt số món')
+    for (const [d, f] of dishes) {
+        const url = `https://github.com/TanTan1802/travel/issues/new?${new URLSearchParams({ template: 'gui-anh.yml', title: `[Ảnh món] ${f.name} – ${d.name}`, dest: d.id, caption: f.name })}`
+        assert.ok(html.includes(url.replace(/&/g, '&amp;')) || html.includes(url), `${d.id}: thiếu link gửi ảnh món ${f.name}`)
+    }
+    for (const d of dests) {
+        const page = fs.readFileSync(path.join(ROOT, `diem-den/${d.id}/index.html`), 'utf8')
+        assert.match(page, /class="gallery__submit[\s\S]*?template=gui-anh\.yml[\s\S]*?cam-nang\/gui-anh\/index\.html/, `${d.id}: thiếu lời mời gửi ảnh`)
+    }
+})

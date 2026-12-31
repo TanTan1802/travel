@@ -885,7 +885,20 @@
     "Thêm vào lịch: {tour} (.ics)": "캘린더에 추가: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "경로 재정렬 – 약 {km} km 단축",
     "Tuyến hiện tại đã là ngắn nhất": "현재 경로가 이미 가장 짧아요",
-    "Ảnh: Wikimedia Commons": "사진: Wikimedia Commons"
+    "Ảnh: Wikimedia Commons": "사진: Wikimedia Commons",
+    "Hiện còn {dishes} món ăn dùng ảnh minh họa (ảnh món tương tự, không phải đúng món ở địa phương) và {places} điểm đến có dưới 6 ảnh.": "아직 {dishes}개 음식이 참고 사진(그 지역의 음식이 아닌 비슷한 음식)을 쓰고 있고, 사진이 6장 미만인 여행지가 {places}곳입니다.",
+    "Ảnh đang cần": "필요한 사진",
+    "Ảnh hiện có": "현재 사진",
+    "Món cần ảnh thật": "실제 사진이 필요한 음식",
+    "Gửi ảnh": "사진 보내기",
+    "{n} từ người đọc": "독자 사진 {n}장",
+    "Đã đủ": "충분함",
+    "Bấm tên món để mở form gửi ảnh đã điền sẵn điểm đến và món. Danh sách tự cập nhật khi có ảnh mới.": "음식 이름을 누르면 여행지와 음식이 미리 입력된 사진 양식이 열립니다. 새 사진이 들어오면 목록이 자동으로 갱신됩니다.",
+    "{name} còn ít ảnh – bạn đã chụp ở đây?": "{name}은(는) 아직 사진이 적어요. 이곳에서 찍은 사진이 있나요?",
+    "Bạn có ảnh đẹp ở {name}?": "{name}에서 찍은 멋진 사진이 있나요?",
+    "Gửi cho Việt Travel": "Việt Travel에 보내기",
+    "Ảnh đang cần & cách gửi": "필요한 사진과 보내는 방법",
+    "Ảnh được duyệt và ghi công thế nào?": "사진은 어떻게 검토되고 출처가 표기되나요?"
   },
   "html": {
     "Vùng miền": "지역",

@@ -2493,3 +2493,30 @@ body.dark-theme .event--weather { --type-color: hsl(210, 75%, 72%); --type-bg: h
     display: none;
   }
 }
+
+/* Bảng "Ảnh đang cần" (bài cam-nang/gui-anh) */
+.guide-photos__summary {
+  margin-bottom: var(--mb-0-75, .75rem);
+}
+
+.guide-photos td:nth-child(3) {
+  min-width: 16rem;
+}
+
+.guide-photos td:nth-child(3) a {
+  color: var(--title-color);
+}
+
+.guide-photos__low {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.guide-photos__send {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  white-space: nowrap;
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+}
