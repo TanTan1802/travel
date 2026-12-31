@@ -1198,3 +1198,12 @@ if (typeof window.addEventListener === 'function') {
         document.querySelectorAll('.print-url').forEach(el => { el.textContent = location.href.split('#')[0] })
     })
 }
+
+/* Gửi ảnh: form GitHub Issue (.github/ISSUE_TEMPLATE/gui-anh.yml), điền sẵn điểm đến; bài cẩm nang cam-nang/gui-anh/ liệt kê ảnh đang cần */
+const PHOTO_GUIDE_SLUG = 'gui-anh'
+const photoGuideUrl = () => `${SITE_ROOT}${LANG_PREFIX}cam-nang/${PHOTO_GUIDE_SLUG}/index.html`
+const photoSubmitUrl = d => `https://github.com/TanTan1802/travel/issues/new?${new URLSearchParams({ template: 'gui-anh.yml', title: `[Ảnh] ${d.name}`, dest: d.name })}`
+/* Món đang dùng ảnh minh họa: mời người đọc gửi ảnh thật, điền sẵn điểm đến + tên món (mã dest/món để duyệt nhanh) */
+const foodPhotoSubmitUrl = (f, d) => `https://github.com/TanTan1802/travel/issues/new?${new URLSearchParams({
+    template: 'gui-anh.yml', title: `[Ảnh món] ${f.name} – ${d.name}`, dest: d.id, caption: f.name,
+})}`

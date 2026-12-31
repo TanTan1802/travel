@@ -885,7 +885,20 @@
     "Thêm vào lịch: {tour} (.ics)": "Add to calendar: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "Route reordered – about {km} km shorter",
     "Tuyến hiện tại đã là ngắn nhất": "Your route is already the shortest",
-    "Ảnh: Wikimedia Commons": "Photo: Wikimedia Commons"
+    "Ảnh: Wikimedia Commons": "Photo: Wikimedia Commons",
+    "Hiện còn {dishes} món ăn dùng ảnh minh họa (ảnh món tương tự, không phải đúng món ở địa phương) và {places} điểm đến có dưới 6 ảnh.": "There are still {dishes} dishes using an illustrative photo (a similar dish, not the local one itself) and {places} destinations with fewer than 6 photos.",
+    "Ảnh đang cần": "Photos we need",
+    "Ảnh hiện có": "Photos now",
+    "Món cần ảnh thật": "Dishes needing a real photo",
+    "Gửi ảnh": "Send a photo",
+    "{n} từ người đọc": "{n} from readers",
+    "Đã đủ": "All set",
+    "Bấm tên món để mở form gửi ảnh đã điền sẵn điểm đến và món. Danh sách tự cập nhật khi có ảnh mới.": "Click a dish name to open the photo form with the destination and dish already filled in. The list updates itself as new photos arrive.",
+    "{name} còn ít ảnh – bạn đã chụp ở đây?": "{name} still has few photos – have you taken some here?",
+    "Bạn có ảnh đẹp ở {name}?": "Got a great photo of {name}?",
+    "Gửi cho Việt Travel": "Send it to Việt Travel",
+    "Ảnh đang cần & cách gửi": "Photos we need & how to send",
+    "Ảnh được duyệt và ghi công thế nào?": "How are photos reviewed and credited?"
   },
   "html": {
     "Vùng miền": "Region",

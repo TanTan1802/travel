@@ -270,7 +270,49 @@ function shoulderWidget() {
     `
 }
 
-const GUIDE_WIDGETS = { months: monthsWidget, calendar: calendarWidget, budget: budgetWidget, family: familyWidget, rail: railWidget, shoulder: shoulderWidget }
+/*
+ * Ảnh đang cần: điểm đến còn món dùng ảnh minh họa hoặc ít ảnh, xếp điểm cần nhiều trước. Mỗi món có link gửi ảnh
+ * điền sẵn (foodPhotoSubmitUrl), mỗi điểm có nút gửi ảnh phong cảnh (photoSubmitUrl) – tự cập nhật khi dữ liệu đổi.
+ */
+function photosWidget() {
+    const community = typeof COMMUNITY_PHOTOS !== 'undefined' ? COMMUNITY_PHOTOS : []
+    const rows = DESTINATIONS.map(d => ({
+        d,
+        photos: d.gallery.length + 1,
+        dishes: d.foods.filter(f => f.illustrative),
+        readers: community.filter(p => p.dest === d.id).length,
+    }))
+        .filter(r => r.dishes.length || r.photos < 6)
+        .sort((a, b) => (b.dishes.length + Math.max(0, 6 - b.photos)) - (a.dishes.length + Math.max(0, 6 - a.photos)) || a.d.name.localeCompare(b.d.name, 'vi'))
+    const dishTotal = rows.reduce((n, r) => n + r.dishes.length, 0)
+    return `
+        <p class="guide-photos__summary">${t('Hiện còn {dishes} món ăn dùng ảnh minh họa (ảnh món tương tự, không phải đúng món ở địa phương) và {places} điểm đến có dưới 6 ảnh.', { dishes: dishTotal, places: rows.filter(r => r.photos < 6).length })}</p>
+        <div class="compare-scroll guide-table" tabindex="0" role="region" aria-label="${t('Ảnh đang cần')}">
+            <table class="compare-table guide-photos">
+                <thead>
+                    <tr>
+                        <th scope="col">${t('Điểm đến')}</th>
+                        <th scope="col">${t('Ảnh hiện có')}</th>
+                        <th scope="col">${t('Món cần ảnh thật')}</th>
+                        <th scope="col">${t('Gửi ảnh')}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map(({ d, photos, dishes, readers }) => `
+                        <tr>
+                            <th scope="row"><a href="${destinationUrl(d.id)}">${d.name}</a></th>
+                            <td${photos < 6 ? ' class="guide-photos__low"' : ''}>${photos}${readers ? ` <small>(${t('{n} từ người đọc', { n: readers })})</small>` : ''}</td>
+                            <td>${dishes.length ? dishes.map(f => `<a href="${foodPhotoSubmitUrl(f, d)}" target="_blank" rel="noopener">${f.name}</a>`).join(', ') : `<span class="is-muted">${t('Đã đủ')}</span>`}</td>
+                            <td><a href="${photoSubmitUrl(d)}" target="_blank" rel="noopener" class="guide-photos__send"><i class="ri-image-add-line" aria-hidden="true"></i> ${t('Gửi ảnh')}</a></td>
+                        </tr>`).join('')}
+                </tbody>
+            </table>
+        </div>
+        <p class="budget__note">${t('Bấm tên món để mở form gửi ảnh đã điền sẵn điểm đến và món. Danh sách tự cập nhật khi có ảnh mới.')}</p>
+    `
+}
+
+const GUIDE_WIDGETS = { months: monthsWidget, calendar: calendarWidget, budget: budgetWidget, family: familyWidget, rail: railWidget, shoulder: shoulderWidget, photos: photosWidget }
 
 /* Hộp "Đi có trách nhiệm" cuối mỗi bài cẩm nang */
 function responsibleGuideBox() {

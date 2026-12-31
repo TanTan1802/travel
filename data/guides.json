@@ -1304,6 +1304,111 @@
         "sai-gon",
         "hue"
       ]
+    },
+    {
+      "slug": "gui-anh",
+      "icon": "ri-camera-3-line",
+      "title": [
+        "Gửi ảnh cho Việt Travel: ảnh đang cần và cách gửi",
+        "Send your photos to Việt Travel: photos we need and how to send them"
+      ],
+      "summary": [
+        "Danh sách món ăn và điểm đến đang cần ảnh thật, cách gửi ảnh trong vài phút, ảnh được duyệt, ghi công và bảo vệ quyền riêng tư thế nào.",
+        "A list of dishes and destinations that need real photos, how to send yours in a few minutes, and how photos are reviewed, credited and kept private."
+      ],
+      "sections": [
+        {
+          "heading": [
+            "Vì sao cần ảnh của bạn",
+            "Why we need your photos"
+          ],
+          "paragraphs": [
+            [
+              "Ảnh trên Việt Travel phần lớn lấy từ Wikimedia Commons – kho ảnh tự do do cộng đồng đóng góp. Nhưng nhiều đặc sản địa phương chưa có ai chụp và chia sẻ, nên nhiều món vẫn phải dùng ảnh minh họa (một món tương tự ở nơi khác), và vài điểm đến còn ít ảnh. Một tấm ảnh bạn chụp đúng chỗ, đúng món sẽ giúp người đi sau hình dung chính xác hơn những gì đang chờ họ.",
+              "Most photos on Việt Travel come from Wikimedia Commons, a free image library built by its community. But many local specialities have never been photographed and shared, so many dishes still use an illustrative photo (a similar dish from somewhere else), and a few destinations have only a handful of pictures. A photo you took of the right place or the right dish helps the next traveller picture exactly what awaits them."
+            ]
+          ]
+        },
+        {
+          "heading": [
+            "Ảnh đang cần",
+            "Photos we need"
+          ],
+          "widget": "photos"
+        },
+        {
+          "heading": [
+            "Cách gửi ảnh",
+            "How to send a photo"
+          ],
+          "list": [
+            [
+              "Bấm \"Gửi ảnh\" trong bảng trên, tên một món, hoặc nút \"Gửi ảnh của bạn\" cuối mỗi trang điểm đến – form đã điền sẵn điểm đến.",
+              "Click \"Send a photo\" in the table above, the name of a dish, or the \"Share your photo\" button at the end of any destination page – the form comes with the destination already filled in."
+            ],
+            [
+              "Form nằm trên GitHub, cần một tài khoản miễn phí (đăng ký bằng email trong khoảng một phút).",
+              "The form is on GitHub and needs a free account (sign-up with an email takes about a minute)."
+            ],
+            [
+              "Kéo thả tối đa 3 ảnh, nên rộng từ 1.600px trở lên; ghi chú thích (chụp gì, ở đâu, tháng nào) và tên bạn muốn hiển thị.",
+              "Drag and drop up to 3 photos, ideally 1,600 px wide or more; add a caption (what, where, which month) and the name you want shown."
+            ],
+            [
+              "Đánh dấu đồng ý giấy phép CC BY 4.0: người khác được dùng lại ảnh nếu ghi tên bạn – bạn vẫn giữ bản quyền.",
+              "Tick your agreement to the CC BY 4.0 licence: others may reuse the photo as long as they credit you – you keep the copyright."
+            ]
+          ]
+        },
+        {
+          "heading": [
+            "Sau khi gửi",
+            "After you send"
+          ],
+          "list": [
+            [
+              "Ảnh được xem từng tấm trước khi đăng, thường trong vài ngày.",
+              "Every photo is checked one by one before it goes live, usually within a few days."
+            ],
+            [
+              "Ảnh được thu nhỏ và xóa toàn bộ thông tin EXIF, vị trí GPS trước khi đăng.",
+              "Photos are resized and stripped of all EXIF data and GPS location before publishing."
+            ],
+            [
+              "Ảnh hiện ở mục \"Ảnh từ người đọc\" của trang điểm đến, kèm tên bạn và giấy phép.",
+              "Your photo appears in the \"Reader photos\" section of the destination page, with your name and the licence."
+            ],
+            [
+              "Ảnh có thể không được đăng nếu không phải do bạn chụp, có chữ, logo, khung viền, hoặc có người lạ nhìn rõ mặt.",
+              "A photo may be declined if you did not take it, if it has text, logos or frames, or if strangers' faces are clearly visible."
+            ],
+            [
+              "Muốn gỡ ảnh, chỉ cần bình luận vào Issue bạn đã gửi.",
+              "To have a photo removed, simply comment on the Issue you submitted."
+            ]
+          ]
+        },
+        {
+          "heading": [
+            "Mẹo để có ảnh đẹp",
+            "Tips for a good photo"
+          ],
+          "list": [
+            [
+              "Món ăn: chụp gần cửa sổ hoặc ngoài trời bằng ánh sáng tự nhiên, lấy trọn tô hoặc đĩa, chụp ngay khi vừa bưng ra.",
+              "Food: shoot near a window or outdoors in natural light, fit the whole bowl or plate in the frame, and take it the moment it is served."
+            ],
+            [
+              "Phong cảnh: chụp ngang, sáng sớm hoặc chiều muộn; giữ màu tự nhiên, không dùng bộ lọc quá đậm.",
+              "Landscapes: shoot in landscape orientation, early in the morning or late in the afternoon; keep colours natural and avoid heavy filters."
+            ],
+            [
+              "Con người: hỏi trước khi chụp người dân, nhất là trẻ em và đồng bào ở vùng cao.",
+              "People: ask before photographing locals, especially children and ethnic minority communities in the highlands."
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

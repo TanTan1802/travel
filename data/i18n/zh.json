@@ -885,7 +885,20 @@
     "Thêm vào lịch: {tour} (.ics)": "添加到日历: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "已重新排列路线 – 缩短约 {km} 公里",
     "Tuyến hiện tại đã là ngắn nhất": "当前路线已经是最短的",
-    "Ảnh: Wikimedia Commons": "图片：Wikimedia Commons"
+    "Ảnh: Wikimedia Commons": "图片：Wikimedia Commons",
+    "Hiện còn {dishes} món ăn dùng ảnh minh họa (ảnh món tương tự, không phải đúng món ở địa phương) và {places} điểm đến có dưới 6 ảnh.": "目前仍有 {dishes} 道菜使用示意图（类似菜品，并非当地那道菜本身），另有 {places} 个目的地的照片少于 6 张。",
+    "Ảnh đang cần": "正在征集的照片",
+    "Ảnh hiện có": "现有照片",
+    "Món cần ảnh thật": "需要真实照片的菜品",
+    "Gửi ảnh": "投稿照片",
+    "{n} từ người đọc": "{n} 张来自读者",
+    "Đã đủ": "已齐全",
+    "Bấm tên món để mở form gửi ảnh đã điền sẵn điểm đến và món. Danh sách tự cập nhật khi có ảnh mới.": "点击菜名即可打开已预填目的地和菜名的投稿表单。有新照片时，列表会自动更新。",
+    "{name} còn ít ảnh – bạn đã chụp ở đây?": "{name}的照片还不多——你在这里拍过照吗？",
+    "Bạn có ảnh đẹp ở {name}?": "你有{name}的好照片吗？",
+    "Gửi cho Việt Travel": "投稿给 Việt Travel",
+    "Ảnh đang cần & cách gửi": "征集清单与投稿方法",
+    "Ảnh được duyệt và ghi công thế nào?": "照片如何审核和署名？"
   },
   "html": {
     "Vùng miền": "地区",

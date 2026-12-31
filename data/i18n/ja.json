@@ -885,7 +885,20 @@
     "Thêm vào lịch: {tour} (.ics)": "カレンダーに追加: {tour} (.ics)",
     "Đã sắp xếp lại tuyến – ngắn hơn ~{km} km": "ルートを並べ替えました – 約 {km} km 短縮",
     "Tuyến hiện tại đã là ngắn nhất": "今のルートがすでに最短です",
-    "Ảnh: Wikimedia Commons": "写真：Wikimedia Commons"
+    "Ảnh: Wikimedia Commons": "写真：Wikimedia Commons",
+    "Hiện còn {dishes} món ăn dùng ảnh minh họa (ảnh món tương tự, không phải đúng món ở địa phương) và {places} điểm đến có dưới 6 ảnh.": "現在も {dishes} 品の料理が参考写真（その土地の料理そのものではなく似た料理）のままで、写真が 6 枚未満の旅先が {places} か所あります。",
+    "Ảnh đang cần": "募集中の写真",
+    "Ảnh hiện có": "現在の写真",
+    "Món cần ảnh thật": "実際の写真が必要な料理",
+    "Gửi ảnh": "写真を送る",
+    "{n} từ người đọc": "読者から {n} 枚",
+    "Đã đủ": "そろっています",
+    "Bấm tên món để mở form gửi ảnh đã điền sẵn điểm đến và món. Danh sách tự cập nhật khi có ảnh mới.": "料理名を押すと、旅先と料理名が入力済みの投稿フォームが開きます。新しい写真が届くとリストは自動で更新されます。",
+    "{name} còn ít ảnh – bạn đã chụp ở đây?": "{name}はまだ写真が少なめです。ここで撮った写真はありませんか？",
+    "Bạn có ảnh đẹp ở {name}?": "{name}のすてきな写真はありませんか？",
+    "Gửi cho Việt Travel": "Việt Travel に送る",
+    "Ảnh đang cần & cách gửi": "募集中の写真と送り方",
+    "Ảnh được duyệt và ghi công thế nào?": "写真の審査とクレジット表記について"
   },
   "html": {
     "Vùng miền": "地域",
