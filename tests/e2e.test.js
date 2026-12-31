@@ -910,7 +910,7 @@ test('trang quản trị – Trekking: mở không đổi dữ liệu, cung mớ
     await page.evaluate(() => { location.hash = '#/treks' })
     await page.waitForSelector('[data-item-add]')
     const treks = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/treks.json'), 'utf8')).treks
-    assert.equal(await page.locator('.tabs [role=tab]').count(), treks.length)
+    assert.equal(await page.locator('.tabs [role=tab]').count(), treks.length + 1, 'mỗi cung một tab + tab bản dịch')
     /* Mở ra lưu lại ngay: không lỗi, không file nào đổi (định dạng giữ nguyên) */
     assert.deepEqual(await page.evaluate(() => computeErrors()), [])
     assert.deepEqual(await page.evaluate(() => Object.keys(MODES.treks.files(workingCopy()))), [])
@@ -1031,7 +1031,7 @@ test('trang quản trị – Cẩm nang, Cảng tàu & đường sắt: mở kh�
     const guides = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/guides.json'), 'utf8')).guides
     await page.evaluate(() => { location.hash = '#/guides' })
     await page.waitForSelector('[data-item-add]')
-    assert.equal(await page.locator('.tabs [role=tab]').count(), guides.length + 1, 'tab Chung + mỗi bài một tab')
+    assert.equal(await page.locator('.tabs [role=tab]').count(), guides.length + 2, 'tab Chung + mỗi bài một tab + tab bản dịch')
     assert.deepEqual(await page.evaluate(() => computeErrors()), [])
     assert.deepEqual(await page.evaluate(() => Object.keys(MODES.guides.files(workingCopy()))), [])
     await page.click('[data-item-add]')
@@ -1128,7 +1128,7 @@ test('trang quản trị – Tour & combo: mở không đổi dữ liệu, chọ
     const { tours } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/tours.json'), 'utf8'))
     await page.evaluate(() => { location.hash = '#/tours' })
     await page.waitForSelector('[data-item-add]')
-    assert.equal(await page.locator('.tabs [role=tab]').count(), tours.length)
+    assert.equal(await page.locator('.tabs [role=tab]').count(), tours.length + 1, 'mỗi tour một tab + tab bản dịch')
     assert.deepEqual(await page.evaluate(() => computeErrors()), [])
     assert.deepEqual(await page.evaluate(() => Object.keys(MODES.tours.files(workingCopy()))), [])
 
@@ -1952,4 +1952,53 @@ test('trang chủ: 3 lối vào, trang điện thoại gọn, bộ lọc đang b
     await p.page.click('[data-action="optimize"]')
     await p.page.waitForFunction(() => /đã là ngắn nhất/.test(document.getElementById('toast')?.textContent || ''))
     await p.close()
+})
+
+test('trang quản trị – bản dịch Hàn / Trung / Nhật của cẩm nang: câu tiếng Việt vừa sửa cần dịch lại, lưu dọn khóa cũ', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    for (const mode of ['guides', 'tours', 'treks', 'events', 'trust']) {
+        await page.evaluate(m => { location.hash = `#/${m}` }, mode)
+        await page.waitForSelector('[role=tab][data-tab="ctr"]')
+        assert.deepEqual(await page.evaluate(m => Object.keys(MODES[m].files(workingCopy())), mode), [], `${mode}: mở ra lưu lại không đổi file nào`)
+        assert.equal(await page.evaluate(m => ctrRows(m, workingCopy()).filter(r => r.status.ko !== 'done').length, mode), 0, `${mode}: mọi câu đã có bản tiếng Hàn`)
+    }
+    await page.evaluate(() => { location.hash = '#/guides' })
+    await page.waitForSelector('[role=tab][data-tab="ctr"]')
+    const guides = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/guides.json'), 'utf8')).guides
+    const oldVi = guides[0].title[0]
+    const newVi = `${oldVi} (bản sửa)`
+    await page.fill(`[data-path='${JSON.stringify(['guides', 'guides', 0, 'title', 0])}']`, newVi)
+    await page.click('[role=tab][data-tab="ctr"]')
+    await page.waitForSelector('.ctr-row--stale')
+    assert.match(await page.textContent('[role=tab][data-tab="ctr"]'), /1 cần dịch lại/)
+    await page.click('[data-ctr-reuse]')
+    const files = await page.evaluate(() => MODES.guides.files(workingCopy()))
+    assert.deepEqual(Object.keys(files).sort(), ['data/guides.json', 'data/i18n/ja/guides.json', 'data/i18n/ko/guides.json', 'data/i18n/zh/guides.json'])
+    const ko = JSON.parse(files['data/i18n/ko/guides.json'])
+    const ja = JSON.parse(files['data/i18n/ja/guides.json'])
+    const koOld = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/i18n/ko/guides.json'), 'utf8'))
+    assert.equal(ko[newVi], koOld[oldVi], 'dùng lại bản dịch cũ cho câu mới')
+    assert.ok(!(oldVi in ko) && !(oldVi in ja), 'bỏ khóa của câu cũ')
+    assert.ok(!(newVi in ja), 'tiếng Nhật chưa dịch thì để trống (hiện tiếng Anh)')
+    assert.match(await page.evaluate(() => MODES.guides.pr(workingCopy()).summary), /tiếng Nhật: bỏ 1 câu cũ, còn 1 câu chưa dịch/)
+    await page.uncheck('[data-ctr-todo]')
+    await page.fill(`[data-path='${JSON.stringify(['ctr', 'ko', newVi])}']`, '{x} 잘못된 번역')
+    assert.match((await page.evaluate(() => computeErrors())).join('\n'), /Bản dịch tiếng Hàn: .* biến/)
+    assert.deepEqual(errors, [])
+    await close()
 })

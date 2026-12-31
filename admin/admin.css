@@ -796,3 +796,18 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .season-check .is-ok span { color: var(--ok); }
 .season-check .is-bad { color: var(--warn); font-weight: 600; }
 .season-check p { margin: .4rem 0 0; }
+
+/*---------- Bản dịch Hàn / Trung / Nhật (tab "🌐 Bản dịch") ----------*/
+.ctr-bar .seg { margin-left: 0; }
+.ctr-miss { color: var(--warn); font-weight: 600; }
+.seg button[aria-pressed="true"] .ctr-miss { color: inherit; }
+.ctr-group { font-size: 1rem; margin: 1.6rem 0 .6rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
+.ctr-group:first-of-type { margin-top: .6rem; }
+.ctr-row { padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; margin-bottom: .7rem; }
+.ctr-row--stale { border-color: var(--warn); background: var(--warn-bg); }
+.ctr-row--missing { border-left: 3px solid var(--warn); }
+.ctr-en { font-size: .8rem; color: var(--muted); margin: 0 0 .45rem; padding: 0 .5rem; white-space: pre-wrap; }
+.ctr-stale { font-size: .82rem; color: var(--warn); margin: 0 0 .5rem; line-height: 1.5; }
+.ctr-stale q { color: var(--text); }
+.ctr-stale .btn { margin-top: .35rem; }
+.badge--warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn); }

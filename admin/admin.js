@@ -441,7 +441,8 @@ function buildFiles(b) {
         else delete d[lang].itineraries[id]
     })
     const changed = {}
-    Object.keys(FILES).forEach(key => {
+    /* Chỉ file của trình sửa điểm đến – bản dịch ko / zh / ja của cẩm nang, tour… (tr_*) do tab Bản dịch ghi */
+    Object.keys(FILES).filter(key => !key.startsWith('tr_')).forEach(key => {
         const text = `${JSON.stringify(d[key], null, 2)}\n`
         if (text !== state.texts[key]) changed[FILES[key]] = text
     })
@@ -1772,7 +1773,7 @@ function guideFields(i) {
                 <span style="margin-left:auto"></span>
                 ${itemTools(i, state.bundle.guides.guides.length, 'Xóa bài')}
             </div>
-            <p class="muted small">Thứ tự bài = thứ tự trên trang Cẩm nang; 3 bài đầu hiện ở trang chủ. Bản dịch ko / zh / ja của cẩm nang hiện dùng tiếng Anh.</p>` },
+            <p class="muted small">Thứ tự bài = thứ tự trên trang Cẩm nang; 3 bài đầu hiện ở trang chủ. Tiếng Anh nhập cạnh từng ô; tiếng Hàn / Trung / Nhật ở tab "🌐 Bản dịch Hàn · Trung · Nhật" cuối danh sách.</p>` },
         { type: 'group', fields: [
             { type: 'text', path: [...base, 'slug'], label: 'Đường dẫn (cam-nang/…/)', placeholder: 'vd. mang-theo-gi', help: saved ? 'Đổi đường dẫn sẽ đổi địa chỉ trang – hạn chế đổi.' : 'Chữ thường không dấu, số, gạch nối.' },
             { type: 'text', path: [...base, 'icon'], label: 'Biểu tượng', placeholder: 'ri-book-open-line', list: 'icon-list', help: ICON_HELP },
@@ -3885,6 +3886,201 @@ const KEY_LABELS = {
     food: 'Ẩm thực', foods: 'Món ăn', stays: 'Lưu trú', restaurants: 'Quán ăn', address: 'Địa chỉ', area: 'Khu vực', note: 'Ghi chú', link: 'Liên kết', url: 'Liên kết',
     hours: 'Giờ mở cửa', ticket: 'Vé', partners: 'Đối tác', certifications: 'Chứng nhận', body: 'Nội dung', sections: 'Các mục', ui: 'Chữ giao diện',
 }
+/*==================== BẢN DỊCH HÀN / TRUNG / NHẬT (data/i18n/<lang>/<file>.json) ====================*/
+/*
+ * Cẩm nang, tour, trekking, lễ hội, trang tin cậy lưu chữ dạng cặp [vi, en]; bản ko / zh / ja nằm riêng trong
+ * data/i18n/<lang>/<file>.json, khóa là NGUYÊN VĂN câu tiếng Việt. Sửa câu tiếng Việt → khóa cũ không còn khớp: câu đó
+ * hiện tiếng Anh và trang ở ngôn ngữ ấy bị noindex đến khi dịch lại. Tab "Bản dịch Hàn · Trung · Nhật" cho sửa các bản
+ * này, chỉ ra câu vừa đổi (kèm bản dịch cũ để dùng lại) và khi lưu thì bỏ khóa của câu đã sửa / đã xóa.
+ */
+const CTR_LANGS = ['ko', 'zh', 'ja']
+const CTR_LANG_VI = { ko: 'tiếng Hàn', zh: 'tiếng Trung', ja: 'tiếng Nhật' }
+const CTR_MODES = { guides: 'guides', tours: 'tours', treks: 'treks', events: 'events', trust: 'trust' }
+const ctrKey = (lang, file) => `tr_${lang}_${file}`
+const ctrFile = (lang, file) => `data/i18n/${lang}/${file}.json`
+Object.values(CTR_MODES).forEach(file => CTR_LANGS.forEach(lang => {
+    FILES[ctrKey(lang, file)] = ctrFile(lang, file)
+    FILE_LABELS[ctrFile(lang, file)] = `Bản dịch ${CTR_LANG_VI[lang]} – ${FILE_LABELS[`data/${file}.json`] || file}`
+}))
+
+/* Mọi cặp [vi, en] kèm đường dẫn trong dữ liệu (giống pairsOf của tools/build.js) */
+function pathPairs(value, path = [], out = []) {
+    if (Array.isArray(value)) {
+        if (value.length === 2 && value.every(x => typeof x === 'string')) out.push({ path, vi: value[0], en: value[1] })
+        else value.forEach((v, i) => pathPairs(v, [...path, i], out))
+    } else if (value && typeof value === 'object') Object.entries(value).forEach(([k, v]) => pathPairs(v, [...path, k], out))
+    return out
+}
+
+/* Mảng 2 chuỗi không phải chữ cần dịch: ngày, mã điểm đến, tên file ảnh, loại chỗ ở, tên điểm tham quan (dịch chung ở sights.json) */
+const CTR_SKIP = new Set(['dates', 'lunarDates', 'where', 'near', 'images', 'stay', 'sights'])
+const ctrTextPair = p => !CTR_SKIP.has([...p.path].reverse().find(k => typeof k === 'string'))
+const ctrPlaceholders = text => [...String(text).matchAll(/\{[^{}]+\}/g)].map(m => m[0]).sort().join(',')
+
+function ctrEnsure(b, file) {
+    if (!b.ctr) b.ctr = {}
+    CTR_LANGS.forEach(l => { if (!b.ctr[l]) b.ctr[l] = clone(state.data[ctrKey(l, file)] || {}) })
+    return b.ctr
+}
+
+/* Trạng thái từng câu (không trùng) của dữ liệu đang sửa, theo từng ngôn ngữ */
+function ctrRows(mode, w) {
+    const file = CTR_MODES[mode]
+    const maps = ctrEnsure(state.bundle, file)
+    const oldAt = new Map(pathPairs(state.data[file]).map(p => [JSON.stringify(p.path), p.vi]))
+    const seen = new Set()
+    return pathPairs(w).filter(p => p.vi.trim() && ctrTextPair(p) && !seen.has(p.vi) && seen.add(p.vi)).map(p => {
+        const old = oldAt.get(JSON.stringify(p.path))
+        const status = {}
+        const hint = {}
+        CTR_LANGS.forEach(l => {
+            const orig = state.data[ctrKey(l, file)] || {}
+            if (String(maps[l][p.vi] || '').trim()) status[l] = 'done'
+            else if (old && old !== p.vi && orig[old]) { status[l] = 'stale'; hint[l] = { old, text: orig[old] } }
+            else status[l] = 'missing'
+        })
+        const group = typeof p.path[1] === 'number' ? p.path.slice(0, 2) : p.path.slice(0, 1)
+        return { ...p, status, hint, group: JSON.stringify(group) }
+    })
+}
+
+function ctrCounts(rows) {
+    return Object.fromEntries(CTR_LANGS.map(l => [l, {
+        missing: rows.filter(r => r.status[l] !== 'done').length,
+        stale: rows.filter(r => r.status[l] === 'stale').length,
+    }]))
+}
+
+function ctrLabel(mode) {
+    const rows = ctrRows(mode, MODES[mode].working(state.bundle))
+    const stale = Math.max(...CTR_LANGS.map(l => ctrCounts(rows)[l].stale))
+    return `🌐 Bản dịch Hàn · Trung · Nhật${stale ? ` (${stale} cần dịch lại)` : ''}`
+}
+
+function ctrFields(mode) {
+    const rows = ctrRows(mode, MODES[mode].working(state.bundle))
+    const counts = ctrCounts(rows)
+    const lang = CTR_LANGS.includes(state.ctrLang) ? state.ctrLang : 'ko'
+    const todo = state.ctrTodo !== false
+    const groups = [...rows.reduce((m, r) => (m.has(r.group) ? m : m.set(r.group, r.vi)), new Map()).entries()]
+    const group = groups.some(([g]) => g === state.ctrGroup) ? state.ctrGroup : 'all'
+    const shown = rows.filter(r => (group === 'all' || r.group === group) && (!todo || r.status[lang] !== 'done'))
+    const cutText = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
+    const bar = `<div class="toolbar ctr-bar">
+            <div class="seg ctr-langs" role="group" aria-label="Ngôn ngữ">${CTR_LANGS.map(l => `<button type="button" data-ctr-lang="${l}" aria-pressed="${l === lang}">${esc(LANG_NAMES[l])}${counts[l].missing ? ` · <span class="ctr-miss">thiếu ${counts[l].missing}</span>` : ' ✓'}</button>`).join('')}</div>
+            <select data-ctr-group aria-label="Lọc theo mục"><option value="all">Mọi mục (${groups.length})</option>${groups.map(([g, vi]) => `<option value="${esc(g)}"${g === group ? ' selected' : ''}>${esc(cutText(vi, 60))}</option>`).join('')}</select>
+            <label class="checks"><input type="checkbox" data-ctr-todo${todo ? ' checked' : ''}> Chỉ câu chưa dịch / cần dịch lại</label>
+        </div>
+        <p class="muted small">Bản dịch gắn với <strong>nguyên văn</strong> câu tiếng Việt. Khi sửa câu tiếng Việt, bản dịch cũ không còn khớp: câu đó hiện tiếng Anh và trang ở ngôn ngữ ấy tạm không được Google index cho đến khi dịch lại. Để trống = dùng tiếng Anh. Câu đã sửa hoặc đã xóa được tự dọn khỏi file bản dịch khi lưu.</p>
+        ${counts[lang].stale ? `<div class="notice notice--warn ctr-notice"><span><strong>${counts[lang].stale} câu tiếng Việt vừa sửa</strong> chưa có bản ${CTR_LANG_VI[lang]} mới – mỗi câu có sẵn bản dịch cũ để dùng lại rồi chỉnh.</span></div>` : ''}`
+    if (!shown.length) return [{ type: 'html', html: `${bar}<p class="empty ctr-empty">${todo ? `✓ Mọi câu${group === 'all' ? '' : ' của mục này'} đã có bản ${CTR_LANG_VI[lang]}.` : 'Không có câu nào.'}</p>` }]
+    let last = null
+    const html = shown.map(r => {
+        const head = r.group !== last && group === 'all' ? `<h3 class="ctr-group">${esc(cutText(groups.find(([g]) => g === r.group)[1], 90))}</h3>` : ''
+        last = r.group
+        const st = r.status[lang]
+        const value = state.bundle.ctr[lang][r.vi] || ''
+        const long = r.vi.length > 90
+        const input = long
+            ? `<textarea ${attrs(['ctr', lang, r.vi], 'text')} rows="${Math.min(8, Math.ceil(r.vi.length / 90) + 1)}" lang="${lang}">${esc(value)}</textarea>`
+            : `<input type="text" ${attrs(['ctr', lang, r.vi], 'text')} value="${esc(value)}" lang="${lang}">`
+        const hint = r.hint[lang]
+        return `${head}<div class="field ctr-row ctr-row--${st}">
+            <div class="field__src">🇻🇳 ${esc(r.vi)}</div>
+            <div class="ctr-en">🇬🇧 ${esc(r.en) || '<em>(chưa có tiếng Anh)</em>'}</div>
+            ${hint ? `<div class="ctr-stale"><span class="badge badge--warn">Cần dịch lại</span> Câu cũ: <q>${esc(cutText(hint.old, 160))}</q><br>Bản dịch cũ: <q lang="${lang}">${esc(hint.text)}</q>
+                <button type="button" class="btn btn--ghost btn--sm" data-ctr-reuse="${esc(JSON.stringify([lang, r.vi, hint.text]))}">Dùng lại bản cũ để chỉnh</button></div>` : ''}
+            ${input}</div>`
+    }).join('')
+    return [{ type: 'html', html: bar + html }]
+}
+
+function ctrValidate(mode, w) {
+    if (!state.bundle || !state.bundle.ctr) return []
+    const e = []
+    ctrRows(mode, w).forEach(r => CTR_LANGS.forEach(l => {
+        const v = String(state.bundle.ctr[l][r.vi] || '').trim()
+        if (v && ctrPlaceholders(v) !== ctrPlaceholders(r.vi)) e.push(`Bản dịch ${CTR_LANG_VI[l]}: "${r.vi.slice(0, 50)}" phải giữ nguyên các biến {…} (${ctrPlaceholders(r.vi) || 'không có biến'})`)
+    }))
+    return e
+}
+
+/* File bản dịch sẽ ghi: giữ thứ tự khóa cũ, thêm khóa mới cuối file; bỏ ô trống, khóa của câu đã sửa / đã xóa */
+function ctrFinalMaps(mode, w) {
+    const file = CTR_MODES[mode]
+    const maps = ctrEnsure(state.bundle, file)
+    const now = new Set(pathPairs(w).map(p => p.vi))
+    const before = new Set(pathPairs(state.data[file]).map(p => p.vi))
+    return Object.fromEntries(CTR_LANGS.map(l => {
+        const orig = state.data[ctrKey(l, file)] || {}
+        const out = {}
+        Object.entries(maps[l]).forEach(([k, v]) => {
+            if (typeof v !== 'string' || !v.trim()) return
+            if (!now.has(k) && (before.has(k) || !(k in orig))) return
+            out[k] = v === orig[k] ? v : v.trim()
+        })
+        return [l, out]
+    }))
+}
+
+function ctrFiles(mode, w) {
+    const file = CTR_MODES[mode]
+    const maps = ctrFinalMaps(mode, w)
+    const out = {}
+    CTR_LANGS.forEach(l => {
+        const text = `${JSON.stringify(maps[l], null, 4)}\n`
+        if (text !== state.texts[ctrKey(l, file)]) out[ctrFile(l, file)] = text
+    })
+    return out
+}
+
+function ctrPrNote(mode, w) {
+    const file = CTR_MODES[mode]
+    const maps = ctrFinalMaps(mode, w)
+    const rows = ctrRows(mode, w)
+    const parts = CTR_LANGS.map(l => {
+        const orig = state.data[ctrKey(l, file)] || {}
+        const changed = Object.keys(maps[l]).filter(k => maps[l][k] !== orig[k]).length
+        const removed = Object.keys(orig).filter(k => !(k in maps[l])).length
+        const missing = rows.filter(r => !maps[l][r.vi]).length
+        return changed || removed || missing ? `${CTR_LANG_VI[l]}: ${[changed && `${changed} câu dịch mới / sửa`, removed && `bỏ ${removed} câu cũ`, missing && `còn ${missing} câu chưa dịch`].filter(Boolean).join(', ')}` : ''
+    }).filter(Boolean)
+    return parts.length ? `**Bản dịch Hàn / Trung / Nhật** – ${parts.join(' · ')}.` : ''
+}
+
+/* Ghi chú trong hộp "Xem lại thay đổi": câu vừa sửa chưa dịch lại */
+function ctrReviewNote() {
+    if (!CTR_MODES[state.mode] || !state.bundle) return ''
+    const counts = ctrCounts(ctrRows(state.mode, MODES[state.mode].working(state.bundle)))
+    const stale = CTR_LANGS.filter(l => counts[l].stale)
+    if (!stale.length) return ''
+    return `<div class="notice notice--warn"><span><strong>Câu tiếng Việt đã sửa chưa có bản dịch mới:</strong> ${stale.map(l => `${CTR_LANG_VI[l]} ${counts[l].stale} câu`).join(', ')}. Vẫn lưu được – các câu đó tạm hiện tiếng Anh và trang ở ngôn ngữ ấy chưa được index.</span>
+        <button type="button" class="btn btn--sm" data-ctr-goto>Dịch ngay</button></div>`
+}
+
+/* Gắn tab bản dịch vào từng loại dữ liệu */
+Object.keys(CTR_MODES).forEach(mode => {
+    const m = MODES[mode]
+    const { open, tabs, validate: check, files, errorTab: tabOf, pr } = m
+    m.open = () => { const b = open(); b.ctr = Object.fromEntries(CTR_LANGS.map(l => [l, clone(state.data[ctrKey(l, CTR_MODES[mode])] || {})])); return b }
+    m.tabs = () => ({ ...tabs(), ctr: { label: ctrLabel(mode), fields: () => ctrFields(mode) } })
+    m.validate = w => [...check(w), ...ctrValidate(mode, w)]
+    m.errorTab = msg => (CTR_LANGS.some(l => msg.startsWith(`Bản dịch ${CTR_LANG_VI[l]}`)) ? 'ctr' : tabOf(msg))
+    m.files = w => ({ ...files(w), ...ctrFiles(mode, w) })
+    m.pr = w => {
+        const r = pr(w)
+        const note = ctrPrNote(mode, w)
+        const trOnly = !Object.keys(files(w)).length && Object.keys(ctrFiles(mode, w)).length
+        if (trOnly) {
+            const langs = CTR_LANGS.filter(l => ctrFile(l, CTR_MODES[mode]) in ctrFiles(mode, w)).map(l => CTR_LANG_VI[l])
+            r.title = `${m.label}: cập nhật bản dịch ${langs.join(', ')}`.slice(0, 120)
+            r.summary = `Cập nhật bản dịch ${langs.join(', ')} của ${m.label.toLowerCase()} từ trang quản trị.`
+        }
+        if (note) r.summary += `\n\n${note}`
+        return r
+    }
+})
+
 const itemName = x => {
     if (!x || typeof x !== 'object') return ''
     const n = x.name ?? x.title ?? x.label
@@ -3980,6 +4176,7 @@ function openReview() {
         <div class="modal__head"><h2 id="modal-title">Xem lại thay đổi</h2><button type="button" class="icon-btn" data-modal-close aria-label="Đóng">✕</button></div>
         <p class="muted">${files.length} file · <span class="text-ok">+${total[0]}</span> <span class="text-bad">−${total[1]}</span> dòng. Pull Request sẽ được build và kiểm tra tự động trước khi đăng.</p>
         ${(summary => summary ? `<div class="changes-box">${summary}</div>` : '')(diffs.filter(x => x.f.endsWith('.json')).map(x => changeSummaryHtml(x.f, texts[x.f], changed[x.f])).join(''))}
+        ${ctrReviewNote()}
         <details class="diffs-raw"${diffs.some(x => x.f.endsWith('.json')) ? '' : ' open'}><summary>Chi tiết kỹ thuật (từng dòng JSON)</summary>
         <div class="diffs">${diffs.map(x => `<details open class="diff">
             <summary><code>${esc(x.f)}</code><span><span class="text-ok">+${x.added}</span> <span class="text-bad">−${x.removed}</span></span></summary>
@@ -4434,6 +4631,8 @@ document.addEventListener('input', e => {
 })
 document.addEventListener('change', async e => {
     if (e.target.matches('input[type="checkbox"][data-path]')) e.target.dispatchEvent(new Event('input', { bubbles: true }))
+    if (e.target.matches('[data-ctr-group]')) { state.ctrGroup = e.target.value; rerenderTab(); return }
+    if (e.target.matches('[data-ctr-todo]')) { state.ctrTodo = e.target.checked; rerenderTab(); return }
     if (e.target.id === 'partner-csv-file' && state.bundle && state.bundle.partners) {
         const file = e.target.files[0]
         if (!file) return
@@ -4466,6 +4665,19 @@ document.addEventListener('click', async e => {
     const t = e.target
     if (t.closest('[data-modal-close]') || t.id === 'modal') { closeModal(); return }
     if (t.closest('#confirm-save')) { confirmSave(t.closest('#confirm-save')); return }
+    if (t.closest('[data-ctr-goto]')) { closeModal(); state.tab = 'ctr'; renderEditor(); window.scrollTo(0, 0); return }
+    const ctrLang = t.closest('[data-ctr-lang]')
+    if (ctrLang) { state.ctrLang = ctrLang.dataset.ctrLang; rerenderTab(); return }
+    const ctrReuse = t.closest('[data-ctr-reuse]')
+    if (ctrReuse && state.bundle) {
+        const [lang, vi, text] = JSON.parse(ctrReuse.dataset.ctrReuse)
+        state.bundle.ctr[lang][vi] = text
+        markDirty()
+        rerenderTab()
+        const box = document.querySelector(`[data-path="${CSS.escape(JSON.stringify(['ctr', lang, vi]))}"]`)
+        if (box) box.focus()
+        return
+    }
     if (t.closest('#menu-toggle')) {
         const open = !$('#shell').classList.contains('shell--nav-open')
         $('#shell').classList.toggle('shell--nav-open', open)
