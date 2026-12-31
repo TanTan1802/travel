@@ -2036,3 +2036,53 @@ test('trang quản trị – Tổng quan: liên kết lọc (ít ảnh) luôn á
     assert.deepEqual(errors, [])
     await close()
 })
+
+test('trang quản trị – lịch sử: so sánh bản cũ của một bài cẩm nang và khôi phục vào trình sửa', async () => {
+    const fs = require('fs')
+    const path = require('path')
+    const OLD = 'c'.repeat(40)
+    const { page, errors, close } = await openPage('admin/index.html')
+    await page.route('https://api.github.com/**', route => {
+        const u = new URL(route.request().url())
+        const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+        if (u.pathname === '/repos/TanTan1802/travel') return json({ permissions: { push: true } })
+        if (u.pathname.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'a'.repeat(40) } })
+        if (u.pathname.endsWith('/commits')) {
+            assert.equal(u.searchParams.get('path'), 'data/guides.json')
+            return json([
+                { sha: 'b'.repeat(40), html_url: 'https://github.com/TanTan1802/travel/commit/b', author: { login: 'admin' }, commit: { message: 'Cẩm nang: mới nhất', author: { date: '2026-12-30T10:00:00Z' } } },
+                { sha: OLD, html_url: 'https://github.com/TanTan1802/travel/commit/c', author: null, commit: { message: 'Cẩm nang: bản cũ', author: { name: 'A', date: '2026-11-02T08:00:00Z' } } },
+            ])
+        }
+        const file = u.pathname.match(/\/contents\/(.+)$/)
+        const local = file && path.join(__dirname, '..', decodeURIComponent(file[1]))
+        if (local && u.searchParams.get('ref') === OLD) {
+            const old = JSON.parse(fs.readFileSync(local, 'utf8'))
+            old.guides[0].title = ['Tiêu đề cũ', 'Old title']
+            old.guides[1].title = ['Bài khác cũ', 'Other old']
+            return route.fulfill({ status: 200, contentType: 'text/plain', body: JSON.stringify(old) })
+        }
+        if (local) return fs.existsSync(local) ? route.fulfill({ status: 200, contentType: 'text/plain', body: fs.readFileSync(local, 'utf8') }) : route.fulfill({ status: 404, body: '{}' })
+        return json([])
+    })
+    await page.fill('#login-form input', 'github_pat_test')
+    await page.evaluate(() => document.querySelector('#login-form').requestSubmit())
+    await page.waitForSelector('.stats')
+    await page.evaluate(() => { location.hash = '#/guides' })
+    await page.click('[role=tab][data-tab="g0"]')
+    await page.click('[data-history]')
+    await page.waitForSelector('.history__item')
+    assert.equal(await page.locator('[data-history-view]').count(), 1, 'bản mới nhất (đang trên site) không có nút so sánh')
+    await page.click('[data-history-view]')
+    await page.waitForSelector('[data-history-restore]')
+    assert.match(await page.textContent('.history__diff:not([hidden])'), /Tiêu đề cũ/)
+    await page.click('[data-history-restore]')
+    await page.waitForSelector('#modal', { state: 'hidden' })
+    const w = await page.evaluate(() => workingCopy())
+    const guides = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/guides.json'), 'utf8')).guides
+    assert.deepEqual(w.guides[0].title, ['Tiêu đề cũ', 'Old title'], 'khôi phục bài đang mở')
+    assert.deepEqual(w.guides[1].title, guides[1].title, 'không đụng bài khác')
+    assert.ok(await page.evaluate(() => state.dirty))
+    assert.deepEqual(errors, [])
+    await close()
+})

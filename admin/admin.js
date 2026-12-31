@@ -3724,7 +3724,8 @@ function renderEditor() {
             <button type="button" class="btn btn--sm" data-draft="restore">Khôi phục nháp</button>
             <button type="button" class="btn btn--ghost btn--sm" data-draft="discard">Bỏ nháp</button></div>` : ''
     const view = mode ? mode.view : `${state.isNew ? '' : `<a class="btn btn--ghost btn--sm" href="../diem-den/${esc(b.dest.id)}/index.html" target="_blank" rel="noopener">Trang hiện tại ↗</a>`}<button type="button" class="btn btn--sm" data-preview>👁 Xem trước</button>`
-    renderShell(mode ? [['Tổng quan', '#/'], [mode.label]] : [['Tổng quan', '#/'], ['Điểm đến', '#/dest'], [state.isNew ? 'Thêm mới' : b.dest.name]], view)
+    const history = HISTORY[state.mode] && !state.isNew ? '<button type="button" class="btn btn--ghost btn--sm" data-history title="Các lần sửa trước & khôi phục"><i class="ri-history-line" aria-hidden="true"></i> Lịch sử</button>' : ''
+    renderShell(mode ? [['Tổng quan', '#/'], [mode.label]] : [['Tổng quan', '#/'], ['Điểm đến', '#/dest'], [state.isNew ? 'Thêm mới' : b.dest.name]], history + view)
     $('#app').innerHTML = `
         <div class="page-head page-head--editor">
             ${!mode && !state.isNew && b.dest.hero ? `<img class="page-head__img" src="${esc(thumbUrl(b.dest.hero))}" alt="">` : ''}
@@ -3898,6 +3899,128 @@ const KEY_LABELS = {
     food: 'Ẩm thực', foods: 'Món ăn', stays: 'Lưu trú', restaurants: 'Quán ăn', address: 'Địa chỉ', area: 'Khu vực', note: 'Ghi chú', link: 'Liên kết', url: 'Liên kết',
     hours: 'Giờ mở cửa', ticket: 'Vé', partners: 'Đối tác', certifications: 'Chứng nhận', body: 'Nội dung', sections: 'Các mục', ui: 'Chữ giao diện',
 }
+/*==================== LỊCH SỬ THAY ĐỔI & KHÔI PHỤC ====================*/
+/*
+ * Nút "Lịch sử" trong trình sửa: các commit gần nhất trên main đã đổi file dữ liệu của mục đang sửa (GitHub API
+ * commits?path=). Chọn một bản → so với bản đang sửa; "Khôi phục" chép bản cũ vào trình sửa (chưa lưu – vẫn qua
+ * "Xem lại & tạo Pull Request" như mọi thay đổi khác).
+ *   item: mục mỗi tab một bài (cẩm nang, tour, trekking) – khôi phục đúng bài đang mở, nhận theo mã
+ *   whole: khôi phục cả file (lễ hội, trang tin cậy, giao diện & mùa)
+ *   không có restore: chỉ xem lịch sử (điểm đến – dữ liệu trải trên nhiều file)
+ */
+const HISTORY = {
+    guides: { key: 'guides', list: 'guides', id: 'slug', restore: 'item' },
+    tours: { key: 'tours', list: 'tours', id: 'id', restore: 'item' },
+    treks: { key: 'treks', list: 'treks', id: 'id', restore: 'item' },
+    events: { key: 'events', restore: 'whole' },
+    trust: { key: 'trust', restore: 'whole' },
+    site: { key: 'site', restore: 'whole' },
+    dest: { key: 'destinations' },
+}
+const historyCache = new Map() // `${path}@${sha}` → JSON đã parse
+
+/* Bài đang mở (tab g3, u0, t5…) của loại mỗi tab một bài */
+function historyItem() {
+    const h = HISTORY[state.mode]
+    const items = MODES[state.mode] && MODES[state.mode].items
+    if (!h || h.restore !== 'item' || !items) return null
+    const m = String(state.tab).match(new RegExp(`^${items.prefix}(\\d+)$`))
+    if (!m) return null
+    const w = MODES[state.mode].working(state.bundle)
+    const item = w[h.list][Number(m[1])]
+    return item ? { index: Number(m[1]), id: item[h.id], name: items.name(items.list(state.bundle)[Number(m[1])]) || item[h.id], item } : null
+}
+
+async function openHistory() {
+    const h = HISTORY[state.mode]
+    if (!h) return
+    const path = FILES[h.key]
+    const target = historyItem()
+    const what = h.restore === 'item' ? (target ? `bài "${target.name}"` : null) : h.restore === 'whole' ? `toàn bộ ${MODES[state.mode].label.toLowerCase()}` : null
+    openModal(`
+        <div class="modal__head"><h2 id="modal-title">Lịch sử thay đổi</h2><button type="button" class="icon-btn" data-modal-close aria-label="Đóng">✕</button></div>
+        <p class="muted small">Các lần sửa <code>${esc(path)}</code> trên nhánh main, mới nhất trước.${what ? ` Chọn một bản để so sánh và khôi phục ${esc(what)}.` : h.restore === 'item' ? ' Mở tab một bài để khôi phục riêng bài đó.' : ' Dữ liệu điểm đến nằm trên nhiều file – ở đây chỉ xem lịch sử, sửa lại bằng tay nếu cần.'}</p>
+        <div id="history-body"><p class="muted"><span class="spin"></span> Đang tải lịch sử…</p></div>`, 'history')
+    try {
+        const commits = await gh(`/repos/${REPO}/commits?path=${encodeURIComponent(path)}&sha=${BASE_BRANCH}&per_page=20`)
+        const box = $('#history-body')
+        if (!box) return
+        if (!commits.length) { box.innerHTML = '<p class="empty">Chưa có lịch sử.</p>'; return }
+        box.innerHTML = `<ol class="history">${commits.map((c, i) => {
+            const msg = String(c.commit.message || '').split('\n')[0]
+            const who = c.author ? c.author.login : c.commit.author.name
+            const when = c.commit.author.date
+            return `<li class="history__item">
+                <div class="history__main"><strong>${esc(msg)}</strong>
+                    <span class="muted small">${esc(who)} · ${esc(new Date(when).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}${i === 0 ? ' · <span class="chip chip--ok">bản hiện tại trên site</span>' : ''} · <a href="${esc(c.html_url)}" target="_blank" rel="noopener">${esc(c.sha.slice(0, 7))} ↗</a></span></div>
+                ${what && i > 0 ? `<button type="button" class="btn btn--ghost btn--sm" data-history-view="${esc(c.sha)}">So sánh</button>` : ''}
+                <div class="history__diff" data-history-diff="${esc(c.sha)}" hidden></div></li>`
+        }).join('')}</ol>
+        ${what ? '<p class="muted small">"So sánh" cho biết khôi phục bản đó sẽ đổi gì so với bản bạn đang sửa (kể cả thay đổi chưa lưu).</p>' : ''}`
+    } catch (err) {
+        const box = $('#history-body')
+        if (box) box.innerHTML = `<div class="errors">Không tải được lịch sử: ${esc(err.message)}</div>`
+    }
+}
+
+async function historyVersion(sha) {
+    const path = FILES[HISTORY[state.mode].key]
+    const k = `${path}@${sha}`
+    if (!historyCache.has(k)) historyCache.set(k, JSON.parse(await gh(`/repos/${REPO}/contents/${path}?ref=${sha}`, { raw: true })))
+    return historyCache.get(k)
+}
+
+/* Dữ liệu (dạng file) sau khi khôi phục bản `old` */
+function historyRestored(old) {
+    const h = HISTORY[state.mode]
+    if (h.restore === 'whole') return old
+    const target = historyItem()
+    const w = clone(MODES[state.mode].working(state.bundle))
+    const prev = target && old[h.list].find(x => x[h.id] === target.id)
+    if (!prev) return null
+    w[h.list][target.index] = clone(prev)
+    return w
+}
+
+async function viewHistory(btn) {
+    const sha = btn.dataset.historyView
+    const box = document.querySelector(`[data-history-diff="${CSS.escape(sha)}"]`)
+    if (!box) return
+    if (!box.hidden) { box.hidden = true; return }
+    box.hidden = false
+    box.innerHTML = '<p class="muted small"><span class="spin"></span> Đang tải bản này…</p>'
+    try {
+        const old = await historyVersion(sha)
+        const restored = historyRestored(old)
+        if (!restored) { box.innerHTML = '<p class="muted small">Bài này chưa có ở bản đó (bài được thêm sau).</p>'; return }
+        const now = MODES[state.mode].working(state.bundle)
+        const h = HISTORY[state.mode]
+        const pick = v => (h.restore === 'item' ? v[h.list][historyItem().index] : v)
+        const summary = changeSummaryHtml(FILES[h.key], JSON.stringify(pick(now)), JSON.stringify(pick(restored)))
+        box.innerHTML = summary
+            ? `${summary}<button type="button" class="btn btn--sm" data-history-restore="${esc(sha)}">Khôi phục bản này vào trình sửa</button>`
+            : '<p class="muted small">Giống hệt bản đang sửa – không có gì để khôi phục.</p>'
+    } catch (err) {
+        box.innerHTML = `<div class="errors">Không tải được: ${esc(err.message)}</div>`
+    }
+}
+
+async function restoreHistory(sha) {
+    const h = HISTORY[state.mode]
+    const restored = historyRestored(await historyVersion(sha))
+    if (!restored) return
+    /* Dựng lại dạng sửa từ dữ liệu khôi phục bằng chính hàm open() của loại dữ liệu */
+    const saved = state.data[h.key]
+    state.data[h.key] = restored
+    let fresh
+    try { fresh = MODES[state.mode].open() } finally { state.data[h.key] = saved }
+    Object.keys(fresh).filter(k => k !== 'ctr').forEach(k => { state.bundle[k] = fresh[k] })
+    closeModal()
+    markDirty()
+    renderEditor()
+    toast(`Đã chép bản ${sha.slice(0, 7)} vào trình sửa – kiểm tra rồi bấm "Xem lại & tạo Pull Request" để đăng.`, 6000, 'ok')
+}
+
 /*==================== BẢN DỊCH HÀN / TRUNG / NHẬT (data/i18n/<lang>/<file>.json) ====================*/
 /*
  * Cẩm nang, tour, trekking, lễ hội, trang tin cậy lưu chữ dạng cặp [vi, en]; bản ko / zh / ja nằm riêng trong
@@ -4695,6 +4818,11 @@ document.addEventListener('click', async e => {
     const t = e.target
     if (t.closest('[data-modal-close]') || t.id === 'modal') { closeModal(); return }
     if (t.closest('#confirm-save')) { confirmSave(t.closest('#confirm-save')); return }
+    if (t.closest('[data-history]')) { openHistory(); return }
+    const histView = t.closest('[data-history-view]')
+    if (histView) { viewHistory(histView); return }
+    const histRestore = t.closest('[data-history-restore]')
+    if (histRestore) { histRestore.disabled = true; restoreHistory(histRestore.dataset.historyRestore).catch(err => { histRestore.disabled = false; toast(err.message, 5000, 'error') }); return }
     if (t.closest('[data-ctr-goto]')) { closeModal(); state.tab = 'ctr'; renderEditor(); window.scrollTo(0, 0); return }
     const ctrLang = t.closest('[data-ctr-lang]')
     if (ctrLang) { state.ctrLang = ctrLang.dataset.ctrLang; rerenderTab(); return }
