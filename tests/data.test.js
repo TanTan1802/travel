@@ -1523,3 +1523,16 @@ test('ô tìm kiếm: bộ 50 truy vấn mẫu có kết quả (≥ 95%), đúng
     assert.equal(SearchCore.search(index, 'phu qoc').partial, true)
     assert.match(SearchCore.nearest(index, 'phu qoc')[0].n, /Phú Quốc/)
 })
+
+test('workflow tự commit bản build: danh sách git add có đủ mọi thư mục trang', () => {
+    // Thiếu một thư mục → workflow "Tải ảnh & build trang" dừng ở check-staged, ảnh mới không được commit
+    const pageDirs = fs.readdirSync(ROOT, { withFileTypes: true })
+        .filter(d => d.isDirectory() && !LANG_PREFIXES.includes(`${d.name}/`) && d.name !== 'admin' && fs.existsSync(path.join(ROOT, d.name, 'index.html')))
+        .map(d => d.name)
+    for (const wf of ['images.yml', 'admin-build.yml', 'routes.yml', 'photo-approve.yml']) {
+        const line = fs.readFileSync(path.join(ROOT, '.github/workflows', wf), 'utf8').split('\n').find(l => /git add -A .*index\.html/.test(l))
+        assert.ok(line, `${wf}: không thấy dòng git add danh sách trang`)
+        const listed = line.trim().split(/\s+/)
+        for (const d of pageDirs) assert.ok(listed.includes(d), `${wf}: thiếu thư mục ${d}/ trong git add`)
+    }
+})
