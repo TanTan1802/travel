@@ -1703,7 +1703,7 @@ function toursTabs() {
 }
 
 /*==================== CẨM NANG (data/guides.json) ====================*/
-const GUIDE_WIDGETS = { '': 'Không có', calendar: 'Lịch du lịch 12 tháng (tự sinh)', months: 'Điểm đến đẹp theo từng tháng (tự sinh)', budget: 'Điểm đến dưới 5 triệu (tự sinh)', family: 'Tour hợp gia đình (tự sinh)', rail: 'Điểm đến đi tàu được (tự sinh)', shoulder: 'Lịch đi trái mùa (tự sinh)' }
+const GUIDE_WIDGETS = { '': 'Không có', calendar: 'Lịch du lịch 12 tháng (tự sinh)', months: 'Điểm đến đẹp theo từng tháng (tự sinh)', budget: 'Điểm đến dưới 5 triệu (tự sinh)', family: 'Tour hợp gia đình (tự sinh)', rail: 'Điểm đến đi tàu được (tự sinh)', shoulder: 'Lịch đi trái mùa (tự sinh)', photos: 'Ảnh đang cần: món còn ảnh minh họa, điểm ít ảnh (tự sinh)' }
 const emptySection = () => ({ heading: emptyPair(), paragraphs: [], list: [], widget: '' })
 
 function toEditableGuides(data) {
