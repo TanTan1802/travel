@@ -7,6 +7,13 @@ const LOCAL_IMAGES = {
         "w": 1440,
         "h": 1920
     },
+    "2023-07-30 Grand World Phú Quốc 195851.jpg": {
+        "xs": "assets/img/wiki/2023-07-30-grand-world-phu-quoc-195851-85e92e-480.webp",
+        "sm": "assets/img/wiki/2023-07-30-grand-world-phu-quoc-195851-85e92e-960.webp",
+        "lg": "assets/img/wiki/2023-07-30-grand-world-phu-quoc-195851-85e92e-1920.webp",
+        "w": 1920,
+        "h": 1080
+    },
     "2024 Hội An - Japanese Covered Bridge (Chùa Cầu) after renovation - img 11.jpg": {
         "xs": "assets/img/wiki/2024-hoi-an-japanese-covered-bridge-chua-cau-after-renovation-img-11-fc4021-480.webp",
         "sm": "assets/img/wiki/2024-hoi-an-japanese-covered-bridge-chua-cau-after-renovation-img-11-fc4021-960.webp",
@@ -173,13 +180,6 @@ const LOCAL_IMAGES = {
         "w": 1280,
         "h": 853
     },
-    "Beach in Cat Ba.JPG": {
-        "xs": "assets/img/wiki/beach-in-cat-ba-92cf4a-480.webp",
-        "sm": "assets/img/wiki/beach-in-cat-ba-92cf4a-960.webp",
-        "lg": "assets/img/wiki/beach-in-cat-ba-92cf4a-1920.webp",
-        "w": 1024,
-        "h": 768
-    },
     "Beach, Thuận Yên commune, Hà Tiên city, Kiên Giang, Vietnam, at June-2022.jpg": {
         "xs": "assets/img/wiki/beach-thuan-yen-commune-ha-tien-city-kien-giang-vietnam-at-june-2022-9d3f14-480.webp",
         "sm": "assets/img/wiki/beach-thuan-yen-commune-ha-tien-city-kien-giang-vietnam-at-june-2022-9d3f14-960.webp",
@@ -242,6 +242,20 @@ const LOCAL_IMAGES = {
         "xs": "assets/img/wiki/bun-cha-hanoi-7f6ffe-480.webp",
         "sm": "assets/img/wiki/bun-cha-hanoi-7f6ffe-960.webp",
         "lg": "assets/img/wiki/bun-cha-hanoi-7f6ffe-1920.webp",
+        "w": 1920,
+        "h": 1280
+    },
+    "Buôn Ma Thuột - buildings at Exile House former prison Apr 2024 02.jpg": {
+        "xs": "assets/img/wiki/buon-ma-thuot-buildings-at-exile-house-former-prison-apr-2024-02-1f194c-480.webp",
+        "sm": "assets/img/wiki/buon-ma-thuot-buildings-at-exile-house-former-prison-apr-2024-02-1f194c-960.webp",
+        "lg": "assets/img/wiki/buon-ma-thuot-buildings-at-exile-house-former-prison-apr-2024-02-1f194c-1920.webp",
+        "w": 1920,
+        "h": 1280
+    },
+    "Buôn Ma Thuột - buildings at Exile House former prison Apr 2024 06.jpg": {
+        "xs": "assets/img/wiki/buon-ma-thuot-buildings-at-exile-house-former-prison-apr-2024-06-fe2519-480.webp",
+        "sm": "assets/img/wiki/buon-ma-thuot-buildings-at-exile-house-former-prison-apr-2024-06-fe2519-960.webp",
+        "lg": "assets/img/wiki/buon-ma-thuot-buildings-at-exile-house-former-prison-apr-2024-06-fe2519-1920.webp",
         "w": 1920,
         "h": 1280
     },
@@ -373,6 +387,27 @@ const LOCAL_IMAGES = {
         "w": 1676,
         "h": 1920
     },
+    "Bãi biển Lò Vôi Côn Đảo - panoramio.jpg": {
+        "xs": "assets/img/wiki/bai-bien-lo-voi-con-dao-panoramio-aeca14-480.webp",
+        "sm": "assets/img/wiki/bai-bien-lo-voi-con-dao-panoramio-aeca14-960.webp",
+        "lg": "assets/img/wiki/bai-bien-lo-voi-con-dao-panoramio-aeca14-1920.webp",
+        "w": 1752,
+        "h": 1168
+    },
+    "Bãi biển Đất Dốc Côn Đảo - panoramio.jpg": {
+        "xs": "assets/img/wiki/bai-bien-dat-doc-con-dao-panoramio-1b6e3f-480.webp",
+        "sm": "assets/img/wiki/bai-bien-dat-doc-con-dao-panoramio-1b6e3f-960.webp",
+        "lg": "assets/img/wiki/bai-bien-dat-doc-con-dao-panoramio-1b6e3f-1920.webp",
+        "w": 1752,
+        "h": 1168
+    },
+    "Bãi tắm đảo bé Lý Sơn.jpg": {
+        "xs": "assets/img/wiki/bai-tam-dao-be-ly-son-e848cd-480.webp",
+        "sm": "assets/img/wiki/bai-tam-dao-be-ly-son-e848cd-960.webp",
+        "lg": "assets/img/wiki/bai-tam-dao-be-ly-son-e848cd-1920.webp",
+        "w": 1920,
+        "h": 1280
+    },
     "Bò tơ Nhân Phát LVQ ng25th4n2021 (món bò tơ hấp) (1).jpg": {
         "xs": "assets/img/wiki/bo-to-nhan-phat-lvq-ng25th4n2021-mon-bo-to-hap-1-d925af-480.webp",
         "sm": "assets/img/wiki/bo-to-nhan-phat-lvq-ng25th4n2021-mon-bo-to-hap-1-d925af-960.webp",
@@ -400,6 +435,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/bun-thit-nuong-cang-cat-lai-ng10th5n2022-thit-nuong-than-khoi-1-e94b19-1920.webp",
         "w": 1440,
         "h": 1920
+    },
+    "Bến Đầm, Côn Đảo, Bà Rịa - Vũng Tàu, Vietnam - panoramio.jpg": {
+        "xs": "assets/img/wiki/ben-dam-con-dao-ba-ria-vung-tau-vietnam-panoramio-369fd6-480.webp",
+        "sm": "assets/img/wiki/ben-dam-con-dao-ba-ria-vung-tau-vietnam-panoramio-369fd6-960.webp",
+        "lg": "assets/img/wiki/ben-dam-con-dao-ba-ria-vung-tau-vietnam-panoramio-369fd6-1920.webp",
+        "w": 1920,
+        "h": 1280
     },
     "Ca Phe Sua Da.jpg": {
         "xs": "assets/img/wiki/ca-phe-sua-da-53db0a-480.webp",
@@ -452,6 +494,13 @@ const LOCAL_IMAGES = {
         "w": 1439,
         "h": 1920
     },
+    "Cau Cang Dao nam du, xa An Sơn,huyen Kiên Hải, tỉnh Kiên Giang, Việt Nam,01-07-2016-Dyt - panoramio.jpg": {
+        "xs": "assets/img/wiki/cau-cang-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-01-07-2016-1a1311-480.webp",
+        "sm": "assets/img/wiki/cau-cang-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-01-07-2016-1a1311-960.webp",
+        "lg": "assets/img/wiki/cau-cang-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-01-07-2016-1a1311-1920.webp",
+        "w": 1920,
+        "h": 671
+    },
     "Cau cang Dao cu tron-quan Dao nam du. xa An Sơn, Huyen Kiên Hải, tỉnh Kiên Giang, Việt Nam,02-07-16-Dyt - panoramio.jpg": {
         "xs": "assets/img/wiki/cau-cang-dao-cu-tron-quan-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-vi-4b052a-480.webp",
         "sm": "assets/img/wiki/cau-cang-dao-cu-tron-quan-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-vi-4b052a-960.webp",
@@ -466,13 +515,6 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1080
     },
-    "Cho noi (Cai Rang, Can Tho).JPG": {
-        "xs": "assets/img/wiki/cho-noi-cai-rang-can-tho-444ef3-480.webp",
-        "sm": "assets/img/wiki/cho-noi-cai-rang-can-tho-444ef3-960.webp",
-        "lg": "assets/img/wiki/cho-noi-cai-rang-can-tho-444ef3-1920.webp",
-        "w": 800,
-        "h": 600
-    },
     "Chualinhsonphuquy.jpg": {
         "xs": "assets/img/wiki/chualinhsonphuquy-6a48f6-480.webp",
         "sm": "assets/img/wiki/chualinhsonphuquy-6a48f6-960.webp",
@@ -481,6 +523,20 @@ const LOCAL_IMAGES = {
         "h": 1440,
         "md": "assets/img/wiki/chualinhsonphuquy-6a48f6-1280.webp",
         "xl": "assets/img/wiki/chualinhsonphuquy-6a48f6-1600.webp"
+    },
+    "Chuồng Cọp Pháp Côn Đảo - panoramio.jpg": {
+        "xs": "assets/img/wiki/chuong-cop-phap-con-dao-panoramio-57723f-480.webp",
+        "sm": "assets/img/wiki/chuong-cop-phap-con-dao-panoramio-57723f-960.webp",
+        "lg": "assets/img/wiki/chuong-cop-phap-con-dao-panoramio-57723f-1920.webp",
+        "w": 1752,
+        "h": 1168
+    },
+    "Chùa Tam Bảo (Hà Tiên).jpg": {
+        "xs": "assets/img/wiki/chua-tam-bao-ha-tien-971f86-480.webp",
+        "sm": "assets/img/wiki/chua-tam-bao-ha-tien-971f86-960.webp",
+        "lg": "assets/img/wiki/chua-tam-bao-ha-tien-971f86-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Chùa Tam Bửu ở Ba Chúc.jpg": {
         "xs": "assets/img/wiki/chua-tam-buu-o-ba-chuc-92e167-480.webp",
@@ -495,6 +551,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/chua-trung-nui-ba-den-2025-e22ea5-1920.webp",
         "w": 1920,
         "h": 1440
+    },
+    "Chùa phước Điền- Chùa hang- Núi Sam , Châu Đốc, An giang, Vietnam - panoramio.jpg": {
+        "xs": "assets/img/wiki/chua-phuoc-dien-chua-hang-nui-sam-chau-doc-an-giang-vietnam-panoramio-f73d59-480.webp",
+        "sm": "assets/img/wiki/chua-phuoc-dien-chua-hang-nui-sam-chau-doc-an-giang-vietnam-panoramio-f73d59-960.webp",
+        "lg": "assets/img/wiki/chua-phuoc-dien-chua-hang-nui-sam-chau-doc-an-giang-vietnam-panoramio-f73d59-1920.webp",
+        "w": 1080,
+        "h": 1920
     },
     "Chả cá Lã Vọng.jpg": {
         "xs": "assets/img/wiki/cha-ca-la-vong-b96fae-480.webp",
@@ -517,19 +580,40 @@ const LOCAL_IMAGES = {
         "w": 1284,
         "h": 1710
     },
+    "Chế Cu Nha, Mù Cang Chải, Yên Bái, Vietnam - panoramio (1).jpg": {
+        "xs": "assets/img/wiki/che-cu-nha-mu-cang-chai-yen-bai-vietnam-panoramio-1-b3dd40-480.webp",
+        "sm": "assets/img/wiki/che-cu-nha-mu-cang-chai-yen-bai-vietnam-panoramio-1-b3dd40-960.webp",
+        "lg": "assets/img/wiki/che-cu-nha-mu-cang-chai-yen-bai-vietnam-panoramio-1-b3dd40-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Chế Cu Nha, Mù Cang Chải, Yên Bái, Vietnam - panoramio.jpg": {
+        "xs": "assets/img/wiki/che-cu-nha-mu-cang-chai-yen-bai-vietnam-panoramio-b74dec-480.webp",
+        "sm": "assets/img/wiki/che-cu-nha-mu-cang-chai-yen-bai-vietnam-panoramio-b74dec-960.webp",
+        "lg": "assets/img/wiki/che-cu-nha-mu-cang-chai-yen-bai-vietnam-panoramio-b74dec-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Chợ nổi Cái Răng, ngày 23 tháng 5 năm 2014 (5).jpg": {
+        "xs": "assets/img/wiki/cho-noi-cai-rang-ngay-23-thang-5-nam-2014-5-678c54-480.webp",
+        "sm": "assets/img/wiki/cho-noi-cai-rang-ngay-23-thang-5-nam-2014-5-678c54-960.webp",
+        "lg": "assets/img/wiki/cho-noi-cai-rang-ngay-23-thang-5-nam-2014-5-678c54-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Chợ nổi Cái Răng, ngày 23 tháng 5 năm 2014 (8).jpg": {
+        "xs": "assets/img/wiki/cho-noi-cai-rang-ngay-23-thang-5-nam-2014-8-853300-480.webp",
+        "sm": "assets/img/wiki/cho-noi-cai-rang-ngay-23-thang-5-nam-2014-8-853300-960.webp",
+        "lg": "assets/img/wiki/cho-noi-cai-rang-ngay-23-thang-5-nam-2014-8-853300-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Chợ Đất Mũi.jpg": {
         "xs": "assets/img/wiki/cho-dat-mui-a9b337-480.webp",
         "sm": "assets/img/wiki/cho-dat-mui-a9b337-960.webp",
         "lg": "assets/img/wiki/cho-dat-mui-a9b337-1920.webp",
         "w": 1920,
         "h": 1089
-    },
-    "Cliff of Stone Plates - Ghenh Da Dia in Vietnam.jpg": {
-        "xs": "assets/img/wiki/cliff-of-stone-plates-ghenh-da-dia-in-vietnam-29360e-480.webp",
-        "sm": "assets/img/wiki/cliff-of-stone-plates-ghenh-da-dia-in-vietnam-29360e-960.webp",
-        "lg": "assets/img/wiki/cliff-of-stone-plates-ghenh-da-dia-in-vietnam-29360e-1920.webp",
-        "w": 600,
-        "h": 343
     },
     "Co To Island Quang Ninh Viet Nam (160672609).jpeg": {
         "xs": "assets/img/wiki/co-to-island-quang-ninh-viet-nam-160672609-27d966-480.webp",
@@ -546,13 +630,6 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/coastal-view-from-nui-chua-national-park-a074c7-1920.webp",
         "w": 1920,
         "h": 1410
-    },
-    "Con Dao Tiger Käfige.jpg": {
-        "xs": "assets/img/wiki/con-dao-tiger-kafige-6bc41c-480.webp",
-        "sm": "assets/img/wiki/con-dao-tiger-kafige-6bc41c-960.webp",
-        "lg": "assets/img/wiki/con-dao-tiger-kafige-6bc41c-1920.webp",
-        "w": 1178,
-        "h": 1374
     },
     "Costume, Dao Thanh Phan, Quang Ninh, 2004, industrial cotton and dyes - Vietnamese Women's Museum - Hanoi, Vietnam - DSC03714.JPG": {
         "xs": "assets/img/wiki/costume-dao-thanh-phan-quang-ninh-2004-industrial-cotton-and-dyes-vietnamese-wom-fbc626-480.webp",
@@ -626,6 +703,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Cát Bà (49478192882).jpg": {
+        "xs": "assets/img/wiki/cat-ba-49478192882-d02aba-480.webp",
+        "sm": "assets/img/wiki/cat-ba-49478192882-d02aba-960.webp",
+        "lg": "assets/img/wiki/cat-ba-49478192882-d02aba-1920.webp",
+        "w": 1920,
+        "h": 1069
+    },
     "Côn Đảo National Park.jpg": {
         "xs": "assets/img/wiki/con-dao-national-park-17d3e7-480.webp",
         "sm": "assets/img/wiki/con-dao-national-park-17d3e7-960.webp",
@@ -675,6 +759,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Cột cờ Tổ quốc trên đảo Cô Tô.jpg": {
+        "xs": "assets/img/wiki/cot-co-to-quoc-tren-dao-co-to-586518-480.webp",
+        "sm": "assets/img/wiki/cot-co-to-quoc-tren-dao-co-to-586518-960.webp",
+        "lg": "assets/img/wiki/cot-co-to-quoc-tren-dao-co-to-586518-1920.webp",
+        "w": 1528,
+        "h": 1920
+    },
     "Cửa sổ Bạch Dinh nhìn ra biển.JPG": {
         "xs": "assets/img/wiki/cua-so-bach-dinh-nhin-ra-bien-3aefa0-480.webp",
         "sm": "assets/img/wiki/cua-so-bach-dinh-nhin-ra-bien-3aefa0-960.webp",
@@ -712,12 +803,12 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1437
     },
-    "Dragon Marble Mountain Da Nang Vietnam.jpg": {
-        "xs": "assets/img/wiki/dragon-marble-mountain-da-nang-vietnam-294662-480.webp",
-        "sm": "assets/img/wiki/dragon-marble-mountain-da-nang-vietnam-294662-960.webp",
-        "lg": "assets/img/wiki/dragon-marble-mountain-da-nang-vietnam-294662-1920.webp",
-        "w": 900,
-        "h": 1200
+    "Du lịch cộng đồng tại Mai Châu.jpg": {
+        "xs": "assets/img/wiki/du-lich-cong-dong-tai-mai-chau-730fbf-480.webp",
+        "sm": "assets/img/wiki/du-lich-cong-dong-tai-mai-chau-730fbf-960.webp",
+        "lg": "assets/img/wiki/du-lich-cong-dong-tai-mai-chau-730fbf-1920.webp",
+        "w": 1920,
+        "h": 1081
     },
     "Duong ven nui Dao Nam du, xa An Sơn,huyen Kiên Hải, tỉnh Kiên Giang, Việt Nam, 02-07-2016-Dyt - panoramio.jpg": {
         "xs": "assets/img/wiki/duong-ven-nui-dao-nam-du-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-f10a53-480.webp",
@@ -739,6 +830,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/east-asian-food-spring-rolls-3-178189-1920.webp",
         "w": 1472,
         "h": 1265
+    },
+    "Embankment - bờ kè - Cà Mau (Vietnam).jpg": {
+        "xs": "assets/img/wiki/embankment-bo-ke-ca-mau-vietnam-d0a6d5-480.webp",
+        "sm": "assets/img/wiki/embankment-bo-ke-ca-mau-vietnam-d0a6d5-960.webp",
+        "lg": "assets/img/wiki/embankment-bo-ke-ca-mau-vietnam-d0a6d5-1920.webp",
+        "w": 1920,
+        "h": 1280
     },
     "Fansipan Summit 3143m aerial view Sa Pa Lao Cai Vietnam.jpg": {
         "xs": "assets/img/wiki/fansipan-summit-3143m-aerial-view-sa-pa-lao-cai-vietnam-2015d2-480.webp",
@@ -768,10 +866,24 @@ const LOCAL_IMAGES = {
         "w": 1565,
         "h": 1060
     },
+    "Flickr. Chùa Phật Tích Trúc Lâm, Bản Giốc, 02-04-2015 (1).jpg": {
+        "xs": "assets/img/wiki/flickr-chua-phat-tich-truc-lam-ban-gioc-02-04-2015-1-a1a5f0-480.webp",
+        "sm": "assets/img/wiki/flickr-chua-phat-tich-truc-lam-ban-gioc-02-04-2015-1-a1a5f0-960.webp",
+        "lg": "assets/img/wiki/flickr-chua-phat-tich-truc-lam-ban-gioc-02-04-2015-1-a1a5f0-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Ghẹ hoa tại quán Rạn Biển năm 2016.jpg": {
         "xs": "assets/img/wiki/ghe-hoa-tai-quan-ran-bien-nam-2016-b45e25-480.webp",
         "sm": "assets/img/wiki/ghe-hoa-tai-quan-ran-bien-nam-2016-b45e25-960.webp",
         "lg": "assets/img/wiki/ghe-hoa-tai-quan-ran-bien-nam-2016-b45e25-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Ghềnh Đá Đĩa 2.JPG": {
+        "xs": "assets/img/wiki/ghenh-da-dia-2-34dc9a-480.webp",
+        "sm": "assets/img/wiki/ghenh-da-dia-2-34dc9a-960.webp",
+        "lg": "assets/img/wiki/ghenh-da-dia-2-34dc9a-1920.webp",
         "w": 1920,
         "h": 1440
     },
@@ -1021,10 +1133,24 @@ const LOCAL_IMAGES = {
         "w": 1440,
         "h": 1920
     },
+    "Hòn nến Cát Bà.jpg": {
+        "xs": "assets/img/wiki/hon-nen-cat-ba-5803f3-480.webp",
+        "sm": "assets/img/wiki/hon-nen-cat-ba-5803f3-960.webp",
+        "lg": "assets/img/wiki/hon-nen-cat-ba-5803f3-1920.webp",
+        "w": 1920,
+        "h": 1079
+    },
     "Hạ Long Bay.jpg": {
         "xs": "assets/img/wiki/ha-long-bay-afe747-480.webp",
         "sm": "assets/img/wiki/ha-long-bay-afe747-960.webp",
         "lg": "assets/img/wiki/ha-long-bay-afe747-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Hồ Thới Lới (An Hải-Lý Sơn-Quảng Ngãi) - panoramio.jpg": {
+        "xs": "assets/img/wiki/ho-thoi-loi-an-hai-ly-son-quang-ngai-panoramio-62a2c4-480.webp",
+        "sm": "assets/img/wiki/ho-thoi-loi-an-hai-ly-son-quang-ngai-panoramio-62a2c4-960.webp",
+        "lg": "assets/img/wiki/ho-thoi-loi-an-hai-ly-son-quang-ngai-panoramio-62a2c4-1920.webp",
         "w": 1920,
         "h": 1440
     },
@@ -1072,12 +1198,26 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1079
     },
+    "Khao Mang, Mù Cang Chải, Yên Bái, Vietnam - panoramio.jpg": {
+        "xs": "assets/img/wiki/khao-mang-mu-cang-chai-yen-bai-vietnam-panoramio-ff7fc0-480.webp",
+        "sm": "assets/img/wiki/khao-mang-mu-cang-chai-yen-bai-vietnam-panoramio-ff7fc0-960.webp",
+        "lg": "assets/img/wiki/khao-mang-mu-cang-chai-yen-bai-vietnam-panoramio-ff7fc0-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Khao lam87.jpg": {
         "xs": "assets/img/wiki/khao-lam87-aea848-480.webp",
         "sm": "assets/img/wiki/khao-lam87-aea848-960.webp",
         "lg": "assets/img/wiki/khao-lam87-aea848-1920.webp",
         "w": 924,
         "h": 1149
+    },
+    "Khu du lịch MŨI NAI - HÀ TIÊN 02.jpg": {
+        "xs": "assets/img/wiki/khu-du-lich-mui-nai-ha-tien-02-019e43-480.webp",
+        "sm": "assets/img/wiki/khu-du-lich-mui-nai-ha-tien-02-019e43-960.webp",
+        "lg": "assets/img/wiki/khu-du-lich-mui-nai-ha-tien-02-019e43-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng Tây Bắc Pa tỉnh tộp) (3).jpg": {
         "xs": "assets/img/wiki/khu-am-thuc-ben-nghe-ng13th8n2023-ca-nuong-tay-bac-pa-tinh-top-3-a69724-480.webp",
@@ -1131,13 +1271,6 @@ const LOCAL_IMAGES = {
         "h": 1440,
         "md": "assets/img/wiki/lan-ha-bay-40-62643a-1280.webp",
         "xl": "assets/img/wiki/lan-ha-bay-40-62643a-1600.webp"
-    },
-    "Lan Ha Bay.JPG": {
-        "xs": "assets/img/wiki/lan-ha-bay-dcd260-480.webp",
-        "sm": "assets/img/wiki/lan-ha-bay-dcd260-960.webp",
-        "lg": "assets/img/wiki/lan-ha-bay-dcd260-1920.webp",
-        "w": 1024,
-        "h": 768
     },
     "Lang chai ,Dao Cu Tron,xa An Sơn,Huyen Kiên Hải, tỉnh Kiên Giang, Việt Nam,02-07-2016-Dyt - panoramio.jpg": {
         "xs": "assets/img/wiki/lang-chai-dao-cu-tron-xa-an-son-huyen-kien-hai-tinh-kien-giang-viet-nam-02-07-20-ed162b-480.webp",
@@ -1251,6 +1384,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/mai-chau-rice-field-86b0e8-1920.webp",
         "w": 1920,
         "h": 864
+    },
+    "Mai Châu.jpg": {
+        "xs": "assets/img/wiki/mai-chau-a35845-480.webp",
+        "sm": "assets/img/wiki/mai-chau-a35845-960.webp",
+        "lg": "assets/img/wiki/mai-chau-a35845-1920.webp",
+        "w": 1440,
+        "h": 1920
     },
     "Mam ba khia (Vietnamese).jpg": {
         "xs": "assets/img/wiki/mam-ba-khia-vietnamese-a53092-480.webp",
@@ -1370,6 +1510,20 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Mũi Né th7n2023, Khu ND (biển Phan Thiết Mũi Né, bãi biển bầu trời xanh) (11).jpg": {
+        "xs": "assets/img/wiki/mui-ne-th7n2023-khu-nd-bien-phan-thiet-mui-ne-bai-bien-bau-troi-xanh-11-7db416-480.webp",
+        "sm": "assets/img/wiki/mui-ne-th7n2023-khu-nd-bien-phan-thiet-mui-ne-bai-bien-bau-troi-xanh-11-7db416-960.webp",
+        "lg": "assets/img/wiki/mui-ne-th7n2023-khu-nd-bien-phan-thiet-mui-ne-bai-bien-bau-troi-xanh-11-7db416-1920.webp",
+        "w": 1440,
+        "h": 1920
+    },
+    "Mũi Né, Phan Thiet, Binh Thuan, Vietnam - panoramio (1).jpg": {
+        "xs": "assets/img/wiki/mui-ne-phan-thiet-binh-thuan-vietnam-panoramio-1-0e50fe-480.webp",
+        "sm": "assets/img/wiki/mui-ne-phan-thiet-binh-thuan-vietnam-panoramio-1-0e50fe-960.webp",
+        "lg": "assets/img/wiki/mui-ne-phan-thiet-binh-thuan-vietnam-panoramio-1-0e50fe-1920.webp",
+        "w": 1920,
+        "h": 1285
+    },
     "MũiCàMau.jpg": {
         "xs": "assets/img/wiki/muicamau-45699a-480.webp",
         "sm": "assets/img/wiki/muicamau-45699a-960.webp",
@@ -1405,6 +1559,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Mộc Châu District, Vietnam (Unsplash).jpg": {
+        "xs": "assets/img/wiki/moc-chau-district-vietnam-unsplash-f031b2-480.webp",
+        "sm": "assets/img/wiki/moc-chau-district-vietnam-unsplash-f031b2-960.webp",
+        "lg": "assets/img/wiki/moc-chau-district-vietnam-unsplash-f031b2-1920.webp",
+        "w": 1920,
+        "h": 1281
+    },
     "Một phần Vũng Tàu 2.JPG": {
         "xs": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-480.webp",
         "sm": "assets/img/wiki/mot-phan-vung-tau-2-0b700c-960.webp",
@@ -1428,12 +1589,19 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
-    "Ngã 6 và toàn cảnh Ban Mê Thuột -2015.jpg": {
-        "xs": "assets/img/wiki/nga-6-va-toan-canh-ban-me-thuot-2015-88f4a9-480.webp",
-        "sm": "assets/img/wiki/nga-6-va-toan-canh-ban-me-thuot-2015-88f4a9-960.webp",
-        "lg": "assets/img/wiki/nga-6-va-toan-canh-ban-me-thuot-2015-88f4a9-1920.webp",
-        "w": 1023,
-        "h": 534
+    "Ngô Quyền, Lê Bình, Cái Răng, Cần Thơ, Vietnam - panoramio.jpg": {
+        "xs": "assets/img/wiki/ngo-quyen-le-binh-cai-rang-can-tho-vietnam-panoramio-953a18-480.webp",
+        "sm": "assets/img/wiki/ngo-quyen-le-binh-cai-rang-can-tho-vietnam-panoramio-953a18-960.webp",
+        "lg": "assets/img/wiki/ngo-quyen-le-binh-cai-rang-can-tho-vietnam-panoramio-953a18-1920.webp",
+        "w": 1920,
+        "h": 1281
+    },
+    "Ngọn Thủy Sơn(Ngũ Hành Sơn).jpg": {
+        "xs": "assets/img/wiki/ngon-thuy-son-ngu-hanh-son-750856-480.webp",
+        "sm": "assets/img/wiki/ngon-thuy-son-ngu-hanh-son-750856-960.webp",
+        "lg": "assets/img/wiki/ngon-thuy-son-ngu-hanh-son-750856-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Nha Trang Beach 1.jpg": {
         "xs": "assets/img/wiki/nha-trang-beach-1-3a1a40-480.webp",
@@ -1474,6 +1642,13 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1275
     },
+    "Nhơn Lý, Quy Nhơn - 33869263562.jpg": {
+        "xs": "assets/img/wiki/nhon-ly-quy-nhon-33869263562-2dfa7a-480.webp",
+        "sm": "assets/img/wiki/nhon-ly-quy-nhon-33869263562-2dfa7a-960.webp",
+        "lg": "assets/img/wiki/nhon-ly-quy-nhon-33869263562-2dfa7a-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
     "Ninh Chu Beach (Bãi biển ninh chữ Ninh Thuận ) - panoramio.jpg": {
         "xs": "assets/img/wiki/ninh-chu-beach-bai-bien-ninh-chu-ninh-thuan-panoramio-976f2d-480.webp",
         "sm": "assets/img/wiki/ninh-chu-beach-bai-bien-ninh-chu-ninh-thuan-panoramio-976f2d-960.webp",
@@ -1488,19 +1663,19 @@ const LOCAL_IMAGES = {
         "w": 1228,
         "h": 1920
     },
+    "NÚI ĐÈN HÀ TIÊN 01.jpg": {
+        "xs": "assets/img/wiki/nui-den-ha-tien-01-d741a8-480.webp",
+        "sm": "assets/img/wiki/nui-den-ha-tien-01-d741a8-960.webp",
+        "lg": "assets/img/wiki/nui-den-ha-tien-01-d741a8-1920.webp",
+        "w": 1920,
+        "h": 896
+    },
     "Núi non Tà Xùa 1 -NKS.jpg": {
         "xs": "assets/img/wiki/nui-non-ta-xua-1-nks-d9d4cc-480.webp",
         "sm": "assets/img/wiki/nui-non-ta-xua-1-nks-d9d4cc-960.webp",
         "lg": "assets/img/wiki/nui-non-ta-xua-1-nks-d9d4cc-1920.webp",
         "w": 1920,
         "h": 1080
-    },
-    "Nơi Bà Chúa Xứ Núi Sam ngự khi xưa.jpg": {
-        "xs": "assets/img/wiki/noi-ba-chua-xu-nui-sam-ngu-khi-xua-ce1cf4-480.webp",
-        "sm": "assets/img/wiki/noi-ba-chua-xu-nui-sam-ngu-khi-xua-ce1cf4-960.webp",
-        "lg": "assets/img/wiki/noi-ba-chua-xu-nui-sam-ngu-khi-xua-ce1cf4-1920.webp",
-        "w": 1000,
-        "h": 1333
     },
     "Pac Ngoi homestay.JPG": {
         "xs": "assets/img/wiki/pac-ngoi-homestay-c6b438-480.webp",
@@ -1574,13 +1749,6 @@ const LOCAL_IMAGES = {
         "md": "assets/img/wiki/pu-luong-01-b3e5d5-1280.webp",
         "xl": "assets/img/wiki/pu-luong-01-b3e5d5-1600.webp"
     },
-    "Pu Luong National Reserve (15179778663).jpg": {
-        "xs": "assets/img/wiki/pu-luong-national-reserve-15179778663-d2bebc-480.webp",
-        "sm": "assets/img/wiki/pu-luong-national-reserve-15179778663-d2bebc-960.webp",
-        "lg": "assets/img/wiki/pu-luong-national-reserve-15179778663-d2bebc-1920.webp",
-        "w": 1024,
-        "h": 680
-    },
     "Pulo Condore island beach.jpg": {
         "xs": "assets/img/wiki/pulo-condore-island-beach-ca7da5-480.webp",
         "sm": "assets/img/wiki/pulo-condore-island-beach-ca7da5-960.webp",
@@ -1596,6 +1764,34 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/puong-cave-ba-be-96109e-1920.webp",
         "w": 1536,
         "h": 1920
+    },
+    "Pù Luông - 01.jpg": {
+        "xs": "assets/img/wiki/pu-luong-01-c82c4a-480.webp",
+        "sm": "assets/img/wiki/pu-luong-01-c82c4a-960.webp",
+        "lg": "assets/img/wiki/pu-luong-01-c82c4a-1920.webp",
+        "w": 1920,
+        "h": 1282
+    },
+    "Pù Luông - 02.jpg": {
+        "xs": "assets/img/wiki/pu-luong-02-e09784-480.webp",
+        "sm": "assets/img/wiki/pu-luong-02-e09784-960.webp",
+        "lg": "assets/img/wiki/pu-luong-02-e09784-1920.webp",
+        "w": 1920,
+        "h": 1282
+    },
+    "Pù Luông - 03.jpg": {
+        "xs": "assets/img/wiki/pu-luong-03-a068de-480.webp",
+        "sm": "assets/img/wiki/pu-luong-03-a068de-960.webp",
+        "lg": "assets/img/wiki/pu-luong-03-a068de-1920.webp",
+        "w": 1920,
+        "h": 1282
+    },
+    "Pù Luông - 07.jpg": {
+        "xs": "assets/img/wiki/pu-luong-07-68d71f-480.webp",
+        "sm": "assets/img/wiki/pu-luong-07-68d71f-960.webp",
+        "lg": "assets/img/wiki/pu-luong-07-68d71f-1920.webp",
+        "w": 1920,
+        "h": 1282
     },
     "Quy Nhơn, tp. Quy Nhơn, Vietnam (Unsplash).jpg": {
         "xs": "assets/img/wiki/quy-nhon-tp-quy-nhon-vietnam-unsplash-8b8edf-480.webp",
@@ -1662,6 +1858,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/roasted-beijing-duck-sliced-b882ba-1920.webp",
         "w": 1920,
         "h": 1440
+    },
+    "Ruộng bậc thang Pù Luông 1 - NKS.jpg": {
+        "xs": "assets/img/wiki/ruong-bac-thang-pu-luong-1-nks-ec1df2-480.webp",
+        "sm": "assets/img/wiki/ruong-bac-thang-pu-luong-1-nks-ec1df2-960.webp",
+        "lg": "assets/img/wiki/ruong-bac-thang-pu-luong-1-nks-ec1df2-1920.webp",
+        "w": 1920,
+        "h": 1280
     },
     "Rổ tỏi Lý Sơn ng5th2n2023.jpg": {
         "xs": "assets/img/wiki/ro-toi-ly-son-ng5th2n2023-2922cc-480.webp",
@@ -1761,12 +1964,26 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Suối Tranh Phú Quốc (37111071813).jpg": {
+        "xs": "assets/img/wiki/suoi-tranh-phu-quoc-37111071813-a56874-480.webp",
+        "sm": "assets/img/wiki/suoi-tranh-phu-quoc-37111071813-a56874-960.webp",
+        "lg": "assets/img/wiki/suoi-tranh-phu-quoc-37111071813-a56874-1920.webp",
+        "w": 1920,
+        "h": 1275
+    },
     "Sò huyết.JPG": {
         "xs": "assets/img/wiki/so-huyet-6fdbb9-480.webp",
         "sm": "assets/img/wiki/so-huyet-6fdbb9-960.webp",
         "lg": "assets/img/wiki/so-huyet-6fdbb9-1920.webp",
         "w": 1920,
         "h": 1280
+    },
+    "Sông Châu Đốc, đoạn Cồn Tiên.jpg": {
+        "xs": "assets/img/wiki/song-chau-doc-doan-con-tien-a34e57-480.webp",
+        "sm": "assets/img/wiki/song-chau-doc-doan-con-tien-a34e57-960.webp",
+        "lg": "assets/img/wiki/song-chau-doc-doan-con-tien-a34e57-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Sống lưng khủng long Tà Xùa.jpg": {
         "xs": "assets/img/wiki/song-lung-khung-long-ta-xua-8f9ae0-480.webp",
@@ -1849,6 +2066,13 @@ const LOCAL_IMAGES = {
         "md": "assets/img/wiki/the-golden-bridge-ba-na-hills-vietnam-ddfb9d-1280.webp",
         "xl": "assets/img/wiki/the-golden-bridge-ba-na-hills-vietnam-ddfb9d-1600.webp"
     },
+    "Thác Bản Giốc - Đông Bắc 2012 (1).JPG": {
+        "xs": "assets/img/wiki/thac-ban-gioc-dong-bac-2012-1-3636f3-480.webp",
+        "sm": "assets/img/wiki/thac-ban-gioc-dong-bac-2012-1-3636f3-960.webp",
+        "lg": "assets/img/wiki/thac-ban-gioc-dong-bac-2012-1-3636f3-1920.webp",
+        "w": 1920,
+        "h": 1280
+    },
     "Thác Bản Giốc.jpg": {
         "xs": "assets/img/wiki/thac-ban-gioc-64b7c6-480.webp",
         "sm": "assets/img/wiki/thac-ban-gioc-64b7c6-960.webp",
@@ -1930,6 +2154,20 @@ const LOCAL_IMAGES = {
         "w": 1282,
         "h": 1920
     },
+    "Trung Trang Cave, Cát Bà Island, Vietnam, 20240130 1150 4297.jpg": {
+        "xs": "assets/img/wiki/trung-trang-cave-cat-ba-island-vietnam-20240130-1150-4297-9868c7-480.webp",
+        "sm": "assets/img/wiki/trung-trang-cave-cat-ba-island-vietnam-20240130-1150-4297-9868c7-960.webp",
+        "lg": "assets/img/wiki/trung-trang-cave-cat-ba-island-vietnam-20240130-1150-4297-9868c7-1920.webp",
+        "w": 1282,
+        "h": 1920
+    },
+    "Trên cao nguyên Đắk Lắk.JPG": {
+        "xs": "assets/img/wiki/tren-cao-nguyen-dak-lak-8254fb-480.webp",
+        "sm": "assets/img/wiki/tren-cao-nguyen-dak-lak-8254fb-960.webp",
+        "lg": "assets/img/wiki/tren-cao-nguyen-dak-lak-8254fb-1920.webp",
+        "w": 1920,
+        "h": 1188
+    },
     "Turtle Tower, Hoan Kiem Lake, Hanoi 4G4A7301.jpg": {
         "xs": "assets/img/wiki/turtle-tower-hoan-kiem-lake-hanoi-4g4a7301-643815-480.webp",
         "sm": "assets/img/wiki/turtle-tower-hoan-kiem-lake-hanoi-4g4a7301-643815-960.webp",
@@ -1945,6 +2183,13 @@ const LOCAL_IMAGES = {
         "lg": "assets/img/wiki/two-mini-banh-mi-vietnamese-sandwiches-661ce8-1920.webp",
         "w": 1920,
         "h": 1280
+    },
+    "Tx châu Đốc,bơ sông Châu đốc, Angiang - panoramio.jpg": {
+        "xs": "assets/img/wiki/tx-chau-doc-bo-song-chau-doc-angiang-panoramio-5fb193-480.webp",
+        "sm": "assets/img/wiki/tx-chau-doc-bo-song-chau-doc-angiang-panoramio-5fb193-960.webp",
+        "lg": "assets/img/wiki/tx-chau-doc-bo-song-chau-doc-angiang-panoramio-5fb193-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Tà Năng – Phan Dũng trail grass hills in the dry season.jpg": {
         "xs": "assets/img/wiki/ta-nang-phan-dung-trail-grass-hills-in-the-dry-season-18bb7b-480.webp",
@@ -2087,11 +2332,25 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Vịnh Lan Hạ - Quần đảo Cát Bà.jpg": {
+        "xs": "assets/img/wiki/vinh-lan-ha-quan-dao-cat-ba-64414b-480.webp",
+        "sm": "assets/img/wiki/vinh-lan-ha-quan-dao-cat-ba-64414b-960.webp",
+        "lg": "assets/img/wiki/vinh-lan-ha-quan-dao-cat-ba-64414b-1920.webp",
+        "w": 1920,
+        "h": 1081
+    },
     "Vịt Quay.jpg": {
         "xs": "assets/img/wiki/vit-quay-89d3d8-480.webp",
         "sm": "assets/img/wiki/vit-quay-89d3d8-960.webp",
         "lg": "assets/img/wiki/vit-quay-89d3d8-1920.webp",
         "w": 1440,
+        "h": 1920
+    },
+    "Water wheel in Cat Cat village, Sa Pa, Vietnam, 20240126 1142 3546.jpg": {
+        "xs": "assets/img/wiki/water-wheel-in-cat-cat-village-sa-pa-vietnam-20240126-1142-3546-db8018-480.webp",
+        "sm": "assets/img/wiki/water-wheel-in-cat-cat-village-sa-pa-vietnam-20240126-1142-3546-db8018-960.webp",
+        "lg": "assets/img/wiki/water-wheel-in-cat-cat-village-sa-pa-vietnam-20240126-1142-3546-db8018-1920.webp",
+        "w": 1282,
         "h": 1920
     },
     "Well of Heavenly Clarity - Temple of Literature, Hanoi - DSC04565.JPG": {
@@ -2171,6 +2430,27 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Điện gió Cà Mau (26682515598).jpg": {
+        "xs": "assets/img/wiki/dien-gio-ca-mau-26682515598-fe9d2d-480.webp",
+        "sm": "assets/img/wiki/dien-gio-ca-mau-26682515598-fe9d2d-960.webp",
+        "lg": "assets/img/wiki/dien-gio-ca-mau-26682515598-fe9d2d-1920.webp",
+        "w": 1920,
+        "h": 1080
+    },
+    "Đà Lạt năm 2013, những thác nước Đà Lạt (24).jpg": {
+        "xs": "assets/img/wiki/da-lat-nam-2013-nhung-thac-nuoc-da-lat-24-7b725b-480.webp",
+        "sm": "assets/img/wiki/da-lat-nam-2013-nhung-thac-nuoc-da-lat-24-7b725b-960.webp",
+        "lg": "assets/img/wiki/da-lat-nam-2013-nhung-thac-nuoc-da-lat-24-7b725b-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Đèo Mã Pì Lèng (47977574981).jpg": {
+        "xs": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-480.webp",
+        "sm": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-960.webp",
+        "lg": "assets/img/wiki/deo-ma-pi-leng-47977574981-773b75-1920.webp",
+        "w": 1920,
+        "h": 1283
+    },
     "Đường đi trên đảo Cô Tô.jpg": {
         "xs": "assets/img/wiki/duong-di-tren-dao-co-to-05a8f1-480.webp",
         "sm": "assets/img/wiki/duong-di-tren-dao-co-to-05a8f1-960.webp",
@@ -2178,12 +2458,33 @@ const LOCAL_IMAGES = {
         "w": 1920,
         "h": 1440
     },
+    "Đảo Sư Tử Cô Tô.jpg": {
+        "xs": "assets/img/wiki/dao-su-tu-co-to-82b046-480.webp",
+        "sm": "assets/img/wiki/dao-su-tu-co-to-82b046-960.webp",
+        "lg": "assets/img/wiki/dao-su-tu-co-to-82b046-1920.webp",
+        "w": 1600,
+        "h": 1280
+    },
     "Đầu cá ngừ BHX 20210210 185007.jpg": {
         "xs": "assets/img/wiki/dau-ca-ngu-bhx-20210210-185007-df270f-480.webp",
         "sm": "assets/img/wiki/dau-ca-ngu-bhx-20210210-185007-df270f-960.webp",
         "lg": "assets/img/wiki/dau-ca-ngu-bhx-20210210-185007-df270f-1920.webp",
         "w": 1440,
         "h": 1920
+    },
+    "Đồi Chè Trái Tim - Mộc Châu.png": {
+        "xs": "assets/img/wiki/doi-che-trai-tim-moc-chau-785665-480.webp",
+        "sm": "assets/img/wiki/doi-che-trai-tim-moc-chau-785665-960.webp",
+        "lg": "assets/img/wiki/doi-che-trai-tim-moc-chau-785665-1920.webp",
+        "w": 1920,
+        "h": 1440
+    },
+    "Đồi cát Mũi Né - 1.jpg": {
+        "xs": "assets/img/wiki/doi-cat-mui-ne-1-41105d-480.webp",
+        "sm": "assets/img/wiki/doi-cat-mui-ne-1-41105d-960.webp",
+        "lg": "assets/img/wiki/doi-cat-mui-ne-1-41105d-1920.webp",
+        "w": 1920,
+        "h": 1440
     },
     "Đồi cát Mũi Né.jpg": {
         "xs": "assets/img/wiki/doi-cat-mui-ne-4d2df4-480.webp",
