@@ -4905,6 +4905,7 @@ function render() {
         const jump = state.jump
         state.jump = null
         if (jump && jump.tab) state.tab = jump.tab
+        if (jump && jump.priceF) state.priceF = { ...jump.priceF }
         else if (tabParam && currentTabs()[tabParam]) state.tab = tabParam
         renderEditor()
         if (jump && jump.q) {
@@ -4949,6 +4950,11 @@ function jumpItems() {
         ...live('guides', d.guides.guides).map((x, i) => ({ kind: 'Cẩm nang', label: name(x.title), extra: x.slug, mode: 'guides', tab: `g${i}` })),
         ...d.events.events.map(x => ({ kind: types[x.type] || 'Sự kiện', label: name(x.name), extra: x.id, mode: 'events', tab: x.type, q: name(x.name) })),
         ...d.site.seasons.map((x, i) => ({ kind: 'Mùa', label: x.name || x.id, extra: x.id, mode: 'site', tab: `s${i}` })),
+        /* Điểm tham quan, quán: mở bảng Giá & ngày kiểm tra, lọc sẵn theo điểm đến và tên */
+        ...Object.keys(PRICE_KINDS).flatMap(kind => priceRows({ sights: d.sights.sights, places: d.places.places }, kind).map(r => ({
+            kind: PRICE_KINDS[kind].what, label: r.name, sub: (d.destinations.destinations.find(x => x.id === r.dest) || {}).name, extra: r.dest,
+            mode: 'prices', tab: kind, priceF: { dest: r.dest, q: r.name, age: '' },
+        }))),
     ]
 }
 
@@ -4969,7 +4975,7 @@ function jumpMatches(q) {
 function openJump() {
     openModal(`<div class="jump">
         <label class="jump__field"><span aria-hidden="true">⌕</span>
-            <input type="search" id="jump-q" placeholder="Gõ tên điểm đến, tour, cung trek, cẩm nang, lễ hội, mùa…" autocomplete="off" aria-label="Tìm nhanh" aria-controls="jump-list" aria-activedescendant=""></label>
+            <input type="search" id="jump-q" placeholder="Gõ tên điểm đến, tour, cung trek, cẩm nang, lễ hội, mùa, điểm tham quan, quán…" autocomplete="off" aria-label="Tìm nhanh" aria-controls="jump-list" aria-activedescendant=""></label>
         <ul class="jump__list" id="jump-list" role="listbox" aria-label="Kết quả"></ul>
         <p class="muted small jump__hint">↑ ↓ để chọn · Enter để mở · Esc để đóng · mở nhanh bằng <kbd>Ctrl</kbd> + <kbd>K</kbd></p>
     </div>`, 'jump')
@@ -4990,7 +4996,7 @@ function openJump() {
         if (!x) return
         closeModal()
         if (x.mode) {
-            state.jump = { tab: x.tab, q: x.q }
+            state.jump = { tab: x.tab, q: x.q, priceF: x.priceF }
             const href = `#${MODES[x.mode].route}`
             if (location.hash === href) render()
             else location.hash = href
