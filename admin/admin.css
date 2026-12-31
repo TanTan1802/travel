@@ -799,6 +799,7 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 
 /*---------- Bản dịch Hàn / Trung / Nhật (tab "🌐 Bản dịch") ----------*/
 .ctr-bar .seg { margin-left: 0; }
+.ctr-bar select { flex: 1 1 220px; min-width: 0; max-width: 100%; }
 .ctr-miss { color: var(--warn); font-weight: 600; }
 .seg button[aria-pressed="true"] .ctr-miss { color: inherit; }
 .ctr-group { font-size: 1rem; margin: 1.6rem 0 .6rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
@@ -811,3 +812,12 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--brand); 
 .ctr-stale q { color: var(--text); }
 .ctr-stale .btn { margin-top: .35rem; }
 .badge--warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn); }
+
+/*---------- Lịch sử thay đổi ----------*/
+.modal__box--history { width: min(760px, 100%); max-height: calc(100vh - 2rem); overflow: auto; }
+.history { list-style: none; margin: 0 0 1rem; padding: 0; }
+.history__item { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.history__main { flex: 1 1 300px; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.history__main strong { font-weight: 600; overflow-wrap: anywhere; }
+.history__diff { flex: 1 1 100%; }
+.history__diff .changes { margin: .3rem 0 .6rem; }
