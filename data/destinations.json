@@ -384,8 +384,7 @@
           "name": "Thịt dê núi",
           "desc": "Dê chạy núi đá thịt săn chắc, chế biến tái chanh, nướng, hấp.",
           "price": "200.000đ",
-          "file": "Bún thịt nướng cảng Cát Lái, ng10th5n2022 (thịt nướng than khói) (1).jpg",
-          "illustrative": "Thịt nướng than hoa"
+          "file": "Thịt dê Ninh Bình.JPG"
         },
         {
           "name": "Bánh mì",
@@ -481,8 +480,7 @@
           "name": "Bánh cuốn trứng",
           "desc": "Bánh cuốn kẹp trứng chan nước xương hầm – bữa sáng kiểu Hà Giang.",
           "price": "25.000đ",
-          "file": "Banh cuon.jpg",
-          "illustrative": "Bánh cuốn"
+          "file": "Bánh cuốn trứng ở BL ng30th10n2020 (3).jpg"
         },
         {
           "name": "Cơm lam",
@@ -564,15 +562,15 @@
           "name": "Vịt quay 7 vị",
           "desc": "Vịt quay lá mắc mật thơm nức, da giòn óng – niềm tự hào Cao Bằng.",
           "price": "250.000đ/con",
-          "file": "Roasted Beijing Duck sliced.jpg",
+          "file": "Vịt Quay.jpg",
           "illustrative": "Vịt quay"
         },
         {
           "name": "Bánh cuốn Cao Bằng",
           "desc": "Bánh mỏng, ăn cùng nước canh xương nóng thay vì nước mắm.",
           "price": "30.000đ",
-          "file": "Banh cuon.jpg",
-          "illustrative": "Bánh cuốn"
+          "file": "Bánh cuốn nhân thịt.JPG",
+          "illustrative": "Bánh cuốn nhân thịt"
         },
         {
           "name": "Phở chua",
@@ -672,8 +670,7 @@
           "name": "Nem cua bể",
           "desc": "Nem vuông nhân cua bể chiên giòn, chấm nước mắm chua ngọt.",
           "price": "15.000đ/chiếc",
-          "file": "Cha gio.jpg",
-          "illustrative": "Nem rán (chả giò)"
+          "file": "Nem cua bể Hà Nội tại Nguyễn Sơn, Tân Phú, tháng 9 năm 2018 (2).jpg"
         }
       ],
       "activities": [
@@ -1380,8 +1377,8 @@
           "name": "Lẩu gà lá é",
           "desc": "Gà ta nấu cùng lá é thơm nồng, ấm bụng giữa tiết trời se lạnh.",
           "price": "300.000đ",
-          "file": "Homemade Hotpot.jpg",
-          "illustrative": "Nồi lẩu nóng"
+          "file": "Newone - lẩu gà, sườn và rượu đinh lăng.jpg",
+          "illustrative": "Nồi lẩu gà"
         },
         {
           "name": "Cà phê Đà Lạt",
@@ -1564,22 +1561,20 @@
           "name": "Ốc vú nàng",
           "desc": "Ốc bám trên ghềnh đá quanh đảo, luộc sả hoặc nướng mỡ hành – món \"phải thử\" ở Phú Quý.",
           "price": "150.000đ/đĩa",
-          "file": "Cooked snails.JPG",
+          "file": "Ăn ốc mừng tìm được nhà mới Mheo 2016 (11).jpg",
           "illustrative": "Ốc nướng"
         },
         {
           "name": "Nhum nướng mỡ hành",
           "desc": "Nhum (cầu gai) bắt quanh rạn san hô, nướng mỡ hành thơm béo.",
           "price": "20.000đ/con",
-          "file": "Hàu sữa nướng phô mai, Bình Tân, năm 2020 (17).jpg",
-          "illustrative": "Hải sản nướng"
+          "file": "Sea urchin Vietnam.jpg"
         },
         {
           "name": "Mực một nắng nướng",
           "desc": "Mực câu đêm phơi một nắng, nướng than chấm tương ớt.",
           "price": "450.000đ/kg",
-          "file": "Grilled squid 001.jpg",
-          "illustrative": "Mực nướng"
+          "file": "Mucmotnang.jpg"
         }
       ],
       "activities": [
@@ -1772,8 +1767,8 @@
           "name": "Mắt cá ngừ đại dương",
           "desc": "Mắt cá ngừ hầm thuốc bắc bổ dưỡng – đặc sản trứ danh Tuy Hòa.",
           "price": "60.000đ",
-          "file": "Cá kho tộ, cá hú.jpg",
-          "illustrative": "Món cá kho"
+          "file": "Đầu cá ngừ BHX 20210210 185007.jpg",
+          "illustrative": "Đầu cá ngừ đại dương"
         },
         {
           "name": "Bánh canh hẹ",
@@ -1786,8 +1781,7 @@
           "name": "Sò huyết đầm Ô Loan",
           "desc": "Sò huyết nướng mỡ hành, béo ngọt đặc trưng đầm nước lợ.",
           "price": "120.000đ",
-          "file": "Hàu sữa nướng phô mai, Bình Tân, năm 2020 (17).jpg",
-          "illustrative": "Hải sản vỏ nướng"
+          "file": "Sò huyết.JPG"
         }
       ],
       "activities": [
@@ -2176,15 +2170,14 @@
           "name": "Lẩu cá đuối",
           "desc": "Nồi lẩu chua cay với cá đuối sụn giòn, măng chua.",
           "price": "250.000đ",
-          "file": "Homemade Hotpot.jpg",
-          "illustrative": "Nồi lẩu nóng"
+          "file": "Lẩu cá dày đường Nguyễn Sơn, Tân Phú (2).jpg",
+          "illustrative": "Nồi lẩu cá"
         },
         {
           "name": "Bánh bông lan trứng muối",
           "desc": "Món bánh nổi tiếng làm quà khi về từ Vũng Tàu.",
           "price": "50.000đ/hộp",
-          "file": "Bánh nướng thập cẩm trứng muối.JPG",
-          "illustrative": "Bánh nướng trứng muối"
+          "file": "Bánh bông lan trứng muối tại nhà Mheo ngày 19 tháng 01 năm 2020 (1).jpg"
         }
       ],
       "activities": [
@@ -2268,8 +2261,8 @@
           "name": "Bún cá Châu Đốc",
           "desc": "Nước lèo vàng nghệ, cá lóc đồng, ăn kèm bông điên điển.",
           "price": "30.000đ",
-          "file": "Bun nuoc leo.jpg",
-          "illustrative": "Bún nước lèo miền Tây"
+          "file": "Bún cá Kiên Giang, quán Cô Ba, 20201123.jpg",
+          "illustrative": "Bún cá miền Tây"
         },
         {
           "name": "Bánh bò thốt nốt",
@@ -2365,8 +2358,7 @@
           "name": "Hạt bàng",
           "desc": "Đặc sản dân dã, hạt bàng rang hoặc làm kẹo, thơm bùi.",
           "price": "400.000đ/kg",
-          "file": "Terminalia catappa 1.jpg",
-          "illustrative": "Cây bàng biển"
+          "file": "Mút hạt bàng ở Côn Đảo (hàng xách tay) (1).jpg"
         },
         {
           "name": "Bánh xèo",
@@ -2458,8 +2450,8 @@
           "name": "Cá suối nướng",
           "desc": "Cá suối nhỏ kẹp tre nướng than hoa, thơm mùi mắc khén.",
           "price": "150.000đ",
-          "file": "Cá lóc nướng trui.JPG",
-          "illustrative": "Cá nướng"
+          "file": "Cá nướng thái xuyên 4.jpg",
+          "illustrative": "Cá nướng kẹp tre"
         },
         {
           "name": "Sữa và bánh sữa Mộc Châu",
@@ -2558,8 +2550,8 @@
           "name": "Cá suối nướng",
           "desc": "Cá bống, cá chạch suối nướng giòn trên bếp củi.",
           "price": "100.000đ",
-          "file": "Cá lóc nướng trui.JPG",
-          "illustrative": "Cá nướng"
+          "file": "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng Tây Bắc Pa tỉnh tộp) (3).jpg",
+          "illustrative": "Pa pỉnh tộp – cá nướng kiểu Tây Bắc"
         },
         {
           "name": "Măng rừng xào",
@@ -2651,15 +2643,15 @@
           "name": "Gỏi tỏi Lý Sơn",
           "desc": "Lá tỏi non trộn tôm, thịt ba chỉ và đậu phộng – món chỉ có trên đảo.",
           "price": "80.000đ",
-          "file": "Single clove garlic.jpg",
-          "illustrative": "Tỏi cô đơn (tỏi một nhánh)"
+          "file": "Rổ tỏi Lý Sơn ng5th2n2023.jpg",
+          "illustrative": "Tỏi Lý Sơn"
         },
         {
           "name": "Ốc cừ, ốc đá",
           "desc": "Ốc bắt trên rạn đá núi lửa, luộc sả hoặc nướng mỡ hành.",
           "price": "100.000đ/đĩa",
-          "file": "Cooked snails.JPG",
-          "illustrative": "Ốc nướng"
+          "file": "Ốc đặc sản 2.JPG",
+          "illustrative": "Ốc luộc sả"
         },
         {
           "name": "Rong biển Lý Sơn",
@@ -2672,8 +2664,8 @@
           "name": "Cháo nhum",
           "desc": "Nhum (cầu gai) tươi nấu cháo ngọt béo.",
           "price": "50.000đ",
-          "file": "Sea urchin 01.jpg",
-          "illustrative": "Nhum biển (cầu gai)"
+          "file": "Cầu gai Nha Trang.jpg",
+          "illustrative": "Nhum (cầu gai) tươi"
         }
       ],
       "activities": [
@@ -2761,15 +2753,14 @@
           "name": "Bún đỏ",
           "desc": "Sợi bún đỏ với chả cá, trứng cút, cua đồng – món sáng đặc trưng.",
           "price": "30.000đ",
-          "file": "Bún riêu cua nước.jpg",
-          "illustrative": "Tô bún nước đỏ"
+          "file": "BÚN ĐỎ ĐẮK LẮK.jpg"
         },
         {
           "name": "Gà nướng cơm lam",
           "desc": "Gà thả vườn nướng than, ăn kèm cơm lam và muối lá é.",
           "price": "250.000đ",
-          "file": "Khao lam87.jpg",
-          "illustrative": "Cơm lam"
+          "file": "Cơm lam Tây Nguyên.jpg",
+          "illustrative": "Cơm lam ăn kèm thịt nướng"
         },
         {
           "name": "Bơ và sầu riêng Tây Nguyên",
@@ -2963,22 +2954,20 @@
           "name": "Bánh tráng phơi sương",
           "desc": "Bánh tráng Trảng Bàng phơi qua sương đêm nên mềm dẻo, cuốn thịt heo luộc và rau rừng, chấm mắm nêm hoặc muối tôm.",
           "price": "100.000đ",
-          "file": "Bánh tráng cuốn thịt heo.jpg",
-          "illustrative": "Bánh tráng cuốn thịt heo"
+          "file": "Étale de galettes de riz, spécialités de Trảng Bàng - Tây Ninh.jpg"
         },
         {
           "name": "Bánh canh Trảng Bàng",
           "desc": "Sợi bánh canh bột gạo dai mềm, nước dùng ngọt xương, ăn kèm giò heo luộc và rau sống.",
           "price": "50.000đ",
-          "file": "Bánh Canh Nam Phổ, Da Nang, Vietnam.jpg",
-          "illustrative": "Bát bánh canh"
+          "file": "Bánh canh giò heo.jpg",
+          "illustrative": "Bánh canh giò heo"
         },
         {
           "name": "Bò tơ Tây Ninh",
           "desc": "Bò non thịt mềm, nướng ngói, hấp gừng hay làm gỏi – món nhậu nổi tiếng của vùng.",
           "price": "200.000đ",
-          "file": "Bún thịt nướng cảng Cát Lái, ng10th5n2022 (thịt nướng than khói) (1).jpg",
-          "illustrative": "Thịt nướng than hoa"
+          "file": "Bò tơ Nhân Phát LVQ ng25th4n2021 (món bò tơ hấp) (1).jpg"
         }
       ],
       "activities": [
@@ -3085,8 +3074,8 @@
           "name": "Thịt cừu nướng",
           "desc": "Cừu nuôi thả trên đồng cỏ khô, thịt thơm, nướng than hoặc nấu lẩu thuốc bắc.",
           "price": "250.000đ",
-          "file": "Bún thịt nướng cảng Cát Lái, ng10th5n2022 (thịt nướng than khói) (1).jpg",
-          "illustrative": "Thịt nướng than hoa"
+          "file": "Zoodoo Đà Lạt năm 2018, nuôi cừu Phan Rang (10).jpg",
+          "illustrative": "Cừu Phan Rang"
         }
       ],
       "activities": [
@@ -3186,8 +3175,8 @@
           "name": "Bánh cuốn chả mực",
           "desc": "Bữa sáng quen thuộc của người đảo với chả mực giã tay.",
           "price": "40.000đ",
-          "file": "Banh cuon.jpg",
-          "illustrative": "Bánh cuốn"
+          "file": "Bánh cuốn chả lụa.jpg",
+          "illustrative": "Bánh cuốn chả lụa"
         }
       ],
       "activities": [
@@ -3281,15 +3270,15 @@
           "name": "Gà nướng cơm lam",
           "desc": "Gà thả vườn nướng than, ăn cùng cơm lam ống nứa.",
           "price": "250.000đ/con",
-          "file": "Khao lam87.jpg",
-          "illustrative": "Cơm lam"
+          "file": "Cơm lam 5.jpg",
+          "illustrative": "Cơm lam nướng trong ống tre"
         },
         {
           "name": "Lẩu cá tầm",
           "desc": "Cá tầm nuôi nước lạnh trên cao nguyên, thịt chắc, ngọt.",
           "price": "400.000đ/nồi",
-          "file": "Homemade Hotpot.jpg",
-          "illustrative": "Nồi lẩu nóng"
+          "file": "Cá tầm sống Đà Lạt ở Siêu thị AEON ng16th11n2022.jpg",
+          "illustrative": "Cá tầm Đà Lạt"
         }
       ],
       "activities": [
@@ -3373,15 +3362,15 @@
           "name": "Cá suối nướng",
           "desc": "Cá suối tẩm mắc khén, kẹp tre nướng than hồng.",
           "price": "120.000đ",
-          "file": "Cá lóc nướng trui.JPG",
-          "illustrative": "Cá nướng"
+          "file": "Cá nướng thái xuyên 6.jpg",
+          "illustrative": "Cá kẹp tre nướng trên than"
         },
         {
           "name": "Gà đồi nướng",
           "desc": "Gà thả đồi nướng mật ong, da giòn thịt chắc.",
           "price": "250.000đ/con",
-          "file": "Lễ hội ẩm thực Cửa Việt th4n2023 đặc sản gà nướng sa lửa (15).jpg",
-          "illustrative": "Gà nướng nguyên con"
+          "file": "SG th1n2023 (chân gà và cánh gà nướng) (3).jpg",
+          "illustrative": "Gà nướng"
         }
       ],
       "activities": [
@@ -3570,8 +3559,8 @@
           "name": "Gà đồi nướng",
           "desc": "Gà thả đồi nướng than, da vàng giòn, chấm muối tiêu chanh.",
           "price": "300.000đ/con",
-          "file": "Lễ hội ẩm thực Cửa Việt th4n2023 đặc sản gà nướng sa lửa (15).jpg",
-          "illustrative": "Gà nướng nguyên con"
+          "file": "Cơm gà sườn nướng, ng23th8n2022 (Đùi gà nướng) (1).jpg",
+          "illustrative": "Đùi gà nướng"
         },
         {
           "name": "Lợn cắp nách nướng",
@@ -3659,8 +3648,8 @@
           "name": "Gà đồi Bình Liêu",
           "desc": "Gà thả đồi luộc lá chanh hoặc nướng mật ong, thịt chắc ngọt.",
           "price": "300.000đ/con",
-          "file": "Lễ hội ẩm thực Cửa Việt th4n2023 đặc sản gà nướng sa lửa (15).jpg",
-          "illustrative": "Gà nướng nguyên con"
+          "file": "Gà đồi Thung Nham.jpg",
+          "illustrative": "Gà đồi thả vườn"
         },
         {
           "name": "Thịt trâu gác bếp",
@@ -3760,22 +3749,22 @@
           "name": "Ghẹ hấp",
           "desc": "Ghẹ đánh bắt quanh đảo hấp sả, chấm muối tiêu chanh – giá rẻ hơn đất liền.",
           "price": "300.000đ/kg",
-          "file": "Ẩm thực Thanh Hoá.JPG",
-          "illustrative": "Nồi ghẹ hấp"
+          "file": "Ghẹ hoa tại quán Rạn Biển năm 2016.jpg",
+          "illustrative": "Ghẹ hoa tươi"
         },
         {
           "name": "Mực một nắng nướng",
           "desc": "Mực câu đêm phơi một nắng, nướng than chấm tương ớt.",
           "price": "450.000đ/kg",
-          "file": "Grilled squid 001.jpg",
-          "illustrative": "Mực nướng"
+          "file": "Phan Thiết ng25th7n2023 (mực một nắng Phan Thiết) (1).jpg",
+          "illustrative": "Mực một nắng trước khi nướng"
         },
         {
           "name": "Hải sản nướng",
           "desc": "Nhum, sò điệp, ốc nướng mỡ hành trên bè hoặc quán ven biển.",
           "price": "200.000đ",
-          "file": "Hàu sữa nướng phô mai, Bình Tân, năm 2020 (17).jpg",
-          "illustrative": "Hải sản nướng"
+          "file": "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng muối ớt) (1).jpg",
+          "illustrative": "Cá nướng muối ớt"
         }
       ],
       "activities": [
@@ -3871,8 +3860,8 @@
           "name": "Cá hồ nướng",
           "desc": "Cá đánh bắt trên hồ, ướp mắc khén, hạt dổi rồi nướng trên than hồng.",
           "price": "100.000đ/đĩa",
-          "file": "Cá lóc nướng trui.JPG",
-          "illustrative": "Cá nướng trên than"
+          "file": "Khu ẩm thực Bến Nghé ng13th8n2023 (cá nướng khói) (1).jpg",
+          "illustrative": "Cá nướng"
         },
         {
           "name": "Xôi ngũ sắc",
@@ -3884,8 +3873,8 @@
           "name": "Lợn quay lá mắc mật",
           "desc": "Lợn quay giòn bì, nhồi lá mắc mật thơm, đặc sản vùng núi Đông Bắc.",
           "price": "300.000đ/kg",
-          "file": "Lợn mán mẹt.jpg",
-          "illustrative": "Thịt lợn bản"
+          "file": "Tảng heo quay da giòn ở Q1 ng24th4n2023 (1).jpg",
+          "illustrative": "Heo quay da giòn"
         }
       ],
       "activities": [
