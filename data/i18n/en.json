@@ -1141,6 +1141,9 @@
         },
         {
           "caption": "Stone steps to Fansipan summit"
+        },
+        {
+          "caption": "Water wheel in Cat Cat village"
         }
       ],
       "foods": [
@@ -1344,6 +1347,9 @@
       "duration": "3 – 4 days",
       "gallery": [
         {
+          "caption": "Ma Pi Leng Pass and the Tu San canyon"
+        },
+        {
           "caption": "Ma Pi Leng plateau"
         },
         {
@@ -1422,6 +1428,12 @@
         },
         {
           "caption": "The Quay Son river"
+        },
+        {
+          "caption": "The full tiers of the falls"
+        },
+        {
+          "caption": "Phat Tich Truc Lam Pagoda at Ban Gioc"
         }
       ],
       "foods": [
@@ -1484,7 +1496,13 @@
           "caption": "A floating fishing village"
         },
         {
-          "caption": "A Cat Ba beach"
+          "caption": "Hon Nen (Candle Rock) in the bay"
+        },
+        {
+          "caption": "Sunset over Cat Ba bay"
+        },
+        {
+          "caption": "Trung Trang Cave"
         }
       ],
       "foods": [
@@ -1547,6 +1565,15 @@
         },
         {
           "caption": "Mu Cang Chai town"
+        },
+        {
+          "caption": "Che Cu Nha terraced fields"
+        },
+        {
+          "caption": "Khao Mang valley"
+        },
+        {
+          "caption": "Young rice on the terraces"
         }
       ],
       "foods": [
@@ -1762,7 +1789,7 @@
           "caption": "Marble Mountains"
         },
         {
-          "caption": "A pagoda on the Marble Mountains"
+          "caption": "Thuy Son peak, Marble Mountains"
         }
       ],
       "foods": [
@@ -1976,6 +2003,9 @@
         },
         {
           "caption": "Xuan Huong Lake in the morning"
+        },
+        {
+          "caption": "One of Da Lat's waterfalls"
         }
       ],
       "foods": [
@@ -2043,6 +2073,15 @@
         },
         {
           "caption": "Mui Ne fishing village"
+        },
+        {
+          "caption": "Fishing boats moored in Mui Ne bay"
+        },
+        {
+          "caption": "Mui Ne beach on a sunny day"
+        },
+        {
+          "caption": "Afternoon on the sand dunes"
         }
       ],
       "foods": [
@@ -2178,6 +2217,9 @@
         },
         {
           "caption": "Xuan Dieu seafront road"
+        },
+        {
+          "caption": "Coastal rocks at Nhon Ly"
         }
       ],
       "foods": [
@@ -2245,7 +2287,7 @@
           "caption": "Nhan Tower"
         },
         {
-          "caption": "Ganh Da Dia from above"
+          "caption": "Ghenh Da Dia rocks facing the sea"
         }
       ],
       "foods": [
@@ -2383,10 +2425,16 @@
           "caption": "Trading on the floating market"
         },
         {
-          "caption": "Cai Rang floating market"
+          "caption": "A fruit boat at Cai Rang floating market"
         },
         {
           "caption": "Busy boats"
+        },
+        {
+          "caption": "Early morning on the Cai Rang river"
+        },
+        {
+          "caption": "Boats gathering at the floating market at dawn"
         }
       ],
       "foods": [
@@ -2456,6 +2504,12 @@
         },
         {
           "caption": "Crystal-clear water"
+        },
+        {
+          "caption": "Suoi Tranh stream in the forest"
+        },
+        {
+          "caption": "Grand World canal at night"
         }
       ],
       "foods": [
@@ -2585,10 +2639,16 @@
           "caption": "Ba Chua Xu temple on Sam Mountain"
         },
         {
-          "caption": "The Lady's original resting place"
+          "caption": "Floating fish-farm village on the Chau Doc river"
         },
         {
           "caption": "Tam Buu Pagoda"
+        },
+        {
+          "caption": "Boats along the Chau Doc riverbank"
+        },
+        {
+          "caption": "Cave Pagoda (Phuoc Dien) on Sam Mountain"
         }
       ],
       "foods": [
@@ -2652,7 +2712,16 @@
           "caption": "Con Dao National Park"
         },
         {
-          "caption": "The \"tiger cages\""
+          "caption": "The French-era \"tiger cages\" prison"
+        },
+        {
+          "caption": "Unspoilt Dat Doc beach"
+        },
+        {
+          "caption": "Ben Dam bay and its islets"
+        },
+        {
+          "caption": "Casuarina trees along Lo Voi beach"
         }
       ],
       "foods": [
@@ -2718,6 +2787,12 @@
         },
         {
           "caption": "Moc Chau square"
+        },
+        {
+          "caption": "Moc Chau hills in the morning mist"
+        },
+        {
+          "caption": "Heart-shaped tea hill from above"
         }
       ],
       "foods": [
@@ -2784,7 +2859,19 @@
       "duration": "2 – 3 days",
       "gallery": [
         {
-          "caption": "Pu Luong Nature Reserve"
+          "caption": "Terraced fields at harvest time"
+        },
+        {
+          "caption": "A village amid the rice terraces"
+        },
+        {
+          "caption": "Stilt houses by the stream"
+        },
+        {
+          "caption": "Poling a bamboo raft on the river"
+        },
+        {
+          "caption": "Weaving brocade in a Thai village"
         }
       ],
       "foods": [
@@ -2857,6 +2944,12 @@
         },
         {
           "caption": "The gateway of Ly Son island district"
+        },
+        {
+          "caption": "Dao Be beach with basket boats"
+        },
+        {
+          "caption": "Thoi Loi lake in the volcanic crater"
         }
       ],
       "foods": [
@@ -2923,13 +3016,19 @@
       "duration": "2 – 3 days",
       "gallery": [
         {
+          "caption": "Dray Sap Falls (about 25 km from the city)"
+        },
+        {
           "caption": "Buon Ma Thuot central square"
         },
         {
-          "caption": "The six-way junction of Ban Me"
+          "caption": "Buon Ma Thuot Exile House, a former prison"
         },
         {
-          "caption": "Dray Sap waterfall (~25 km from the city)"
+          "caption": "The rolling Dak Lak plateau"
+        },
+        {
+          "caption": "A shrine inside the Exile House grounds"
         }
       ],
       "foods": [
@@ -3139,6 +3238,12 @@
         },
         {
           "caption": "A road across Co To island"
+        },
+        {
+          "caption": "Lion Rock off Co To"
+        },
+        {
+          "caption": "The national flagpole on the island"
         }
       ],
       "foods": [
@@ -3285,6 +3390,12 @@
         },
         {
           "caption": "Mai Chau rice fields"
+        },
+        {
+          "caption": "Mai Chau valley seen from the mountain pass"
+        },
+        {
+          "caption": "A Thai stilt-house homestay"
         }
       ],
       "foods": [
@@ -3351,6 +3462,12 @@
         },
         {
           "caption": "The southernmost land"
+        },
+        {
+          "caption": "Coastal wind farm in Ca Mau"
+        },
+        {
+          "caption": "Ca Mau riverside embankment at night"
         }
       ],
       "foods": [
@@ -3555,6 +3672,9 @@
         },
         {
           "caption": "Cu Tron island pier"
+        },
+        {
+          "caption": "Nam Du island jetty"
         }
       ],
       "foods": [
@@ -3624,6 +3744,15 @@
         },
         {
           "caption": "Old-world details in a Ha Tien temple"
+        },
+        {
+          "caption": "Boats moored at Mui Nai beach"
+        },
+        {
+          "caption": "Rocky shore below Den Mountain"
+        },
+        {
+          "caption": "The old Tam Bao Pagoda"
         }
       ],
       "foods": [
